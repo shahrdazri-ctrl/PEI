@@ -75,6 +75,6 @@ function sash236(parent,x,base,width,height,upper=false,flank=false){
  for(let z of [2.316,5.994])sash236(east,z,4.467,.839,1.183,false,true)
  sash236(east,6.136,1.164,.953,2.127,false,true)
  const endWall=group(3.959,0,0,pi*.5,back)
- sash236(endWall,2.131,1.324,.763,1.397,false,true)
+ sash236(endWall,1.467,1.019,.798,1.724,false,true)
  sash236(west,-4.26,7.449,.837,1.275,true,true)
 }

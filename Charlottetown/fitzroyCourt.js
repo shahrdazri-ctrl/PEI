@@ -33,12 +33,26 @@
   box(q,s*4.544,h-.152,-d*.5,.094,.136,d+.54,alum)
  }
  box(q,0,ridge+.048,-d*.5,.143,.101,d+.648,edge)
- const wing=group(4.944,4.822,-3.54,0,q)
- wing.rotation.z=-.342
- box(wing,0,0,0,2.625,.112,7.703,roof,'roof')
- box(wing,0,-.103,3.806,2.639,.138,.137,0x9d9c92)
- box(wing,0,.021,3.882,2.681,.056,.099,edge)
- face(q,[[4.016,4.39,-.006],[5.921,4.383,-.006],[4.016,5.149,-.006]],returnWall,'side')
+ // The roof beyond the right rake turns through ninety degrees. Its
+ // front pitches down towards the camera, with a level white eave.
+ const front=.261,lip=4.424,peak=6.056,left=4.539,end=6.09,ridgeZ=-2.256
+ const valley=y=>left-(y-lip)*2.403/(peak-lip)
+ for(let z of [front,-7.671]){
+  const corners=t=>[[left,lip+t,z],[end,lip+t,z],[end,peak+t,ridgeZ],[valley(peak)-.05,peak+t,ridgeZ]]
+  face(q,corners(.111),roof,'roof')
+  face(q,corners(.007).reverse(),0x9c9b92)
+  const rim=group(0,(lip+peak)*.5,(z+ridgeZ)*.5,0,q)
+  rim.rotation.x=Math.atan((peak-lip)/(z-ridgeZ))
+  const len=Math.hypot(z-ridgeZ,peak-lip)
+  box(rim,end-.063,.019,0,.123,.174,len+.052,trim)
+  box(rim,end,.068,0,.066,.089,len+.094,edge)
+  beam(q,corners(.112)[0],corners(.112)[3],.047,edge)
+  box(q,(left+end)*.5,lip-.044,z,end-left+.082,.144,.104,trim)
+  box(q,(left+end)*.5,lip+.078,z+.036,end-left+.131,.091,.066,edge)
+ }
+ face(q,[[5.912,4.366,-.026],[5.912,4.366,-7.521],[5.912,peak,ridgeZ]],returnWall,'side')
+ box(q,(end+valley(peak))*.5,peak+.118,ridgeZ,end-valley(peak)+.118,.07,.144,edge)
+ box(q,(left+end)*.5,lip-.102,.157,end-left+.051,.084,.423,alum)
  for(let j=0;j<2;j++){
   // The outlines, colours and projecting brick courses are visible.
   // How far each stack sits behind the ridge is less certain.
@@ -49,19 +63,7 @@
    box(stack,0,y,0,w,t,w+.053,c,'redBlock')
   }
   if(j){
-   // The dark shingled shoulder obscures the foot of this stack.
-   // The length of the return behind it cannot be read from the lane.
-   const cheek=group(5.411,0,-2.163,0,q)
-   const cap=group(-.003,5.207,.134,0,cheek)
-   cap.rotation.x=.79
-   box(cap,0,.009,0,1.524,.116,2.155,0x636363,'roof')
-   box(cap,0,-.052,-1.066,1.585,.118,.077,edge)
-   for(let s of [-1,1]){
-    const x=s*.707
-    face(cheek,[[x,4.411,-.681],[x,4.411,.854],[x,5.979,-.681]],returnWall,'side')
-    box(cap,s*.723,-.043,0,.095,.139,2.14,edge)
-   }
-   box(cheek,0,5.14,-.614,1.446,1.466,.168,returnWall,'side')
+   // Three stepped brick courses above the roof flashing.
    for(let k=0;k<3;k++)box(stack,0,-1.537-k*.087,0,.498+k*.039,.091,.567+k*.039,colour,'redBlock')
   }
   box(stack,0,.057,0,.27,.066,.286,0x794531)
@@ -87,5 +89,7 @@
  // INCLUDE fitzroyCourtDoor
  // INCLUDE fitzroyCourtLane
  // INCLUDE fitzroyCourtBeds
+ // INCLUDE fitzroyLattice
+ // INCLUDE fitzroyBins
  seed=keep
 }

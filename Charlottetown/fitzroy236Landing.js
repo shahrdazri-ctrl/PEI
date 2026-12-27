@@ -33,16 +33,16 @@
  }
  const pole=meters.worldToLocal(fitzroy.localToWorld(v(234.661,7.401,8.116)))
  serviceLine(meters,[-.088,4.461,.062],[pole.x,pole.y,pole.z],.473,.017)
- const parapet=group(0,0,-1.009,0,east)
+ const parapet=group(0,0,.111,0,east)
  for(let x of [8.812,9.996,11.135]){
-  box(parapet,x,6.474-(x-8.64)*.434,0,.091,.917,.107,0x818077,'wood')
+  box(parapet,x,6.985-(x-8.64)*.266,0,.091,.917,.107,0x818077,'wood')
  }
  for(let j=0;j<21;j++){
-  const x=8.731+j*.123,y=6.444-(x-8.64)*.434
+  const x=8.731+j*.123,y=6.97-(x-8.64)*.266
   box(parapet,x,y,0,.057,.877,.069,0x989081,'wood')
  }
- beam(parapet,[8.675,6.881,0],[11.248,5.768,0],.057,0xb4aa98)
- beam(parapet,[8.675,6.134,0],[11.248,5.021,0],.052,0x867d71)
+ beam(parapet,[8.675,7.389,0],[11.248,6.701,0],.057,0xb4aa98)
+ beam(parapet,[8.675,6.741,0],[11.248,6.053,0],.052,0x867d71)
  // Leaning panels on the gravel and the short strip of dark foliage.
  for(let [x,w,h,col] of [[1.709,.701,.714,0x898784],[2.326,.827,1.158,0x988364],[3.026,.952,.851,0xb7a082]]){
   const a=group(x,.868,.344,0,east);a.rotation.order='ZXY';a.rotation.z=.219;a.rotation.x=-.287

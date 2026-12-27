@@ -51,20 +51,23 @@
  post(chimney,0,1.326,0,.152,.051,0x45494d)
  post(chimney,0,1.363,0,.101,.038,0x999490)
  // The exposed end of the rear shed roof begins partway up the old gable.
- const back=group(-.532,0,-d,0,q)
+ const back=group(.657,0,-d,0,q)
  box(back,0,.311,-2.147,w-1.148,.671,4.341,0x6e6c69,'cement')
- box(back,0,2.346,-2.113,w-1.114,3.667,4.288,frost,'side')
- const drop=1.998,deep=4.516
+ box(back,0,3.008,-2.002,w-1.114,4.951,4.082,frost,'side')
+ const drop=1.129,deep=4.296
  for(let [x,s] of [[-3.959,-1],[3.958,1]]){
-  const pts=[[x,4.114,.026],[x,6.061,.026],[x,4.132,-4.28]]
+  const pts=[[x,5.459,-.006],[x,6.558,-.006],[x,5.48,-4.044]]
   face(back,s<0?pts:pts.reverse(),frost,'side')
-  box(back,x,2.331,-4.199,.117,3.716,.137,white)
+  box(back,x,2.939,-3.996,.117,5.088,.137,white)
  }
- const lean=group(0,5.116,-deep*.471,0,back)
+ const lean=group(0,6.068,-deep*.471,0,back)
  lean.rotation.x=-Math.atan2(drop,deep)
  const extent=Math.hypot(drop,deep)+.37
  box(lean,0,.053,0,w-.659,.109,extent,slate,'roof')
  for(let s of [-1,1])box(lean,s*4.121,-.045,0,.121,.186,extent,white)
+ box(back,0,5.421,-4.31,8.329,.124,.104,silver)
+ box(back,0,5.479,-4.316,8.329,.058,.128,white)
+ post(back,3.867,3.048,-4.188,.047,4.978,silver)
  shade(q,0,-5.925,12.766,15.099)
  // INCLUDE fitzroy236Frames
  // INCLUDE fitzroy236Entries

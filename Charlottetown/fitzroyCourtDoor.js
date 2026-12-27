@@ -60,7 +60,7 @@
   box(brace,0,0,0,.083,.111,1.057,white)
   for(let j=1;j<4;j++)box(hood,x,-.436+j*.066,.131+j*.145,.073,.469-j*.094,.041,trim)
  }
- face(hood,[[-1.106,-.056,depth],[1.106,-.056,depth],[0,.676,depth]],trim,'side')
+ face(hood,[[-1.106,-.056,depth],[1.106,-.056,depth],[0,.676,depth]],0x686053,'side')
  box(hood,0,-.067,.577,2.28,.089,1.221,alum)
  box(hood,0,-.032,depth+.039,2.31,.106,.121,white)
  box(hood,0,.812,.586,.132,.046,1.378,edge)
