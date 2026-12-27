@@ -6,26 +6,7 @@
  const p=fitzroy,save=seed
  seed=489213
  const ink=0x313131,galv=0x777771,cream=0xe8e6dc
- const bike=group(-12.937,.0456,-.875,0,p)
- function paint(x,z,u,t,width=.052){ribbon(bike,x,z,u,t,width,cream,'plain',.0037)}
- for(let s of [-1,1]){
-  const hub=s*.382
-  for(let j=0;j<26;j++){
-   const rim=(k,r)=>[.107+r*Math.cos(k*tau/26),.004,hub+r*Math.sin(k*tau/26)]
-   face(bike,[rim(j,.187),rim(j,.249),rim(j+1,.249),rim(j+1,.187)],cream)
-  }
-  for(let x of [-1.026,-1.438])paint(x,0,x+.237,s*.536,.141)
- }
- paint(.106,-.395,-.179,-.171)
- paint(-.179,-.171,.091,.036)
- paint(.091,.036,.106,-.395)
- paint(.089,.035,-.188,.217)
- paint(-.178,-.172,-.188,.217)
- paint(-.187,.216,.095,.397)
- paint(-.101,-.218,-.283,-.238)
- paint(-.284,-.318,-.284,-.143,.079)
- paint(-.194,.217,-.321,.349)
- paint(-.314,.338,-.315,.181)
+ sharedLaneSymbol(p,-12.937,-.875,0,cream)
  const stop=group(4.095,0,8.883,0,p)
  post(stop,0,1.565,0,.033,3.212,ink)
  cornerStop(stop,0,0,0,true)

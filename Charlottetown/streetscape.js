@@ -164,3 +164,26 @@ function communityPost(p,x,z,yaw,count=3){
   },pi*.5)
  }
 }
+// A westbound bicycle and two short chevrons in white road paint.
+function sharedLaneSymbol(p,x,z,yaw,cream){
+ const bike=group(x,.0456,z,yaw,p)
+ function paint(x,z,u,t,width=.052){ribbon(bike,x,z,u,t,width,cream,'plain',.0037)}
+ for(let s of [-1,1]){
+  const hub=s*.382
+  for(let j=0;j<26;j++){
+   const rim=(k,r)=>[.107+r*Math.cos(k*tau/26),.004,hub+r*Math.sin(k*tau/26)]
+   face(bike,[rim(j,.187),rim(j,.249),rim(j+1,.249),rim(j+1,.187)],cream)
+  }
+  for(let x of [-1.026,-1.438])paint(x,0,x+.237,s*.536,.141)
+ }
+ paint(.106,-.395,-.179,-.171)
+ paint(-.179,-.171,.091,.036)
+ paint(.091,.036,.106,-.395)
+ paint(.089,.035,-.188,.217)
+ paint(-.178,-.172,-.188,.217)
+ paint(-.187,.216,.095,.397)
+ paint(-.101,-.218,-.283,-.238)
+ paint(-.284,-.318,-.284,-.143,.079)
+ paint(-.194,.217,-.321,.349)
+ paint(-.314,.338,-.315,.181)
+}

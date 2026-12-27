@@ -51,7 +51,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 4.99 km of connected routes on seventeen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 5.08 km of connected routes on seventeen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -62,12 +62,12 @@ The current build has 4.99 km of connected routes on seventeen streets. These ar
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
 | Euston Street | 108 m | Hillsborough Street | 208 m |
-| Fitzroy Street | 245 m | Ole King Square | 158 m |
+| Fitzroy Street | 340 m | Ole King Square | 158 m |
 | Weymouth Street | 124 m |  |  |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 523 distinct Google Street View positions and 241 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 523 distinct Google Street View positions and 246 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 The [Pond Street photo table](street-view/pond-street.csv) follows the road on both sides of Queen. At the **Solar crossing at Queen and Pond**, turn toward **White garage and chain link** and **15 Pond Street**. Around the bend, try **Community mailboxes on Pond** and **Twin gables on Pond**. Turn to **Pond wing and wooden ramp** or **Black stairs on the gable end** to see the additions on opposite sides. Continue to **School zone on Pond** and the stop at Spring Park Road. The road is connected, with gaps still to fill in the surrounding buildings.
 
@@ -97,6 +97,8 @@ At **Bedford MacDonald House**, zoom in with **Plaque at 184 Weymouth** and **La
 
 From **White sedan at 184** compare the side windows and the two wheels beside the curb. **Taillights by the steps** and **Front lamps from the driveway** show the same [parked car](weymouthEV.js) from the other two cameras. Its glass roof, wheels and handles use design 10 in [vehicles.js](vehicles.js).
 
+**Three doors on Fitzroy** faces the [blue row](fitzroyBlueRow.js). Compare the fan and hanging decorations on the left with the box air conditioner on the right. **Hanging bats at 224** looks at the small [door decorations](fitzroyHalloween.js). **Twin hoods at 222 and 220** and **Steps and paving stones** show the two other entries from opposite directions. The [gravel lane](fitzroyFarLane.js) beside 224 ends by a burgundy car. The road and sidewalks extend east to the near side of Cumberland. Buildings are still missing on this stretch.
+
 **Clapboard between the two driveways** looks along the [side wall](fitzroyTreeHouse.js) to the [timber stair](fitzroyTreeDeck.js). The rail and upper landing are visible in six views even where parked cars hide the lower treads. **Door beside the twin meters** shows the [porch return](fitzroyTreePorch.js). The [young tree and forked trunk](fitzroyTreeGarden.js) help locate the pavers between the two driveways.
 
 Compare **Blue corner at 190** with **Porch at 190B** to see both faces of the [blue corner house](fitzroy190.js). The [Fitzroy steps](fitzroy190Entry.js) and [Weymouth porch](weymouth190Porch.js) each link to the view of their own yellow door. Follow **Two sedans on Fitzroy** to the [side door and bicycle rack](fitzroy190Lot.js). On Maloney, **Yellow marker and waste court** looks across the walk toward the white gables. The [support wire](maloney.js) on the opposite side has its own yellow sleeve.
@@ -107,7 +109,7 @@ On the west side of Hillsborough, a mature tree partly hides the upper wall of t
 
 The photo dates vary. At the Fitzroy stop, the newer views show red and blue siding south of the crossing. Earlier coverage shows different paint. At 225 Euston Street, the newer charcoal siding and white trim seen from Euston take precedence over the earlier pale facade seen from Orlebar. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 622 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 641 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 

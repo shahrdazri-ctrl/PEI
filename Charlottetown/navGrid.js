@@ -199,7 +199,7 @@ function navigationRoute(){
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre(eustonCuts),5.654,40)
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(atSquare.slice(0,-1)),...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
- const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1)]),4.406,40)
+ const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1)]),4.406,40)
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts),[155.542,192.009,3.757]],4.39,30)
  ok.oneWay=1
@@ -215,6 +215,9 @@ function navigationRoute(){
  walkLot(euston,178.831,184.734,132.51,146.113)
  walkLot(euston,184.51,194.36,128.531,133.57)
  walkLot(euston,194.363,197.112,129.571,152.838)
+ walkLot(euston,197.111,219.048,129.236,135.695)
+ walkLot(euston,215.201,218.931,134.776,152.834)
+ walkLot(euston,212.481,218.982,151.151,167.474)
  walkLot(euston,143.994,149.526,185.967,214.879)
  walkLot(euston,4.013,144.064,186.579,229.667)
  walkLot(euston,25.287,45.692,157.66,186.992)
@@ -238,7 +241,7 @@ function navigationRoute(){
  walkLot(euston,143.065,148.129,154.882,186.899)
  walkLot(euston,131.107,143.121,157.388,163.831)
  walkLot(euston,140.217,143.12,154.972,157.488)
- walkLot(fitzroy,-36.138,207.994,-8.573,9.526)
+ walkLot(fitzroy,-36.138,302.974,-8.573,9.927)
  walkLot(fitzroy,80.621,106.913,7.175,22.997)
  walkLot(fitzroy,102.316,127.944,-10.403,-4.196)
  walkLot(fitzroy,106.761,128.416,7.151,11.686)
