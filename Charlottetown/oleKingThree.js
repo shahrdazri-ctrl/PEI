@@ -127,10 +127,10 @@
  const addition=group(-.5*w,0,165.843-z,-pi*.5,q)
  box(back,0,7.371,-2.101,w+.548,.202,4.778,cap,'roof').rotation.x=-.046
  box(back,0,7.253,.27,w+.522,.193,.174,casement)
- sash(addition,-2.043,2.615,1.599,1.411,.081,2)
- sash(addition,-2.013,5.467,.783,1.455,.237)
+ sash(addition,2.043,2.615,1.599,1.411,.081,2)
+ sash(addition,2.013,5.467,.783,1.455,.237)
  drain(addition,-.053,7.256)
- const antenna=group(-1.381,5.144,.308,-.546,addition)
+ const antenna=group(1.381,5.144,.308,-.546,addition)
  post(antenna,0,0,0,.249,.075,0x999b9b).rotation.x=pi*.415
  beam(antenna,[0,-.429,0],[0,-.066,.293],.031,0x565556)
  beam(antenna,[0,-.365,-.289],[0,-.429,0],.037,0x7e7f7e)
@@ -143,28 +143,44 @@
   sash(group(0,0,-3.831,0,back),u,8.616,.628,.981)
   door(back,u,.253,.064,0x8b7146)
  }
- box(back,.383,3.568,1.136,6.744,.194,2.197,casement)
- for(let i=0;i<4;i++){
-  let u=-2.939+2.211*i
-  box(back,u,1.784,2.091,.113,3.514,.117,casement)
+ // The open stair descends away from the building towards the big tree.
+ // Sight lines through the pickets agree from both streets.
+ box(back,-1.371,3.568,1.105,10.237,.194,2.15,casement)
+ for(let i=0;i<6;i++){
+  let u=-6.4+2.021*i
+  box(back,u,1.784,2.079,.113,3.514,.117,casement)
   beam(back,[u,2.713,.144],[u,3.46,1.971],.071,0xc7bda7)
  }
- box(back,.401,4.599,2.146,6.741,.107,.106,casement)
- box(back,.401,3.771,2.146,6.741,.093,.079,casement)
- for(let j=0;j<=49;j++)box(back,-2.924+j*.135,4.184,2.134,.055,.905,.067,casement)
- for(let j=0;j<14;j++)box(back,3.728,4.184,.187+j*.143,.056,.905,.054,casement)
- box(back,3.726,4.595,1.097,.099,.105,2.239,casement)
- const step=group(-2.961,0,1.376,-pi*.5,back)
- steps(step,0,0,3.559,1.387,18,.252,casement,0xb6a894)
- for(let k of [-1,1])box(back,1.008+1.337*k,7.764,.226,.357,.171,.136,0x41413e).rotation.x=.259
+ box(back,-.667,4.599,2.146,8.791,.107,.106,casement)
+ box(back,-.667,3.771,2.146,8.791,.093,.079,casement)
+ for(let j=0;j<=65;j++)box(back,-5.046+j*.135,4.184,2.134,.055,.905,.067,casement)
+ for(let u of [3.726,-6.463]){
+  for(let j=0;j<14;j++)box(back,u,4.184,.187+j*.143,.056,.905,.054,casement)
+  box(back,u,4.595,1.097,.099,.105,2.239,casement)
+ }
+ const step=group(-5.782,0,2.169,0,back)
+ steps(step,0,0,3.559,1.39,18,.249,casement,0xb6a894)
+ for(let k of [-1,1]){
+  beam(step,[.67*k,4.534,.003],[.67*k,.956,4.454],.065,casement)
+  box(step,k*.663,1.797,.069,.135,3.631,.123,casement)
+ }
+ const flood=group(1.119,7.35,-.25,0,back)
+ post(flood,0,.386,0,.033,.781,0x454543)
+ for(let k of [-1,1]){
+  beam(flood,[0,.454,0],[k*.284,.561,0],.026,0x514d49)
+  const head=group(k*.298,.638,0,k*.37,flood)
+  head.rotation.x=.716
+  box(head,0,0,0,.317,.179,.209,0x333638)
+  box(head,0,0,.117,.287,.138,.028,0xb4bab9)
+ }
  // Parking-side return visible through the three narrow conifers.
- const bay=group(6.939,0,.504,0,east)
- box(bay,0,.683,0,5.374,1.383,1.065,0xb6aa94,'cement')
- box(bay,0,4.517,0,5.374,6.498,1.065,cream,'side')
- box(bay,0,7.729,0,5.732,.186,1.445,cap,'roof')
- for(let u of [-1.644,.955])for(let y of [2.483,5.763])sash(group(0,0,.536,0,bay),u,y,.873,1.333)
+ const bay=group(8.258,0,.679,0,east)
+ box(bay,0,.683,0,6.433,1.383,1.408,0xb6aa94,'cement')
+ box(bay,0,4.517,0,6.433,6.498,1.408,cream,'side')
+ box(bay,0,7.729,0,6.812,.186,1.821,cap,'roof')
+ for(let y of [2.483,5.763])sash(group(0,0,.708,0,bay),-.994,y,.873,1.333)
  sash(east,7.127,8.895,.841,1.041)
- const returnWall=group(-2.689,0,.016,-pi*.5,bay)
+ const returnWall=group(-3.219,0,.016,-pi*.5,bay)
  for(let y of [2.457,5.689])sash(returnWall,0,y,.551,1.271)
  seed=save
 }

@@ -25,9 +25,9 @@
   },side)
  }
  const post2=group(22.773,0,186.226,.09,p)
- post(post2,0,1.34,0,.027,2.667,galv)
- for(let y of [2.396,1.908]){
-  const green=y>2
+ post(post2,0,1.577,0,.027,3.121,galv)
+ for(let y of [2.846,2.358]){
+  const green=y>2.6
   box(post2,0,y,.024,.354,.488,.029,galv)
   sign(post2,0,y,.042,.342,.473,'#f8f6f0',(g,t)=>{
    t('P',.171,.13,.167,.182,'#242329')

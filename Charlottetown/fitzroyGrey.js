@@ -9,7 +9,7 @@
  box(q,0,.113,-d*.5,w,.226,d,0x888789,'cement')
  box(q,0,(h+.219)*.5,-d*.5,w,h-.218,d,slate,'tin')
  box(q,0,2.396,.029,5.684,4.418,.104,blue,'side')
- hip(group(0,0,.31,0,q),w+.517,d+.638,h,1.422,0x747783)
+ hip(group(0,0,.31,0,q),w+.517,d+.638,h,1.961,0x87888e)
  box(q,0,h-.114,.382,w+.941,.137,.428,0xc4c4bf)
  chimneypot(q,-.264,6.645,-3.184,.309,1.721,0x835647)
  for(let x of [-1.167,1.072])post(q,x,6.124,-4.288,.043,.921,iron)
@@ -64,7 +64,7 @@
  // The paired windows on the back are wider than the ones on either
  // side. The white surround continues down both sides of the glass door.
  const back=group(48.417,0,137.055+d,0,p)
- box(back,0,2.365,.023,15.615,4.392,.095,0x96948e,'side')
+ box(back,0,2.365,.023,15.615,4.392,.095,0xa19d92,'side')
  box(back,0,4.557,.378,16.526,.156,.379,porcelain)
  for(let k of [-1,1]){
   drain(back,k*7.737,h)
@@ -94,7 +94,7 @@
  box(back,0,.421,.219,2.064,.841,.448,0x908c81,'cement')
  trailBike(back,-1.359,1.413,1.312,0x903e44,.162,-.108)
  const shed=group(40.596,0,157.132,0,p)
- house(shed,2.48,2.962,2.422,.791,0xdedfd9,false,0x706d62,.221)
+ house(shed,2.274,2.962,2.422,.891,0xe7e7de,false,0x706d62,.221)
  box(shed,0,1.338,.079,1.202,1.938,.097,0x934b48,'wood')
  box(shed,0,1.222,.144,.851,1.434,.054,0xeae7e0)
  post(shed,.313,1.403,.199,.047,.061,iron).rotation.x=pi*.5

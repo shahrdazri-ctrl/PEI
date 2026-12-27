@@ -43,11 +43,19 @@
  park(group(0,.053,0,0,p),67.143,181.464,.056,0xe2e1db,1)
  // The side fence separates this yard from the three parked cars.
  fence(p,25.939,157.121,26.718,157.103,1.963,0x7d6e59)
- fence(p,26.649,165.746,26.691,169.569,1.924,0x8d816e)
- const post1=group(26.917,0,166.861,0,p)
- post(post1,0,2.492,0,.054,4.902,0x92918a)
- box(post1,0,4.934,.181,.49,.241,.389,0x454748).rotation.x=-.34
- box(post1,0,4.823,.261,.396,.061,.293,0xe1dcbb,'lamp').rotation.x=-.34
- luminaire(p,26.917,4.65,167.158)
+ fence(p,26.649,165.746,25.044,169.273,2.023,0x8d816e)
+ // The taller segment beside the bay is clad in narrow vertical boards.
+ const end=group(25.044,0,169.273,pi*.5,p)
+ for(let j=0;j<40;j++){
+  box(end,-.119*j,1.356,0,.115,2.691,.098,j%2?0xd6c9ac:0xd2c9b4,'wood')
+ }
+ for(let u of [-.025,-2.258,-4.632])box(end,u,1.328,-.059,.137,2.687,.113,0xc8b795)
+ box(end,-2.298,2.702,.009,4.791,.065,.142,0xd8cbac)
+ const post1=group(26.183,0,168.037,0,p)
+ post(post1,0,2.921,0,.059,5.746,0x9e8d81)
+ for(let i=0;i<5;i++)post(post1,0,.074+i*.108,0,.416-.014*i,.111,0xb5a38d,'cement')
+ box(post1,0,5.821,.181,.49,.241,.389,0x454748).rotation.x=-.34
+ box(post1,0,5.71,.261,.396,.061,.293,0xe1dcbb,'lamp').rotation.x=-.34
+ luminaire(p,26.183,5.52,168.334)
  seed=save
 }
