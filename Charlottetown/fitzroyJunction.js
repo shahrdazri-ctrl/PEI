@@ -18,7 +18,7 @@ const cumberlandNorth=[
 const cumberlandSouth=[
  [129.136,304.484,314.19],[130.493,304.535,313.895],
  [133.954,304.538,313.795],[140.081,304.553,313.726],
- [150.265,304.614,313.542],[156.229,304.611,313.472]
+ [150.265,304.614,313.542],[156.229,304.611,313.472],[157.329,304.61,313.446]
 ]
 {
  const p=euston,save=seed
@@ -60,9 +60,12 @@ const cumberlandSouth=[
  stripe(309.112,133.76,313.336,133.649,.384)
  stripe(318.683,119.123,318.574,127.321,.361)
  stripe(318.673,123.517,331.186,123.528,.105)
- stripe(304.626,134.237,306.144,134.213,.086,straw)
- stripe(306.144,133.987,306.145,134.448,.095,straw)
+ // INCLUDE cumberlandSouthWalk
+ // INCLUDE cumberlandSouthSurface
  // INCLUDE fitzroyJunctionDrains
  // INCLUDE fitzroyJunctionPole
+ // INCLUDE cumberlandMail
+ // INCLUDE cumberlandSouthFence
+ // INCLUDE cumberlandSouthSign
  seed=save
 }

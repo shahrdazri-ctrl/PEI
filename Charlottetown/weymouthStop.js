@@ -3,9 +3,7 @@
 // The two black posts on the incoming Fitzroy lane each carry a stop
 // octagon on the east face and a no-entry disc on the west face.
 // The pole beside the large tree carries just the red octagon.
-{
- const p=weymouth,save=seed
- seed=398992
+function cornerFittings(p){
  const dull=0x777874,ink=0x303137,silver=0xe4e4e1,red=0xb52727
  const stop=(pole,y,back=false,all=false)=>{
   const d=back?.101:.047
@@ -62,7 +60,7 @@
   }
  }
  function blade(pole,y,angle,title,dir=1){
-  const a=group(0,y,0,angle,pole),width=title==='WEYMOUTH'?1.072:.933
+  const a=group(0,y,0,angle,pole),width=title==='CUMBERLAND'?1.218:title==='WEYMOUTH'?1.072:.933
   const c=dir*width*.529
   box(a,c,-.011,0,width,.201,.047,0x443333)
   box(a,c,-.123,0,width*.976,.027,.038,0x77766d)
@@ -89,6 +87,14 @@
    })
   }
  }
+ return {metal,stop,arrow,blade}
+}
+{
+ const save=seed
+ seed=398992
+ const {metal,stop,arrow,blade}=cornerFittings(weymouth)
+ const dull=0x777874
+ const p=weymouth
  const nw=metal(-112.566,-3.178,3.404,pi*.5-.041)
  stop(nw,2.433,false,true)
  arrow(nw,3.221,0,false)
