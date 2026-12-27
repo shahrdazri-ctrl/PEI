@@ -213,6 +213,8 @@ function navigationRoute(){
  walkLot(weymouth,-143.525,-129.173,9.311,13.931)
  walkLot(euston,167.743,184.02,128.469,133.571)
  walkLot(euston,178.831,184.734,132.51,146.113)
+ walkLot(euston,184.51,194.36,128.531,133.57)
+ walkLot(euston,194.363,197.112,129.571,152.838)
  walkLot(euston,143.994,149.526,185.967,214.879)
  walkLot(euston,4.013,144.064,186.579,229.667)
  walkLot(euston,25.287,45.692,157.66,186.992)

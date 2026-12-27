@@ -59,6 +59,7 @@
  }
  const silver=park(f,181.898,134.467,.047,0xcfd1d2,0)
  const slateCar=park(f,182.258,139.994,.02,0x3a414d,0)
+ slateCar.userData.vehicle.subject='Bike rack on the dark sedan'
  for(let c of [silver,slateCar])c.position.y=.0426
  // Rubber feet sit against the boot lid. The centre frame, braces,
  // webbing straps and two pairs of cradles overlap in the front view.

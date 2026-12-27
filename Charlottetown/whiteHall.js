@@ -113,16 +113,31 @@ const hall=home(127.819,-13.651,-1,-.021)
  part(flush,ring,0,-.031,0,.302,.111,.302,0x885b48)
  for(let x of [-.145,.143])post(flush,x,.026,.019,.016,.003,0x442e25)
  const corners=[[-5.084,130.188],[-5.447,132.418],[-5.773,134.689],[-6.501,136.424],[-10.646,140.385],[-13.524,143.589],[-17.932,146.621],[-24.107,149.304],[-30.345,151.623],[-36.454,154.281]]
+ const normal=corners.slice(1).map(([x,s],k)=>{
+  const dx=x-corners[k][0],ds=s-corners[k][1],len=Math.hypot(dx,ds)
+  return [ds/len,-dx/len]
+ })
+ // Share one pair of corners at each bend. Averaging the two unit
+ // normals alone would narrow the slabs where the path changes course.
+ const edges=corners.map(([x,s],k)=>{
+  const a=normal[Math.max(0,k-1)],b=normal[Math.min(k,normal.length-1)]
+  const pad=.574/(1+a[0]*b[0]+a[1]*b[1])
+  return [-1,1].map(side=>[x+side*pad*(a[0]+b[0]),s+side*pad*(a[1]+b[1])])
+ })
  for(let k=1;k<corners.length;k++){
-  let a=corners[k-1],b=corners[k]
-  let dx=b[0]-a[0],ds=b[1]-a[1],l=Math.hypot(dx,ds),n=Math.ceil(l/.685)
+  const a=corners[k-1],b=corners[k],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.484)
+  const cross=(i,j)=>{
+   const f=i/n,r=edges[k-1][j],q=edges[k][j]
+   const x=(1-f)*r[0]+f*q[0],s=(1-f)*r[1]+f*q[1]
+   return [x,hill(x,s)+.047,-s]
+  }
   for(let i=0;i<n;i++){
-   let c=i/n,d=(i+1.01)/n
-   let p=(t,j)=>{
-    let x=a[0]+t*dx+j*ds/l,s=a[1]+t*ds-j*dx/l
-    return [x,hill(x,s)+.04,-s]
-   }
-   face(root,[p(c,-.601),p(c,.601),p(d,.601),p(d,-.601)],0xbdad99,'cement')
+   const A=cross(i,0),B=cross(i,1),C=cross(i+1,1),D=cross(i+1,0)
+   face(root,[A,B,C,D],0xbdad99,'cement')
+   const down=([x,y,z])=>[x,y-.079,z]
+   face(root,[A,D,down(D),down(A)],0x938779,'cement')
+   face(root,[B,C,down(C),down(B)],0x938779,'cement')
+   if(i===0)beam(root,A,B,.006,0x95877b)
   }
  }
  // Paved court, concrete wheel blocks and retaining sleepers.
