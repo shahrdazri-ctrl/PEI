@@ -9,3 +9,6 @@ Charlottetown/assets/cells.json linguist-generated=true
 *.bin binary
 *.webp binary
 *.jpg binary
+
+# Camera CSV files use the standard CRLF record separator.
+*.csv whitespace=cr-at-eol

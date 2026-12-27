@@ -14,6 +14,7 @@ function box(p,x,y,z,w,h,d,c,m){
  let geo=cube
  if((m==='cedar'||m==='tin'||m==='side'||m==='brick'||m==='block'||m==='redBlock'||m==='roof'||m==='wood'||(h>=2&&m===undefined))&&Math.max(w*h,h*d,w*d)>4){
  const nx=Math.max(1,Math.ceil(w/1.1)),ny=Math.max(1,Math.ceil(h/.87)),nz=Math.max(1,Math.ceil(d/1.1))
+ if(nx*ny+ny*nz+nx*nz>250000)throw new RangeError('Invalid mesh dimensions '+[w,h,d]+' near '+[x,y,z])
  const key=nx+','+ny+','+nz
  if(!densities.has(key))densities.set(key,new T.BoxGeometry(1,1,1,nx,ny,nz))
  geo=densities.get(key)

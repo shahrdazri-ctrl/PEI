@@ -8494,6 +8494,486 @@
     "evaluations": 5,
     "perturbations": 128
   },
+  "upperHill/Upper Hill \u2022 three homes": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -118.98,
+      18.58,
+      -6.91,
+      6.35
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.3,
+        -2.0,
+        4.0
+      ],
+      [
+        -3.8,
+        1.8,
+        -0.8
+      ],
+      [
+        0.5,
+        null,
+        -2.2
+      ]
+    ],
+    "rmsPx": 2.61,
+    "sensitivityMetres": [
+      0.17,
+      0.34,
+      0.22,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 small blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -134.86,
+      6.53,
+      -4.77,
+      5.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -3.1,
+        0.9
+      ],
+      [
+        3.0,
+        3.1,
+        -0.6
+      ],
+      [
+        -3.1,
+        null,
+        -0.3
+      ]
+    ],
+    "rmsPx": 2.37,
+    "sensitivityMetres": [
+      0.14,
+      0.2,
+      0.17,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 slate dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -150.64,
+      7.4,
+      -4.76,
+      5.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        -3.8
+      ],
+      [
+        -0.8,
+        0.8,
+        4.0
+      ]
+    ],
+    "rmsPx": 2.33,
+    "sensitivityMetres": [
+      0.18,
+      0.25,
+      0.29,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 carport": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -125.41,
+      7.42,
+      12.09,
+      4.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.6,
+        -3.6,
+        -0.1
+      ],
+      [
+        -3.6,
+        3.6,
+        0.1
+      ]
+    ],
+    "rmsPx": 2.94,
+    "sensitivityMetres": [
+      0.2,
+      0.28,
+      0.33,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 projecting box": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -141.08,
+      6.18,
+      13.6,
+      7.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        0.7,
+        2.9
+      ],
+      [
+        0.5,
+        -1.0,
+        -0.4
+      ],
+      [
+        null,
+        0.2,
+        -2.2
+      ]
+    ],
+    "rmsPx": 1.37,
+    "sensitivityMetres": [
+      0.15,
+      0.19,
+      0.21,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 72 gambrel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -112.64,
+      7.3,
+      9.5,
+      3.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.9,
+        null,
+        1.8
+      ],
+      [
+        -2.1,
+        -2.6,
+        -7.2
+      ],
+      [
+        null,
+        3.2,
+        3.1
+      ]
+    ],
+    "rmsPx": 3.58,
+    "sensitivityMetres": [
+      0.15,
+      0.26,
+      0.14,
+      0.06
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 red trim balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -159.18,
+      5.34,
+      18.6,
+      6.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.6,
+        -0.8,
+        0.3
+      ],
+      [
+        -2.0,
+        0.4,
+        -1.4
+      ],
+      [
+        0.4,
+        0.4,
+        1.0
+      ]
+    ],
+    "rmsPx": 1.09,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.28,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 yellow gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -168.2,
+      4.84,
+      -4.15,
+      4.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        0.1
+      ],
+      [
+        -0.7,
+        0.8,
+        -0.1
+      ]
+    ],
+    "rmsPx": 0.59,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.28,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 blue duplex": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -181.07,
+      6.98,
+      -3.5,
+      6.75
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        -0.5,
+        -1.5
+      ],
+      [
+        -0.5,
+        0.5,
+        1.6
+      ]
+    ],
+    "rmsPx": 0.99,
+    "sensitivityMetres": [
+      0.18,
+      0.24,
+      0.28,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 side garden": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -186.12,
+      5.34,
+      13.76,
+      5.93
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.4,
+        -2.9
+      ],
+      [
+        0.3,
+        -0.4,
+        2.8
+      ]
+    ],
+    "rmsPx": 1.66,
+    "sensitivityMetres": [
+      0.27,
+      0.25,
+      0.42,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 gabled twins": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -199.99,
+      10.65,
+      -3.0,
+      5.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        0.0,
+        -1.1
+      ],
+      [
+        0.0,
+        -0.0,
+        1.2
+      ]
+    ],
+    "rmsPx": 0.73,
+    "sensitivityMetres": [
+      0.16,
+      0.34,
+      0.31,
+      0.11
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 blue with fretwork": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -207.45,
+      7.55,
+      14.62,
+      5.39
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -0.0,
+        2.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.9
+      ]
+    ],
+    "rmsPx": 1.23,
+    "sensitivityMetres": [
+      0.27,
+      0.4,
+      0.37,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 red shutters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -211.02,
+      7.51,
+      -2.37,
+      6.68
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.8,
+        3.2,
+        -0.8
+      ],
+      [
+        3.2,
+        -3.6,
+        0.9
+      ]
+    ],
+    "rmsPx": 2.68,
+    "sensitivityMetres": [
+      0.18,
+      0.25,
+      0.28,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "upperPrinceGerald/114 gable sash": {
     "xwhz_key": [
       "centre",

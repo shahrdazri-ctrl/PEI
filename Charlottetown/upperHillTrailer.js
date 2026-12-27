@@ -1,6 +1,6 @@
 {
  apronLot(p,-37.952,-31.807,5.652,24.627,0x948175,'road')
- park(p,-33.179,10.628,pi+.034,0x20355e,3)
+ park(p,-33.179,10.628,.034,0x20355e,3)
  // A black wedge-nose cargo trailer, tongue jack and safety chains.
  const q=group(-36.535,0,10.974,pi-.043,p),aluminum=0xc5c6c2,skin=0x191a22
  box(q,0,.489,0,1.742,.171,4.37,iron)
@@ -8,7 +8,7 @@
  box(q,0,2.403,0,2.05,.079,4.252,aluminum)
  const nose=2.837
  for(let s of [-1,1]){
-  let wing=group(.499*s,0,(2.1+nose)*.5,-s*.5*pi+s*.934,q)
+  let wing=group(.499*s,0,(2.1+nose)*.5,s*.5*pi-s*.934,q)
   for(let [y,h,col] of [[.745,.523,aluminum],[1.694,1.378,skin],[2.402,.081,aluminum]]){
    box(wing,0,y,0,1.246,h,.051,col)
   }

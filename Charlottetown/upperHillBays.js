@@ -18,31 +18,43 @@ for(let red of [true,false]){
     box(side,0,3.637,0,depth,.149,.133,cloud)
     for(let j=0;j<4;j++)powerMeter(side,-4.449+j*.504,1.795,3.435)
    }else{
+    for(let [u,y] of [[-4.392,2.638],[-4.412,5.362],[-.432,5.483],[4.662,5.391]])pane(group(w*.5,0,-depth*.5,pi*.5,build),u,y,.051,.776,1.347)
     beam(side,[-5.931,.255,.049],[-6.688,.104,1.247],.059,white)
    }
   }
   if(u>0&&red){
    for(let k=0;k<3;k++)pane(side,-4.598+k*2.071,5.461,.038,1.132,1.494)
    for(let k=0;k<3;k++)pane(side,-4.537+k*2.042,2.248,.036,1.095,1.343)
-   let sb=group(3.196,0,1.786,0,side)
-   walls(sb,2.848,1.87,3.524,paint,.669)
-   hip(sb,2.868,1.913,3.518,1.211,peat)
-   entryGlass(sb,0,.817,.045,0x1e282a)
-   lightFixture(sb,-.819,2.708,.021)
-   steps(sb,0,.129,.779,1.528,5,.273,0x866548,0xab8762)
-   for(let u of [-1,1]){
-    let wing=group(u*1.438,0,-.946,u*pi*.5,sb)
-    pane(wing,.047,1.861,.027,.698,1.125)
+   let sb=group(5.331,0,-2.116,0,build)
+   walls(sb,2.438,3.527,3.365,paint,.55)
+   hip(sb,2.438,3.527,3.368,1.301,peat)
+   entryGlass(sb,.077,.723,.045,0x1e282a)
+   lightFixture(sb,.066,3.042,.028)
+   steps(sb,.015,.126,.731,1.568,5,.263,0x866548,0xab8762)
+   pane(group(1.217,0,-1.951,pi*.5,sb),0,2.026,.041,.856,1.477)
+   drain(sb,-1.154,3.37)
+   // Stair and returned dormer above the side entrance. Two landings,
+   // timber strings and wall posts hold the flight up behind the hip.
+   const bal=0x6a594c
+   let upper=group(-4.246,0,.032,0,side)
+   box(upper,0,7.616,-1.296,2.391,1.861,2.641,paint,'side')
+   hip(upper,2.301,2.756,8.599,.683,peat)
+   entryGlass(upper,.021,6.347,.028,white)
+   box(side,-4.245,6.278,.814,2.595,.205,1.704,bal,'wood')
+   plankGuard(side,-4.245,6.394,1.695,2.574,0,bal)
+   plankGuard(side,-5.536,6.394,.863,1.607,-pi*.5,bal)
+   for(let [u,lo,hi] of [[-5.396,0,6.242],[-3.1,3.313,6.218],[1.259,0,3.437],[2.413,0,3.437]]){
+    for(let z of [.247,1.484])box(side,u,(lo+hi)*.5,z,.144,hi-lo,.157,bal,'wood')
    }
-   // Stair to the high side landing seen behind the secondary entrance.
-   box(side,.945,6.191,.847,2.651,.222,1.722,0x68554b,'wood')
-   plankGuard(side,.94,6.292,1.696,2.579,0,0x5e5045)
+   box(side,1.844,3.385,.793,1.388,.213,1.569,bal,'wood')
+   plankGuard(side,1.844,3.494,1.578,1.316,0,bal)
    for(let j=0;j<16;j++){
-    let x=-.366-.251*j,y=6.244-.181*j
+    let x=-2.792+.251*j,y=6.226-.181*j
     box(side,x,y,.846,.282,.087,1.311,0x756456,'wood')
-    if(j%3===0)box(side,x,y+.441,1.471,.075,1.015,.083,0x56493f,'wood')
+    if(j%2===0)box(side,x,y+.441,1.471,.075,1.015,.083,0x56493f,'wood')
    }
-   for(let h of [.007,.931])beam(side,[-.323,6.311+h,1.472],[-4.309,3.415+h,1.472],.061,0x5c493f)
+   for(let z of [.227,1.472])beam(side,[-2.91,6.184,z],[1.196,3.289,z],.096,bal)
+   for(let h of [.281,.931])beam(side,[-2.91,6.364+h,1.472],[1.246,3.431+h,1.472],.061,bal)
   }
  }
  let bay=[[-4.103,-.016],[-3.055,.722],[-1.742,.722],[-.709,-.011]]
@@ -67,7 +79,8 @@ for(let red of [true,false]){
  entryGlass(porch,entrance,.946,.028,red?0x1b2025:0xf2efe7,red?0x5c6264:0x938e81)
  lightFixture(porch,entrance,3.235,.084)
  for(let j=0;j<12;j++)box(porch,j*.073+entrance-.406,3.049,.149,.052,.145,.05,red?0x581a1a:0xd4cabe)
- steps(porch,entrance,.134,.945,red?1.81:1.769,5,.267,red?0x8a6748:null,red?0x947153:0xbcb6ac)
+ steps(porch,entrance,.134,.945,red?1.81:1.769,5,.267,red?0x8a6748:null,red?0x947153:0x80958a)
+ if(!red)for(let j=0;j<5;j++){let h=.945*(5-j)/5;box(porch,entrance,.5*h-.049,.272+j*.267,1.716,h-.078,.251,0x607c73,'wood')}
  borderPath(p,x-axisX-entrance,z-push-1.464,x-axisX-entrance-.317,6.497,1.131)
  if(red){
   // Rough horizontal boards blocking the upper porch.
@@ -108,5 +121,8 @@ for(let red of [true,false]){
   patch(p,x+(j===1?-.112:.113),7.726,.032,.185,0xc3bdae,'plain',.047)
  }
  for(let j=0;j<5;j++)container(p,-67.567-.764*j,15.052,j===1?0x314b26:0x24272d)
+ grove(p,[[-66.069,25.915,8.251,3.326,0x355226],[-64.636,29.425,11.074,4.381,0x6e632d],[-72.153,25.781,6.326,3.724,0x304b22],[-73.162,8.565,.827,.757,0x4c631e],[-73.485,16.277,1.471,.887,0x5e7929]])
+ gardenFringe(p,[-71.896,8.971],[-72.136,20.743],.416,.339,685,[0x406323,0x405628,0x607334])
+ gardenPickets(p,-71.582,23.597,-63.172,23.596,1.856,0x6e6554,.101)
  onSite(p,-71.474,22.63,(x,s)=>tree(x,s,15.011,5.143,0x556c29,31,1.372,.73))
 }
