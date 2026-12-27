@@ -26,6 +26,12 @@ The current source connects 4.28 km across 15 streets. Start at the light-blue h
 
 [Read the controls and build instructions](Charlottetown/README.md) · [View the editable city](Charlottetown/)
 
+## Find a Street View reference
+
+[Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive cameras](maloney/Camera-positions.csv)
+
+Search the first file for a landmark or a label from the measurement reports. Each row links to the panorama facing the recorded direction, including different views of the same feature. For example, open [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01). [See how to update the references](Charlottetown/README.md#street-view-references).
+
 ## Source and generated files
 
 The JavaScript entry point in [src/main.js](Charlottetown/src/main.js) creates the Three.js renderer and camera. [scene.js](Charlottetown/scene.js) assembles the streets. Edit the JavaScript files to change the geometry. [index.html](Charlottetown/index.html) and [ui.css](Charlottetown/ui.css) provide the page controls and styles.
