@@ -10,7 +10,7 @@ function fleetMaterial(kind){
   const head='uniform float wheelRadius;varying vec3 cabinP;varying vec3 eyeLocal;attribute float braking;varying float brake;attribute vec2 finish;attribute float roll;varying float surface; varying vec3 pWorld;\n'
   const spin='float spin=step(.01,abs(finish.y))*roll;mat2 wheelRot=mat2(cos(spin),sin(spin),-sin(spin),cos(spin));\n'
   s.vertexShader=head+s.vertexShader.replace('#include <color_vertex>',`
-    surface=finish.x; brake=braking*step(3.5,finish.x)*step(0.,-position.z);
+    surface=finish.x; brake=braking*(1.-step(.25,abs(finish.x-4.)))*step(0.,-position.z);
     vColor=color;
     if(abs(surface-1.)<.1)vColor*=instanceColor;
   `).replace('#include <beginnormal_vertex>',spin+'\n#include <beginnormal_vertex>\nobjectNormal.yz=wheelRot*objectNormal.yz;')
@@ -62,20 +62,27 @@ function fleetMaterial(kind){
    outgoingLight*=mix(.55,1.,low);
    if(surface>.4){
     float metal=surface>2.4?.42:.118;
-    if(surface>3.5)metal=.18;
+    if(surface>3.5)metal=surface>4.5?.051:.18;
     bool glass=surface>1.5&&surface<2.5;
     if(glass)metal=.223;
-    float f=(metal+.43*fresnel)*(.49+.51*low);
+    float f=(metal+.46*fresnel)*(.49+.51*low);
+    if(surface<1.5){
+     // A soft reflection from the sky follows the shoulder and bonnet.
+     vec3 skyTint=mix(vec3(.128,.158,.181),vec3(.459,.564,.689),skyLevel);
+     reflected=mix(reflected,skyTint*illumination,.176*smoothstep(.045,.81,R.y));
+    }
     outgoingLight=mix(outgoingLight,reflected,f)+sharp*vec3(1.,.97,.84)*(.33+metal)*illumination*(1.-overcast);
     if(glass){
      vec3 inside=upholstery(cabinP,-eyeLocal)*illumination;
-     float shade=1.-smoothstep(.51,1.15,N.y)*.219;
+     float rear=1.-smoothstep(cabinDims.z-.417,cabinDims.z-.299,cabinP.z);
+     float shade=(1.-smoothstep(.51,1.15,N.y)*.219)*(1.-.38*rear);
+     inside*=1.-rear*.83;
      vec3 neutral=mix(reflected,vec3(dot(reflected,vec3(.322,.564,.114))),.353);
      outgoingLight=mix(inside,neutral,clamp(f,.104,.827))*shade+vec3(.002,.006,.009)*illumination;
      outgoingLight+=.32*vec3(.912,.917,.847)*sharp*illumination*(1.-overcast);
     }
    }
-   if(surface>3.5)outgoingLight+=(1.-skyDay)*diffuseColor.rgb*1.26+brake*vec3(1.592,.08,.037);
+   if(surface>3.5&&surface<4.5)outgoingLight+=(1.-skyDay)*diffuseColor.rgb*1.26+brake*vec3(1.592,.08,.037);
    #include <opaque_fragment>`)
  }
  material.customProgramCacheKey=()=>'vehicle'

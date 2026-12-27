@@ -116,7 +116,20 @@ function modelCar(kind,detail=true){
    },[0,-1,0],black)
   }
   slab(s*(B-.046),base+.033,0,.093,.111,W-2*edge,boxy?graphite:white,boxy?0:1)
-  if(truck)slab(s*(B+.012),base-.04,.077,.174,.071,W-2*edge-.167,graphite)
+  if(truck||kind===1){
+   const stepper=truck?B+.042:B-.012,ht=truck?base-.042:base+.027
+   const span=W-2*edge-.136
+   slab(s*stepper,ht,0,truck?.212:.142,.071,span,graphite)
+   if(detail){
+    for(const e of [-1,1]){
+     const z=e*(span*.5-.017)
+     tube([[s*(stepper+.063),ht,z],[s*(stepper+.031),ht+.006,z+e*.067],[s*(B-.118),ht+.017,z+e*.071]],.047,graphite,0,7)
+     slab(s*stepper,ht+.036,e*.476,truck?.156:.084,.017,truck?.559:.426,0x26282b)
+     if(truck)for(let j=-5;j<=5;j++)slab(s*stepper,ht+.048,e*.476+j*.045,.128,.006,.008,0x454845)
+    }
+    tube([[s*(stepper+.067),ht,span*.5],[s*(stepper+.067),ht,-span*.5]],truck?.041:.029,truck?0x202326:0x8a8d8f,truck?0:3,8)
+   }
+  }
   if(detail){
    let q1=-half+edge+.028,q2=half-edge-.028
    tube([[s*B,base+.125,q1],[s*(B+.007),base+.148,.05],[s*B,base+.109,q2]],.012,kind===1?rim:0xbfc1c5,kind===1?3:1)
@@ -133,7 +146,8 @@ function modelCar(kind,detail=true){
    for(let q of cabrio?[-.477]:[Math.max(back+.423,-1.09),(bow+back)*.45+.287]){
     let h=rail(q)-.167
     ellipse(s*(extent(q,h)+.004),h,q,.019,.048,.12,0x34383a)
-    ellipse(s*(extent(q,h)+.024),h+.01,q,.029,.026,.099,0xe9eaea,3)
+    const painted=kind===1||truck||kind===3
+    ellipse(s*(extent(q,h)+.024),h+.01,q,.029,.026,.099,painted?white:0xe9eaea,painted?1:3)
    }
   }
  }
@@ -189,6 +203,20 @@ function modelCar(kind,detail=true){
     ellipse(...grille(0,.537,.043),.069,.04,.016,truck?0x181e24:0x383f47)
    }
   }
+  if(nose&&truck&&detail){
+   tube([grilleCross(0),grilleCross(.5),grilleCross(1)],.041,graphite,0,6)
+   function grilleCross(t){
+    const ht=y-h-.043+h*t
+    return [0,ht,endDepth(0,ht)+.043]
+   }
+   tube(Array.from({length:13},(_,i)=>{const f=i/6-1;return [.55*f,y-h*.5-.057,endDepth(f*.67,y-.246)+.048]}),.036,0x22262a,0,6)
+   ellipse(0,y-h*.481-.055,D+corner(1)+.085,.079,.081,.018,0xb4b7bc,3)
+   ellipse(0,y-h*.481-.055,D+corner(1)+.091,.056,.063,.016,graphite)
+   const z=bow+.369,ht=rail(z)+.036
+   // Short mast on the near wing.
+   tube([[-B+.171,ht-.025,z],[-B+.171,ht+.064,z]],.027,graphite,0,7)
+   tube([[-B+.171,ht+.036,z],[-B+.171,H+.181,z-.057]],.006,graphite,0,4)
+  }
   if(nose&&jeep){
    slab(0,.866,D+.062,1.485,.56,.043,white,1)
    slab(0,.465,D+.118,1.903,.233,.211,0x2a2c2d)
@@ -215,15 +243,16 @@ function modelCar(kind,detail=true){
    slab(0,1.096,D+.063,1.583,.034,.068,0xaba9a9,4)
    for(let j=-2;j<=2;j++)slab(.125*j,1.03,D+.109,.047,.057,.018,0xcfcdc5,3)
   }
-  const regY=nose?base+.212:jeep?.456:y-.288
-  if(nose&&jeep)slab(0,regY,D+.231,.347,.153,.024,0xecebdd)
-  slab(0,regY,s*(D+corner(1)+.033),.369,.175,.095,black)
-  slab(0,regY,s*(D+corner(1)+.083),.337,.151,.027,0xd6dad7)
-  if(detail){
-   for(let k of [-2,-1,0,1,2])slab(k*.038,regY,s*(D+corner(1)+.099),.019,.052,.005,0x919491)
-   for(let k of [-1,1]){
-    slab(k*.124,regY+.051,s*(D+corner(1)+.102),.013,.013,.009,iron)
-
+  const regY=jeep?.456:y-.271
+  // The local reference cars have a rear registration plate.
+  if(!nose){
+   slab(0,regY,s*(D+corner(1)+.017),.369,.175,.055,black)
+   slab(0,regY,s*(D+corner(1)+.051),.337,.151,.019,0xd6dad7)
+   if(detail){
+    for(let k of [-2,-1,0,1,2])slab(k*.038,regY,s*(D+corner(1)+.063),.019,.052,.005,0x919491)
+    for(let k of [-1,1]){
+     slab(k*.124,regY+.051,s*(D+corner(1)+.066),.013,.013,.009,iron)
+    }
    }
   }
   for(let k of [-1,1]){
@@ -292,7 +321,7 @@ function modelCar(kind,detail=true){
   }
   if(!nose){
    if(detail){
-    if(!truck&&!jeep)tube(Array.from({length:13},(_,i)=>{const f=(i-6)/9;return [extent(q,y)*f,y-.036-.037*f*f,-endDepth(f,y)-.009]}),.011,rim,3)
+    if(!truck&&!jeep&&kind!==1)tube(Array.from({length:13},(_,i)=>{const f=(i-6)/9;return [extent(q,y)*f,y-.036-.037*f*f,-endDepth(f,y)-.009]}),.011,rim,3)
     slab(0,y-.091,-D-corner(1)-.019,.129,.049,.059,truck?graphite:rim,truck?0:3)
    }
   }

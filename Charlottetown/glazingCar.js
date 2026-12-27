@@ -4,7 +4,7 @@
  const crown=boxy?.024:.044
  const halfRoof=B*(boxy?.834:suv?.797:rounded?.739:.754)
  const cut=(u)=>Math.abs(2*u-1)
- const shoulder=u=>interp(back,bow,u)
+ const shoulder=u=>interp(back-(suv?.093:0),bow,u)
  const roofSpan=u=>interp(rear,hood,u)
  const headHeight=u=>H-.037-(boxy?.014:rounded?.084:.051)*cut(u)**2.38
  const topWidth=u=>halfRoof+.027*Math.sin(u*pi)-(boxy?.017:.051)*cut(u)**4
@@ -138,7 +138,7 @@
    if(suv||(van&&!cargo)||ute){
     const at=t=>{
      const a=roofPoint(s*.759,.093+t*.782)
-     a[1]+=.031+.056*(1-cut(t)**6)
+     a[1]+=.029+.044*(1-cut(t)**6)
      return a
     }
     for(const t of [0,.51,1]){
@@ -146,7 +146,7 @@
      tube([roofPoint(s*.759,.093+t*.782),p],.033,0x343537)
      ellipse(...p,.039,.029,.102,0x26272a)
     }
-    tube(line(12,at),.025,suv?0xb9b9b7:graphite,suv?3:0,6)
+    tube(line(12,at),.032,suv?0xa8a8a4:graphite,suv?3:0,6)
    }
   }
   if(!van&&!cabrio&&!jeep){
