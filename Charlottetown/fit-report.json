@@ -6399,6 +6399,156 @@
     "evaluations": 3,
     "perturbations": 128
   },
+  "hillsborough/Hillsborough \u2022 blue flat cornice": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -162.14,
+      9.01,
+      -14.19,
+      7.54
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.1,
+        -1.0,
+        -3.7
+      ],
+      [
+        -0.9,
+        1.1,
+        -4.2
+      ],
+      [
+        0.0,
+        -0.5,
+        2.8
+      ],
+      [
+        0.1,
+        -0.4,
+        1.8
+      ],
+      [
+        -0.1,
+        -0.3,
+        2.0
+      ]
+    ],
+    "rmsPx": 1.84,
+    "sensitivityMetres": [
+      0.1,
+      0.15,
+      0.19,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue entry porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -162.17,
+      4.12,
+      -12.57,
+      4.12
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        0.5,
+        -5.0
+      ],
+      [
+        0.6,
+        -0.3,
+        0.5
+      ],
+      [
+        1.1,
+        -0.2,
+        1.8
+      ],
+      [
+        -0.9,
+        -0.3,
+        -0.3
+      ],
+      [
+        -0.9,
+        0.5,
+        1.0
+      ]
+    ],
+    "rmsPx": 1.49,
+    "sensitivityMetres": [
+      0.1,
+      0.11,
+      0.17,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue entry lintel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -162.21,
+      0.94,
+      -12.63,
+      3.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.5,
+        -0.2,
+        -4.6
+      ],
+      [
+        0.3,
+        0.1,
+        -0.8
+      ],
+      [
+        0.9,
+        -0.5,
+        4.6
+      ],
+      [
+        -1.8,
+        -0.8,
+        -2.0
+      ],
+      [
+        -0.6,
+        1.4,
+        3.0
+      ]
+    ],
+    "rmsPx": 2.16,
+    "sensitivityMetres": [
+      0.1,
+      0.1,
+      0.17,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "maloney/Light blue residence": {
     "xwhz_key": [
       "centre",
