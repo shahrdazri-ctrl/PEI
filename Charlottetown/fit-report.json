@@ -9379,6 +9379,206 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "fitzroyShopGable/Fitzroy \u2022 Rear gable beyond 240": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      257.65,
+      0.53,
+      161.79,
+      12.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.8,
+        0.8,
+        -0.8
+      ],
+      [
+        0.8,
+        0.1,
+        -0.0
+      ],
+      [
+        0.0,
+        -0.5,
+        0.3
+      ],
+      [
+        -0.4,
+        0.3,
+        0.2
+      ],
+      [
+        0.1,
+        0.2,
+        0.3
+      ],
+      [
+        0.1,
+        0.6,
+        -1.0
+      ],
+      [
+        0.0,
+        -0.5,
+        0.1
+      ],
+      [
+        0.4,
+        -0.7,
+        1.2
+      ],
+      [
+        -0.3,
+        -0.4,
+        -0.9
+      ],
+      [
+        -0.1,
+        -0.4,
+        0.7
+      ]
+    ],
+    "rmsPx": 0.54,
+    "sensitivityMetres": [
+      0.12,
+      0.21,
+      0.48,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyShopGable/Fitzroy \u2022 Half-round vent below the ridge": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      257.62,
+      0.8,
+      161.84,
+      12.07
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.4,
+        -0.7
+      ],
+      [
+        0.7,
+        0.1,
+        -0.1
+      ],
+      [
+        -0.0,
+        0.2,
+        0.4
+      ],
+      [
+        0.5,
+        -0.4,
+        -0.8
+      ],
+      [
+        0.0,
+        -0.9,
+        0.5
+      ],
+      [
+        -1.1,
+        0.4,
+        1.5
+      ],
+      [
+        -0.4,
+        0.5,
+        -1.0
+      ],
+      [
+        0.2,
+        0.3,
+        0.2
+      ]
+    ],
+    "rmsPx": 0.59,
+    "sensitivityMetres": [
+      0.12,
+      0.24,
+      0.51,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyShopGable/Fitzroy \u2022 First upper sash above the shop": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      259.19,
+      1.02,
+      162.1,
+      9.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        0.3,
+        -0.2
+      ],
+      [
+        0.0,
+        0.3,
+        -0.1
+      ],
+      [
+        0.3,
+        -0.1,
+        -0.9
+      ],
+      [
+        -0.6,
+        -0.2,
+        0.3
+      ],
+      [
+        -0.7,
+        -0.3,
+        0.6
+      ],
+      [
+        0.2,
+        0.1,
+        -0.2
+      ],
+      [
+        0.6,
+        -0.1,
+        0.6
+      ]
+    ],
+    "rmsPx": 0.41,
+    "sensitivityMetres": [
+      0.14,
+      0.26,
+      0.65,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "fitzroyShopLane/Fitzroy \u2022 First dark sash facing 236": {
     "xwhz_key": [
       "centre",
