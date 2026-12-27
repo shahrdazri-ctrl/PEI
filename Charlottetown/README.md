@@ -59,11 +59,11 @@ The current build has 4.03 km of connected routes on fourteen streets. These are
 | Summer Street | 514 m | Pond Street | 249 m |
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
-| Euston Street | 94 m | Hillsborough Street | 37 m |
+| Euston Street | 96 m | Hillsborough Street | 37 m |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 428 distinct Google Street View positions and 126 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 428 distinct Google Street View positions and 129 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 The photo dates vary. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 

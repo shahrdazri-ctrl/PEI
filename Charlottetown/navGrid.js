@@ -184,7 +184,7 @@ function navigationRoute(){
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre(eustonCuts),5.654,40)
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
- walkLot(euston,-47.892,45.902,-5.078,9.29)
+ walkLot(euston,-50.322,45.902,-5.078,9.29)
  walkLot(euston,-12.011,10.836,-8.731,10.411)
  walkLot(euston,-6.835,8.937,-12.821,-4.793)
  walkLot(euston,10.252,22.942,-6.381,-3.17)

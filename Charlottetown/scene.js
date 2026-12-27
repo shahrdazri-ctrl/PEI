@@ -73,6 +73,8 @@ const euston=group(-445.95,0,544.9,-1.253)
 // INCLUDE eustonRed
 // INCLUDE eustonGreen
 // INCLUDE eustonIndigo
+// INCLUDE eustonSlate
+// INCLUDE eustonOxblood
 // INCLUDE geraldLane
 // INCLUDE edenLane
 // INCLUDE summer
