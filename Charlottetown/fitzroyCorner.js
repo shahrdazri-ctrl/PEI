@@ -61,3 +61,7 @@
  seed=before
 }
 // INCLUDE cumberland165Ground
+// INCLUDE cumberland165Bins
+// INCLUDE cumberland165Planting
+// INCLUDE fitzroyLaneShed
+// INCLUDE fitzroyLaneTrees
