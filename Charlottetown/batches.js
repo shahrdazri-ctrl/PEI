@@ -211,7 +211,11 @@ function localVisibility(eye,overview){
  }
  const zoomWeight=T.MathUtils.clamp(65/camera.fov,1,2.46)
  const visibleSignDistance=(movingDetail?77:143)*zoomWeight
- for(let label of labels)label.visible=!overview&&(!label.userData.mallView||label.userData.mallView===mallView)&&label.position.distanceToSquared(eye)<visibleSignDistance*visibleSignDistance
+ for(let label of labels){
+  label.visible=!overview&&(!label.userData.mallView||label.userData.mallView===mallView)&&label.position.distanceToSquared(eye)<visibleSignDistance*visibleSignDistance
+  // Lettering can cast a shadow before it enters the camera field.
+  if(label.visible)paintSign(label)
+ }
  birdDetail(overview)
  for(const cell of patches){
   let [mesh,center,radius,limit,block]=cell

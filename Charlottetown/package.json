@@ -18,7 +18,8 @@
     "references:parking": "node qa/topology.js --write-parking",
     "test:references": "python3 coverage.py --check && python3 qa/references.py && node qa/inspect.js",
     "test:lighting": "node qa/lightCells.js",
-    "test": "npm run test:lighting && npm run test:references && npm run test:vehicles && npm run test:roads && npm run test:traffic"
+    "test:signs": "node qa/signCanvas.js",
+    "test": "npm run test:lighting && npm run test:signs && npm run test:references && npm run test:vehicles && npm run test:roads && npm run test:traffic"
   },
   "keywords": [],
   "author": "",

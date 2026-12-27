@@ -191,6 +191,8 @@ npm run release
 
 During startup, the viewer prepares nearby geometry first. The lists in assets/cells.json are derived from the same mesh as the lighting. Regenerate both after changing geometry. During editing, new cells and those with different vertex counts use basic shading. Unchanged cells keep their baked samples even if a new cell moves their place in the draw order. Moves that preserve counts still require a fresh bake for accurate bounds and lighting. Run `npm run test:lighting` to check the cell index against the light buffer. The lighting bake calls cell_bounds.py automatically.
 
+[src/signCanvas.js](src/signCanvas.js) records lettering as the scene is built and paints each texture when the sign enters viewing range. Measuring text and drawing gradients can trigger earlier painting. The sign callback preserves the geometry random seed so the viewer and baker agree on the surfaces in each cell. Run `npm run test:signs` for the drawing checks.
+
 probes.py samples the modeled scene for approximate local reflections. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
 
 ## Checks

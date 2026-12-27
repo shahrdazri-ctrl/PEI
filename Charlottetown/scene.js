@@ -4,6 +4,7 @@ let seed=2612
 const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), range=(a,b)=>a+r()*(b-a),pick=a=>a[Math.floor(r()*a.length)]
 // Graphics only
 import { indexLightCells } from './src/lightCells.js'
+import { signCanvas } from './src/signCanvas.js'
 import { inspectSurface, rankFrames } from './src/inspect.js'
 import { readReference } from './src/references.js'
 import { indexSources, matchingSources, showSources } from './src/sourceDirectory.js'
