@@ -66,11 +66,11 @@ function lightFixture(p,x,y,z=0){
 function stackCones(p,x,z,w,h,c=0x38522c){
  onSite(p,x,z,(x,s)=>fir(x,s,w,h,c))
 }
-function signPost(p,x,z,a,streetName,other='QUEEN'){
+function signPost(p,x,z,a,streetName,other='QUEEN',second=pi*.5){
  const base=group(x,0,z,a,p)
  post(base,0,1.274,0,.038,2.548,0x949890)
  for(let k=0;k<2;k++){
- let q=group(0,2.69+k*.269,0,k*pi/2,base),long=(k?streetName:other)
+ let q=group(0,2.69+k*.269,0,k*second,base),long=(k?streetName:other)
  if(!long)continue
  box(q,0,0,0,1.45,.258,.044,0x285647)
  for(let f of [0,pi])sign(q,0,0,.026*Math.cos(f),1.42,.24,'#266551',(g,txt)=>{
@@ -80,9 +80,9 @@ function signPost(p,x,z,a,streetName,other='QUEEN'){
  },f)
  }
 }
-function cornerStop(p,x,z,rot){
+function cornerStop(p,x,z,rot,mounted=false){
  let q=group(x,0,z,rot,p)
- post(q,0,1.14,0,.031,2.27,0x929998)
+ if(!mounted)post(q,0,1.14,0,.031,2.27,0x929998)
  for(let [radius,d,c] of [[.411,0,0xa6a7a5],[.401,.017,white],[.38,.026,0xa91f19]])
  part(q,new T.CylinderGeometry(radius,radius,.023,8,1,false,pi/8),0,2.03,d,1,1,1,c).rotation.x=pi/2
  decal(q,0,2.03,.045,.594,.253,'STOP','#a91f19')
@@ -91,18 +91,18 @@ function serviceLine(p,start,end,sag=.4,width=.014,col=0x262727){
  const at=t=>start.map((u,i)=>u+(end[i]-u)*t-(i===1?Math.sin(pi*t)*sag:0))
  for(let j=0;j<9;j++)beam(p,at(j/9),at((j+1)/9),width,col)
 }
-function utility(p,x,z,h=10.33,lamp=false,transformer=false){
+function utility(p,x,z,h=10.33,lamp=false,transformer=false,toward=z<0?1:-1){
  post(p,x,h*.5,z,.139,h,0x9b8a71,'barkpole')
  for(let y of [h-.46,h-.59,h-1.93,h-3.88])post(p,x,y,z,.151,.041,0x575855)
  if(transformer){
- let d=z<0?-1:1
+ let d=-toward
  post(p,x,h-2.04,z+d*.54,.299,.83,0x8d8e86)
  post(p,x,h-1.61,z+d*.54,.325,.066,0xb1b4ac)
  for(let i of [-1,1])post(p,x+i*.15,h-1.47,z+d*.54,.05,.22,iron)
  box(p,x,h-2.29,z+d*.14,.14,.292,.315,iron)
  }
  if(lamp){
- let dir=z<0?1:-1
+ let dir=toward
  for(let i=0;i<5;i++){
  const pt=t=>[x,h-2.46+.73*Math.sin(t*1.57),z+dir*t*2.71]
  beam(p,pt(i/5),pt((i+1)/5),.043,0x888d8b)

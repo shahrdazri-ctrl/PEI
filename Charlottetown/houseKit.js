@@ -223,3 +223,11 @@ function netRail(p,x,z,u,v,h=1.045,tint=0xf0eddb,net=true){
   for(let x=.05;x<len;x+=.139)box(q,x,h*.591,-.037,.008,.787*h,.008,0x9fa08e)
  }
 }
+
+function pumpkin(q,x,y,z,r){
+ for(let j=0;j<9;j++){
+  let a=j*tau/9
+  part(q,new T.IcosahedronGeometry(1,1),x+r*.5*Math.sin(a),y+r*.807,z+r*.509*Math.cos(a),r*.505,r*.768,r*.602,pick([0xd57827,0xc66624,0xbd5521]))
+ }
+ post(q,x,y+r*1.569,z,r*.106,r*.315,0x6e522d)
+}

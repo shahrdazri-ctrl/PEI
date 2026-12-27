@@ -7,8 +7,12 @@ function crosswalk(p,x,z1,z2,n=11,markers=true){
   patch(p,x,z,3.024,span*.496,0xe9e3d4,'plain',.0485)
  }
  if(markers)for(let s of [-1,1]){
-  const f=group(x+s*1.97,0,(s<0?z2+.681:z1-.681),s*pi*.5,p)
-  post(f,0,1.56,0,.031,3.121,0x767974)
+  crossingBoard(p,x+s*1.97,s<0?z2+.681:z1-.681,s*pi*.5)
+ }
+}
+function crossingBoard(p,x,z,angle,mounted=false){
+  const f=group(x,0,z,angle,p)
+  if(!mounted)post(f,0,1.56,0,.031,3.121,0x767974)
   box(f,0,2.742,0,.643,.781,.043,0x737978)
   for(let j of [1,-1])sign(f,0,2.742,.026*j,.607,.745,'#e5e2db',(g,t)=>{
    g.fillStyle='#252523';g.beginPath();g.arc(.3,.152,.061,0,tau);g.fill()
@@ -18,7 +22,6 @@ function crosswalk(p,x,z1,z2,n=11,markers=true){
    }
    g.fillRect(.035,.632,.551,.034)
   },j===1?0:pi)
- }
 }
 function turnMark(p,x,z,yaw,col=0xeae4d4){
  const f=group(x,.051,z,yaw,p)

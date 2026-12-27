@@ -91,13 +91,6 @@
   const pt=i=>[.439*Math.sin(i*pi/10),.436*Math.cos(i*pi/10),0]
   for(let i=0;i<20;i++)beam(a,pt(i),pt(i+1),.013,0x383637)
  }
- const pumpkin=(q,x,y,z,r)=>{
-  for(let j=0;j<9;j++){
-   let a=j*tau/9
-   part(q,new T.IcosahedronGeometry(1,1),x+r*.5*Math.sin(a),y+r*.807,z+r*.509*Math.cos(a),r*.505,r*.768,r*.602,pick([0xd57827,0xc66624,0xbd5521]))
-  }
-  post(q,x,y+r*1.569,z,r*.106,r*.315,0x6e522d)
- }
  for(let [x,y,z,r] of [[-1.133,.048,.592,.222],[-.778,.029,.868,.116]])pumpkin(proj,x,y,z,r)
  for(let s of [-1,1])pumpkin(entry,s*.884,.757,-.333,.187)
  pumpkin(wing,1.113,.732,.182,.145)

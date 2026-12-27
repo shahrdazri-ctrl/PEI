@@ -16,9 +16,9 @@ function corridor(name,p,coords,half=3.9,speed=35){
  paths.push(street)
  return street
 }
-function powerRun(p,pts,levels=[6.03,6.64,7.02,9.52],sag=.66){
+function powerRun(p,pts,levels=[6.03,6.64,7.02,9.52],sag=.66,toward){
  pts.forEach(([x,z,h=10.81,l=false,t=false],i)=>{
-  if(l!==null)utility(p,x,z,h,l,t)
+  if(l!==null)utility(p,x,z,h,l,t,toward)
   if(!i)return
   const [u,w,y=10.81]=pts[i-1]
   for(let k=0;k<levels.length;k++){

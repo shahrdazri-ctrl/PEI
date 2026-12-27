@@ -64,7 +64,15 @@ seed=2016791037
 // INCLUDE walthen
 // INCLUDE hillcrest
 // INCLUDE curvingRoad
+const euston=group(-445.95,0,544.9,-1.253)
 // INCLUDE upperHill
+// INCLUDE eustonJunction
+// INCLUDE eustonFlats
+// INCLUDE upperHillCourt
+// INCLUDE hillsboroughYards
+// INCLUDE eustonRed
+// INCLUDE eustonGreen
+// INCLUDE eustonIndigo
 // INCLUDE geraldLane
 // INCLUDE edenLane
 // INCLUDE summer
