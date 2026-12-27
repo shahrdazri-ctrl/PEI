@@ -4,6 +4,8 @@ let seed=2612
 const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), range=(a,b)=>a+r()*(b-a),pick=a=>a[Math.floor(r()*a.length)]
 // Graphics only
 import { readReference } from './src/references.js'
+import { indexSources, matchingSources, showSources } from './src/sourceDirectory.js'
+import observationData from './assets/observations.json'
 import maple from './assets/maple.jpg'
 import asphalt from './assets/asphalt_04.jpg'
 import grass from './assets/grass_ground.jpg'

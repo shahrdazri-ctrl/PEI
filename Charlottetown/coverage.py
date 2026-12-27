@@ -48,6 +48,18 @@ def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def source_catalog(views):
+    """Send camera settings to the offline directory once, without embedded URLs or images."""
+    groups, poses = {}, []
+    for row in views:
+        name, url, source, number, _, _, heading, pitch, _, pid, files, model, kind = row
+        group = groups.setdefault((name, source, files, kind), len(groups))
+        poses.append([group, number, pid, heading, pitch,
+                      model.rsplit(',', 1)[1], url.rsplit('=', 1)[1]])
+    return (json.dumps({'groups': list(groups), 'poses': poses}, ensure_ascii=False,
+                       separators=(',', ':')) + '\n').encode('utf-8')
+
+
 def registers(root):
     seen, cameras, views = {}, [CAMERAS], [OBSERVATIONS.copy()]
     streets = load(root / 'cameras.json')
@@ -145,7 +157,8 @@ def registers(root):
         row.append(kind)
     exports = {root / 'Model-references.md': page,
                root / 'Camera-positions.csv': table(cameras),
-               root / 'Street-View.csv': table(views)}
+               root / 'Street-View.csv': table(views),
+               root / 'assets' / 'observations.json': source_catalog(views[1:])}
 
     # The original standalone walkthrough stores its 18 IDs in the order of travel.
     legacy = root.parent / 'maloney'

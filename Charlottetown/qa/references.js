@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {readReference} from '../src/references.js'
+import {indexSources,matchingSources} from '../src/sourceDirectory.js'
 
 const data = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const places = data('places.json')
@@ -11,7 +12,14 @@ for (const [street, cameras] of Object.entries(data('cameras.json'))) {
 }
 const parse = input => readReference(input,lookup,places)
 let count = 0
-for (const [url,local,id,h,p,fov] of JSON.parse(readFileSync(0, 'utf8'))) {
+const catalog = indexSources(data('assets/observations.json'), lookup)
+const cases = JSON.parse(readFileSync(0, 'utf8'))
+assert.equal(cases.length,catalog.length)
+for (const [i,[url,local,id,h,p,fov,title,files,source,kind,number,street]] of cases.entries()) {
+  const row = catalog[i]
+  assert.deepEqual([row.url,row.key,row.title,row.files,row.source,row.kind,row.number,row.street],
+    [url,local,title,files,source,kind,number,street])
+  assert.ok(row.order >= 1 && row.order <= row.count)
   for (const value of [url,local]) {
     const camera = parse(value)
     assert.ok(camera, value)
@@ -24,6 +32,17 @@ for (const [url,local,id,h,p,fov] of JSON.parse(readFileSync(0, 'utf8'))) {
   }
 }
 const id = places[2][1]
+const homes = catalog.filter(r => r.files.split(', ').includes('blueHouse.js'))
+for (const name of ['blueHouse.js','Charlottetown/blueHouse.js','blueHouse.js#L12',
+  'https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/blueHouse.js#L1-L2']) {
+  assert.deepEqual(matchingSources(catalog,name).map(r=>r.key),homes.map(r=>r.key))
+}
+assert.equal(matchingSources(catalog,'',id)[0].id,id)
+assert.equal(matchingSources(catalog,id).length,catalog.filter(row=>row.id===id).length)
+assert.ok(matchingSources(catalog,'gutter WEST blueHouse.js').length>=2)
+assert.equal(matchingSources(catalog,'missing-place-987').length,0)
+assert.ok(matchingSources(catalog,homes[0].url).includes(homes[0]))
+assert.ok(matchingSources(catalog,homes[0].key).includes(homes[0]))
 for (const bad of ['#sv=no-such-camera,2,4,68', '#sv='+id+',0,NaN,65', '#sv='+id+',,0,65',
                   '#sv='+id+',0,91,82', '#sv='+id+',0,0,1234', '#sv='+id+',-30,4,44',
                   'https://example.com/maps/@?api=1&map_action=pano&pano='+id]) {

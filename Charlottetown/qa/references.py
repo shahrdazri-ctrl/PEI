@@ -135,7 +135,8 @@ for row in observations:
     classes[expected_type] += 1
     vfov = (places[index][-1] if file == 'places.json' else
             360/math.pi * math.atan(math.tan(41.31*math.pi/180) / 2**(zoom-.4)))
-    browser_cases.append([row['Street View link'], row['Model view'], pid, heading, pitch, vfov])
+    browser_cases.append([row['Street View link'], row['Model view'], pid, heading, pitch, vfov,
+                          name, row['Model files'], file, row['View type'], index+1, row['Street']])
     args = check(row, pid)
     assert float(args['heading'][0]) == heading == float(row['Heading'])
     assert float(args['pitch'][0]) == pitch == float(row['Pitch'])

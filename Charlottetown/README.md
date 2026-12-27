@@ -25,7 +25,7 @@ Open the local address printed by Vite. The development server loads JavaScript 
 
 The optional offline export uses the same Three.js code. Open it in a WebGL 2 browser. Only the Street View comparison needs an internet connection. The first load can take a minute or more on software graphics.
 
-The first view faces the light-blue house identified as No. 26, near the parking area on Maloney Drive. Try **Play** for a tour, **Map** to jump to a place, or **Drive** to explore by road. Choose a time or rain level in the lighting panel. **Street View** opens the nearest saved panorama in Google's embedded viewer. The two lenses and eye heights can differ. Choose **Return to 3D** to close the comparison.
+The first view faces the light-blue house identified as No. 26, near the parking area on Maloney Drive. Try **Play** for a tour, **Places** to jump to a location, or **Drive** to explore by road. Choose a time or rain level in the lighting panel. **Street View** opens the nearest saved panorama in Google's embedded viewer. The two lenses and eye heights can differ. Choose **Return to 3D** to close the comparison.
 
 ## Controls
 
@@ -81,6 +81,8 @@ The front steps, lawn slope, side stairs, hedges, paths and surrounding building
 
 Open a location-specific JavaScript file to find a direct Google Street View URL in its first two lines. For a different angle, start with the [clickable model index](Model-references.md). Select a street and find the JavaScript file you plan to edit. Click the subject for its first Street View angle, or a number for a different angle. The first column takes you straight to the code.
 
+In the 3D viewer, open **Places** and choose **Sources**. Start with the views at the closest camera, then search for a feature, a filename such as `blueHouse.js`, or a panorama ID. You can paste a JavaScript filename or a GitHub file URL directly into Places. Try **Gutter west** for five angles on the blue house. Choose a result to look from that camera in 3D. The **Photo ↗** link opens the matching view on Google Maps. Right-click or long-press it to copy the URL. The list works offline and contains no photographs.
+
 Paste a **Street View link** or **Model view** from the CSV into **Places** and press Enter to see the corresponding 3D view. The viewer reads the link locally. Use the **Street View** button to compare with the online photo. A camera ID alone uses a named direction where available.
 
 Search [Street-View.csv](Street-View.csv) by the name shown in Places, a façade label from [fit-report.json](fit-report.json), or a detail in [tiepoint-report.json](tiepoint-report.json). The link opens the recorded panorama looking in the direction used for that observation. For example, [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01) faces the blue house. [Camera-positions.csv](Camera-positions.csv) also covers stations recorded between measurements. The camera street can differ from the building address.
@@ -97,7 +99,7 @@ Search [Street-View.csv](Street-View.csv) by the name shown in Places, a façade
 1. Register the camera in [cameras.json](cameras.json). In [view-angles.json](view-angles.json) append each distinct `[heading, pitch, zoom]` under its panorama ID. Use the angles seen in the comparison viewer. Retain the original ID and use headings from 0 up to 360 degrees, excluding 360.
 2. Save measurements in `survey/` or `measurements/`, or save a named comparison in [places.json](places.json). If a façade observation was converted from a tilted or magnified image to a level projection, store its source `[pitch, zoom]` in [survey-frames.json](survey-frames.json) under the fit report key and the one-based observation number. For example, the third and fourth door observations in `fitzroyEast/Fitzroy • weathered cottage door` use the same panorama and heading at two zoom levels.
 3. Associate each new location-specific scene file in [model-sources.json](model-sources.json) with its place name or `surveyName/subject` key. For another comparison angle, add a unique review label, panorama ID, heading, pitch and zoom. Copy the ID from the survey’s station list. A street can contain multiple surveys with different index origins. The entire camera setting must exist in `view-angles.json`. Reserve the shared list for reusable code. Put the most useful subject first. The file header links to the first known camera setting in that order, falling back to a level measurement frame only where necessary.
-4. Run `npm run references` and `npm run test:references` with Node and Python 3. Commit the observation files, both CSVs and the Markdown index alongside the model. The generator maintains the two source lines at the top of each location file. The checks verify the source links, camera settings and viewer inputs locally. Google can change or retire panoramas.
+4. Run `npm run references` and `npm run test:references` with Node and Python 3. Commit the observation files, both CSVs, the Markdown index and the generated [search data](assets/observations.json) alongside the model. The generator maintains the two source lines at the top of each location file. The checks verify the source links, camera settings and viewer inputs locally. Google can change or retire panoramas.
 
 ## Rebuild
 
@@ -123,6 +125,7 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 
 ## Checks
 
+- `npm run test:references` checks each CSV angle against the searchable directory and the camera used by the viewer. After `npm run study`, run `python3 qa/exercise.py --test sources references` to exercise the desktop and phone controls.
 - The offline light bake keeps samples in `.cache/` between edits. It retraces changed geometry and nearby surfaces within reach of the rays. The viewer needs only the files under `assets/`. Use `python3 bake.py --rays 64 --ground 32 --fresh` to rebuild the cache or add `--no-cache` to bypass it.
 - `python3 qa/light_cache.py` compares incremental and full lighting after geometry and foliage changes, including an atlas resize.
 - `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.

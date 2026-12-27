@@ -142,6 +142,55 @@ with sync_playwright() as pw:
         p.evaluate('v=>location.hash=v',target['Model view'])
         p.wait_for_function('id=>window.__study.nearest()[2]===id',arg=target['Street View panorama ID'])
         snap('ReferenceLink', True)
+    if 'sources' in args.test:
+        with (project/'Street-View.csv').open(encoding='utf-8',newline='') as source:
+            observations=list(csv.DictReader(source))
+        links=p.locator('.sourcePhoto')
+        find=p.locator('#find')
+        p.locator('#openMap').click()
+        p.locator('#sourceToggle').click()
+        assert links.count()==40
+        expected=[r for r in observations if 'blueHouse.js' in r['Model files']]
+        assert len(expected)>80
+        find.fill('blueHouse.js')
+        p.locator('.sourceMore').click()
+        assert links.count()==80
+        assert [r['Street View link'] for r in expected[:80]]==links.evaluate_all('all=>all.map(x=>x.href)')
+        find.fill('gutter west')
+        p.locator('.sourceChoice').first.hover()
+        gutter_rows=[r for r in expected if r['Subject']=='Gutter west']
+        assert len(gutter_rows)>1 and links.first.get_attribute('href')==gutter_rows[0]['Street View link']
+        assert p.locator('.sourcePhoto svg').count()==links.count()
+        snap('SourceFinder')
+        p.locator('.sourceChoice').nth(1).click()
+        expected=gutter_rows[1]
+        assert run('return st.nearest()[2]')==expected['Street View panorama ID']
+        state=run('return st.status()')
+        assert abs(state['fov']-float(expected['Model view'].split(',')[-1]))<.001
+        assert state['h']+245==float(expected['Heading']) and state['pitch']==float(expected['Pitch'])
+        p.locator('#openMap').click()
+        assert find.input_value()=='gutter west'
+        assert p.locator('.sourceChoice.active').count()==1
+        p.locator('#sourceToggle').click()
+        assert p.locator('#indexHeading').inner_text()=='Places'
+        find.fill('Charlottetown/fitzroyLace.js')
+        assert p.locator('#indexHeading').inner_text()=='Sources'
+        assert links.count()==len([r for r in observations if 'fitzroyLace.js' in r['Model files']])
+        p.set_viewport_size({'width':390,'height':844})
+        assert p.locator('#list').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
+        snap('SourceMobile')
+        find.fill('Lace curtains and storm door')
+        assert links.count()==1 and links.first.get_attribute('target')=='_blank'
+        assert links.first.get_attribute('href')==next(r['Street View link'] for r in observations
+                if r['Subject']=='Lace curtains and storm door')
+        find.press('Enter')
+        assert not p.locator('#map').is_visible()
+        assert abs(run('return st.status().h')+245-160)<.001
+        p.set_viewport_size({'width':w,'height':h})
+        snap('SourceCloseup',True)
+        p.locator('#openMap').click()
+        p.locator('#sourceToggle').click()
+        p.keyboard.press('Escape')
     if 'atlas' in args.test:
         p.locator('#openMap').click()
         snap('Map')

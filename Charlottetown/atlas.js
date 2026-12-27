@@ -8,6 +8,8 @@ const routeMap=(()=>{
  const roads=paths.map(st=>({pts:st.points.map(([x,z])=>makeXY(x,z)),name:st.name,width:st.half*2,oneWay:st.oneWay}))
  const names=presets.map(([name,pid],i)=>pid?[name,...makeXY(...stops[i].slice(0,2)),i]:null).filter(Boolean)
  const map=$('map'),list=$('list'),atlas=$('atlas'),radar=$('radar')
+ const field=$('find'),switcher=$('sourceToggle'),placeHint=field.placeholder
+ let sourceMode=false,sourceRows,currentSource=null,highlightedSource=null
  let pinch=null,zoom=1,hover=-1,zoomBase=1,ox=0,oy=0,midX=mid[0],midY=mid[1],cursor=null,entries=[],prev=[],over=[]
  // The same street can have several surveyed pieces. Place its name once
  // along a visible stretch, leaving space for turns, markers and controls.
@@ -166,6 +168,14 @@ const routeMap=(()=>{
    stroke(arr,'#17201d',3,true);stroke(arr,'#e4f596',0,true)
    g.restore()
   }
+  if(!small&&highlightedSource){
+   const [a,b]=makeXY(highlightedSource.x,highlightedSource.z)
+   g.save();g.translate(cx+a*scale,cy+b*scale);g.rotate(highlightedSource.heading*rad)
+   g.beginPath();g.arc(0,0,12,0,tau);g.fillStyle='#0b292c';g.fill()
+   g.strokeStyle='#ffe5ac';g.lineWidth=1.8;g.stroke()
+   stroke([[0,-9],[6,6],[0,3],[-6,6]],'#ffe4a1',0,true)
+   g.restore()
+  }
   if(!small&&hover!==-1){
    let point=over.find(k=>k.i===hover)
    if(!point)return
@@ -176,10 +186,43 @@ const routeMap=(()=>{
    g.textAlign='center';g.fillStyle='#172925';g.fillText(title,u,v+19)
   }
  }
- function go(i){map.close();jump(i)}
+ function go(i){currentSource=null;map.close();jump(i)}
+ function useSources(on){
+  sourceMode=on
+  $('indexHeading').textContent=on?'Sources':'Places'
+  switcher.setAttribute('aria-pressed',String(on))
+  switcher.querySelector('span').textContent=on?'Places':'Sources'
+  switcher.title=on?'Return to named places':'Browse Street View sources by file or subject'
+  field.placeholder=on?'File, feature or street':placeHint
+  field.setAttribute('aria-label',on?'Find a file, feature, street or panorama ID':'Find a place, street or Street View link')
+ }
+ function highlight(row){
+  if(row===highlightedSource)return
+  highlightedSource=row;hover=-1
+  if(map.open)redraw()
+ }
+ function sourceList(value){
+  sourceRows??=indexSources(observationData,lookup)
+  const matches=matchingSources(sourceRows,value,bird?null:near()[2])
+  showSources(list,matches,{active:currentSource,highlight,select:row=>{
+   const ref=readReference(row.key,lookup,presets)
+   if(ref){
+    currentSource=row;map.close();visitReference(ref)
+   }
+  }})
+ }
+ switcher.onclick=()=>{
+  const keep=!sourceMode
+  if(!keep)field.value=''
+  currentSource=null
+  useSources(!sourceMode);placeList();field.focus()
+ }
+ map.addEventListener('close',()=>{highlightedSource=null})
  function placeList(){
-  list.replaceChildren();entries=[]
-  const value=$('find').value.trim()
+  highlight(null);list.replaceChildren();entries=[];list.scrollTop=0
+  const value=field.value.trim()
+  if(!sourceMode&&/\.js(?:on)?(?:#L\d+.*)?$/i.test(value))useSources(true)
+  if(sourceMode){sourceList(value);return}
   const ref=readReference(value,lookup,presets)
   if(ref){
    const label=document.createElement('div')
@@ -210,7 +253,8 @@ const routeMap=(()=>{
  }
  function open(){
   pause();keys={};hover=-1;zoom=1;cursor=pinch=null;fingers.clear();midX=mid[0];midY=mid[1]
-  $('find').value='';placeList();map.showModal();redraw()
+  if(!currentSource){field.value='';useSources(false)}
+  placeList();map.showModal();redraw()
   list.querySelector('.active')?.scrollIntoView({block:'center'})
   if(!matchMedia('(pointer:coarse)').matches)$('find').focus()
  }
@@ -289,11 +333,12 @@ const routeMap=(()=>{
   hover=-1;redraw();entries.forEach(b=>b.classList.remove('hover'))
  }
  atlas.onpointercancel=e=>{lift(e);cursor=null}
- $('find').oninput=placeList
+ field.oninput=()=>{currentSource=null;placeList()}
  $('find').onkeydown=e=>{
-  if(e.key==='Enter'&&entries.length&&!e.isComposing){
+  const first=sourceMode?list.querySelector('.sourceChoice'):entries[0]
+  if(e.key==='Enter'&&first&&!e.isComposing){
    // Closing the dialog returns focus to Places before the key's default action.
-   e.preventDefault();e.stopPropagation();entries[0].click()
+   e.preventDefault();e.stopPropagation();first.click()
   }
  }
  $('mapMore').onclick=()=>adjust(1.38);$('mapLess').onclick=()=>adjust(1/1.38)

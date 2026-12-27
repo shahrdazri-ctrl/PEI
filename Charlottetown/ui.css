@@ -78,3 +78,24 @@ nav button:not(.icon){font-size:10px;min-width:52px;flex-direction:column}
 @media(max-width:380px){:root{--edge:10px}.tools{gap:3px}.tools button,.tools button.icon{width:34px;height:34px}#identity .eyebrow span{display:none}h1{font-size:19px}nav button:not(.icon){min-width:48px}nav button,nav button.icon{padding:0 5px}}
 @media(max-height:550px){header{padding-top:12px}footer{padding-bottom:11px}.locationTag{top:57px}#hints{display:none}.viewTools{gap:5px}#mini{width:91px;height:91px}#gauge{bottom:109px}.directory{grid-template-columns:40% 1fr;grid-template-rows:1fr}.cartography{grid-row:auto}.index{padding:13px 13px 0;gap:8px}.index h2{font-size:21px}#map{height:92dvh}.credit{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.bar i{animation:none}}
+
+/* Each source row can open either the measured camera or the photo. */
+#sourceToggle{height:34px;padding-inline:12px;font-size:13px;gap:7px;background:#e4e8de;color:#2c473b}
+#sourceToggle:hover,#sourceToggle[aria-pressed=true]{background:#d9eaa3}
+#sourceToggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.75;fill:none}
+#sourceToggle[aria-pressed=true] svg{display:none}
+#sourceToggle[aria-pressed=true]:before{content:'←';font-size:17px}
+.sourceSummary{display:flex;justify-content:space-between;align-items:center;min-height:28px;padding:0 8px 5px;color:#5c695f;font-size:12px;font-weight:600}
+.sourceSummary span{font-weight:400}
+.sourceEntry{display:flex;align-items:stretch;gap:2px;margin:1px 0}
+#list .sourceChoice{flex:1;min-width:0;height:auto;min-height:59px;padding:10px;align-items:stretch;flex-direction:column;gap:4px;overflow:hidden}
+#list .sourceChoice:before,#list .sourceMore:before{display:none}
+.sourceName{font-size:14px;font-weight:600;line-height:1.22;overflow-wrap:anywhere}
+.sourceMeta{font-size:12px;color:#526259;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.frameNote{font-size:11px;color:#87480d}
+.sourcePhoto{display:flex;align-items:center;justify-content:center;gap:3px;min-width:62px;border-radius:10px;text-decoration:none;color:#245c47;font-size:12px;font-weight:600}
+.sourcePhoto svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sourcePhoto:hover,.sourcePhoto:focus-visible{background:#e0ecbd;text-decoration:underline}
+#list .sourceMore{justify-content:center;background:#e4e8de;margin-top:6px}
+.sourceEmpty{color:#526259;margin:20px 8px;line-height:1.5}
+@media(max-width:390px){.sourcePhoto{min-width:59px}.sourceMeta{font-size:11px}}

@@ -56,7 +56,11 @@
 <dialog id="map">
  <div class="directory">
   <div class="index">
-   <div class="mapTitle"><h2>Places</h2><button class="close icon" aria-label="Close map">×</button></div>
+   <div class="mapTitle"><h2 id="indexHeading">Places</h2>
+    <button id="sourceToggle" type="button" aria-controls="list" aria-pressed="false" title="Browse Street View sources by file or subject">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Sources</span>
+    </button>
+   </div>
    <input id="find" type="search" placeholder="Place, street or Street View link" autocomplete="off" aria-label="Find a place, street or Street View link">
    <div id="list"></div>
   </div>
