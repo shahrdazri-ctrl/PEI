@@ -22,7 +22,8 @@ function fold(text) {
 }
 
 export function matchingSources(rows, text, nearest) {
-  const query = text.trim()
+  // A copied source location may include an editor line and column.
+  const query = text.trim().replace(/(\.js):\d+(?::\d+)?$/i, '$1')
   if (!query) {
     // Start with the camera at the user's location, including angles without a
     // named stop. Preserve CSV ordering within the two groups.

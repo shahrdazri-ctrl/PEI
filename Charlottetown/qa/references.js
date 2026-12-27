@@ -1,6 +1,8 @@
 // Check every exported link with the actual browser parser without network access.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {readReference} from '../src/references.js'
 import {indexSources,matchingSources} from '../src/sourceDirectory.js'
 
@@ -35,10 +37,21 @@ for (const [i,[url,local,id,h,p,fov,title,files,source,kind,number,street]] of c
 }
 const id = places[2][1]
 const homes = catalog.filter(r => r.files.split(', ').includes('blueHouse.js'))
-for (const name of ['blueHouse.js','Charlottetown/blueHouse.js','blueHouse.js#L12',
+for (const name of ['blueHouse.js','Charlottetown/blueHouse.js','blueHouse.js#L12','blueHouse.js:35',
+  '/tmp/city/Charlottetown/blueHouse.js:35:8',
   'https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/blueHouse.js#L1-L2']) {
   assert.deepEqual(matchingSources(catalog,name).map(r=>r.key),homes.map(r=>r.key))
 }
+const search = (...args) => execFileSync(process.execPath, [
+  fileURLToPath(new URL('../source.js', import.meta.url)), ...args
+], {encoding: 'utf8'})
+const linked = JSON.parse(search('--json','blueHouse.js:35:8'))
+assert.deepEqual(linked.map(r => r.modelView), homes.map(r => r.key))
+assert.deepEqual(linked.map(r => r.streetView), homes.map(r => r.url))
+assert.ok(linked.every(r => r.files.includes('blueHouse.js')))
+assert.ok(search('Gutter west', 'blueHouse.js').includes('https://www.google.com/maps/@?api=1'))
+assert.ok(search('--all', 'blueHouse.js').includes(homes.at(-1).key))
+assert.deepEqual(JSON.parse(search('--json','missing-place-987')), [])
 assert.equal(matchingSources(catalog,'',id)[0].id,id)
 assert.equal(matchingSources(catalog,id).length,catalog.filter(row=>row.id===id).length)
 assert.ok(matchingSources(catalog,'gutter WEST blueHouse.js').length>=2)

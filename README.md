@@ -30,6 +30,8 @@ The current source connects 4.99 km across 17 streets. Start at the light-blue h
 
 [Browse by JavaScript file](Charlottetown/Model-references.md) · [CSVs by camera street](Charlottetown/street-view/README.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Parked vehicles](Charlottetown/Parked-vehicles.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
 
+To look up photos without starting the viewer, run `node Charlottetown/source.js blueHouse.js` from the repository root. Replace the filename with a subject, copied editor location or GitHub file URL. Add `--json` for all matching links, camera settings and model coordinates. The [lookup script](Charlottetown/source.js) uses Node’s built-in modules and works before `npm ci`.
+
 From street level, **Shift-click a building or parked car** or press and hold it to open the Street View references for that part of the model. Press **I** to inspect the centre of the screen. **GitHub ↗** opens the matching JavaScript file. The viewer prioritizes the angles facing the selected surface, so the same house can show different photos first when seen from the next street.
 
 For a parked car, the first link in the [vehicle list](Charlottetown/Parked-vehicles.csv) comes from the location file. For the two Maloney Drive taxis, the links go straight to the roof measurements. A column flags sightlines through model buildings, including open service bays. The optional second angle comes from a different camera. A car may be hidden or part of a repeated parking layout. Moving traffic is simulated.

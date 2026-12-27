@@ -136,6 +136,19 @@ Search [Street-View.csv](Street-View.csv) by the name shown in Places, a façade
 - A façade measurement may be reprojected to a level frame in `survey/` for fitting. The link in the CSV uses its source framing where available. The original aspect ratio is 800 × 465. Google Maps can crop the view differently, especially on phones and at wide angles. Google can change or retire panoramas.
 - The overhead camera, inferred hidden geometry and simulated effects have no independent Street View photograph.
 
+### Look up a photo from the terminal
+
+From this directory, use Node to search the same register as **Places → Sources**. You can do this before installing packages or running the viewer.
+
+```sh
+node source.js blueHouse.js
+node source.js "Gutter west" blueHouse.js
+node source.js --all weymouth190Porch.js
+node source.js --json fitzroy190Lot.js
+```
+
+The first six matches include the Google Maps URL, matching model camera, source file and view number. Use `--all` for every match, or `--json` for all matching records with the model coordinates and numeric camera settings. You can also paste a GitHub JavaScript file link, an editor location such as `blueHouse.js:35`, or a quoted link from the CSV. The search runs locally. Only opening the photograph needs a connection.
+
 ### Adding a location
 
 1. Register the camera in [cameras.json](cameras.json). In [view-angles.json](view-angles.json) append each distinct `[heading, pitch, zoom]` under its panorama ID. Use the angles seen in the comparison viewer. Retain the original ID and use headings from 0 up to 360 degrees, excluding 360.
