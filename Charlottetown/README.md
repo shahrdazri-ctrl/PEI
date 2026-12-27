@@ -51,7 +51,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 4.60 km of connected routes on seventeen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 4.74 km of connected routes on seventeen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -62,12 +62,12 @@ The current build has 4.60 km of connected routes on seventeen streets. These ar
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
 | Euston Street | 108 m | Hillsborough Street | 208 m |
-| Fitzroy Street | 165 m | Ole King Square | 158 m |
-| Weymouth Street | 64 m |  |  |
+| Fitzroy Street | 245 m | Ole King Square | 158 m |
+| Weymouth Street | 124 m |  |  |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 484 distinct Google Street View positions and 198 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 488 distinct Google Street View positions and 203 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 On Fitzroy Street, **White bay and side steps** looks into the gravel drive. **Pink door at 186** faces the opposite side of the street. Compare **Red gables at 178** with **Hillsborough porch ramp** for two angles on the arched windows, porch and ramp.
 
@@ -88,6 +88,8 @@ Across the road, **168 Weymouth Street** has a square [porch tower](weymouthTurr
 **172 Weymouth Street** faces the camper. Compare **Yellow door and hydrangeas** with **Tree fork at 172** to see how the branches cover the upper porch. The [window and roof measurements](street-view/weymouth-street.csv) include views at an angle from both directions.
 
 At **178 Weymouth Street** the cargo trailer blocks the front steps. Choose **Front steps at 178** to see the door from the other side. The [trailer](weymouthIronclad.js) and the [front yard](weymouth178Yard.js) have their own Street View links. **Red shingles and a long dormer** looks over the trailer to the three sash windows.
+
+Go to **Weymouth at Fitzroy** for the four-way intersection. Use **Westbound bike marking** to compare the chevrons on the far side of the crossing. The [stop signs](weymouthStop.js) look different from each approach. The street name plates, one-way and no-entry signs are visible in **Weymouth and Fitzroy street signs** and **No entry toward ADL**. The [Fitzroy loading zone](fitzroyLoading.js) links to both parking plates, the detour board and the three sets of letters painted on the road.
 
 On the west side of Hillsborough, a mature tree partly hides the upper wall of the yellow house opposite the square. Its roof height is an estimate based on the visible verge, chimney and sash windows. [Compare the unobstructed views of the two doors](Model-references.md#hillsborough-street).
 
