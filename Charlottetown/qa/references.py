@@ -88,6 +88,7 @@ for row in observations:
     elif file == 'model-sources.json':
         expected_type = 'Review angle'
         review = reviews[name]
+        assert (review['pano'],review['heading'],review['pitch'],review['zoom']) in original, name
         pid, heading, pitch, zoom = (review[k] for k in ['pano','heading','pitch','zoom'])
     elif file == 'places.json':
         expected_type = 'Named view'

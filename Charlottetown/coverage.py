@@ -110,6 +110,10 @@ def registers(root):
                                   seen[pid][2], heading, pitch, zoom, pid])
     require(not pending, f'Missing observation for frame overrides {sorted(pending)}')
     page = index_models(root, seen, views, link)
+    for row in views[1:]:
+        if row[2] == 'model-sources.json':
+            require((row[9], row[6], row[7], row[8]) in poses,
+                    f'Review angle absent at the selected panorama for {row[0]}')
     actual = load(root / 'places.json')
     # Keep other recorded directions available for the street and site details.
     # Only assign model filenames when a direct feature or preset names them.
