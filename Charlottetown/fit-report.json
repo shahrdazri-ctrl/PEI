@@ -9839,6 +9839,2976 @@
     "evaluations": 3,
     "perturbations": 128
   },
+  "fitzroyOctagon/Fitzroy \u2022 Ridge above the octagon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.57,
+      9.85,
+      138.56,
+      9.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        -0.2,
+        -0.7
+      ],
+      [
+        -0.3,
+        -0.4,
+        0.6
+      ],
+      [
+        1.6,
+        -2.2,
+        1.6
+      ],
+      [
+        1.4,
+        -0.2,
+        1.8
+      ],
+      [
+        -1.1,
+        1.0,
+        -3.5
+      ],
+      [
+        -0.5,
+        -0.1,
+        0.5
+      ]
+    ],
+    "rmsPx": 1.33,
+    "sensitivityMetres": [
+      0.15,
+      0.21,
+      0.21,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 White gutter across the front": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.78,
+      9.76,
+      135.64,
+      6.25
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        1.6,
+        -1.2
+      ],
+      [
+        -0.3,
+        -3.5,
+        2.8
+      ],
+      [
+        2.6,
+        -1.6,
+        2.7
+      ],
+      [
+        1.8,
+        -1.5,
+        2.4
+      ],
+      [
+        -0.1,
+        0.6,
+        -2.2
+      ],
+      [
+        -1.5,
+        -0.3,
+        -2.5
+      ]
+    ],
+    "rmsPx": 1.94,
+    "sensitivityMetres": [
+      0.13,
+      0.2,
+      0.16,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Corner boards flanking the grey siding": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.7,
+      8.83,
+      135.8,
+      5.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        -0.5,
+        -1.6
+      ],
+      [
+        0.5,
+        -1.9,
+        1.8
+      ],
+      [
+        1.2,
+        -1.5,
+        3.5
+      ],
+      [
+        0.5,
+        -1.6,
+        2.3
+      ],
+      [
+        -0.6,
+        -0.4,
+        -1.8
+      ],
+      [
+        -1.5,
+        1.8,
+        -1.8
+      ]
+    ],
+    "rmsPx": 1.62,
+    "sensitivityMetres": [
+      0.13,
+      0.2,
+      0.16,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Left upper sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      279.15,
+      0.99,
+      135.85,
+      5.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        0.4,
+        0.6
+      ],
+      [
+        -0.3,
+        -0.8,
+        -2.5
+      ],
+      [
+        -0.4,
+        -0.6,
+        1.3
+      ],
+      [
+        0.1,
+        -0.2,
+        2.3
+      ],
+      [
+        -0.3,
+        -0.6,
+        2.2
+      ],
+      [
+        -0.0,
+        0.1,
+        -3.5
+      ],
+      [
+        -0.1,
+        -0.3,
+        1.2
+      ],
+      [
+        0.5,
+        0.5,
+        0.4
+      ],
+      [
+        -0.4,
+        -0.4,
+        1.7
+      ],
+      [
+        -0.5,
+        -0.1,
+        -2.8
+      ],
+      [
+        0.2,
+        0.3,
+        0.7
+      ],
+      [
+        0.4,
+        0.4,
+        0.2
+      ],
+      [
+        -0.8,
+        -0.6,
+        -2.3
+      ],
+      [
+        -0.2,
+        -0.1,
+        1.5
+      ],
+      [
+        -0.7,
+        -0.5,
+        -2.4
+      ]
+    ],
+    "rmsPx": 1.17,
+    "sensitivityMetres": [
+      0.08,
+      0.09,
+      0.1,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Right upper sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      274.24,
+      1.02,
+      135.63,
+      5.83
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        -0.2,
+        0.5
+      ],
+      [
+        0.5,
+        0.6,
+        -2.5
+      ],
+      [
+        0.4,
+        -0.2,
+        1.6
+      ],
+      [
+        0.6,
+        -0.2,
+        2.3
+      ],
+      [
+        0.3,
+        0.1,
+        2.3
+      ],
+      [
+        -1.9,
+        -1.5,
+        -3.1
+      ],
+      [
+        -1.0,
+        -0.7,
+        0.7
+      ],
+      [
+        0.8,
+        0.6,
+        1.9
+      ],
+      [
+        0.9,
+        0.5,
+        -1.3
+      ],
+      [
+        -0.6,
+        -0.3,
+        0.3
+      ],
+      [
+        0.2,
+        -0.8,
+        1.8
+      ],
+      [
+        0.7,
+        0.6,
+        -2.7
+      ]
+    ],
+    "rmsPx": 1.29,
+    "sensitivityMetres": [
+      0.08,
+      0.1,
+      0.13,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Octagonal light over the door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.74,
+      0.9,
+      135.77,
+      5.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.2,
+        -0.4
+      ],
+      [
+        0.1,
+        -0.3,
+        0.7
+      ],
+      [
+        -0.1,
+        0.3,
+        1.9
+      ],
+      [
+        -0.1,
+        -0.3,
+        1.6
+      ],
+      [
+        -0.4,
+        -0.2,
+        -2.8
+      ],
+      [
+        0.0,
+        0.1,
+        0.9
+      ],
+      [
+        0.2,
+        0.4,
+        -1.0
+      ],
+      [
+        -0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.0,
+        -0.0,
+        -0.3
+      ],
+      [
+        0.1,
+        -0.7,
+        -0.3
+      ],
+      [
+        -0.5,
+        -0.2,
+        0.9
+      ]
+    ],
+    "rmsPx": 0.75,
+    "sensitivityMetres": [
+      0.11,
+      0.11,
+      0.17,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Left ground-floor sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      279.16,
+      1.01,
+      135.79,
+      3.28
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        0.1,
+        0.4
+      ],
+      [
+        -0.2,
+        -0.3,
+        -2.1
+      ],
+      [
+        -0.2,
+        -0.7,
+        1.3
+      ],
+      [
+        0.8,
+        1.0,
+        1.7
+      ],
+      [
+        -0.4,
+        -0.2,
+        -2.7
+      ],
+      [
+        0.2,
+        0.4,
+        0.4
+      ],
+      [
+        -0.4,
+        -0.3,
+        1.4
+      ],
+      [
+        0.3,
+        -0.1,
+        0.1
+      ],
+      [
+        -0.5,
+        -0.4,
+        0.8
+      ],
+      [
+        -0.3,
+        0.2,
+        -2.4
+      ],
+      [
+        0.1,
+        0.2,
+        0.2
+      ],
+      [
+        0.1,
+        0.3,
+        0.4
+      ],
+      [
+        -0.4,
+        0.1,
+        -2.1
+      ],
+      [
+        -0.1,
+        -0.2,
+        1.7
+      ],
+      [
+        0.0,
+        -0.4,
+        1.6
+      ],
+      [
+        -0.4,
+        0.0,
+        -2.2
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.08,
+      0.08,
+      0.14,
+      0.06
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Right ground-floor sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      274.2,
+      1.03,
+      135.61,
+      3.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -0.6,
+        0.5
+      ],
+      [
+        1.5,
+        0.7,
+        -2.2
+      ],
+      [
+        0.7,
+        -0.1,
+        1.1
+      ],
+      [
+        0.3,
+        0.3,
+        1.9
+      ],
+      [
+        0.2,
+        0.3,
+        2.3
+      ],
+      [
+        -1.5,
+        -1.2,
+        -2.5
+      ],
+      [
+        -0.7,
+        -0.5,
+        0.4
+      ],
+      [
+        0.5,
+        1.0,
+        1.2
+      ],
+      [
+        1.2,
+        1.3,
+        -2.4
+      ],
+      [
+        -0.8,
+        -0.3,
+        0.4
+      ],
+      [
+        -0.7,
+        -0.5,
+        0.6
+      ]
+    ],
+    "rmsPx": 1.15,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.16,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Door beneath the octagon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.71,
+      1.02,
+      135.73,
+      2.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.4,
+        -0.4
+      ],
+      [
+        0.0,
+        0.3,
+        0.5
+      ],
+      [
+        0.1,
+        -0.4,
+        2.4
+      ],
+      [
+        -0.0,
+        0.3,
+        -3.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.4,
+        -0.3,
+        -0.5
+      ],
+      [
+        -0.1,
+        0.2,
+        0.5
+      ],
+      [
+        -0.3,
+        0.0,
+        -0.3
+      ],
+      [
+        -0.2,
+        0.0,
+        -0.2
+      ],
+      [
+        0.0,
+        0.2,
+        0.9
+      ],
+      [
+        -0.1,
+        0.1,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.76,
+    "sensitivityMetres": [
+      0.11,
+      0.1,
+      0.18,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Threshold of the grey house": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.67,
+      1.0,
+      135.74,
+      0.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        -0.2,
+        -1.1
+      ],
+      [
+        0.2,
+        0.7,
+        1.1
+      ],
+      [
+        0.3,
+        0.3,
+        -3.2
+      ],
+      [
+        -0.6,
+        -0.2,
+        -0.8
+      ],
+      [
+        -0.8,
+        0.5,
+        1.0
+      ],
+      [
+        0.2,
+        -0.2,
+        0.3
+      ],
+      [
+        -0.1,
+        0.2,
+        1.4
+      ],
+      [
+        0.2,
+        -0.2,
+        0.2
+      ],
+      [
+        0.4,
+        -0.0,
+        0.3
+      ]
+    ],
+    "rmsPx": 0.85,
+    "sensitivityMetres": [
+      0.1,
+      0.1,
+      0.22,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Conduit to the left of the entrance": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      278.02,
+      0.14,
+      135.74,
+      5.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.5,
+        -2.3
+      ],
+      [
+        0.8,
+        0.1,
+        -4.0
+      ],
+      [
+        0.0,
+        -0.5,
+        0.5
+      ],
+      [
+        0.4,
+        -0.3,
+        0.7
+      ],
+      [
+        0.5,
+        -0.1,
+        1.9
+      ],
+      [
+        -0.7,
+        -0.7,
+        -4.4
+      ],
+      [
+        0.3,
+        0.3,
+        1.6
+      ],
+      [
+        0.6,
+        0.1,
+        2.9
+      ],
+      [
+        0.2,
+        -0.1,
+        -3.2
+      ],
+      [
+        -0.8,
+        -0.2,
+        2.7
+      ],
+      [
+        -1.2,
+        -0.3,
+        3.1
+      ],
+      [
+        -0.3,
+        0.2,
+        -3.3
+      ],
+      [
+        0.2,
+        -0.0,
+        3.0
+      ],
+      [
+        0.1,
+        0.4,
+        -1.5
+      ]
+    ],
+    "rmsPx": 1.63,
+    "sensitivityMetres": [
+      0.08,
+      0.09,
+      0.12,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Sill of upper left sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      279.15,
+      0.98,
+      135.82,
+      4.24
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        0.4,
+        0.1
+      ],
+      [
+        -0.1,
+        -0.3,
+        1.4
+      ],
+      [
+        0.0,
+        -0.3,
+        0.4
+      ],
+      [
+        -0.4,
+        -0.6,
+        1.6
+      ],
+      [
+        -0.6,
+        -0.4,
+        -2.7
+      ],
+      [
+        0.3,
+        0.2,
+        0.2
+      ],
+      [
+        0.2,
+        0.1,
+        0.5
+      ],
+      [
+        0.4,
+        0.3,
+        0.2
+      ],
+      [
+        -0.5,
+        -0.1,
+        -2.5
+      ],
+      [
+        -0.1,
+        -0.1,
+        1.8
+      ],
+      [
+        -0.4,
+        -0.0,
+        -2.0
+      ]
+    ],
+    "rmsPx": 0.93,
+    "sensitivityMetres": [
+      0.09,
+      0.09,
+      0.17,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Sill of upper right sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      274.24,
+      1.01,
+      135.59,
+      4.21
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        -1.0,
+        0.7
+      ],
+      [
+        0.6,
+        0.5,
+        1.8
+      ],
+      [
+        0.6,
+        0.3,
+        -3.0
+      ],
+      [
+        -0.6,
+        -0.5,
+        0.9
+      ],
+      [
+        1.1,
+        0.8,
+        2.0
+      ],
+      [
+        0.3,
+        0.4,
+        -1.9
+      ]
+    ],
+    "rmsPx": 1.24,
+    "sensitivityMetres": [
+      0.11,
+      0.11,
+      0.23,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Lower left sill": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      279.16,
+      1.0,
+      135.75,
+      1.47
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        0.4,
+        -0.1
+      ],
+      [
+        0.3,
+        -0.3,
+        1.6
+      ],
+      [
+        0.2,
+        -0.1,
+        0.0
+      ],
+      [
+        -0.3,
+        -0.4,
+        3.4
+      ],
+      [
+        -0.5,
+        0.2,
+        -2.2
+      ],
+      [
+        0.4,
+        0.2,
+        -0.1
+      ],
+      [
+        -0.5,
+        -0.0,
+        -2.8
+      ],
+      [
+        -0.1,
+        -0.3,
+        1.7
+      ],
+      [
+        -0.4,
+        0.0,
+        -2.1
+      ],
+      [
+        0.3,
+        0.0,
+        -0.1
+      ],
+      [
+        0.1,
+        0.2,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.04,
+    "sensitivityMetres": [
+      0.09,
+      0.09,
+      0.17,
+      0.07
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Lower right sill": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      274.16,
+      1.0,
+      135.51,
+      1.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.7,
+        -0.9,
+        0.4
+      ],
+      [
+        1.6,
+        2.1,
+        1.9
+      ],
+      [
+        0.9,
+        1.2,
+        -2.9
+      ],
+      [
+        -0.4,
+        -0.5,
+        0.3
+      ],
+      [
+        -0.5,
+        -0.5,
+        0.5
+      ]
+    ],
+    "rmsPx": 1.26,
+    "sensitivityMetres": [
+      0.12,
+      0.13,
+      0.3,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Octagon base": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.75,
+      0.9,
+      135.76,
+      4.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        0.1,
+        1.1
+      ],
+      [
+        -0.4,
+        -0.4,
+        -0.5
+      ],
+      [
+        -0.3,
+        -0.6,
+        0.8
+      ],
+      [
+        -0.2,
+        -0.2,
+        -0.5
+      ],
+      [
+        0.7,
+        0.5,
+        -0.9
+      ],
+      [
+        0.0,
+        0.5,
+        0.5
+      ]
+    ],
+    "rmsPx": 0.53,
+    "sensitivityMetres": [
+      0.15,
+      0.12,
+      0.32,
+      0.09
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Service meter": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      278.0,
+      0.24,
+      135.61,
+      2.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        0.2,
+        0.9
+      ],
+      [
+        -0.4,
+        -0.4,
+        1.4
+      ],
+      [
+        -0.3,
+        0.2,
+        0.3
+      ],
+      [
+        0.9,
+        -0.2,
+        1.7
+      ],
+      [
+        1.1,
+        0.3,
+        -2.5
+      ],
+      [
+        -0.1,
+        0.2,
+        0.1
+      ],
+      [
+        -0.0,
+        0.3,
+        0.5
+      ],
+      [
+        -0.0,
+        -0.8,
+        -2.3
+      ],
+      [
+        0.5,
+        -0.2,
+        1.9
+      ],
+      [
+        -0.0,
+        -0.5,
+        -2.5
+      ],
+      [
+        -0.1,
+        0.2,
+        -0.0
+      ],
+      [
+        -0.3,
+        0.0,
+        -0.0
+      ]
+    ],
+    "rmsPx": 0.94,
+    "sensitivityMetres": [
+      0.07,
+      0.08,
+      0.18,
+      0.06
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Silver mail box": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      277.45,
+      0.39,
+      135.62,
+      2.06
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        -0.5,
+        0.7
+      ],
+      [
+        0.4,
+        0.8,
+        1.0
+      ],
+      [
+        -0.4,
+        0.2,
+        -1.4
+      ],
+      [
+        -0.0,
+        0.1,
+        0.6
+      ],
+      [
+        0.0,
+        0.2,
+        -1.6
+      ],
+      [
+        0.1,
+        0.0,
+        -1.7
+      ],
+      [
+        -0.0,
+        -0.3,
+        0.7
+      ],
+      [
+        -0.2,
+        -0.3,
+        0.8
+      ]
+    ],
+    "rmsPx": 0.7,
+    "sensitivityMetres": [
+      0.08,
+      0.09,
+      0.28,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Digits on the siding": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      277.44,
+      0.28,
+      135.72,
+      2.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -0.1,
+        0.7
+      ],
+      [
+        1.0,
+        0.2,
+        1.4
+      ],
+      [
+        -0.1,
+        0.0,
+        0.4
+      ],
+      [
+        -0.1,
+        -0.5,
+        0.5
+      ],
+      [
+        0.1,
+        0.1,
+        -2.1
+      ],
+      [
+        0.2,
+        0.6,
+        -2.2
+      ],
+      [
+        -0.3,
+        0.0,
+        0.4
+      ],
+      [
+        -0.3,
+        -0.2,
+        0.3
+      ]
+    ],
+    "rmsPx": 0.77,
+    "sensitivityMetres": [
+      0.08,
+      0.09,
+      0.23,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Wire basket globe": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      275.81,
+      0.31,
+      135.42,
+      2.63
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        0.6,
+        -0.3
+      ],
+      [
+        0.9,
+        -0.6,
+        0.4
+      ],
+      [
+        -0.4,
+        -0.1,
+        -0.3
+      ],
+      [
+        0.1,
+        -0.1,
+        -0.1
+      ],
+      [
+        0.4,
+        -0.6,
+        1.2
+      ],
+      [
+        -0.3,
+        0.1,
+        -0.3
+      ],
+      [
+        -0.3,
+        0.1,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.46,
+    "sensitivityMetres": [
+      0.13,
+      0.1,
+      0.35,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Front of door slab": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      276.69,
+      0.93,
+      135.27,
+      0.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.3,
+        0.3
+      ],
+      [
+        0.0,
+        -0.0,
+        -1.2
+      ],
+      [
+        0.6,
+        -0.6,
+        1.1
+      ]
+    ],
+    "rmsPx": 0.63,
+    "sensitivityMetres": [
+      0.2,
+      0.15,
+      0.51,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Cable loop beneath gutter": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      277.92,
+      0.46,
+      135.48,
+      5.88
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        -0.0,
+        1.4
+      ],
+      [
+        -0.6,
+        0.9,
+        0.9
+      ],
+      [
+        0.0,
+        0.0,
+        0.5
+      ],
+      [
+        0.0,
+        -0.2,
+        0.4
+      ],
+      [
+        0.3,
+        -0.7,
+        -2.7
+      ],
+      [
+        -0.8,
+        -0.2,
+        1.4
+      ],
+      [
+        0.3,
+        -0.6,
+        -2.7
+      ]
+    ],
+    "rmsPx": 1.06,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.2,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Peak of flowering bush": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      280.92,
+      0.5,
+      134.97,
+      3.08
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.2,
+        -0.0,
+        0.0
+      ],
+      [
+        2.5,
+        3.4,
+        1.6
+      ],
+      [
+        2.4,
+        -1.0,
+        -1.0
+      ],
+      [
+        -3.5,
+        -6.3,
+        0.1
+      ],
+      [
+        0.1,
+        1.7,
+        0.4
+      ],
+      [
+        -0.8,
+        -1.3,
+        -1.4
+      ],
+      [
+        0.6,
+        0.5,
+        1.8
+      ],
+      [
+        0.3,
+        0.9,
+        -2.0
+      ]
+    ],
+    "rmsPx": 2.06,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.19,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Gravel at foot of drive": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      282.59,
+      2.11,
+      130.44,
+      0.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.8,
+        -4.8,
+        -1.6
+      ],
+      [
+        -0.4,
+        1.4,
+        0.6
+      ],
+      [
+        1.3,
+        1.4,
+        -0.9
+      ],
+      [
+        -1.7,
+        -0.8,
+        1.4
+      ],
+      [
+        1.2,
+        0.7,
+        1.3
+      ],
+      [
+        0.7,
+        1.5,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.58,
+    "sensitivityMetres": [
+      0.1,
+      0.08,
+      0.19,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Small post by side yard": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      287.46,
+      0.11,
+      130.86,
+      1.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.2,
+        -1.2
+      ],
+      [
+        1.0,
+        0.1,
+        1.2
+      ],
+      [
+        0.1,
+        -0.6,
+        2.9
+      ],
+      [
+        0.9,
+        -1.0,
+        -2.8
+      ],
+      [
+        0.1,
+        0.5,
+        -1.1
+      ],
+      [
+        -0.7,
+        0.5,
+        -0.8
+      ],
+      [
+        0.7,
+        0.0,
+        1.8
+      ],
+      [
+        0.4,
+        -0.6,
+        2.2
+      ]
+    ],
+    "rmsPx": 1.2,
+    "sensitivityMetres": [
+      0.11,
+      0.11,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Base of garden post": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      287.48,
+      0.11,
+      130.89,
+      0.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.0,
+        -1.3
+      ],
+      [
+        0.5,
+        -1.0,
+        1.3
+      ],
+      [
+        1.0,
+        0.0,
+        1.8
+      ],
+      [
+        0.8,
+        -0.6,
+        -3.9
+      ],
+      [
+        0.0,
+        0.4,
+        -1.4
+      ],
+      [
+        -0.8,
+        0.6,
+        0.0
+      ],
+      [
+        0.7,
+        -0.1,
+        2.2
+      ],
+      [
+        0.8,
+        -0.6,
+        2.0
+      ]
+    ],
+    "rmsPx": 1.27,
+    "sensitivityMetres": [
+      0.11,
+      0.11,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Flowering shrub": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      281.05,
+      0.35,
+      134.71,
+      3.13
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        0.8,
+        -0.7
+      ],
+      [
+        -1.8,
+        -1.6,
+        0.7
+      ],
+      [
+        -0.6,
+        -3.3,
+        1.7
+      ],
+      [
+        -1.0,
+        -2.6,
+        1.7
+      ],
+      [
+        -3.1,
+        -4.7,
+        -1.7
+      ],
+      [
+        0.9,
+        1.6,
+        -1.1
+      ],
+      [
+        3.0,
+        1.7,
+        0.6
+      ],
+      [
+        2.4,
+        -0.3,
+        1.6
+      ],
+      [
+        2.7,
+        -0.5,
+        1.3
+      ],
+      [
+        0.3,
+        1.6,
+        -1.5
+      ],
+      [
+        -1.2,
+        -1.6,
+        0.4
+      ],
+      [
+        0.1,
+        0.8,
+        -0.5
+      ]
+    ],
+    "rmsPx": 1.77,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Width of the street-facing casing": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      281.26,
+      0.86,
+      141.51,
+      1.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        0.1,
+        0.8
+      ],
+      [
+        0.9,
+        -0.1,
+        1.0
+      ],
+      [
+        0.3,
+        -0.4,
+        0.9
+      ],
+      [
+        0.3,
+        0.1,
+        -0.7
+      ],
+      [
+        -0.8,
+        -0.0,
+        -0.7
+      ],
+      [
+        0.1,
+        0.1,
+        -0.7
+      ]
+    ],
+    "rmsPx": 0.59,
+    "sensitivityMetres": [
+      0.32,
+      0.19,
+      0.51,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagon/Fitzroy \u2022 Centre of the condenser fan": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      281.39,
+      0.04,
+      141.38,
+      1.53
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.0,
+        0.3
+      ],
+      [
+        0.1,
+        0.1,
+        0.6
+      ],
+      [
+        0.0,
+        -0.1,
+        1.1
+      ],
+      [
+        -0.0,
+        0.1,
+        -0.5
+      ],
+      [
+        -0.2,
+        -0.2,
+        -0.4
+      ],
+      [
+        0.1,
+        0.1,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.36,
+    "sensitivityMetres": [
+      0.32,
+      0.19,
+      0.5,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Peak over the balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.89,
+      0.18,
+      -281.31,
+      9.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -0.1,
+        0.8
+      ],
+      [
+        -0.4,
+        -0.3,
+        0.8
+      ],
+      [
+        0.0,
+        0.4,
+        0.7
+      ],
+      [
+        -0.2,
+        -0.1,
+        0.8
+      ],
+      [
+        0.2,
+        0.1,
+        -1.0
+      ],
+      [
+        0.3,
+        -0.4,
+        -1.3
+      ]
+    ],
+    "rmsPx": 0.57,
+    "sensitivityMetres": [
+      0.41,
+      0.28,
+      0.34,
+      0.19
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Jambs of high gable door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.83,
+      1.14,
+      -280.99,
+      8.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.0,
+        0.8
+      ],
+      [
+        -0.2,
+        -0.1,
+        1.0
+      ],
+      [
+        -0.0,
+        -0.0,
+        0.5
+      ],
+      [
+        -0.3,
+        -0.3,
+        1.0
+      ],
+      [
+        -0.2,
+        0.0,
+        -1.6
+      ],
+      [
+        0.3,
+        0.1,
+        -0.7
+      ]
+    ],
+    "rmsPx": 0.59,
+    "sensitivityMetres": [
+      0.41,
+      0.28,
+      0.35,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Outer rail above the lattice": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.83,
+      1.83,
+      -282.28,
+      7.52
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.2,
+        0.7
+      ],
+      [
+        -0.2,
+        -0.3,
+        0.8
+      ],
+      [
+        -0.0,
+        0.3,
+        0.7
+      ],
+      [
+        -0.1,
+        -0.1,
+        0.5
+      ],
+      [
+        -0.1,
+        0.1,
+        -1.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.9
+      ]
+    ],
+    "rmsPx": 0.47,
+    "sensitivityMetres": [
+      0.4,
+      0.29,
+      0.32,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Exposed edge of balcony floor": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.84,
+      1.83,
+      -282.23,
+      6.42
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        0.2,
+        0.4
+      ],
+      [
+        0.0,
+        -0.1,
+        0.7
+      ],
+      [
+        -0.1,
+        -0.3,
+        0.6
+      ],
+      [
+        0.0,
+        -0.0,
+        0.6
+      ],
+      [
+        -0.3,
+        -0.2,
+        0.8
+      ],
+      [
+        -0.1,
+        0.2,
+        -1.2
+      ],
+      [
+        -0.0,
+        0.1,
+        -1.0
+      ]
+    ],
+    "rmsPx": 0.48,
+    "sensitivityMetres": [
+      0.38,
+      0.25,
+      0.33,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Bottom ends of inclined struts": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.82,
+      1.81,
+      -281.01,
+      4.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.1,
+        0.8
+      ],
+      [
+        -0.2,
+        -0.4,
+        1.2
+      ],
+      [
+        0.2,
+        0.1,
+        0.9
+      ],
+      [
+        -0.0,
+        0.2,
+        0.2
+      ],
+      [
+        0.1,
+        -0.3,
+        0.5
+      ],
+      [
+        0.3,
+        0.3,
+        0.4
+      ],
+      [
+        -0.4,
+        0.2,
+        0.5
+      ],
+      [
+        0.2,
+        -0.1,
+        -2.2
+      ],
+      [
+        0.0,
+        -0.0,
+        -1.2
+      ]
+    ],
+    "rmsPx": 0.64,
+    "sensitivityMetres": [
+      0.39,
+      0.23,
+      0.36,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Joint above the long shed extension": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.63,
+      0.33,
+      -281.07,
+      6.18
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        0.0,
+        0.8
+      ],
+      [
+        -0.5,
+        -0.1,
+        0.7
+      ],
+      [
+        -0.1,
+        0.2,
+        0.4
+      ],
+      [
+        0.1,
+        0.2,
+        0.9
+      ],
+      [
+        -0.4,
+        0.2,
+        0.6
+      ],
+      [
+        0.2,
+        -0.4,
+        -1.3
+      ],
+      [
+        0.8,
+        -0.5,
+        -1.3
+      ]
+    ],
+    "rmsPx": 0.6,
+    "sensitivityMetres": [
+      0.46,
+      0.27,
+      0.37,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Bottom of the boxed verge": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.69,
+      0.34,
+      -280.95,
+      3.85
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        0.4,
+        0.6
+      ],
+      [
+        -0.5,
+        0.0,
+        0.8
+      ],
+      [
+        -0.0,
+        0.4,
+        0.6
+      ],
+      [
+        -0.3,
+        -0.2,
+        0.7
+      ],
+      [
+        0.1,
+        0.3,
+        0.6
+      ],
+      [
+        -0.4,
+        -0.1,
+        0.9
+      ],
+      [
+        0.3,
+        -0.3,
+        -0.7
+      ],
+      [
+        0.4,
+        -0.3,
+        -0.8
+      ],
+      [
+        0.5,
+        -0.0,
+        -1.0
+      ],
+      [
+        -0.0,
+        -0.7,
+        -0.6
+      ]
+    ],
+    "rmsPx": 0.51,
+    "sensitivityMetres": [
+      0.35,
+      0.25,
+      0.24,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Shed gutter at rear": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      145.97,
+      0.35,
+      -280.77,
+      3.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        0.2,
+        1.2
+      ],
+      [
+        -0.3,
+        0.1,
+        1.0
+      ],
+      [
+        -0.4,
+        -0.2,
+        -0.2
+      ],
+      [
+        0.5,
+        -0.2,
+        -1.2
+      ],
+      [
+        0.3,
+        0.0,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.56,
+    "sensitivityMetres": [
+      0.78,
+      0.5,
+      0.38,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Outdoor condenser": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.57,
+      1.01,
+      -281.35,
+      1.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        0.7,
+        1.1
+      ],
+      [
+        -0.3,
+        1.2,
+        0.9
+      ],
+      [
+        -1.1,
+        0.8,
+        0.9
+      ],
+      [
+        2.0,
+        -1.4,
+        -0.7
+      ],
+      [
+        0.8,
+        -1.5,
+        -0.9
+      ],
+      [
+        1.5,
+        -1.3,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.13,
+    "sensitivityMetres": [
+      0.5,
+      0.35,
+      0.3,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 White base under condenser": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.56,
+      1.0,
+      -281.38,
+      1.25
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        0.8,
+        0.9
+      ],
+      [
+        0.1,
+        0.8,
+        0.4
+      ],
+      [
+        -0.9,
+        0.7,
+        0.8
+      ],
+      [
+        1.6,
+        -0.5,
+        -0.6
+      ],
+      [
+        0.5,
+        -1.8,
+        -0.5
+      ],
+      [
+        1.5,
+        -1.2,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.97,
+    "sensitivityMetres": [
+      0.5,
+      0.35,
+      0.3,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Small hood to the left": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      143.85,
+      0.55,
+      -280.78,
+      2.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -0.2,
+        0.5
+      ],
+      [
+        0.0,
+        -0.3,
+        0.7
+      ],
+      [
+        0.0,
+        0.6,
+        0.6
+      ],
+      [
+        -0.4,
+        0.4,
+        0.7
+      ],
+      [
+        0.3,
+        0.0,
+        -0.7
+      ],
+      [
+        0.7,
+        -0.0,
+        -0.7
+      ],
+      [
+        -0.3,
+        -0.7,
+        -0.6
+      ]
+    ],
+    "rmsPx": 0.48,
+    "sensitivityMetres": [
+      0.55,
+      0.32,
+      0.35,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Top of pump cover": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      142.58,
+      0.21,
+      -280.83,
+      3.15
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        0.1,
+        0.9
+      ],
+      [
+        -0.0,
+        0.0,
+        0.7
+      ],
+      [
+        0.0,
+        0.4,
+        0.4
+      ],
+      [
+        -0.4,
+        -0.1,
+        0.7
+      ],
+      [
+        0.1,
+        -0.1,
+        -0.8
+      ],
+      [
+        0.2,
+        -0.2,
+        -0.5
+      ],
+      [
+        0.2,
+        -0.3,
+        -0.9
+      ]
+    ],
+    "rmsPx": 0.45,
+    "sensitivityMetres": [
+      0.52,
+      0.3,
+      0.35,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Pipe above the foundation": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      145.85,
+      0.27,
+      -280.8,
+      0.83
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        0.9
+      ],
+      [
+        -0.3,
+        -0.4,
+        0.0
+      ],
+      [
+        0.5,
+        -0.0,
+        -0.5
+      ],
+      [
+        0.3,
+        -0.1,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.4,
+    "sensitivityMetres": [
+      1.03,
+      0.57,
+      0.46,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 First post under lattice": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      137.98,
+      0.29,
+      -282.25,
+      6.77
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        0.4,
+        0.6
+      ],
+      [
+        -0.7,
+        0.1,
+        1.1
+      ],
+      [
+        0.4,
+        -0.2,
+        0.1
+      ],
+      [
+        0.4,
+        -0.6,
+        -1.3
+      ]
+    ],
+    "rmsPx": 0.64,
+    "sensitivityMetres": [
+      0.5,
+      0.33,
+      0.35,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Wall plate on balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      137.9,
+      0.22,
+      -281.05,
+      7.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        0.8
+      ],
+      [
+        -0.4,
+        0.1,
+        0.8
+      ],
+      [
+        0.0,
+        -0.3,
+        -0.6
+      ],
+      [
+        0.4,
+        -0.1,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.44,
+    "sensitivityMetres": [
+      0.52,
+      0.32,
+      0.4,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Sash below the far gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.64,
+      1.1,
+      -272.21,
+      8.04
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        0.1,
+        0.0
+      ],
+      [
+        -0.6,
+        -0.7,
+        0.8
+      ],
+      [
+        0.3,
+        0.3,
+        -0.2
+      ],
+      [
+        0.0,
+        0.3,
+        -1.2
+      ]
+    ],
+    "rmsPx": 0.54,
+    "sensitivityMetres": [
+      0.39,
+      0.4,
+      0.3,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Meeting rail in far gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.77,
+      1.09,
+      -272.26,
+      7.2
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.1,
+        0.5
+      ],
+      [
+        -0.1,
+        0.0,
+        -0.7
+      ]
+    ],
+    "rmsPx": 0.35,
+    "sensitivityMetres": [
+      0.81,
+      0.55,
+      0.41,
+      0.27
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyOctagonSide/Fitzroy \u2022 Peak facing the cottage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      138.67,
+      0.19,
+      -271.82,
+      9.13
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        -0.1,
+        1.4
+      ],
+      [
+        -0.9,
+        -0.9,
+        -0.0
+      ],
+      [
+        0.2,
+        0.5,
+        -1.0
+      ],
+      [
+        0.0,
+        0.1,
+        -1.7
+      ]
+    ],
+    "rmsPx": 0.84,
+    "sensitivityMetres": [
+      0.38,
+      0.4,
+      0.29,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "fitzroyShop/Fitzroy \u2022 Peak above the storefront": {
     "xwhz_key": [
       "centre",
