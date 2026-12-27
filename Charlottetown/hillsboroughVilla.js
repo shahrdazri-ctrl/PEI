@@ -97,12 +97,12 @@
  // Close the return under each deep rake and the narrow triangles at
  // the cross-gable junction. Both can be seen from the traffic island.
  for(let s of [-1,1]){
-  const u=s*3.427
-  face(front,[[u,12.354,.043],[u,12.354,-6.399],[u,12.779,-6.399],[u,12.779,.043]],ash,'side')
+  const u=s*3.391
+  face(front,[[u,12.354,.043],[u,12.354,-6.399],[u,13.099,-6.399],[u,13.099,.043]],ash,'side')
   face(front,[[u,12.394,.066],[0,16.137,.066],[0,12.394,.066]],ash,'side')
  }
  face(front,[[-3.742,12.437,-6.403],[0,16.091,-6.403],[3.742,12.437,-6.403]],ash,'side')
- chimneypot(q,-1.943,15.194,-5.177,.694,2.491,0x816453)
+ chimneypot(q,-1.943,15.941,-5.177,.694,2.491,0x816453)
  // Both faceted projections have a wide central light, narrow returns
  // and a second row of transoms slightly below the soffit.
  const side=group(.748,0,0,0,fitzSide)
@@ -188,6 +188,10 @@
   let a=s*.783
   for(let j=0;j<6;j++)post(side,a,2.99-j*.157,2.538+j*.289,.026,.868,0x252527)
   beam(side,[a,3.484,2.473],[a,2.569,4.081],.037,iron)
+ }
+ box(cross,0,11.503,-2.221,7.944,.331,4.577,ash,'side')
+ for(let hand of [-1,1]){
+  box(cross,hand*3.897,11.699,-2.873,.141,.463,5.921,ash,'side')
  }
  // Raised service balcony on the opposite wall, with an open timber stair.
  for(let x of [-4.448,-.367,1.179,4.238,5.768])pane(driveSide,x,7.858,.074,.868,1.816,1,cream)
