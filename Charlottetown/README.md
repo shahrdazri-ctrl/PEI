@@ -119,6 +119,8 @@ The front steps, lawn slope, side stairs, hedges, paths and surrounding building
 
 ## Street View references
 
+[Fitzroy courtyard measurements](measurements/fitzroy-court.csv) records 101 pairs of image points from 11 direct Street View angles at 232 and 236. Each row links to its panorama. The original 800 × 465 frame starts at pixel (10, 10). The left and right y values differ for sloping edges in the image. The last five columns give the joint fit for that feature in the Euston Street frame used by [fitzroyDoubleDoors.json](survey/fitzroyDoubleDoors.json). The RMS is a projection error in pixels. It does not measure accuracy in the real world. Garden and roof depths behind the visible faces are approximate.
+
 From street level, **Shift-click a building or parked car**, hold a finger still on it for half a second or press **I** to inspect the centre of the screen. The viewer identifies the JavaScript file that supplied the selected surface and shows its Street View references. Select **GitHub ↗** to open that file on GitHub, **Photo ↗** for a panorama or a subject name to see the matching camera in 3D. Close the list without choosing a camera to keep your original viewpoint.
 
 For example, search for **Pink door at 186**, then press **I**. The street-facing windows and the rear wall visible from Ole King Square share one file. The order of its photos depends on which side you inspect. The viewer estimates how well each camera frames your selection. A file may cover multiple features, and trees or parked vehicles can hide part of a wall. The source links remain the same when the order changes. Use the directory for landscaping details. Moving traffic is simulated and has no source photo.
