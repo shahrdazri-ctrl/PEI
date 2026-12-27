@@ -97,6 +97,7 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE fitzroySigns
 // INCLUDE fitzroyWhiteBay
 // INCLUDE fitzroyBlue
+// INCLUDE fitzroyRoseDoor
 // INCLUDE geraldLane
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)

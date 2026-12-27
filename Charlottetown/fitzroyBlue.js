@@ -25,15 +25,15 @@ function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){
   box(a,0,h-.069,.443,span+.872,.146,.143,snow)
   box(a,0,h+.009,.459,span+.919,.049,.191,0xc5c1ba)
  }
- hip(group(0,0,.183,0,q),w+.386,d+.342,h,2.721,top)
- lowDormer(q,.169,7.084,-.235,3.067,1.359,3.172,.667,shale,top,a=>{
+ hip(group(0,0,.183,0,q),w+.386,d+.342,h,3.071,top)
+ lowDormer(q,.169,7.084,-.235,3.067,1.359,2.429,1.091,shale,top,a=>{
   for(let s of [-1,1]){
    pane(a,s*.691,.593,.094,.872,.891)
    box(a,s*.691,.68,.209,.824,.068,.045,snow)
   }
  })
- lowDormer(other,-1.326,7.002,-.441,3.06,1.355,3.203,.65,shale,top,a=>{
-  for(let s of [-1,1])pane(a,s*.686,.613,.079,.902,.897)
+ lowDormer(other,-2.409,6.712,-.688,2.398,1.216,2.503,.992,shale,top,a=>{
+  for(let s of [-1,1])pane(a,s*.528,.593,.079,.779,.843)
  })
  chimneypot(q,3.718,8.716,-4.996,.628,2.416,0x55443c)
  const chimney=group(2.421,0,.113,0,side)
@@ -52,7 +52,7 @@ function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){
     const pw=width-(broad?.284:.302),ph=y<4?1.759:1.506
     pane(j,0,y,.096,pw,ph,1,snow)
     box(j,0,y+.338,.22,pw-.056,ph*.468,.011,0x879195,'glass')
-    drape(j,0,y,pw,ph,.237,0xb3b3a8,.141)
+    drape(j,0,y,pw,ph,.13,0xb3b3a8,.141)
     if(broad)for(let i=0;i<8;i++)box(j,(i-3.5)*(pw-.091)/8,y+ph*.35,.245,(pw-.128)/8,.16,.025,0xc7c4b8)
    }
   })
@@ -86,7 +86,7 @@ function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){
   redGardenSeat(group(0,.942,0,0,q),3.315+s*.653,1.279,-s*.074,0x8b3938)
  }
  pane(q,3.217,2.409,.039,1.407,1.74)
- drape(q,3.217,2.409,1.381,1.694,.173,0xb4b1a6,.34)
+ drape(q,3.217,2.409,1.381,1.694,.069,0xb4b1a6,.34)
  const a=group(.157,.943,.062,0,q)
  box(a,0,1.129,0,1.161,2.34,.134,snow)
  box(a,0,1.288,.08,.872,1.663,.051,0x1c2023,'glass')
@@ -135,8 +135,18 @@ function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){
  threeRail(6.958,129.628,22.206,129.306,5,[2,4])
  threeRail(6.966,129.746,6.993,137.401,3)
  for(let [x,z,w,h] of [[10.872,131.487,1.379,2.816],[14.945,131.14,1.328,2.742],[18.577,131.212,1.27,2.682],[21.547,130.968,1.228,2.641]]){
-  plant(p,x,z,w,h,0x2f482a)
-  plant(p,x-.062,z-.073,w*.943,h*.866,0x344827)
+  onSite(p,x,z,(u,s)=>{
+   const old=treeSeed(u,-s)
+   sprays.push([u,h*.526,-s,w*.953,h*.48,w*.983,0x30412e])
+   shade(root,u,-s,w*2.94,w*2.89)
+   for(let j=0;j<121;j++){
+    const y=.173+.861*j/121,r=w*Math.sqrt(1-Math.pow(Math.max(0,y-.541)*1.92,2))
+    const a=j*2.399963,dx=Math.cos(a)*r,dz=Math.sin(a)*r,lum=range(.763,1.526)*(.653+.47*y)
+    const b=v(u+dx*.903,h*y,-s+dz*.92)
+    pushFrond(b.clone().sub(v(dx*.338,y>.91?.496:.296,dz*.338)),b,.697,0x334629,lum,2,range(-1.1,1.1))
+   }
+   seed=old
+  })
  }
  stackCones(p,10.473,133.907,1.126,3.446,0x283817)
  clippedHedge(p,9.906,134.563,9.801,137.037,.968,.477,0x293a1b)

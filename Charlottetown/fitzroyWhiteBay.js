@@ -40,7 +40,7 @@ function facetedWindows(p,x,w,mid,d,base,top,body,edge,build){
  for(let j=0;j<20;j++)box(q,16.785,.659+j*.319,.012,5.214,.011,.024,0xb3b0ac)
  for(let x of [17.891,19.442]){
   pane(q,x,8.772,.038,.69,1.167)
-  drape(q,x,8.772,.685,1.127,.164,0xaca7a0,.17)
+  drape(q,x,8.772,.685,1.127,.071,0xaca7a0,.17)
  }
  pane(q,24.033,6.087,.055,.704,1.241,1,sill)
  pane(group(25.323,0,-1.693,pi*.5,q),0,5.942,.051,.679,1.18)
@@ -48,7 +48,7 @@ function facetedWindows(p,x,w,mid,d,base,top,body,edge,build){
   for(let y of [2.458,6.072]){
    box(a,0,y,.026,w-.052,2.288,.119,frame)
    pane(a,0,y,.102,w-.405,1.981,1,0xf4f1ee)
-   drape(a,0,y,w-.411,1.92,.216,y>4?0xaaa4a1:0x9b9994,.133)
+   drape(a,0,y,w-.411,1.92,.117,y>4?0xaaa4a1:0x9b9994,.133)
    box(a,0,y-1.142,.097,w+.034,.099,.145,sill)
   }
   box(a,0,3.983,.082,w+.041,.39,.151,frame)
