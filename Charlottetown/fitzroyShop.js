@@ -18,11 +18,11 @@
  // The lane ascends to the service entrance. The painted skirt is
  // visible under the side blocks at the front and vanishes at the rear.
  box(q,0,.536,-depth*.5,2*w-.037,1.113,depth-.019,0x2a2d33,'cement')
- box(q,0,2.555,-depth*.5-.147,2*w,3.009,depth-.294,plaster,'block')
+ box(q,0,2.555,-depth*.5-.147,2*w,3.009,depth-.294,plaster,'paintedBlock')
  for(const s of [-1,1]){
   const a=s<0?-w:right,b=s<0?left:w
-  box(q,(a+b)*.5,2.552,-.042,b-a,2.986,.586,porcelain,'block')
-  box(q,(a+b)*.5,.553,-.052,b-a,1.09,.621,graphite,'block')
+  box(q,(a+b)*.5,2.552,-.042,b-a,2.986,.586,porcelain,'paintedBrick')
+  box(q,(a+b)*.5,.553,-.052,b-a,1.09,.621,graphite,'paintedBrick')
   const x=s*(w+.039)
   box(q,x,.548,.074,.138,1.101,.329,blue,'cement')
   box(q,s*(w-.019),2.337,.249,.177,3.405,.103,graphite)
@@ -37,8 +37,8 @@
  box(q,0,3.497,.286,8.959,.229,.114,graphite)
  box(q,0,3.406,.15,8.944,.056,.431,midnight)
  box(q,0,3.612,.334,8.963,.028,.078,blue)
- for(let z of [.249,-depth]){
-  const a=[[ -w,4.057,z],[w,4.057,z],[0,ridge,z]]
+ for(let z of [.265,-depth]){
+  const a=[[-w+.065,3.598,z],[w-.065,3.598,z],[w-.065,4.13,z],[0,ridge,z],[-w+.065,4.13,z]]
   face(q,z<0?a.reverse():a,porcelain)
  }
  const span=4.412,rise=ridge-top+.032,length=Math.hypot(span,rise)
@@ -61,7 +61,7 @@
  box(q,0,ridge+.036,-depth*.5,.13,.038,depth+.717,0x61666a,'roof')
  // The vent is a shallow dark rectangle with a louvred centre.
  const vent=group(-.011,5.419,.276,0,q)
- box(vent,0,0,-.017,.362,.572,.056,graphite)
+ box(vent,0,0,.001,.362,.572,.056,graphite)
  box(vent,0,0,.014,.302,.514,.043,ink)
  for(let j=0;j<13;j++){
   box(vent,0,-.232+.038*j,.044,.307,.027,.036,0x474c52).rotation.x=-.336

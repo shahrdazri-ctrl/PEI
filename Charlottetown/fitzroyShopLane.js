@@ -7,7 +7,9 @@
  function highWindow(p,u,head,w,h,split,ac=false){
   const o=group(u,head-h*.5,.03,0,p)
   box(o,0,0,.005,w+.059,h+.026,.083,coal)
-  box(o,0,0,.054,w-.034,h-.058,.029,0x293036,'glass')
+  box(o,0,0,.054,w-.034,h-.058,.029,0x202934)
+  const x=w*.48,y=h*.46
+  face(o,[[-x,-y,.071],[x,-y,.071],[x,y,.071],[-x,y,.071]],0x27313a,'displayGlass')
   for(let s of [-1,1]){
    box(o,s*(w*.5-.022),0,.054,.038,h-.016,.065,ink)
    box(o,0,s*(h*.5-.023),.064,w,.047,.062,0x262b32)

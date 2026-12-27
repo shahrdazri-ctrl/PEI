@@ -16,6 +16,7 @@ function surfaceMaterial(m){
  const mat=new T.MeshLambertMaterial({vertexColors:true,map:maps[m]||null,side:T.DoubleSide})
  const paved=m==='paving'||m==='road'||m==='lot'||m==='washed'||m==='cement'||m==='street'||m==='lane'
  const grass=m==='grass'||m==='lawn'
+ const masonry=m==='paintedBlock'||m==='paintedBrick'
  const shine=m==='paint'||m==='glass'||m==='displayGlass'
  if(m==='displayGlass'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.354;mat.side=T.FrontSide}
  const shadow=receiveContact.has(m)
@@ -25,7 +26,7 @@ function surfaceMaterial(m){
  mat.onBeforeCompile=shader=>{
   if(paved||shine||m==='sheet')brighten(shader)
   if(m==='lamp'){shader.uniforms.skyDay=weatherUniforms.skyDay;shader.fragmentShader='uniform float skyDay;\n'+shader.fragmentShader}
-  if(shadow||shine||m==='sheet'||m==='cedar'||m==='side'||m==='plain'||m==='block'||m==='redBlock'||m==='brick')insertVarying(shader)
+  if(shadow||shine||masonry||m==='sheet'||m==='cedar'||m==='side'||m==='plain'||m==='block'||m==='redBlock'||m==='brick')insertVarying(shader)
   let effects=''
   if(paved)effects+=`
     vec2 p=vMapUv;
@@ -77,6 +78,27 @@ function surfaceMaterial(m){
    diffuseColor.rgb=vec3(clamp(.462+2.93*blockLight,.478,1.35))+mortar*vec3(-.087,.151,.237);
   `
   if(m==='roof')effects+='diffuseColor.rgb=diffuseColor.rgb*1.973+vec3(.044,.045,.052);'
+  if(masonry)effects+=`
+   // Painted masonry has faint mortar joints. Keep the colour of the
+   // coating and let the shallow ridges catch raking light. Fade the
+   // bond pattern as its period approaches a screen pixel.
+   vec2 unit=${m==='paintedBlock'?'vec2(.402,.202)':'vec2(.218,.081)'};
+   vec2 cell=vMapUv*3.52/unit;
+   vec2 pixel=max(fwidth(cell)*unit,vec2(.0001));
+   float tooth=texture2D(map,vMapUv).r;
+   cell+=vec2(tooth-.23)*.009;
+   cell.x+=mod(floor(cell.y),2.)*.5;
+   vec2 dist=(.5-abs(fract(cell)-.5))*unit;
+   vec2 extent=max(pixel*.56,vec2(.0003));
+   vec2 joint=(1.-smoothstep(vec2(.0007),vec2(.0047)+extent,dist))*
+     min(vec2(1.),vec2(.006)/(extent+.003));
+   float seam=max(joint.x*.83,joint.y);
+   float mottle=texture2D(map,vMapUv*3.19).g;
+   float coating=.965+.126*tooth+.052*mottle;
+   float shadow=1.-.185*(1.-smoothstep(.17,.98,worldP.y));
+   float relief=.00073*tooth-.00127*seam;
+   diffuseColor.rgb=vec3(coating*shadow*(1.-.192*seam));
+  `
   if(m==='brick')effects+=`
     diffuseColor.rgb*=vec3(1.96,2.18,2.12);
   `
@@ -89,14 +111,14 @@ function surfaceMaterial(m){
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+effects)
   // Geometric relief from the real-world texel scale. Differentiate the filtered
   // luminance so roughness fades into the distance as the mip level changes.
-  if(['redBlock','block','brick','roof','side','cedar','wood','tin','road','washed','lot','cement','lane'].includes(m)){
-   const depth=({cedar:.016,side:.018,wood:.011,tin:.021,road:.043,washed:.047,lot:.059,cement:.007,lane:.036,roof:.055})[m]||.066
+  if(masonry||['redBlock','block','brick','roof','side','cedar','wood','tin','road','washed','lot','cement','lane'].includes(m)){
+   const depth=masonry?'1.0':({cedar:.016,side:.018,wood:.011,tin:.021,road:.043,washed:.047,lot:.059,cement:.007,lane:.036,roof:.055})[m]||.066
    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
     #include <normal_fragment_maps>
     vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);
     vec3 row1=cross(dy,normal),row2=cross(normal,dx);
     float jac=dot(dx,row1);
-    float roughSample=dot(texture2D(map,vMapUv).rgb,vec3(.261,.635,.104));
+    float roughSample=${masonry?'relief':'dot(texture2D(map,vMapUv).rgb,vec3(.261,.635,.104))'};
     vec2 delta=vec2(dFdx(roughSample),dFdy(roughSample));
     vec3 grad=(row1*delta.x+row2*delta.y)*(sign(jac)*${depth}/max(1.e-9,abs(jac)));
     normal=normalize(normal-grad/(1.+length(grad)*1.414));

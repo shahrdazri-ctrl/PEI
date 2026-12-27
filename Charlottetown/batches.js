@@ -140,6 +140,12 @@ function compileBlock(b,bake){
     else if(m==='wood'&&Math.abs(normal.y)<.2&&o.scale.y>o.scale.x*1.4&&o.scale.y>o.scale.z*1.4){u=pos.y/2.31;w=(pos.x+pos.z)/1.676}
     else if(m==='cedar'){u=(pos.x+pos.z)/2.774;w=pos.y/3.04}
     else if(m==='tin'){u=(pos.x+pos.z)/2.087;w=pos.y/4}
+    else if(m==='paintedBlock'||m==='paintedBrick'){
+     // Project along the wall. Using a fixed X+Z direction stretches
+     // courses on diagonal buildings and flips the end walls.
+     u=(Math.abs(normal.y)>.81?pos.x:pos.x*normal.z-pos.z*normal.x)/3.52
+     w=(Math.abs(normal.y)>.81?pos.z:pos.y)/3.52
+    }
     else if((m==='brick'||m==='block'||m==='redBlock'||m==='wood')&&Math.abs(normal.y)>.81){u=pos.x/2.245;w=pos.z/2.245}
     else if(m==='side'||m==='brick'||m==='block'||m==='redBlock'||m==='wood'){
      u=(pos.x+pos.z)/(m==='side'?3:2.2)
