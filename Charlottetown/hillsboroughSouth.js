@@ -33,14 +33,14 @@
  // Two different rows. Across the street are a silver hatch, blue sedan,
  // white fastback, grey hatch with a rear rack, and two dark crossovers.
  const east=[
-  [-67.225,5.148,0xb7bcc0,3,.013],[-73.841,5.039,0x182f53,0,-.012],
-  [-80.215,4.953,0xd6d7d8,7,.009],[-85.036,4.869,0x4b4b4e,3,.021],
-  [-90.846,4.663,0x46484b,1,.023],[-97.179,4.587,0x38393c,1,.022],
+  [-67.232,5.233,0xb7bcc0,3,.013],[-73.883,5.131,0x182f53,0,-.012],
+  [-80.011,4.953,0xd6d7d8,7,.009],[-85.412,4.869,0x4b4b4e,3,.021],
+  [-91.236,4.663,0x46484b,1,.023],[-97.179,4.587,0x38393c,1,.022],
   [-103.412,4.372,0x202329,3,.019],[-108.429,4.208,0xdadae0,0,.014]
  ]
  for(const [x,z,col,kind,turn] of east){
   const car=park(p,x,z,pi*.5-turn,col,kind)
-  if(x===-85.036){
+  if(x===-85.412){
    const rack=group(0,.361,-2.241,.016,car)
    beam(rack,[0,-.099,.217],[0,-.11,-.211],.034,0x212325)
    beam(rack,[0,-.11,-.201],[0,.933,-.119],.042,0x212325)

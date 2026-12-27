@@ -110,12 +110,39 @@
  }
  for(let j=0;j<12;j++){
   const x=-74.145+j*.583,z=-11.717+range(-.391,.39)
-  plant(p,x,z,.532+range(.031,.418),range(1.711,2.565),pick([0x41531e,0x6d802a,0x38522b]))
+  plant(p,x,z,.532+range(.031,.418),range(1.149,1.776),pick([0x41531e,0x6d802a,0x38522b]))
  }
  for(let k=0;k<5;k++)plant(p,-75.903+range(-.424,.317),-10.207-k*1.681,1.616,3.77+r()*2.21,pick([0x506025,0x878531,0x465621]))
  gardenFringe(p,[-67.291,-11.664],[-67.55,-8.372],.269,.487,413,[0x527229,0x456523,0x6c8418],grass)
  gardenFringe(p,[-65.291,-11.664],[-65.29,-8.372],.267,.385,364,[0x4f6126,0x557425,0x6b8318],grass)
- onSite(p,-67.381,-7.835,(u,s)=>tree(u,s,10.478,2.571,0x586931,15,1.178,.238))
+ // This small roadside tree branches almost at the sidewalk. Open
+ // forks let the turned posts and centre bay show through from the road.
+ const pos=(x,y,z)=>p.localToWorld(v(-67.145+x,y,-7.961+z))
+ const origin=pos(0,0,0),branch=trunk(origin.x,origin.z)
+ const stems=[
+  [[0,-.084,0],[-.068,.776,-.049],[-.181,1.73,-.085],[-.161,2.864,-.155],[-.552,3.816,-.456],[-.77,5.412,-.515],[-1.828,6.781,-.522]],
+  [[-.031,.289,0],[.177,.874,-.122],[.254,1.844,-.092],[.451,2.692,-.143],[.466,3.921,-.344],[1.403,5.677,-.251],[1.592,6.279,.054]],
+  [[.217,1.884,-.131],[.106,2.921,.391],[.001,3.535,.447],[.057,4.518,.479],[-.156,5.833,.729],[-.451,7.944,1.056]],
+  [[-.16,2.259,-.135],[-.732,2.992,-.104],[-1.085,3.991,.13],[-1.914,4.336,.213],[-2.179,5.01,.373]],
+  [[-.116,1.025,-.056],[-.577,1.574,.211],[-.674,2.593,.119],[-1.101,3.056,.146]]
+ ]
+ for(const [i,stem] of stems.entries()){
+  const curve=stem.map(a=>pos(...a))
+  branch.woodPath(curve,curve.map((_,k)=>.013+(i<2?.133:.069)*(1-k/(stem.length-1))),8)
+  for(let j=0;j<16;j++){
+   const a=curve[curve.length-1-(j%3)]
+   const end=a.clone().add(v(range(-1,1),range(.183,1.223),range(-1.25,.993)))
+   const elbow=a.clone().lerp(end,.626);elbow.y-=.188
+   branch.woodPath([a,elbow,end],[.021,.014,.004],5)
+   const tone=pick([0x556715,0x485319,0x738136,0x435726,0x856329])
+   spray(end.x,end.y,end.z,.358,.276,.321,tone)
+  }
+ }
+ branch.place()
+ for(let j=0;j<51;j++){
+  let u=p.localToWorld(v(range(-74.129,-67.984),range(1.298,2.517),range(-12.13,-11.563)))
+  spray(u.x,u.y,u.z,.481,.313,.426,pick([0x596825,0x4f592a,0x73833d,0x506527]))
+ }
  onSite(p,-62.978,-16.414,(u,s)=>tree(u,s,8.846,2.392,0x374f24,18,.969,.38))
  gardenPickets(p,-76.45,-12.535,-76.92,-23.559,1.613,0x877355)
  serviceLine(p,[-84.272,6.713,-6.447],[-71.731,6.451,-14.491],.354)

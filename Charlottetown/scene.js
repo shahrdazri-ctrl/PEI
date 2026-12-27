@@ -89,6 +89,8 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE hillsboroughSouth
 // INCLUDE hillsboroughCharcoal
 // INCLUDE hillsboroughVeranda
+// INCLUDE hillsboroughLodge
+// INCLUDE hillsboroughWhite
 // INCLUDE geraldLane
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)
