@@ -42,20 +42,23 @@ function finish(bake=false){
   b.indices+=g.index?g.index.count:g.attributes.position.count
   vertexCount+=g.attributes.position.count
  })
- const ao=(!bake&&light.samples&&light.samples.length===vertexCount)?light.samples:null
- // The light bake records exact world-space bounds for the same vertex
- // stream. Off-camera cells stay as compact primitives until approached.
- let offset=0,i=0
- const bounds=ao&&light.cells
+ // Only edited or new cells need the unbaked material fallback. Rebuild
+ // lighting after moving geometry, including edits that preserve counts.
+ const baked=bake?null:indexLightCells(light)
+ let offset=0,matched=0
  for(let [key,b] of batches){
   const {m,lod,points:n}=b
   b.key=key
   b.offset=offset
-  b.ao=ao
   offset+=n
   if(bake){compileBlock(b,bake);continue}
-  const cell=bounds?.[i++]
-  if(cell&&cell[0]===key&&cell[1]===n)b.bounds=cell
+  const prior=baked?.(key,n)
+  if(prior){
+   b.ao=light.samples
+   b.offset=prior.offset
+   b.bounds=prior.cell
+   matched+=n
+  }
   if(m==='carproxy')continue
   if(!palette.has(m))palette.set(m,surfaceMaterial(m))
   const limit=lod===3?19:lod===2?43:lod===1?77:m==='bark'?125:m==='grass'?500:290
@@ -70,7 +73,7 @@ function finish(bake=false){
  }
  if(!bake){
   labels.forEach(o=>scene.attach(o))
-  if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',!!ao)
+  if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',matched===vertexCount,'samples',matched)
   // Keep the survey groups for motion coordinates, without letting them
   // retain every static primitive through parked vehicle parent links.
   function detach(block){

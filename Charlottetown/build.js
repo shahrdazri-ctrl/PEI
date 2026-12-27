@@ -39,7 +39,7 @@ if(writeGeo){
  }
  let src=include(source)
  if(debug&&process.argv.includes('--profile')){
-  for(let term of ['const batches=new Map()','const ao=(!bake','labels.forEach(o=>scene.attach(o))']){
+  for(let term of ['const batches=new Map()','const baked=bake?','labels.forEach(o=>scene.attach(o))']){
    src=src.replace(term,stamp(term)+term)
   }
   src=src.replace('renderer.render(scene,camera)',stamp('render')+'renderer.render(scene,camera)'+stamp('frame submitted'))
