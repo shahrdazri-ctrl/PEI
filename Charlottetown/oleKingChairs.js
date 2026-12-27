@@ -29,8 +29,8 @@
   tube([.072,.638,-.221],[0,.676,-.222])
  }
  const paving=group(77.647,.011,210.064,.235,p)
- for(let j=0;j<10;j++)for(let i=0;i<11;i++){
-  if(j>=3&&i>=3)continue
+ for(let j=0;j<10;j++)for(let i=(j>=6?-2:j>=3?-1:0);i<11;i++){
+  if(j>=3&&i>=(j>=6?1:2))continue
   const x=-1.985+i*.394,z=-.382+j*.385
   box(paving,x,.016,z,.381,.031,.368,pick([0xb3a78f,0xb7ab93,0xc2b69c,0xb9b298]),'cement')
   if(i%2===0)gardenFringe(paving,[x-.182,z+.182],[x+.136,z+.183],.022,.109,7,[0x82934e,0x8f984f,0x546b27],()=>.025)
@@ -73,7 +73,7 @@
   pathSlope(p,a,b,x,z,1.537,elevation,'road',0xb5a9a1,2)
   walkStrips.push([axis(p,a,b),axis(p,x,z),1.537])
  }
- for(let [a,b,x,z] of [[75.784,210.49,79.571,209.572],[75.779,210.495,76.503,213.566]])walkStrips.push([axis(p,a,b),axis(p,x,z),.893])
+ for(let [a,b,x,z] of [[75.784,210.49,79.571,209.572],[75.779,210.495,75.788,213.566]])walkStrips.push([axis(p,a,b),axis(p,x,z),.893])
  const bed=group(70.707,.032,224.44,-.215,p)
  for(let j=0;j<28;j++){
   const at=i=>[1.918*Math.cos(i*tau/28),.01,1.093*Math.sin(i*tau/28)]

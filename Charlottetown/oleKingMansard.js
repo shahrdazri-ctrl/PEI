@@ -6,7 +6,7 @@
 {
  const p=euston,save=seed
  seed=386653
- const o=group(123.413,0,180.067,0,p),cream=0xdad1bc,trim=0xf6f3e9
+ const o=group(123.413,0,180.067,0,p),cream=0xe7d9be,trim=0xf6f3e9
  const w=11.439,d=12.928,trimShade=0xd4cbbd
  walls(o,w,d,8.284,cream,1.082)
  box(o,0,.673,.018,w,.771,.061,0x8e6e59,'redBlock')
@@ -30,7 +30,7 @@
   box(o,x,8.104,.199,.111,.225,.221,trim)
   box(o,x,8.032,.18,.101,.103,.211,0xe4ddcb).rotation.x=-.527
  }
- const base=8.412,top=11.973,x0=5.977,x1=4.931,z0=.412,z1=-1.051,slate=0x908d87
+ const base=8.412,top=11.973,x0=5.977,x1=4.931,z0=.412,z1=-1.051,slate=0xe3e1dc
  // The narrow strips on either side of each window stop at the cheeks.
  // No roof surface crosses the glass or its trim.
  const zAt=y=>z0+(z1-z0)*(y-base)/(top-base)

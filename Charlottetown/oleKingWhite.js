@@ -7,7 +7,7 @@
  const p=euston,save=seed
  seed=381982
  const o=group(111.647,0,183.042,0,p),chalk=0xf3f1eb,soffit=0xd8d7d1
- house(o,10.187,11.146,6.593,3.565,chalk,true,0x69686b,.702)
+ house(o,10.187,11.146,6.593,3.565,chalk,true,0xa8a9ad,.702)
  box(o,0,.544,.009,10.158,.326,.069,0xc6a696,'redBlock')
  box(o,0,.735,.017,10.202,.107,.094,0xe8e5dc)
  box(o,0,6.491,.137,10.446,.087,.376,soffit)

@@ -37,6 +37,13 @@
   [120.901,181.891,1.171,1.025,.877,0x334421],[126.863,180.853,1.587,1.391,1.166,0x4c5828],[128.482,180.834,1.42,.946,1.292,0x472b2e],
   [125.753,181.842,1.131,.716,.959,0x384b23]]){
   clippedShrub(p,x,base(x,z)-.011,z,w,h,d,c,.803)
+  const start=seed
+  for(let j=0;j<50;j++){
+   const a=j*2.39996,lat=range(-1.22,1.332),r=.52*Math.cos(lat)
+   const u=x+w*Math.cos(a)*r,q=z+d*Math.sin(a)*r,v=base(x,z)+h*(.52+.475*Math.sin(lat))
+   pushFrond(p.localToWorld(new T.Vector3(u-.046*Math.cos(a),v-.052,q-.047*Math.sin(a))),p.localToWorld(new T.Vector3(u+.042*Math.cos(a),v+.124,q+.052*Math.sin(a))),.177,c,range(1.032,1.69),2,a)
+  }
+  seed=start
  }
  const bud=new T.IcosahedronGeometry(1,0)
  for(let [x,z,radius,h,c] of [[120.84,182.156,.584,.828,0xc64656],[121.275,182.193,.341,.77,0xd74964],[128.149,181.367,.646,.754,0xb64e63],[125.669,182.217,.291,.537,0xc8638a]]){
