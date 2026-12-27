@@ -139,6 +139,13 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE oleKingCottageGardens
 // INCLUDE oleKingChairs
 // INCLUDE oleKingMeter
+// INCLUDE oleKingWhite
+// INCLUDE oleKingWhiteEntry
+// INCLUDE oleKingMansard
+// INCLUDE oleKingBalcony
+// INCLUDE oleKingYardsEast
+// INCLUDE oleKingPole
+// INCLUDE oleKingStump
 // INCLUDE geraldLane
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)

@@ -188,7 +188,7 @@ function navigationRoute(){
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts)],4.39,30)
  ok.oneWay=1
- walkLot(euston,4.013,107.869,186.579,223.105)
+ walkLot(euston,4.013,131.976,186.579,229.667)
  walkLot(euston,25.287,45.692,157.66,186.992)
  walkLot(euston,65.666,68.944,168.111,187.393)
  walkLot(euston,75.518,77.149,183.891,187.221)
@@ -198,6 +198,11 @@ function navigationRoute(){
  walkLot(euston,91.35,94.414,169.263,186.817)
  walkLot(euston,98.279,99.411,184.711,187.011)
  walkLot(euston,99.812,103.452,184.973,187.037)
+ walkLot(euston,103.315,105.583,167.364,186.893)
+ walkLot(euston,106.602,116.603,184.846,186.957)
+ walkLot(euston,117.16,120.081,183.124,186.881)
+ walkLot(euston,122.445,124.362,184.439,187.053)
+ walkLot(euston,124.987,131.967,183.991,187.193)
  walkLot(fitzroy,-36.138,128.39,-8.573,8.713)
  walkLot(fitzroy,80.621,106.913,7.175,22.997)
  walkLot(fitzroy,102.316,127.944,-10.403,-4.196)

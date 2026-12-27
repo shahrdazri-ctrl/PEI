@@ -37,7 +37,7 @@
  }
  seat(79.57,209.572,-pi*.5+.131)
  seat(75.823,210.583,pi*.5+.201)
- seat(76.308,213.095,pi*1.062)
+ seat(75.835,213.329,pi*1.046)
  seat(72.224,223.753,pi-.761,.012)
  seat(69.529,222.556,-pi+.371,.012)
  // The dark stone has one clipped corner and stands just off the path.
@@ -61,6 +61,7 @@
  parkLight(73.651,215.048,1.087)
  parkLight(106.814,210.528,1.061)
  parkLight(106.634,224.117,1.034)
+ parkLight(112.013,220.368,1.03)
  // The diagonal paths cross, then diverge again toward the eastern
  // lamps. Separate the crossing surfaces by a few millimetres.
  for(const [elevation,path] of [
