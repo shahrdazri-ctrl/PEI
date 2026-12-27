@@ -155,6 +155,8 @@ with sync_playwright() as pw:
             assert not p.locator('#map').is_visible()
             after=run('return st.status()')
             assert all(after[field]==before[field] for field in ['x','z','h','pitch','fov'])
+        run("st.goToName('White sedan at 184')")
+        inspect_file('shift','weymouthEV.js','Weymouth Street')
         run("st.goToName('Pink door at 186')")
         inspect_file('press','fitzroyRoseDoor.js','Fitzroy Street')
         run('st.lookAt(-618.85,636.87,317,4,29.47)')

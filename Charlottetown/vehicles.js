@@ -2,6 +2,13 @@
 // A lightweight proxy casts indirect light during the offline bake. The client draws
 // the curved meshes using instances that share wheels, glass, and paint programs.
 const cars=[],autoBatches=new Map(),tireGeo=new T.CylinderGeometry(1,1,1,16)
+// Some parked vehicles are built from their own panels and wheels. They
+// belong to the same location index without a fleet mesh or design number.
+const builtVehicles=[]
+function parkCustom(q,body,width,length,height,paint){
+ recordParcel(q,0,0,width,length,false,3)
+ builtVehicles.push({q,body,modelFile,height,color:new T.Color(paint)})
+}
 const designs=[
  // length, half width, tire radius, wheelbase, sill height, roof height, cabin rear/front at sill, roof rear/front
  [4.67,.914,.337,2.767,.962,1.466,-1.821,1.105,-1.073,.363], // sedan
@@ -29,7 +36,7 @@ function car(x,s,a,c,kind=0,owner=root){
   part(q,cube,0,(S+H)/2,(back+bow)/2,B*1.718,H-S,(bow-back)*.852,iron,'carproxy')
   for(let a of [-1,1])for(let b of [-1,1])part(q,cube,B*.89*a,R,b*W*.5,.209,1.88*R,1.72*R,iron,'carproxy')
  }
- const item={q,kind,moving,color:new T.Color(c),matrix:new T.Matrix4(),spin:0}
+ const item={q,kind,moving,modelFile:moving?null:modelFile,color:new T.Color(c),matrix:new T.Matrix4(),spin:0}
  q.userData.vehicle=item;cars.push(item)
  return q
 }

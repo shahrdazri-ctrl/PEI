@@ -9,7 +9,7 @@
  const q=group(-175.283,.035,-3.557,-pi*.5-.012,p)
  q.scale.set(.949,.97,.906)
  const paint=0x653f32,bright=0x795243,dark=0x242324,steel=0x969a9f,window=0x394e56,cap=0xd5d8da
- recordParcel(q,0,0,1.813,4.527,false,3)
+ parkCustom(q,'Pop-top camper',1.813,4.527,2.162,paint)
  shade(q,0,0,3.073,5.948);shade(q,0,0,2.811,5.117)
  box(q,0,.407,.029,1.609,.243,4.236,0x332c29)
  box(q,0,.97,0,1.796,.724,4.521,paint)

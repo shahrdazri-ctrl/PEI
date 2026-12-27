@@ -15,9 +15,9 @@ export function fileAtTriangle(runs, triangle) {
 
 const ignore = new Set(['shade', 'tuft', 'fallen', 'bark', 'carproxy'])
 
-// Called on demand. Intersect only static meshes already in view. Distant
+// Called on demand. Intersect only visible geometry. Distant
 // placeholders have no mesh, and vegetation should not mask an entrance.
-export function inspectSurface(camera, pointer, patches, signs) {
+export function inspectSurface(camera, pointer, patches, signs, vehicles = []) {
   const ray = new Raycaster()
   ray.setFromCamera(pointer, camera)
   ray.near = camera.near
@@ -26,8 +26,21 @@ export function inspectSurface(camera, pointer, patches, signs) {
   for (const [mesh] of patches) {
     if (mesh.visible && mesh.isMesh && !ignore.has(mesh.userData.surface)) candidates.push(mesh)
   }
-  for (const {object, faceIndex, point} of ray.intersectObjects(candidates, false)) {
+  for (const mesh of vehicles) {
+    if (!mesh.visible || !mesh.count || !mesh.userData.instanceFiles) continue
+    // Three.js caches this sphere even if a later frame completely reuses
+    // the instance buffer. Rebuild it on clicks, never in the render loop.
+    mesh.boundingSphere = null
+    candidates.push(mesh)
+  }
+  for (const {object, faceIndex, instanceId, point} of ray.intersectObjects(candidates, false)) {
     const data = object.userData
+    if (object.isInstancedMesh && data.instanceFiles) {
+      const file = data.instanceFiles[instanceId]
+      if (file) return {file, point, eye: camera.position.clone(), parked: true}
+      // Traffic is simulated. Don't attribute a passing car to a building.
+      return {traffic: true}
+    }
     const file = data.modelFile || fileAtTriangle(data.sourceRuns, faceIndex)
     if (file) return {file, point, eye: camera.position.clone()}
     if (data.surface !== 'grass') break

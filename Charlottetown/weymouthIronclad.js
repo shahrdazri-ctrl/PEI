@@ -8,7 +8,7 @@
  const q=group(-164.61,.034,6.565,pi-.018,p)
  const length=4.221,back=length*.5,half=1.017
  const steel=0xb5b9bc,zinc=0x90979e,aluminium=0xdbdbdb,black=0x15161c,tire=0x232227
- recordParcel(q,0,0,length,2.098,false,3)
+ parkCustom(q,'Cargo trailer',length,2.098,2.464,aluminium)
  recordParcel(q,-2.655,0,1.076,.607,false,1)
  shade(q,-.142,0,6.256,3.415)
  // Hollow freight body. The footprint belongs to the parked trailer

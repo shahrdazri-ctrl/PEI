@@ -1,5 +1,6 @@
 // Offline pass over actual oriented footprints, including all currently parked
 // vehicles and the drivable centre line. No imagery or network is required.
+import {parkingIndex} from '../parkingIndex.js'
 import turns from './turns.js'
 import fs from 'node:fs'
 import * as T from 'three'
@@ -9,8 +10,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  'function label(){} function sign(){} function decal(){}\n'+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
-const {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
+ '; return {root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
+const {root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -20,6 +21,13 @@ let bad=0
 const named=new Set(JSON.parse(fs.readFileSync('assets/observations.json')).groups.flatMap(row=>row[2]?row[2].split(', '):[]))
 const actual=new Set()
 root.traverse(o=>{if(o.userData.modelFile)actual.add(o.userData.modelFile)})
+for(const vehicle of cars){
+ if(vehicle.moving)continue
+ if(!named.has(vehicle.modelFile)){
+  console.error('Parked vehicle without a location file',vehicle.kind,vehicle.q.position)
+  bad++
+ }
+}
 for(const file of actual)if(!named.has(file)){
  console.error('No source views for '+file)
  bad++
@@ -29,6 +37,9 @@ for(const file of named)if(!actual.has(file)){
  bad++
 }
 console.log(actual.size,'indexed locations supply static geometry')
+const staticVehicles=[...cars.filter(c=>!c.moving),...builtVehicles]
+if(parking.length!==staticVehicles.length)throw Error('Unindexed parked vehicle')
+parkingIndex(staticVehicles,designs,process.argv.includes('--write-parking'))
 function penetration(a,b){
  const dx=b.x-a.x,dz=b.z-a.z,c=Math.abs(a.ca*b.ca+a.sa*b.sa),s=Math.abs(a.ca*b.sa-a.sa*b.ca)
  function gap(q,p){

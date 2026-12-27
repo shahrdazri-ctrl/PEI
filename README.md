@@ -28,9 +28,11 @@ The current source connects 4.74 km across 17 streets. Start at the light-blue h
 
 ## Find a Street View reference
 
-[Browse by JavaScript file](Charlottetown/Model-references.md) · [CSVs by camera street](Charlottetown/street-view/README.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
+[Browse by JavaScript file](Charlottetown/Model-references.md) · [CSVs by camera street](Charlottetown/street-view/README.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Parked vehicles](Charlottetown/Parked-vehicles.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
 
-From street level, **Shift-click a building** or press and hold it to open the Street View references for that part of the model. Press **I** to inspect the centre of the screen. **GitHub ↗** opens the matching JavaScript file. The viewer prioritizes the angles facing the selected surface, so the same house can show different photos first when seen from the next street.
+From street level, **Shift-click a building or parked car** or press and hold it to open the Street View references for that part of the model. Press **I** to inspect the centre of the screen. **GitHub ↗** opens the matching JavaScript file. The viewer prioritizes the angles facing the selected surface, so the same house can show different photos first when seen from the next street.
+
+For a parked car, the first link in the [vehicle list](Charlottetown/Parked-vehicles.csv) comes from the location file. The optional second angle is selected by projection. A car may be hidden or part of a repeated parking layout. Moving traffic is simulated.
 
 In the viewer, choose **Places → Sources**. Search by filename, subject or camera ID. Select a result to see the model, or **Photo ↗** to open the source on Google Maps. For example, try `blueHouse.js` or **Gutter west**.
 

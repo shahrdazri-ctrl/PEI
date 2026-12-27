@@ -259,8 +259,9 @@ const routeMap=(()=>{
  }
  function inspect(pointer){
   if(bird){notifyUser('Return to street level to inspect a building.');return}
-  const hit=inspectSurface(camera,pointer,patches,labels)
-  if(!hit){notifyUser('Select a wall, window or other street detail.');return}
+  const hit=inspectSurface(camera,pointer,patches,labels,autoBatches.values())
+  if(hit?.traffic){notifyUser('Moving traffic is simulated. Select a parked car for location photos.');return}
+  if(!hit){notifyUser('Select a wall, window, parked car or other street detail.');return}
   currentSource=null
   openDirectory(hit)
  }
