@@ -20,7 +20,7 @@ function nearestPhoto(){
  pause();stopInput()
  const [u,w,id]=near(),lat=46.2412989+(w*.4226+u*.9063)/111160,lon=-63.1356028+(w*.9063-u*.4226)/77120
  let az=((245+heading)%360+360)%360
- let zoom=clamp(.4+Math.log2(Math.tan(41.31*rad)/Math.tan(fov*.5*rad)),.4,3.14)
+ let zoom=clamp(.4+Math.log2(Math.tan(41.31*rad)/Math.tan(fov*.5*rad)),.39,4.31)
  $('viewer').src='https://www.google.com/maps/embed?pb=!4v1798321550260!6m8!1m7!1s'+id+'!2m2!1d'+lat+'!2d'+lon+'!3f'+az+'!4f'+pitch+'!5f'+zoom
  $('viewer').hidden=$('back').hidden=false;mainUI.classList.add('compare')
 }

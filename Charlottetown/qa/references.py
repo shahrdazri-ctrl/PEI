@@ -36,6 +36,14 @@ for row, pid in zip(cameras, expected):
     check(row, pid)
 
 places = read('places.json')
+streets = read('cameras.json')
+recorded = read('view-angles.json')
+frames = read('survey-frames.json')
+original = {(pid, *angle) for pid, angles in recorded.items() for angle in angles}
+assert len(original) == sum(map(len, recorded.values()))
+exported = set()
+extra = []
+classes = Counter()
 sources = {}
 totals = Counter()
 for folder, key, report in [('survey', 'facades', 'fit-report.json'),
@@ -69,10 +77,20 @@ for row in observations:
     file, name, index = row['Source file'], row['Subject'], int(row['View number']) - 1
     assert index >= 0 and (file, name, index) not in seen
     seen.add((file, name, index))
-    if file == 'model-sources.json':
+    if file == 'view-angles.json':
+        station = int(row['Station index'])
+        street = row['Street']
+        pid = streets[street][station][2]
+        heading, pitch, zoom = recorded[pid][index]
+        assert name == f'{street} · camera {station}' and not row['Model files']
+        extra.append((pid, heading, pitch, zoom))
+        expected_type = 'Additional angle'
+    elif file == 'model-sources.json':
+        expected_type = 'Review angle'
         review = reviews[name]
         pid, heading, pitch, zoom = (review[k] for k in ['pano','heading','pitch','zoom'])
     elif file == 'places.json':
+        expected_type = 'Named view'
         label, pid, heading, pitch, vfov = places[index]
         assert label == name
         zoom = max(.4, min(3.14, .4 + math.log2(math.tan(math.radians(41.31)) /
@@ -86,6 +104,16 @@ for row in observations:
         pid = data['stations'][station][2]
         pitch = 0
         zoom = pick[4] if key == 'points' and len(pick) > 4 else .4
+        if key == 'facades':
+            subject = Path(file).stem + '/' + name
+            choice = frames.get(subject, {}).get(str(index + 1))
+            if choice:
+                pitch, zoom = choice
+                assert (pid, heading, pitch, zoom) in original
+        expected_type = ('Recorded angle' if (pid, heading, pitch, zoom) in original
+                         else 'Measurement frame')
+    assert row['View type'] == expected_type
+    classes[expected_type] += 1
     vfov = (places[index][-1] if file == 'places.json' else
             360/math.pi * math.atan(math.tan(41.31*math.pi/180) / 2**(zoom-.4)))
     browser_cases.append([row['Street View link'], row['Model view'], pid, heading, pitch, vfov])
@@ -93,8 +121,14 @@ for row in observations:
     assert float(args['heading'][0]) == heading == float(row['Heading'])
     assert float(args['pitch'][0]) == pitch == float(row['Pitch'])
     assert abs(float(row['Zoom']) - zoom) < 1e-5
-    assert 10 <= float(args['fov'][0]) <= 100
-    totals[file, name] -= 1
+    f = 264.63 * 2**(zoom-.4)
+    horizontal = math.degrees(2 * math.atan2(400, f))
+    assert abs(float(args['fov'][0]) - max(10, min(100, horizontal))) <= .00501
+    if file != 'view-angles.json':
+        totals[file, name] -= 1
+        exported.add((pid, heading, pitch, round(zoom, 5)))
+assert len(extra) == len(set(extra))
+assert set(extra) == original - exported, 'Check for missing or duplicate camera angles'
 assert not any(totals.values()), 'Missing or repeated references'
 mapped = {file for row in observations for file in row['Model files'].split(', ') if file}
 assert mapped == models, sorted(models ^ mapped)
@@ -109,5 +143,7 @@ for href in links:
 for model in models:
     assert f'[{model}]({model})' in page
 subprocess.run(['node', root/'qa/references.js'], input=json.dumps(browser_cases), text=True, check=True)
+print(len(original), 'different saved settings covered across', len(recorded), 'cameras')
+print(dict(classes))
 print(len(mapped), 'model files indexed,', len(reviews), 'additional review angles')
 print(len(cameras), 'stations and', len(observations), 'directed Street View links verified')

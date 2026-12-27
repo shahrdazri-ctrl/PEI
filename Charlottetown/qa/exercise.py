@@ -121,6 +121,19 @@ with sync_playwright() as pw:
             assert run('return st.nearest()[2]')==row['Street View panorama ID']
             assert view['h']+245==float(row['Heading']) and view['pitch']==float(row['Pitch'])
             assert abs(view['fov']-float(row['Model view'].split(',')[-1]))<.02
+        # Verify the outgoing iframe settings at the tightest zoom and on
+        # a reprojected façade. No live Google page is needed for this test.
+        p.route('**/maps/embed**', lambda route: route.fulfill(status=200, body=''))
+        for row in [max(rows, key=lambda item: float(item['Zoom'])),
+                    find_reference('Fitzroy • weathered cottage door')]:
+            paste_reference(row['Model view'])
+            p.locator('#compare').click()
+            url=p.locator('#viewer').get_attribute('src')
+            assert '!1s'+row['Street View panorama ID']+'!' in url
+            values=[float(url.split(token)[-1].split('!')[0]) for token in ('!3f','!4f','!5f')]
+            expected=[float(row[key]) for key in ('Heading','Pitch','Zoom')]
+            assert max(abs(a-b) for a,b in zip(values,expected))<.00005,(url,expected)
+            p.locator('#back').click()
         p.locator('#openMap').click()
         p.locator('#find').fill('#sv=missing,315,0,41')
         assert p.locator('#list button').count()==0

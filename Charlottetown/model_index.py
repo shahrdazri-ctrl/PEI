@@ -36,10 +36,10 @@ def index_models(root, cameras, rows, link):
             'Find a JavaScript filename or a place with **Ctrl+F** or **⌘F**. '
             'The first column opens the source code. The other links open Google Maps. '
             'Numbered links show additional measurements of the same feature.', '',
-            'A *review* link marks a direction selected later at an original camera. '
-            'It helps with comparison where the original angle was never logged. '
+            'A *review* link marks a separate inspection angle. '
+            'The [CSV](Street-View.csv) also lists additional angles by street and camera, including close-ups. '
             'The camera address can differ from the façade in view. '
-            'Use [the CSV](Street-View.csv) for panorama IDs, directions, source files and observation numbers. '
+            'Its **View type** column distinguishes recorded views from measurement frames. '
             'See [all cameras](Camera-positions.csv) for the positions between buildings.', '']
     page.append(' · '.join(f'[{street}](#{street.lower().replace(" ", "-")})'
                            for street in mapping['streets']))

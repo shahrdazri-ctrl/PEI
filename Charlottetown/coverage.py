@@ -49,12 +49,25 @@ def load(path):
 
 def registers(root):
     seen, cameras, views = {}, [CAMERAS], [OBSERVATIONS.copy()]
-    for name, stations in load(root / 'cameras.json').items():
+    streets = load(root / 'cameras.json')
+    recorded = load(root / 'view-angles.json')
+    framing = load(root / 'survey-frames.json')
+    pending = {(subject, number) for subject, choices in framing.items() for number in choices}
+    for name, stations in streets.items():
         for x, z, pid in stations:
             require(pid not in seen and math.isfinite(x) and math.isfinite(z),
                     f'Duplicate or invalid camera {name} {pid}')
             seen[pid] = (x, z, name)
             cameras.append([name, x, z, pid, link(pid)])
+
+    poses = set()
+    for pid, angles in recorded.items():
+        require(pid in seen and angles, f'Missing panorama or angles for {pid}')
+        for heading, pitch, zoom in angles:
+            pose = (pid, heading, pitch, zoom)
+            require(pose not in poses, f'Repeated view in view-angles.json {pose}')
+            link(*pose)
+            poses.add(pose)
 
     for index, (name, pid, heading, pitch, fov) in enumerate(load(root / 'places.json')):
         if pid is None:
@@ -84,17 +97,47 @@ def registers(root):
                     pid = stations[station][2]
                     # Column five is an eave ordinate in fit.py, only a zoom in tiepoints.py.
                     zoom = row[4] if key == 'points' and len(row) == 5 else .4
-                    views.append([label, link(pid, heading, 0, zoom), source, number, station,
-                                  seen[pid][2], heading, 0, zoom, pid])
+                    pitch = 0
+                    # Façade coordinates use a level projection for triangulation.
+                    # Preserve source pitch and zoom independently of those pixels.
+                    subject = path.stem + '/' + label
+                    if key == 'facades' and (subject, str(number)) in pending:
+                        pitch, zoom = framing[subject][str(number)]
+                        require((pid, heading, pitch, zoom) in poses,
+                                f'Unknown angle for {subject} view {number}')
+                        pending.remove((subject, str(number)))
+                    views.append([label, link(pid, heading, pitch, zoom), source, number, station,
+                                  seen[pid][2], heading, pitch, zoom, pid])
+    require(not pending, f'Missing observation for frame overrides {sorted(pending)}')
     page = index_models(root, seen, views, link)
     actual = load(root / 'places.json')
-    views[0].append('Model view')
+    # Keep other recorded directions available for the street and site details.
+    # Only assign model filenames when a direct feature or preset names them.
+    used = {(row[9], row[6], row[7], row[8]) for row in views[1:]}
+    for street, stations in streets.items():
+        for i, (_, _, pid) in enumerate(stations):
+            for number, (h, p, z) in enumerate(recorded.get(pid, ()), 1):
+                if (pid, h, p, z) not in used:
+                    views.append([f'{street} · camera {i}', link(pid, h, p, z), 'view-angles.json',
+                                  number, i, street, h, p, z, pid, ''])
+    views[0].extend(['Model view', 'View type'])
     for row in views[1:]:
         _, _, source, index, _, _, heading, pitch, zoom, pid = row[:10]
         # Preserve the exact in-model FOV, including wide views clipped by Maps.
         fov = actual[index-1][4] if source == 'places.json' else round(
             math.degrees(2 * math.atan(math.tan(math.radians(41.31)) / 2 ** (zoom - .4))), 5)
         row.append(f'#sv={pid},{heading},{pitch},{fov}')
+        if source == 'places.json':
+            kind = 'Named view'
+        elif source == 'view-angles.json':
+            kind = 'Additional angle'
+        elif source == 'model-sources.json':
+            kind = 'Review angle'
+        elif (pid, heading, pitch, zoom) in poses:
+            kind = 'Recorded angle'
+        else:
+            kind = 'Measurement frame'
+        row.append(kind)
     exports = {root / 'Model-references.md': page,
                root / 'Camera-positions.csv': table(cameras),
                root / 'Street-View.csv': table(views)}
