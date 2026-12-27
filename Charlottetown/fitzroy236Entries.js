@@ -75,15 +75,26 @@
  hood(q,.036,3.503,.944,false)
  redEntry(east,4.481,.618,false)
  hood(east,4.519,3.283,.796,true)
- // The white notice has a red band and line of fine print. Lettering
- // below the icon is unresolved in the available street angles.
+ // The lower print is indistinct. Preserve its spacing under the
+ // truck symbol without reconstructing words we cannot read.
  box(q,3.769,2.556,.038,.399,.606,.066,0xe5e6e1)
  sign(q,3.769,2.556,.076,.379,.578,'#eeeae5',(g,t)=>{
-  g.fillStyle='#973542';g.fillRect(.011,.014,.357,.084)
-  t('P',.19,.236,.166,.103,'#4b4549')
-  g.lineWidth=.023;g.strokeStyle='#973542'
-  g.beginPath();g.arc(.19,.237,.115,0,tau);g.stroke()
-  g.beginPath();g.moveTo(.096,.153);g.lineTo(.277,.324);g.stroke()
-  for(let k=0;k<4;k++)g.fillRect(.05,.389+k*.04,k===3?.197:.28,.011)
+  const ink='#38343b',band='#973542'
+  g.fillStyle=band;g.fillRect(.008,.008,.363,.171)
+  t('PRIVATE',.19,.052,.081,.332)
+  t('PROPERTY',.19,.135,.074,.335)
+  t('NO TRUCKS',.19,.214,.039,.244,ink)
+  g.fillStyle=ink
+  g.fillRect(.112,.325,.101,.056)
+  g.fillRect(.217,.337,.034,.043)
+  g.fillRect(.248,.356,.018,.024)
+  for(let x of [.137,.164,.237]){
+   g.beginPath();g.arc(x,.385,.013,0,tau);g.fill()
+  }
+  g.lineWidth=.012;g.strokeStyle=band
+  g.beginPath();g.arc(.19,.363,.103,0,tau);g.stroke()
+  g.beginPath();g.moveTo(.116,.437);g.lineTo(.262,.289);g.stroke()
+  g.fillStyle=ink
+  for(let k=0;k<2;k++)for(let j=0;j<5;j++)g.fillRect(.058+j*.055,.502+k*.027,.049,.011)
  })
 }

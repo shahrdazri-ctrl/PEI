@@ -26,10 +26,15 @@ function courtGround(x,z){
   const trackB=.144*softstep(.694,.214,Math.abs(x-1.555-.633*Math.sin(z*.17)))
   const clean=.765+Math.sin(z*1.74+x*.87)*.088
   const mix=Math.min(1,bed+crest*clean)
-  const path=.327*bed+crest*(.399+side*(trackA+trackB))
+  const path=.325*bed+crest*(.635+side*(trackA+trackB))
+  const shoulder=.896+.125*Math.sin(z*1.81+x*.366)+.055*Math.sin(x*3.68-z*4.11)
+  const nearGate=softstep(2.294,5.419,x)*softstep(12.115,16.687,z)
+  const wall=softstep(5.843,6.514,x)*softstep(4.529,6.287,z)
+  const verge=softstep(-3.141,-4.593,x)*softstep(14.841,9.504,z)
+  const bare=1-Math.min(1,Math.max(nearGate,wall,verge)*shoulder)
   const approach=softstep(3.108,.6,z)*softstep(-2.685,-1.703,x)*softstep(.028,-.167,x)
   const sink=Math.max(0,-.218-z)*.637
-  return [courtGround(x,z)-sink,mix*(1-approach),path*(1-approach),.703]
+  return [courtGround(x,z)-sink,mix*(1-approach)*bare,path*(1-approach)*bare,1.59]
  }
  // Both ranges touch at the far end of the narrower lane. Use the
  // same height function for the camera, the meshes and the planting.

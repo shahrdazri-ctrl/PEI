@@ -104,6 +104,12 @@ function yardMaterial(shader){
     vec3 sand=vec3(1.12,.896,.626)*((pow(stones,vec3(.972))*.799+bits*.65)*grit+.045);
     sand*=.862+low*1.41;
     vec3 slate=texture2D(mossStone,P*.384).rgb*vec3(.816,.701,.626);
+    // A blue value above one selects cool, compacted gravel. Normal
+    // lawns and the sandy paths keep their original colour range.
+    float compact=smoothstep(1.01,1.5,vColor.z);
+    vec3 flecks=vec3(.483,.454,.442)*(stones*.64+bits*.52+.029)*(.74+low*1.61);
+    sand=mix(sand,flecks,compact);
+    slate=mix(slate,slate*vec3(.643,.712,.808)+bits*.082,compact);
     float seam=smoothstep(111.702,114.983,-P.y)*(1.-smoothstep(136.524,139.5,-P.y))*(1.-smoothstep(26.128,29.502,P.x));
     vec3 adjacent=texture2D(map,P/6.).rgb*vec3(.52,.927,.36);
     lawn=mix(adjacent,lawn,max(seam,smoothstep(.12,.93,vColor.z)));
