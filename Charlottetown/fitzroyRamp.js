@@ -31,7 +31,7 @@ function crossSash(p,x,y,z,w,h,frame,glassColour=0x3c454e){
  face(q,[[-9.824,h,.016],[-5.09,h+.918,.019],[.144,h,.016]],pale,'side')
  pediment(q,-4.997,h-.042,.207,10.068,3.067,6.687,slate,steel,0x494b4f,'tin',.118)
  box(q,-4.998,h-.019,.172,9.669,.164,.246,steel)
- gableVent(q,-4.999,8.751,.304,0xd5d5d8)
+ gableVent(group(0,0,.228,0,q),-4.999,8.751,.384,0xd5d5d8)
  const end=group(w*.5,0,0,pi*.5,q)
  for(let x of [1.846,5.127,8.381]){
   crossSash(end,x,5.364,.054,.934,1.173,steel)
@@ -107,7 +107,7 @@ function crossSash(p,x,y,z,w,h,frame,glassColour=0x3c454e){
   const x=75.361+j*.697+.081*k
   container(p,x,129.373+k*.914,k===0&&j!==5?0x3a553d:0x292e32)
  }
- for(let x of [81.227,85.272,89.858])onSite(p,x,130.541+(x-81)*.413,(a,s)=>tree(a,s,range(11.323,14.263),range(4.508,5.028),x<85?0x334825:0x3b5729,31,1.016,.373))
+ for(let [x,z] of [[82.921,133.36],[86.132,130.801],[88.224,131.369]])onSite(p,x,z,(a,s)=>tree(a,s,range(10.918,13.255),range(4.561,5.124),x<85?0x334825:0x354829,35,1.213,.475))
  bracePole()
  function bracePole(){
   const pole=group(61.115,0,129.778,pi,p)

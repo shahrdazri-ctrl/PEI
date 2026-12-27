@@ -1,12 +1,3 @@
-function mapleFlag(q,l,d){
- return sign(q,0,0,0,l,d,'#e9eee4',g=>{
- g.fillStyle='#c53831'
- for(let a of [0,.753])g.fillRect(a*l,0,.249*l,d)
- g.beginPath()
- for(let [i,[u,y]] of [[0,1],[1,2.85],[2,2.17],[1.55,5.178],[2.673,4.194],[2.809,5.015],[4.12,4.709],[3.722,6.12],[4.292,6.349],[1.85,8.251],[2.058,9],[.204,8.715],[.231,10.094],[-.231,10.094],[-.204,8.715],[-2.058,9],[-1.85,8.251],[-4.292,6.349],[-3.722,6.12],[-4.12,4.709],[-2.809,5.015],[-2.673,4.194],[-1.55,5.178],[-2,2.17],[-1,2.85]].entries())g[i?'lineTo':'moveTo'](l*.5+u*.0813*d,y*.0885*d)
- g.closePath();g.fill()
-})
-}
 // The west pair south of the community mailboxes. In each view the
 // upper floor overhangs the base, but only the tan house has brick and a
 // hood at the entrance. The second house has raised vertical red boards.
