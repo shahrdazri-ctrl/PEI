@@ -101,7 +101,7 @@
  // the paving tapers before the last landing, leaving room for a grass strip.
  face(root,[[1.211,.037,-136.953],[-4.55,.037,-137.649],[-6.201,.037,-145.471],[.708,.037,-145.471]],0xcec4b5,'lane')
  face(root,[[-1.159,.037,-179.998],[-10.391,.037,-179.936],[-9.972,.037,-172.645],[.987,.037,-171.252]],0xc4bdb2,'lane')
- patch(p,17.129,-2.643,4.14,13.01,0xcbc3b2,'lane',.0395)
+ // INCLUDE westDrive
  for(let k=0;k<9;k++)patch(p,-16.285,1.138-k*.741,.731,.726,0xc4b9ae,'cement',.041)
  patch(p,14.462,-6.524,1.191,.829,0xbab4a1,'cement',.05)
  for(let x of [10.672,-10.52]){

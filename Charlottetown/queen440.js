@@ -102,9 +102,9 @@ const gray=group(3.726,0,-4.56,pi/2,blueGable)
   plant(q,x,z,w,h,c)
  }
  gardenFringe(q,[1.163,1.632],[3.634,.822],.492,.289,246,[0x395e25,0x646734,0x60712c])
- const rock=part(street,new T.DodecahedronGeometry(1,0),210.184,.083,7.849,.791,.571,.602,0x81796e,'cement')
+ const rock=part(street,new T.DodecahedronGeometry(1,0),210.184,.108,8.083,.791,.571,.602,0x81796e,'cement')
  rock.rotation.set(.165,-.693,.217)
- shade(street,210.184,7.849,2.274,1.611)
- recordParcel(street,210.184,7.849,1.312,.901,false,2)
+ shade(street,210.184,8.083,2.274,1.611)
+ recordParcel(street,210.184,8.083,1.312,.901,false,2)
  seed=keep
 }

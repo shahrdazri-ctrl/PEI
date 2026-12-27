@@ -80,13 +80,20 @@ function yardHeight(x,s){
  wheelie(5.213,147.61,.331,0x24282c,.942,.021)
  wheelie(6.188,145.769,.469,0x4c673c,.969,.026)
  wheelie(6.981,145.63,.363,0x455a35,.96,.024)
- // Wooden marker and a low garden cart by the utility pole
- beam(root,[9.327,.061,-136.41],[9.4,1.72,-136.12],.033,0xd2ac67)
- const wagon=group(10.181,.131,-137.287,-.088)
- box(wagon,0,.17,0,.529,.223,.737,0x313437)
+ // Upturned black container, gridded base and four green wire legs.
+ // The adjacent yellow sleeve belongs to the pole in maloney.js.
+ const pot=group(10.023,.016,-137.79,-1.823)
+ const tub=new T.CylinderGeometry(.369,.434,.317,4)
+ tub.rotateY(pi*.25)
+ part(pot,tub,0,.178,0,1.057,1,1.09,0x1c1d21)
+ box(pot,0,.351,0,.576,.044,.579,0x27292f)
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+  box(pot,(i-1)*.18,.373,(j-1)*.18,.158,.016,.149,0x383b42)
  for(let a of [-1,1]){
-   beam(wagon,[a*.163,.233,.32],[a*.171,.723,.602],.015,0x787870)
-   post(wagon,a*.246,.076,-.218,.106,.072,0x171819).rotation.z=pi*.5
+  for(let b of [-1,1])beam(pot,[a*.314,.056,b*.323],[a*.335,.804,b*.359],.009,0x3c7769)
+  beam(pot,[a*.309,.213,.316],[a*.31,.233,-.323],.011,0x366358)
+  beam(pot,[-.313,.013,a*.324],[.317,.013,a*.324],.012,0x3b665b)
  }
- beam(wagon,[-.17,.72,.605],[.17,.72,.605],.015,0x797771)
+ shade(pot,0,0,1.175,1.18)
+
 }

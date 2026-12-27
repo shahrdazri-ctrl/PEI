@@ -89,7 +89,30 @@ const hall=home(127.819,-13.651,-1,-.021)
   const light=softstep(111.159,116.07,s)*softstep(165.1,147.111,s)
   return [x,y,-s,0,0,light]
  })
- const corners=[[-3.581,131.545],[-5.709,134.763],[-7.717,137.753],[-10.646,140.385],[-13.524,143.589],[-17.932,146.621],[-24.107,149.304],[-30.345,151.623],[-36.454,154.281]]
+ // The thin marker beside the path stands on a raised cast-iron
+ // cover. The smaller cover toward Queen is flush with the lawn.
+ const coverX=-4.384,coverS=133.018
+ const cover=group(coverX,hill(coverX,coverS),-coverS,.199)
+ const ring=new T.CylinderGeometry(1,1,1,28)
+ function disc(x,y,z,r,h,col){return part(cover,ring,x,y,z,r,h,r,col)}
+ disc(0,-.066,0,.365,.236,0x855e42)
+ disc(0,.081,0,.314,.143,0x714934)
+ disc(0,.157,0,.323,.028,0x967052)
+ disc(0,.174,0,.301,.013,0x563c32)
+ disc(0,.181,0,.289,.018,0x845d45)
+ for(let k=-1;k<2;k++)for(let s of [-1,1]){
+  box(cover,k*.077,.191,.139*s,.039,.004,.012,0x603c30)
+  box(cover,s*.193,.192,k*.052,.029,.004,.009,0x6a4433)
+ }
+ for(let s of [-1,1])disc(.273*s,.195,0,.014,.017,0x5d4036)
+ disc(0,.207,0,.041,.039,0x966a41)
+ beam(cover,[0,.207,0],[.029,.917,-.01],.023,0xdcb345)
+ beam(cover,[.029,.917,-.01],[.015,1.843,-.016],.022,0xf3cb56)
+ const flush=group(-3.789,hill(-3.789,131.498)+.039,-131.498,.034)
+ flush.rotation.z=-.089
+ part(flush,ring,0,-.031,0,.302,.111,.302,0x885b48)
+ for(let x of [-.145,.143])post(flush,x,.026,.019,.016,.003,0x442e25)
+ const corners=[[-5.084,130.188],[-5.447,132.418],[-5.773,134.689],[-6.501,136.424],[-10.646,140.385],[-13.524,143.589],[-17.932,146.621],[-24.107,149.304],[-30.345,151.623],[-36.454,154.281]]
  for(let k=1;k<corners.length;k++){
   let a=corners[k-1],b=corners[k]
   let dx=b[0]-a[0],ds=b[1]-a[1],l=Math.hypot(dx,ds),n=Math.ceil(l/.685)
@@ -103,9 +126,9 @@ const hall=home(127.819,-13.651,-1,-.021)
   }
  }
  // Paved court, concrete wheel blocks and retaining sleepers.
- face(root,[[1.48,.046,-114.863],[1.34,.046,-132.193],[-10.628,.31,-131.083],[-10.706,.31,-115.201]],0xc3ae99,'lane')
- for(let x of [-9.782,-8.41,-7.036,-5.641,-4.303]){
-   box(root,x,.318,-131.628,1.358,.279,.239,0xa6a299,'cement')
+ face(root,[[1.48,.046,-114.863],[1.34,.046,-132.193],[-10.628,.31,-129.769],[-10.706,.31,-115.201]],0xc3ae99,'lane')
+ for(let x of [-9.782,-8.41,-7.036,-5.641]){
+   box(root,x,.304,-129.81-(x+10.628)*.196,1.382,.224,.239,0xa6a299,'cement').rotation.y=.193
  }
  for(let s of [117.616,120.395,123.234,128.104,130.192]){
   for(let j=0;j<4;j++)box(root,-10.346,.41+.215*j,-s,.317,.209,s===128.104?2.132:2.729,0x917e6a,'wood')

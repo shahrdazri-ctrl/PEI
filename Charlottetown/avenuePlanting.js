@@ -64,16 +64,12 @@ for(let i=0;i<2;i++){
  for(let i=0;i<4;i++)bush(-17.643,60.653+i*2.062,2.115,1.72,0x364721)
  post(root,-19.338,5.798,-106.275,.113,11.596,0x7e7566,'barkpole')
  for(let j of [7.582,8.838,10.879])wire([-19.338,j,-106.275],[-.218,j-.773,-108.14])
- // No parking signs, the worn yellow marker and old metal cart fence
+ // No parking signs and old metal cart fence. The marker on the path is in whiteHall.js.
  for(let s of [118.946,127.302]){
    post(root,-10.817,1.256,-s,.024,2.31,0x92938e)
    box(root,-10.817,2.274,-s,.048,.428,.314,white)
    decal(root,-10.779,2.277,-s,.279,.312,"P",'#eeeeea','#b12c1c',pi*.5)
  }
- post(root,-4.384,.498,-133.018,.344,.123,0x67403b)
- post(root,-4.384,.555,-133.018,.294,.028,0x826554)
- post(root,-4.384,1.401,-133.018,.021,1.734,0xdaa745)
- beam(root,[-4.384,2.243,-133.018],[-4.372,2.336,-133.096],.017,0xd8ae57)
  for(let x of [-1.734,-4.239,-7.051]){
   post(root,x,.562,-114.513,.021,1.152,0x615a4b)
  }

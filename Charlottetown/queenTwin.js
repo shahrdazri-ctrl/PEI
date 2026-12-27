@@ -6,12 +6,12 @@
  const save=seed
  seed=436438
  const q=frontage(street,193.42,12.66,5.87,11.84,6.75,1.25,0xece9dd,false,0x676569)
- const brick=0xaa5749,trim=0xece9da,charcoal=0x232426
- box(q,0,1.819,.057,5.91,3.316,.139,brick,'brick')
+ const brick=0x975844,trim=0xece9da,charcoal=0x232426
+ box(q,0,1.819,.057,5.91,3.316,.139,brick,'redBlock')
  const front=group(-1.445,0,.351,0,q)
- box(front,0,3.427,-.16,2.966,6.573,.376,brick,'brick')
+ box(front,0,3.427,-.16,2.966,6.573,.376,brick,'redBlock')
  gable(front,2.991,3.728,6.638,.943,brick,0x6c6d71)
- face(front,[[-1.487,6.573,.039],[1.488,6.573,.039],[0,7.548,.039]],brick,'brick')
+ face(front,[[-1.487,6.573,.039],[1.488,6.573,.039],[0,7.548,.039]],brick,'redBlock')
  for(let s of [-1,1]){
   box(front,s*1.321,6.519,.169,.44,.077,.349,trim)
   box(q,s*2.677,6.673,.261,.571,.086,.44,trim)
