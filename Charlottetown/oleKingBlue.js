@@ -22,24 +22,35 @@
    const u=x-w*.5+(j+.5)*width
    box(o,u,y,z+.141,width-.024,h,.068,coral)
    box(o,u,y,z+.187,width-.113,h-.108,.039,0x55595c,'glass')
-   let m=width-.118
-   // Pleated white curtains on the left, warm stripes and lace
-   // edging on the right. Only the left dormer has the deep valance.
-   for(let k=-4;k<=4;k++){
-    let w=m/9,xx=u+k*w
-    const cream=style===0?0xe4ddce:style===2?0xe6dac4:0xa29d90
-    let c=k%2?cream:style===0?0xf4eee5:style===1?0x918d86:0xc5b69b
-    if(style===3){
-     box(o,xx,y+h*.286,z+.212,w*.888,h*.318,.013,c)
-     for(let j=0;j<3;j++){
-      box(o,xx,y-h*(.196+.067*j),z+.213,w*.46,.034,.009,0xddd4c3).rotation.z=k%2?.633:-.633
-     }
-    }else{
-     const d=style===1?.752:.956
-     box(o,xx,y+.006,z+.212,w*d,h-.164,.015,c)
-     if(style===0||style===1)for(let f of [-1,1]){
-      box(o,xx,y+f*(h*.09-.023*(k%2)),z+.228,w*.799,.044,.021,0xebe2cf).rotation.z=.705
-     }
+   const m=width-.119,folds=style===2?8:11
+   // A continuous voile with a shallow return near the sill. The
+   // upstairs west sash has a short valance over an open lower pane.
+   const bottom=style===3?y+.059:y-h*.5+.063
+   const top=y+h*.5-.058,n=folds*3
+   const at=(k,f,layer=0)=>{
+    const t=k/n,a=t*folds*tau
+    return [u+m*(t-.5)*(1-.039*Math.sin(f*pi)),bottom+(top-bottom)*f,
+     z+.219+.0051*Math.sin(a+.346*f)+.0019*Math.cos(2*a+.469*f)+layer]
+   }
+   for(let k=0;k<n;k++){
+    const palette=style===0?[0xfaf5e9,0xe3ddd4,0xece5dc]:
+     style===2?[0xdacbbb,0xc7bcaa,0xcfc6b6]:
+     style===1?[0xc9c0b3,0xaba398,0xbcb4a8]:[0xd8ccc3,0xc9c0ad,0xece3da]
+    for(let j=0;j<2;j++){
+     const a=j*.5,b=a+.5
+     face(o,[at(k,a),at(k+1,a),at(k+1,b),at(k,b)],palette[k%3])
+    }
+    if(style===0||style===1||style===3){
+     let t=style===3?.07:.41,d=.014*Math.sin(k*pi/3)
+     const v=(i,f)=>at(i,t+f+.01*Math.cos(i*pi/3),.003)
+     face(o,[v(k,d),v(k+1,d),v(k+1,.027+d),v(k,.027+d)],0xefeae1)
+    }
+   }
+   if(style===3)for(let j=0;j<2;j++){
+    const h0=y-.316-j*.089
+    for(let i=-5;i<=5;i++){
+     const xx=u+.08*m*i
+     face(o,[[xx-.021,h0,z+.224],[xx,h0-.035,z+.224],[xx+.021,h0,z+.224],[xx,h0+.035,z+.224]],0xbab6a8)
     }
    }
    box(o,u,y+.011,z+.235,width-.07,.046,.046,style===0?coral:0x665751)
