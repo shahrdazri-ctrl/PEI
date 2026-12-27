@@ -264,6 +264,10 @@
       "hamilton": ["Hamilton Gray","pond/Cottage Industry windows","pond/East balcony","pond/Garage"],
       "hamiltonDisplay": ["summerWest/Hamilton west rear","Hamilton Gray"],
       "hamiltonGarden": ["Hamilton Gray","summerWest/Hamilton west rear"]
+    },
+    "Ole King Square": {
+      "oleKingThree": ["oleKing/Ole King • cream front cornice","oleKing/Ole King • cream porch cap","oleKing/Ole King • cream black door","oleKing/Ole King • cream top right sash","oleKing/Ole King • cream ground right sash","hillsborough/Hillsborough • cream main block","hillsborough/Hillsborough • cream rear extension","hillsborough/Hillsborough • cream first upper window","hillsborough/Hillsborough • cream double sash","hillsborough/Hillsborough • cream upper wing sash","hillsborough/Hillsborough • cream first ground sash",{"label":"Shield over the door at 3 Ole King Square","pano":"0jqWKH2iv-mXRV9Q7KsPaw","heading":330,"pitch":7,"zoom":2.67},{"label":"Glazed porch and split lights","pano":"5UK0L4_fJ-Mst8Vy34RtBw","heading":286,"pitch":0,"zoom":1.626},{"label":"Side bay from the chapel lot","pano":"acirODW0pvo1hxXiyQEJOA","heading":271,"pitch":6,"zoom":0.98},{"label":"Balcony and staircase to the rear","pano":"T-TPxo_xdYnH-sd0-iCPWg","heading":56,"pitch":7,"zoom":1.537},{"label":"Cornice and end of rear wing","pano":"KMgR8QK-7-DOmI6CKnMKCA","heading":64,"pitch":10,"zoom":1.133}],
+      "oleKingYard": ["hillsborough/Hillsborough • cream mailboxes",{"label":"Mailbox doors and red collection slot","pano":"KMgR8QK-7-DOmI6CKnMKCA","heading":70,"pitch":-6,"zoom":2},{"label":"Pickup and white pickets","pano":"T-TPxo_xdYnH-sd0-iCPWg","heading":39,"pitch":-4,"zoom":1},{"label":"Service lot from the north","pano":"k2SgR_TgVmAYVrmVpBq0PQ","heading":75,"pitch":1,"zoom":0.963},{"label":"Two white crossovers beside the mailbox","pano":"KMgR8QK-7-DOmI6CKnMKCA","heading":75,"pitch":-8,"zoom":0.81},{"label":"Front walk and clipped shrubs","pano":"5UK0L4_fJ-Mst8Vy34RtBw","heading":291,"pitch":9,"zoom":1.08},{"label":"Tree at the corner of the square","pano":"00K9XOr-sexFSCO9iN26Cg","heading":40,"pitch":-8,"zoom":0.79}]
     }
   }
 }

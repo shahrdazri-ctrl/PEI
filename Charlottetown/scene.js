@@ -115,6 +115,8 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE hillsboroughGarage
 // INCLUDE hillsborough181
 // INCLUDE hillsboroughSlate
+// INCLUDE oleKingThree
+// INCLUDE oleKingYard
 // INCLUDE geraldLane
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)
