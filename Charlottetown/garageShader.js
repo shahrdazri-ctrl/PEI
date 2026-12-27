@@ -104,7 +104,9 @@ function carPool(kind,detail){
  scene.add(mesh);autoBatches.set(key,mesh);return mesh
 }
 const autoSphere=new T.Sphere(v(),3.74)
+// INCLUDE parkedShadows
 function renderCars(eye,overview){
+ updateParkShadows(overview)
  const detailDistance=(movingDetail?19:39)*T.MathUtils.clamp(59/camera.fov,1,2.63)
  for(const pool of autoBatches.values())pool.count=0
  for(let o of cars){

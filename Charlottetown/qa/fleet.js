@@ -7,10 +7,17 @@ import { include, sceneFile } from '../sourceFiles.js'
 
 const shared = readFileSync(sceneFile, 'utf8').split('// Graphics only')[0].split('\n').slice(1).join('\n')
 const source = include(shared + '\n// INCLUDE geometry\n// INCLUDE vehicles\n')
-const { designs, modelCar } = new Function('T', '"use strict";\n' + source + '\nreturn {designs, modelCar}')(T)
+const { designs, modelCar, parkedShell } = new Function('T', '"use strict";\n' + source + '\nreturn {designs, modelCar, parkedShell}')(T)
 
 let triangles = 0
 for (const [kind, [length, halfWidth, radius, wheelbase, , height]] of designs.entries()) {
+  const shell = parkedShell(kind)
+  shell.computeBoundingBox()
+  const shadow = shell.boundingBox
+  assert(shadow.min.y >= 0 && shadow.min.y < .01 && shadow.max.y < height)
+  assert(shadow.max.z <= length / 2 + .001 && shadow.min.z >= -length / 2 - .001)
+  assert(shell.index.count / 3 < 300)
+  assert(shell.index.array.every(i => i < shell.attributes.position.count))
   let close
   for (const detail of [true, false]) {
     const mesh = modelCar(kind, detail)
