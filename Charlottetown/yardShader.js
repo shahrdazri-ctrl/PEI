@@ -121,6 +121,11 @@ function yardMaterial(shader){
     lotTone*=1.-repair*(.426+.3*min(1.,low*4.));
     slate=mix(slate,lotTone,bound);
     sand=mix(sand,lotTone,bound);
+    // Negative terrain weights describe the red, eroded edge of
+    // the Cumberland lawn. Keep isolated grass tufts on the lip.
+    float soil=smoothstep(.0,.99,-vColor.z*(1.+prickle*.618));
+    vec3 clay=(stones*.76+bits*.42+vec3(.063))*vec3(1.17,.461,.222);
+    sand=mix(sand,clay,soil);
     float seam=smoothstep(111.702,114.983,-P.y)*(1.-smoothstep(136.524,139.5,-P.y))*(1.-smoothstep(26.128,29.502,P.x));
     vec3 adjacent=texture2D(map,P/6.).rgb*vec3(.52,.927,.36);
     lawn=mix(adjacent,lawn,max(seam,smoothstep(.12,.93,vColor.z)));
