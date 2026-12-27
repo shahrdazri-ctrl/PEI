@@ -1,0 +1,78 @@
+"""Recover relative capture heights from repeated corners of 165 Cumberland.
+
+Only adjusts the eye used for comparison frames. No absolute elevations or
+camera metadata are available. The two ends of the same ridge are assumed
+level, as are the two fascia returns. Original measurements are unchanged.
+"""
+from pathlib import Path
+import argparse, json
+import numpy as np
+from scipy.optimize import least_squares
+
+ROOT = Path(__file__).resolve().parent
+
+def read(path):
+    return json.loads((ROOT/path).read_text())
+
+def sample(file, report):
+    data = read(f'survey/{file}.json')
+    x0,z0,a = data['basis']
+    for name,rows in data['facades'].items():
+        X,_,Z,_ = report[file+'/'+name]['metres']
+        for i,h,_,__,y in rows:
+            x,z,pid = data['stations'][i]
+            dx = X - ((x-x0)*np.cos(a) - (z-z0)*np.sin(a))
+            dz = Z - ((x-x0)*np.sin(a) + (z-z0)*np.cos(a))
+            angle = a + np.deg2rad(h-245)
+            depth = dx*np.sin(angle) - dz*np.cos(angle)
+            yield pid, name.split(' • ')[1], depth*(242.5-y)/264.63
+
+def solve():
+    report = read('fit-report.json')
+    # Entry, roof and window trim form independent baselines. Do not
+    # conflate the windows facing the two streets.
+    same = {'Gable toward number 161':'Peak of the grey-blue flank',
+            'Back verge above gutter':'Ends of the rake'}
+    obs = [(p,same.get(n,n),y) for f in ('fitzroyCorner','cumberland165','cumberlandRear')
+           for p,n,y in sample(f,report)]
+    pids = sorted(set(p for p,_,_ in obs))
+    items = sorted(set(n for _,n,_ in obs))
+    station = np.array([pids.index(p) for p,_,_ in obs])
+    subject = np.array([items.index(n) for _,n,_ in obs])
+    heights = np.array([y for _,_,y in obs])
+    # Last common station in front of both facades. Keep Fitzroy at its
+    # original datum to avoid shifting the earlier, independently fit block.
+    lock = pids.index('HzExHrZ_ecJ_LvdqBobLlw')
+    def residual(x):
+        offset = x[:len(pids)]
+        h = x[len(pids):]
+        return np.r_[heights+offset[station]-h[subject], offset[lock]*10]
+    init = np.zeros(len(pids)+len(items))
+    opt = least_squares(residual,init,loss='soft_l1',f_scale=.024)
+    assert opt.success and np.linalg.matrix_rank(opt.jac)==len(init)
+    # Check the improvement on repeated trim in the same fitted photos.
+    # These are internal residuals, not a measure of real-world accuracy.
+    baseline = np.array([np.median(heights[subject==i]) for i in range(len(items))])
+    raw = np.median(abs(heights-baseline[subject]))
+    adjusted = np.median(abs(opt.fun[:-1]))
+    if adjusted >= raw:
+        raise ValueError('Fitted comparison heights do not improve the repeated observations')
+    print(f'{len(obs)} observations, median absolute residual {raw:.3f} to {adjusted:.3f} m')
+    offset = dict(zip(pids,opt.x[:len(pids)]))
+    # Only use the six cameras beyond the intersection in this calibration.
+    stations = read('survey/fitzroyCorner.json')['stations']
+    selected = stations[15:21]
+    assert len(selected)==6 and all(abs(offset[p])<.7 for _,_,p in selected)
+    return {pid:round(float(2.55+offset[pid]),3) for _,_,pid in selected}
+
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check',action='store_true')
+    args=parser.parse_args()
+    path=ROOT/'assets/comparison-heights.json'
+    text=json.dumps(solve(),indent=1)+'\n'
+    if args.check:
+        if path.read_text()!=text:
+            raise SystemExit('Rebuild comparison heights using python comparison_heights.py')
+    else:
+        path.write_text(text)

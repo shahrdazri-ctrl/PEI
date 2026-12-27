@@ -11,11 +11,11 @@ const types = ['Sedan','Crossover','Crew cab','Hatchback','Minivan','Panel van',
   'Off-road','Fastback','Utility','Canvas roof','Glass-roof sedan']
 
 // Reproject the centre of the modeled vehicle in the original 800 x 465
-// image. A camera on a hill still uses the project's uniform eye height.
+// image. Use the same comparison height that the viewer will show.
 // This is deliberately a framing estimate, not an occlusion test.
 export function parkingView(frame, target) {
   const a = (frame.heading-245)*rad, p = frame.pitch*rad
-  const dx = target.x-frame.x, dz = target.z-frame.z, dy = target.y-2.55
+  const dx = target.x-frame.x, dz = target.z-frame.z, dy = target.y-(frame.eye??2.55)
   const forward = dx*Math.sin(a)-dz*Math.cos(a)
   const depth = forward*Math.cos(p)+dy*Math.sin(p)
   const right = dx*Math.cos(a)+dz*Math.sin(a)
@@ -131,7 +131,7 @@ export function parkingIndex(cars, designs, write=false, buildings=[]) {
   for (const [street, entries] of Object.entries(json('model-sources.json').streets)) {
     for (const name in entries) streets.set(name+'.js',street)
   }
-  const catalog = indexSources(json('assets/observations.json'),lookup)
+  const catalog = indexSources(json('assets/observations.json'),lookup,json('assets/comparison-heights.json'))
   const actual = parkedTable(cars,designs,catalog,streets,buildings)
   const path = reference('Parked-vehicles.csv')
   if (write) writeFileSync(path,actual)

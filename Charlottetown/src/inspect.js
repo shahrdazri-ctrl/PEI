@@ -62,7 +62,7 @@ export function rankFrames(rows, {point, eye, subject}) {
     const yaw = (row.heading - 245) * rad
     const direction = (dz * Math.cos(yaw) - dx * Math.sin(yaw)) / d
     const lateral = Math.acos(Math.max(-1, Math.min(1, direction)))
-    const vertical = Math.abs(Math.atan2(point.y - 2.55, d) - row.pitch * rad)
+    const vertical = Math.abs(Math.atan2(point.y - (row.eye ?? 2.55), d) - row.pitch * rad)
     const vfov = Math.max(0.01, row.vfov * rad / 2)
     const hfov = Math.atan(Math.tan(vfov) * 800 / 465)
     const offset = Math.max(lateral / hfov, vertical / vfov)

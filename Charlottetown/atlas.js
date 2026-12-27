@@ -202,7 +202,7 @@ const routeMap=(()=>{
   if(map.open)redraw()
  }
  function sourceList(value){
-  sourceRows??=indexSources(observationData,lookup)
+  sourceRows??=indexSources(observationData,lookup,comparisonHeights)
   const matches=matchingSources(sourceRows,value,bird?null:near()[2])
   const requested=value.match(/(?:^|\/)([\w-]+\.js)(?:#L\d+.*)?$/i)?.[1]
   const file=requested&&matches[0]?.files.split(', ').find(f=>f.toLowerCase()===requested.toLowerCase())

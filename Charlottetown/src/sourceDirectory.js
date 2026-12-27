@@ -1,6 +1,6 @@
 // Expand the compact companion to Street-View.csv only when the directory is
 // used. Keep the original model projection and the capped Maps FOV separate.
-export function indexSources(data, lookup) {
+export function indexSources(data, lookup, heights = {}) {
   const totals = new Map(), offsets = new Map()
   for (const [group] of data.poses) totals.set(group, (totals.get(group) || 0) + 1)
   return data.poses.map(([group, number, id, heading, pitch, vfov, hfov]) => {
@@ -12,7 +12,7 @@ export function indexSources(data, lookup) {
       '&heading=' + heading + '&pitch=' + pitch + '&fov=' + hfov
     const key = '#sv=' + [id, heading, pitch, vfov].join(',')
     const searchable = fold([title, files, source, street, kind, heading + '°'].join(' '))
-    return {title, street, files, source, kind, number, heading, pitch, vfov: Number(vfov), id, x, z, key,
+    return {title, street, files, source, kind, number, heading, pitch, vfov: Number(vfov), id, x, z, eye: heights[id] ?? 2.55, key,
       url, searchable, order, count: totals.get(group)}
   })
 }

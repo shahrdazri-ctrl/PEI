@@ -82,6 +82,11 @@ assert.equal(rankFrames(rows,focus)[0],rows[0])
 // must have a different panorama ID and contain the point in projection.
 const target = focus.point
 assert.equal(parkingView(frame,target).fits,true)
+const level = {...frame,vfov:3}
+const lower = {...level,eye:2.072}
+assert.equal(parkingView(level,target).fits,true)
+assert.equal(parkingView(lower,target).fits,false)
+assert.equal(rankFrames([lower,level],{point:target,eye:frame})[0],level)
 assert.equal(parkingView(rows[1],target).fits,false)
 assert.equal(parkingView({...frame,pitch:33},target).fits,false)
 const catalog = rows.map((row,id)=>({...row,id,url:'map'+id,key:'key'+id,

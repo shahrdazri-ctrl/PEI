@@ -1,5 +1,11 @@
 const refs=Object.entries(stations).flatMap(([name,group])=>group.map(([x,z,id])=>[x,z,id,name]))
 const lookup=new Map(refs.map(k=>[k[2],k]))
+// Refine the eye for exact Street View comparison stations only. Walking,
+// touring between stations and chase cameras keep their own ground level.
+const captureHeights=new Map(Object.entries(comparisonHeights).map(([id,height])=>{
+ const [x,z]=lookup.get(id)
+ return [x+','+z,height]
+}))
 const clamp=T.MathUtils.clamp,rad=pi/180,canvas=renderer.domElement,ptr=new Map()
 const startIcon=$('play').innerHTML,coarse=matchMedia('(pointer:coarse)').matches
 const overviewBounds=(()=>{
@@ -120,7 +126,7 @@ function look(){
  camera.updateProjectionMatrix()
  if(driving)camera.position.set(...chaseView())
  else{
-  let eye=enableBob?1.72+walkHeight()+.018*Math.sin(trip*7.65):2.55
+  let eye=enableBob?1.72+walkHeight()+.018*Math.sin(trip*7.65):captureHeights.get(x+','+z)??2.55
   if(window.__study?.h)eye=window.__study.h
   camera.position.set(x,bird?frameHeight:eye,z)
  }
@@ -190,14 +196,14 @@ requestAnimationFrame(frame)
 if(typeof __STUDY__!=='undefined'&&__STUDY__){
  window.__study={
   detail:()=>({software:!!soft,reduced:!!movingDetail,ratio:renderer.getPixelRatio(),stillRatio}),
-  status:()=>({x,z,mallView,h:heading,pitch,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
+  status:()=>({x,z,eye:camera.position.y,mallView,h:heading,pitch,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
   repaint:()=>dirty=true,
   traffic:()=>traffic.map(c=>[c.x,c.z,c.yaw,c.speed,c.present,c.passes]),
   walkers:()=>people.map(p=>[p.x,p.z,p.yaw,p.speed,p.progress,p.wait,p.crossings]),
   advance:(dt)=>{runTime+=dt;updateMotion(runTime);dirty=true},
   goToName:title=>{let index=presets.findIndex(k=>k[0]===title);if(index<0)throw Error(title);jump(index)},
   jump,
-  lookAt:(X,Z,compass,P=0,F=82.62,H=2.55)=>{unseat();pause();bird=false;select(-1);x=X;z=Z;matchPlaza(near()[3]);heading=compass-245;pitch=P;fov=F;dirty=true;window.__study.h=H},
+  lookAt:(X,Z,compass,P=0,F=82.62,H=null)=>{unseat();pause();bird=false;select(-1);x=X;z=Z;matchPlaza(near()[3]);heading=compass-245;pitch=P;fov=F;dirty=true;window.__study.h=H},
   place:i=>presets[i],count:presets.length,records:refs.length,
   parcelCount:()=>parcels.length,inspectRoads:()=>paths.map(route=>({name:route.name,distance:route.distance})),
   inspectView:(t)=>{tour=t;animateTour();dirty=true},

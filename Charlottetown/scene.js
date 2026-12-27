@@ -21,6 +21,7 @@ import probeSpecs from './assets/reflections.json'
 import occlusion from './assets/contact.webp'
 import occlusionBounds from './assets/bounds.json'
 import stations from './cameras.json'
+import comparisonHeights from './assets/comparison-heights.json'
 import presets from './places.json'
 import distress from './assets/pavement.webp'
 // The street modules share one set of coordinates, materials and controls.
@@ -200,6 +201,7 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE fitzroyShopGable
 // INCLUDE fitzroyNarrow
 // INCLUDE fitzroyOctagon
+// INCLUDE fitzroyCorner
 // INCLUDE fitzroyOffRoad
 // INCLUDE fitzroyCross
 // INCLUDE fitzroyCopper
