@@ -1,6 +1,9 @@
-# Mark exported bundles and machine-generated measurements as build output.
-Charlottetown/Charlottetown.html linguist-generated=true
-maloney/Maloney-Drive.html linguist-generated=true
+# The portable viewers embed Three.js, application code and the baked assets.
+# Count the editable sources, including index.html and template.html, once.
+Charlottetown/Charlottetown.html linguist-generated=true linguist-detectable=false
+maloney/Maloney-Drive.html linguist-generated=true linguist-detectable=false
+
+# Output from the lighting and measurement scripts.
 Charlottetown/*-report.json linguist-generated=true
 Charlottetown/assets/cells.json linguist-generated=true
 *.bin binary
