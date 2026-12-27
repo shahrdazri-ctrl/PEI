@@ -59,7 +59,7 @@ const climate=(()=>{
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.BufferAttribute(points,3))
  const mat=new T.ShaderMaterial({uniforms:w,transparent:true,depthWrite:false,
-  vertexShader:shaderClimate+`
+  vertexShader:shaderClimate+terrain.glsl+`
   varying float fade;
   void main(){
    vec3 p=position;
@@ -67,8 +67,10 @@ const climate=(()=>{
    p.x=mod(p.x+t*.113-cameraPosition.x+13.,26.)-13.+cameraPosition.x;
    p.z=mod(p.z-t*.069-cameraPosition.z+13.,26.)-13.+cameraPosition.z;
    p.y=mod(p.y-t,11.);
+   float above=p.y;
+   p.y+=roadDatum(p.xz);
    float distance=length(p-cameraPosition);
-   fade=smoothstep(.41,1.5,distance)*(1.-smoothstep(5.,13.,distance))*smoothstep(.5,2.,p.y)*smoothstep(0.,.5,11.-p.y);
+   fade=smoothstep(.41,1.5,distance)*(1.-smoothstep(5.,13.,distance))*smoothstep(.5,2.,above)*smoothstep(0.,.5,11.-above);
    gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
   }`,
   fragmentShader:shaderClimate+`

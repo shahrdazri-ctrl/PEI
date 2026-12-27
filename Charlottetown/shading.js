@@ -7,8 +7,8 @@ groundAO.anisotropy=textureSamples(4)
 const aoRect=new T.Vector4(...occlusionBounds)
 const receiveContact=new Set(['grass','road','cement','lot','washed','street','lawn','mark','yard','lane','tuft','paving'])
 const insertVarying=shader=>{
- shader.vertexShader='varying vec3 worldP;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n worldP=(modelMatrix*vec4(transformed,1.)).xyz;')
- shader.fragmentShader='varying vec3 worldP;\n'+shader.fragmentShader
+ shader.vertexShader=terrain.glsl+'varying vec3 worldP; varying float localY;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n worldP=(modelMatrix*vec4(transformed,1.)).xyz; localY=worldP.y-roadDatum(worldP.xz);')
+ shader.fragmentShader='varying vec3 worldP; varying float localY;\n'+shader.fragmentShader
 }
 function surfaceMaterial(m){
  const sh=m==='shade'
@@ -96,7 +96,7 @@ function surfaceMaterial(m){
    float seam=max(joint.x*.83,joint.y);
    float mottle=texture2D(map,vMapUv*3.19).g;
    float coating=.965+.126*tooth+.052*mottle;
-   float shadow=1.-.185*(1.-smoothstep(.17,.98,worldP.y));
+   float shadow=1.-.185*(1.-smoothstep(.17,.98,localY));
    float relief=.00073*tooth-.00127*seam;
    diffuseColor.rgb=vec3(coating*shadow*(1.-.192*seam));
   `
@@ -105,7 +105,7 @@ function surfaceMaterial(m){
   `
   if(m==='cedar'||m==='side'||m==='brick'||m==='plain'){
    effects+=`
-    float contact=smoothstep(.01,.63,worldP.y);
+    float contact=smoothstep(.01,.63,localY);
     diffuseColor.rgb*=mix(vec3(.76,.73,.69),vec3(1.),contact);
    `
   }
@@ -134,7 +134,7 @@ function surfaceMaterial(m){
     float gloss=clamp(f*.52+${m==='glass'?.205:m==='displayGlass'?.467:.13},0.,.734);
     outgoingLight=mix(outgoingLight,reflection,gloss);
     ${m==='glass'?`
-    float lightVar=cos(worldP.x*.521+worldP.z*.435)+sin(floor((worldP.y+.027)/3.331)*6.708)*.26;
+    float lightVar=cos(worldP.x*.521+worldP.z*.435)+sin(floor((localY+.027)/3.331)*6.708)*.26;
     vec3 warm=vec3(.727,.391,.146)*(.87+.13*panel);
     outgoingLight+=warm*smoothstep(.11,.764,lightVar)*(1.-skyDay)*.64;
     `:''}
@@ -182,7 +182,7 @@ function surfaceMaterial(m){
     vec2 patchCoord=worldP.xz;
     float k=texture2D(skyPattern,patchCoord*.042).r;
     float grit=texture2D(skyPattern,patchCoord*.521).r;
-    float nearGround=1.-smoothstep(.119,.63,worldP.y);
+    float nearGround=1.-smoothstep(.119,.63,localY);
     outgoingLight*=1.012+.117*(k-.5)+.126*(grit-.5);
     vec3 view=normalize(cameraPosition-worldP);
     float grazing=pow(clamp(1.-view.y,0.,1.),4.);

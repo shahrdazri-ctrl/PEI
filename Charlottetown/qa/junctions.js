@@ -1,15 +1,17 @@
 // Offline traffic regression. Exercise the very same skeleton, motion and vehicle
 // routines as the viewer without needing a GL context or a real-time clock.
 import * as T from 'three'
+import {createRoadGrade} from '../src/roadGrade.js'
 import {geometrySection} from '../sourceFiles.js'
 import fs from 'node:fs'
+const terrain=createRoadGrade(JSON.parse(fs.readFileSync('assets/fitzroy-grade.json','utf8')))
 const content=name=>fs.readFileSync(name+'.js','utf8')
 const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(content(n)))
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  'const scene=new T.Scene(),maps={shade:null},weatherUniforms={},shaderClimate=\"\";function label(){} function sign(){} function decal(){}\n'+
  include(geometrySection(content('scene')))+
  include(content('motion'))+'; return {traffic,people,corridors,substep,updateMotion,meets,obstacles,followLane,routes,walkPose}'
-const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T','"use strict";\n'+src)(T)
+const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const seconds=+process.argv[2]||210,period=+(process.env.TRAFFIC_STEP||.05)
 if(!Number.isFinite(period)||period<=0||period>.1)throw Error("Set TRAFFIC_STEP between zero and .1 second")
 const events=new Map()

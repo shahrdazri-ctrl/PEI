@@ -98,6 +98,7 @@ function poseCar(c){
  c.x=x;c.z=z;c.dx=dx*inv;c.dz=dz*inv;c.yaw=yaw;c.road=p.road
  model.position.set(x,.034+.003*Math.cos(t*1.34),z)
  model.rotation.set(c.pitch,pi-yaw,c.lean,'YXZ')
+ terrain.place(model)
  model.userData.vehicle.brake=c.brake
  model.userData.vehicle.hidden=!c.present
  model.visible=c.present

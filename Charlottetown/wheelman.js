@@ -133,6 +133,7 @@ function updateDriver(dt,accel,lateral,braking){
  b.pitch+=(clamp(-av*.0034,-.027,.043)-b.pitch)*(1-Math.exp(-dt*7.54))
  hero.position.set(x,.038+.003213*Math.sin(pilot.spin*.597),z)
  hero.rotation.set(b.pitch,pi-b.yaw,b.roll,'YXZ')
+ terrain.place(hero)
  taillights.visible=braking||accel<0||hit;pilot.brake=taillights.visible
  b.cam+=(b.yaw-b.cam)*(1-Math.exp(-dt*7.3))
  if(!ptr.size&&performance.now()>b.drag+990&&Math.abs(b.v)>.55){

@@ -25,7 +25,7 @@ function updateMotion(time,empty=false){
  updateGuests(time)
  for(let w of people){
    let {rig,speed,phase,stride,scale,progress,yaw}=w
-   rig.mesh.position.set(w.x,w.h,w.z)
+   rig.mesh.position.set(w.x,w.h+terrain.at(w.x,w.z),w.z)
    rig.mesh.rotation.y=pi-yaw
    walkPose(rig,progress,speed/scale,stride/scale,time,phase,w.glance)
  }

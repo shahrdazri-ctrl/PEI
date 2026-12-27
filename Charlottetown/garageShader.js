@@ -58,7 +58,7 @@ function fleetMaterial(kind){
    float sharp=pow(max(dot(L,R),0.),97.);
    float skyLevel=smoothstep(-.18,.89,R.y);
    vec3 reflected=surrounding(pWorld,R,vec2(0.),374.);
-   float low=smoothstep(.012,.95,pWorld.y);
+   float low=smoothstep(.012,.95,pWorld.y-roadDatum(pWorld.xz));
    outgoingLight*=mix(.55,1.,low);
    if(surface>.4){
     float metal=surface>2.4?.42:.118;

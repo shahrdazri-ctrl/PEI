@@ -1,0 +1,79 @@
+// Relative to the shared Euston frame. This deformation is applied on
+// the way to WebGL, after the level-space occlusion and contact pass.
+// The same function positions the camera, moving vehicles and pedestrians.
+export function createRoadGrade(profile){
+ const {origin:[x0,z0,angle],start,end,gradient}=profile
+ const c=Math.cos(angle),s=Math.sin(angle)
+ const along=(x,z)=>(x-x0)*c-(z-z0)*s
+ const across=(x,z)=>(x-x0)*s+(z-z0)*c
+ const height=u=>gradient*(Math.max(start,Math.min(end,u))-start)
+ const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ // Blend back to the earlier Euston datum well outside the block.
+ // At Cumberland keep the end height until the next measured run.
+ function at(x,z){
+  const u=along(x,z)
+  if(u<=start)return 0
+  const v=across(x,z)
+  return v>=84?height(u):v<=15?0:height(u)*ramp((v-15)/69)
+ }
+ // Keep each house rigid from the top of its foundation up. Only the
+ // bottom of the foundation follows the surface. Driveways, paving,
+ // gardens, overhead lines and wheel contacts follow the local grade.
+ const datum=new Map()
+ function level(station,files){
+  for(const file of files.split(' '))datum.set(file+'.js',height(station))
+ }
+ level(190.265,'fitzroyTreeHouse fitzroyTreeDeck fitzroyTreePorch')
+ level(206.495,'fitzroyBlueRow fitzroyCanopies fitzroyService')
+ level(224.401,'fitzroyRedDoors fitzroyDoubleRoof fitzroyDoubleWindows')
+ level(238.457,'fitzroyCourt fitzroyCourtSashes fitzroyCourtDoor')
+ level(226.405,'fitzroyCottage fitzroyCottageSashes fitzroyCottagePorch fitzroyCottageSteps fitzroyCottageService')
+ level(244.06,'fitzroyYardGable')
+ level(246.21,'fitzroyShutters fitzroy236Entries fitzroy236Frames fitzroy236Landing')
+ level(259.642,'fitzroyShop fitzroyShopFront fitzroyShopStairs fitzroyShopService fitzroyShopPaint')
+ level(257.648,'fitzroyShopGable')
+ level(267.904,'fitzroyNarrow fitzroyNarrowDoor fitzroyNarrowWindows fitzroyNarrowStoop fitzroyNarrowMeter')
+ level(276.702,'fitzroyOctagon fitzroyOctagonBalcony fitzroyOctagonPump fitzroyOctagonSashes fitzroyOctagonPower fitzroyOctagonDoor fitzroyOctagonShed')
+ level(279.921,'fitzroyLaneShed')
+ level(292.064,'fitzroyCorner fitzroyCornerPower fitzroyCornerRoof fitzroyCornerStairs fitzroyCornerPump fitzroyCornerSashes cumberland165Windows cumberland165Porch cumberland165Doors cumberland165Pumps')
+ function offset(x,y,z,floor){
+  const ground=at(x,z)
+  if(floor===undefined)return ground
+  return ground+(floor-ground)*ramp((y-.088)/.611)
+ }
+ // Project a short local plane under an instance. Include its forward
+ // and lateral slopes so all four wheel patches stay together.
+ function onPlane(matrix){
+  const e=matrix.elements,x=e[12],z=e[14]
+  const y=at(x,z)
+  if(y===0&&along(x,z)<start-5)return
+  const dx=(at(x+1,z)-at(x-1,z))*.5,dz=(at(x,z+1)-at(x,z-1))*.5
+  e[13]+=y
+  for(let i=0;i<12;i+=4)e[i+1]+=dx*e[i]+dz*e[i+2]
+ }
+ // Baked lighting cells are in level space. Expand only those bounds
+ // that overlap the slope before running lazy visibility and ray picks.
+ function bounds(cell){
+  const [key,n,x,y,z,r]=cell
+  const u=along(x,z),v=across(x,z)
+  if(u+r<start-.32||v+r<15)return cell
+  const h=at(x,z)
+  const lo=height(u+r)*ramp((v+r-15)/69)
+  const hi=height(u-r)*ramp((v-r-15)/69)
+  return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+.231]
+ }
+ const glsl=`
+  float roadDatum(vec2 p){
+   vec2 d=p-vec2(${x0.toFixed(5)},${z0.toFixed(5)});
+   float u=dot(d,vec2(${c.toFixed(10)},${(-s).toFixed(10)}));
+   float v=dot(d,vec2(${s.toFixed(10)},${c.toFixed(10)}));
+   return ${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
+  }
+ `
+ function place(object){
+  object.matrixAutoUpdate=false
+  object.updateMatrix()
+  onPlane(object.matrix)
+ }
+ return {at,offset,floor:file=>datum.get(file),bounds,onPlane,place,glsl}
+}

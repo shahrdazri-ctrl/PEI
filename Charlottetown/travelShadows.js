@@ -67,6 +67,7 @@ function updatePads(eye,bird){
     pad.position.set(x,.071,z)
     pad.rotation.order='YXZ'
     pad.rotation.y=q.rotation.y
+    terrain.place(pad)
    }
  }
 }

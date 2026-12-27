@@ -26,6 +26,7 @@ function classification(o){
 function finish(bake=false){
  const batches=new Map()
  root.updateMatrixWorld();lockVehicles()
+ if(!bake)for(const car of cars)if(!car.moving)terrain.onPlane(car.matrix)
  let vertexCount=0
  root.traverse(o=>{
   if(o.parent?.userData.mallView)o.userData.mallView=o.parent.userData.mallView
@@ -56,7 +57,7 @@ function finish(bake=false){
   if(prior){
    b.ao=light.samples
    b.offset=prior.offset
-   b.bounds=prior.cell
+   b.bounds=terrain.bounds(prior.cell)
    matched+=n
   }
   if(m==='carproxy')continue
@@ -72,7 +73,13 @@ function finish(bake=false){
   }
  }
  if(!bake){
-  labels.forEach(o=>scene.attach(o))
+  labels.forEach(o=>{
+   scene.attach(o)
+   const floor=terrain.floor(o.userData.modelFile)
+   if(floor===undefined)terrain.place(o)
+   else o.position.y+=terrain.offset(o.position.x,o.position.y,o.position.z,floor)
+  })
+  for(const [p] of luminaires)p.y+=terrain.at(p.x,p.z)
   if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',matched===vertexCount,'samples',matched)
   // Keep the survey groups for motion coordinates, without letting them
   // retain every static primitive through parked vehicle parent links.
@@ -110,7 +117,7 @@ function compileBlock(b,bake){
    if(!bake&&(!sourceRuns.length||sourceRuns.at(-1).file!==file)){
     sourceRuns.push({first:j/3,file:file||null})
    }
-   const start=p
+   const start=p,floor=bake?undefined:terrain.floor(file)
    nm.getNormalMatrix(o.matrixWorld);col.set(c)
    const vert=g.attributes.position.array,nor=g.attributes.normal.array
    const mat=o.matrixWorld.elements,r=nm.elements,fields=g.attributes.fields?.array
@@ -119,6 +126,9 @@ function compileBlock(b,bake){
     pos.x=xyz[k]=mat[0]*X+mat[4]*Y+mat[8]*Z+mat[12]
     pos.y=xyz[k+1]=mat[1]*X+mat[5]*Y+mat[9]*Z+mat[13]
     pos.z=xyz[k+2]=mat[2]*X+mat[6]*Y+mat[10]*Z+mat[14]
+    // Preserve local coordinates for UV and pre-baked shading. The actual
+    // mesh is graded, including the triangle used by source inspection.
+    if(!bake)xyz[k+1]+=terrain.offset(pos.x,pos.y,pos.z,floor)
     X=nor[j];Y=nor[j+1];Z=nor[j+2]
     const nx=r[0]*X+r[3]*Y+r[6]*Z,ny=r[1]*X+r[4]*Y+r[7]*Z,nz=r[2]*X+r[5]*Y+r[8]*Z
     const inv=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1)

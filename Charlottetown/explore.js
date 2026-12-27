@@ -130,6 +130,7 @@ function look(){
   if(window.__study?.h)eye=window.__study.h
   camera.position.set(x,bird?frameHeight:eye,z)
  }
+ if(!bird)camera.position.y+=terrain.at(camera.position.x,camera.position.z)
  let viewPitch=pitch
  let viewYaw=turnMap?pi*.5:-heading*rad
  camera.rotation.set(viewPitch*rad,viewYaw,0,'YXZ')

@@ -275,7 +275,9 @@ function leaves(){
    h.crossVectors(n,lean).normalize().applyAxisAngle(n,roll)
    k.crossVectors(h,n)
    matrix.makeBasis(h.multiplyScalar(width),D,k.multiplyScalar(Math.min(length,width)))
-   near.setMatrixAt(i,matrix.setPosition(p))
+   matrix.setPosition(p)
+   matrix.elements[13]+=terrain.at(p.x,p.z)
+   near.setMatrixAt(i,matrix)
    near.setColorAt(i,col.set(c).multiplyScalar(Math.max(.24,lum)*1.31))
   }
   near.receiveShadow=near.castShadow=true

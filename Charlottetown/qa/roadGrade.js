@@ -1,0 +1,66 @@
+// Spot checks for the east Fitzroy vertical fit. Use the same Three.js
+// Object3D and transforms as the moving traffic in the viewer.
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+import { Object3D, Vector3 } from 'three'
+import { createRoadGrade } from '../src/roadGrade.js'
+
+const profile=JSON.parse(readFileSync(new URL('../assets/fitzroy-grade.json',import.meta.url)))
+const terrain=createRoadGrade(profile)
+const {start,end,gradient,origin:[x0,z0,angle]}=profile
+const c=Math.cos(angle),s=Math.sin(angle)
+const world=(u,v=122)=>[x0+u*c+v*s,z0-u*s+v*c]
+const actual=(u,v)=>terrain.at(...world(u,v))
+const near=(a,b,eps=1e-8)=>assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=eps,`${a} differs from ${b}`)
+near(actual(start),0)
+near(actual(end),gradient*(end-start))
+assert.ok(gradient<0)
+near(actual(start-1),0)
+near(actual(end+1),actual(end))
+near(actual(249,0),0)
+near(terrain.at(0,0),0)
+near(actual(273,121),actual(273,130))
+near(actual(242)-actual(236),gradient*6)
+
+// A level entrance and roof across the full blue row. The bottom edge
+// of the plinth follows the garden. A tyre has no foundation datum.
+const floor=terrain.floor('fitzroyBlueRow.js')
+assert.ok(Number.isFinite(floor))
+for(const u of [197.335,206.495,215.655]){
+ const [x,z]=world(u,135.22)
+ near(terrain.offset(x,0,z,floor),terrain.at(x,z))
+ near(terrain.offset(x,.843,z,floor),floor)
+ near(terrain.offset(x,7.29,z,floor),floor)
+ near(terrain.offset(x,1.5,z,terrain.floor('fitzroySedan.js')),actual(u))
+}
+const hold=new Object3D()
+let contacts=0
+for(let u=192;u<299;u+=1.5){
+ const [x,z]=world(u)
+ hold.position.set(x,.034,z)
+ for(let j=0;j<12;j++){
+  hold.rotation.set(0,j*Math.PI/6,0)
+  terrain.place(hold)
+  const first=hold.matrix.clone()
+  terrain.place(hold)
+  assert.ok(first.equals(hold.matrix),'No cumulative drift while stopped')
+  for(let side of [-1,1])for(let axle of [-1,1]){
+   const wheel=new Vector3(side*.84,0,axle*1.35).applyMatrix4(hold.matrix)
+   near(wheel.y,terrain.at(wheel.x,wheel.z)+.034)
+   contacts++
+  }
+ }
+}
+const ungraded=['ungraded',12,0,0,0,3]
+assert.equal(terrain.bounds(ungraded),ungraded)
+for(let u=176;u<330;u+=5){
+ const [x,z]=world(u)
+ const cell=['street',64,x,2,z,27]
+ const [,,a,b,d,r]=terrain.bounds(cell)
+ for(let j=0;j<128;j++){
+  const ang=j*.2656
+  const X=x+27*Math.cos(ang),Z=z+27*Math.sin(ang)
+  assert.ok(Math.hypot(X-a,2+terrain.at(X,Z)-b,Z-d)<=r+1e-6)
+ }
+}
+console.log('Checked ground continuity, level foundations, culling bounds and',contacts,'tyre positions')

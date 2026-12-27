@@ -3,6 +3,8 @@ const $=id=>document.getElementById(id), pi=Math.PI, tau=pi*2, v=(...p)=>new T.V
 let seed=2612
 const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), range=(a,b)=>a+r()*(b-a),pick=a=>a[Math.floor(r()*a.length)]
 // Graphics only
+import { createRoadGrade } from './src/roadGrade.js'
+import fitzroyProfile from './assets/fitzroy-grade.json'
 import { indexLightCells } from './src/lightCells.js'
 import { signCanvas } from './src/signCanvas.js'
 import { inspectSurface, rankFrames } from './src/inspect.js'
@@ -27,6 +29,7 @@ import distress from './assets/pavement.webp'
 // The street modules share one set of coordinates, materials and controls.
 // The Node baker uses the same geometry section without mounting a renderer.
 export async function buildDistrict({scene, camera, renderer, light, progress, sun, hemi, sunVector, soft}) {
+const terrain=createRoadGrade(fitzroyProfile)
 let dirty=true
 await progress('Preparing surfaces', .12)
 

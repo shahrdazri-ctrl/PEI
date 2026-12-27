@@ -25,7 +25,7 @@ const radiance=(()=>{
  return {reflectionCenters:{value:t},lookupBounds:{value:new T.Vector4(x0,z0,W*step,H*step)},
  localLight:{value:localLight},angularSize:{value:new T.Vector4(columns,rows,width,height)},skyPattern:{value:field}}
 })()
-const ambientRadiance=shaderClimate+`
+const ambientRadiance=shaderClimate+terrain.glsl+`
  uniform sampler2D reflectionCenters;
  uniform sampler2D localLight;
  uniform vec4 lookupBounds;
@@ -39,7 +39,7 @@ const ambientRadiance=shaderClimate+`
  }
  vec3 surrounding(vec3 P,vec3 dir,vec2 offset,float sharp){
   vec4 center=texture2D(reflectionCenters,(P.xz-lookupBounds.xy+offset)/lookupBounds.zw);
-  vec3 rel=P-vec3(center.x,1.93,center.y);
+  vec3 rel=P-vec3(center.x,1.93+roadDatum(P.xz),center.y);
   vec3 ray=normalize(dir*max(23.,length(rel)*1.8)+rel);
   vec4 local=surfaceSample(center.zw,ray);
   float distance=exp2(max(0.,local.a*255.-17.)/28.)-1.;
