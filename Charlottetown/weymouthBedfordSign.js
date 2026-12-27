@@ -1,5 +1,5 @@
-// Street View source: Plaque at 184 Weymouth (see Street-View.csv)
-// https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=29&pitch=6&fov=29.87
+// Street View source: Red shield from the driveway (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=IGe7d0fdy7zH0X6cDYbXww&heading=65&pitch=6&fov=25.5
 // White wall panel beside the brown porch. The porch eave covers
 // the lower corner from three of the four views. Place the graphic
 // behind the roof so the same portion disappears as the camera moves.

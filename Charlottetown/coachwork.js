@@ -2,7 +2,7 @@
 // paint, glass, chrome, lenses and dark rubber within a single draw.
 function modelCar(kind,detail=true){
  const [L,B,R,W,S,H,back,bow,rear,hood]=designs[kind]
- const cabrio=kind===9,canvas=0xb8ab94,jeep=kind===6,fastback=kind===7,ute=kind===8
+ const electric=kind===10,cabrio=kind===9,canvas=0xb8ab94,jeep=kind===6,fastback=kind===7||electric,ute=kind===8
  const truck=kind===2,van=kind===4||kind===5,boxy=truck||van||jeep||ute,sedan=kind===0,cargo=kind===5
  const D=L*.5,half=W*.5,edge=R+.057
  const rim=0xacafb3,graphite=0x1d2125,rubber=0x202022,black=0x101317,pale=0xf8fcff,red=0xb11921
@@ -66,12 +66,12 @@ function modelCar(kind,detail=true){
  function ellipse(x,y,z,w,h,d,c,m=0,n=8,rings=4){
   grid(n,rings,(a,b)=>[x+w*Math.cos(a*tau)*Math.sin(pi*b),y+h*Math.cos(pi*b),z+d*Math.sin(a*tau)*Math.sin(pi*b)],(a,b)=>[Math.cos(a*tau)*Math.sin(pi*b),Math.cos(pi*b),Math.sin(a*tau)*Math.sin(pi*b)],c,m)
  }
- const rail=q=>S-.031*q/D-(truck||jeep||ute?.012:.137)*smooth((q-bow)/(D-bow))-.034*smooth((-q-D+.44)/.44)
+ const rail=q=>S-.031*q/D-(truck||jeep||ute?.012:electric?.204:.137)*smooth((q-bow)/(D-bow))-.034*smooth((-q-D+.44)/.44)
  const X=q=>{
   const t=Math.max(0,(Math.abs(q)-D+.394)/.394)
   return B-.017*(q/D)**2-(cabrio?.18:boxy?.088:.147)*(1-Math.sqrt(Math.max(0,1-t*t)))
  }
- const corner=x=>(cabrio?.172:boxy?.049:.098)*x*x
+ const corner=x=>(electric?.126:cabrio?.172:boxy?.049:.098)*x*x
  const base=R*(boxy?.67:.553)
  const arch=q=>{
   const d=Math.abs(Math.abs(q)-half)
@@ -141,9 +141,20 @@ function modelCar(kind,detail=true){
      let h=Math.max(arch(q)+.01,interp(rail(q),base+.119,t))
      cut.push([s*(extent(q,h)+.003),h,q])
     }
-    tube(cut,.0077,0x292c30,0,4)
+    tube(cut,electric?.0041:.0077,electric?0x626260:0x292c30,0,4)
    }
-   for(let q of cabrio?[-.477]:[Math.max(back+.423,-1.09),(bow+back)*.45+.287]){
+   if(electric){
+    for(const q of [-1.048,.018]){
+     const y=rail(q)-.124,x=s*(extent(q,y)+.004)
+     slab(x,y,q,.009,.023,.214,0x1a1d23,0,0,.035)
+     slab(x+s*.001,y+.006,q-.073,.01,.032,.069,graphite)
+    }
+    // Dark triangular side repeater behind the front wheel.
+    grid(5,2,(t,u)=>{
+     const y=S-.236+.045*t+(u-.5)*.063*(t+.079),z=.86+.155*t+.034*(u-.5)
+     return [s*(extent(z,y)+.007),y,z]
+    },side(s),0x181b22,5)
+   }else for(let q of cabrio?[-.477]:[Math.max(back+.423,-1.09),(bow+back)*.45+.287]){
     let h=rail(q)-.167
     ellipse(s*(extent(q,h)+.004),h,q,.019,.048,.12,0x34383a)
     const painted=kind===1||truck||kind===3
@@ -172,7 +183,7 @@ function modelCar(kind,detail=true){
   if(!(truck&&s===-1)){
    grid(panels,detail?12:4,(u,t)=>deck(2*u-1,t),up,white,1)
    if(detail){
-    tube(Array.from({length:panels+1},(_,i)=>deck(2*i/panels-1,0)),.0068,graphite,0,4)
+    tube(Array.from({length:panels+1},(_,i)=>deck(2*i/panels-1,0)),electric?.0034:.0068,electric?0x6f7377:graphite,0,4)
     for(const k of [-1,1]){
      tube(Array.from({length:11},(_,i)=>deck(k*(.814-.049*i/10),i/10)),.0049,0x414247,0,4)
     }
@@ -243,7 +254,7 @@ function modelCar(kind,detail=true){
    slab(0,1.096,D+.063,1.583,.034,.068,0xaba9a9,4)
    for(let j=-2;j<=2;j++)slab(.125*j,1.03,D+.109,.047,.057,.018,0xcfcdc5,3)
   }
-  const regY=jeep?.456:y-.271
+  const regY=jeep?.456:electric?y-.38:y-.271
   // The local reference cars have a rear registration plate.
   if(!nose){
    slab(0,regY,s*(D+corner(1)+.017),.369,.175,.055,black)
@@ -272,13 +283,13 @@ function modelCar(kind,detail=true){
    // Sweep the housing around the corner along the actual side panels.
    // At the join the last front vertex is the first point of the fender.
    const vertical=!nose&&(truck||van)
-   const inside=vertical?B-.349:nose?(fastback?.419:ute?.538:g-.018):kind===1?.298:.383
-   const dy=vertical?truck?.425:.408:truck?.264:fastback?.093:ute?.136:nose?.147:.161
-   const reach=vertical?.142:truck?.247:kind===1? (nose?.413:.465):fastback?.383:.339
+   const inside=electric?(nose?.44:.332):vertical?B-.349:nose?(fastback?.419:ute?.538:g-.018):kind===1?.298:.383
+   const dy=electric?(nose?.126:.159):vertical?truck?.425:.408:truck?.264:fastback?.093:ute?.136:nose?.147:.161
+   const reach=electric?(nose?.407:.283):vertical?.142:truck?.247:kind===1? (nose?.413:.465):fastback?.383:.339
    const lens=(u,t,off=0)=>{
     const f=Math.min(1,u*2),a=Math.max(0,u*2-1)
     const z=D-reach*a
-    const rise=vertical?.021:truck?.016:kind===1&&!nose?.103:.053
+    const rise=electric?(nose?.219:.033):vertical?.021:truck?.016:kind===1&&!nose?.103:.053
     const dh=(.72+.28*Math.sin(pi*u))*(1-(vertical?.084:truck?.176:.743)*a**2)
     const top=y-(vertical?.08:truck?.069:.087)+rise*(.22*f+.78*a)+.017*(1-f)**2
     const height=top-dy*(1-t)*dh
@@ -290,7 +301,7 @@ function modelCar(kind,detail=true){
    }
    const count=detail?12:6
    const dir=u=>[k*u,0,(1-u)*s]
-   grid(count,detail?4:2,(u,t)=>lens(u,t),dir,nose?0x727e89:0x8f1420,4)
+   grid(count,detail?4:2,(u,t)=>lens(u,t),dir,nose?(electric?0x44484e:0x727e89):(electric?0x3f1b26:0x8f1420),4)
    if(detail){
     for(const t of [0,1]){
      grid(count,1,(u,d)=>lens(u,t,-.036*d),[0,t*2-1,0],graphite)
@@ -310,7 +321,7 @@ function modelCar(kind,detail=true){
       ellipse(...p,.63*r,.63*r,.016,0xd3e0ea,4)
      }
      strip(.042,.94,.716,.907,pale,4)
-     strip(.631,.846,.125,.638,0xdc8832,4)
+     if(!electric)strip(.631,.846,.125,.638,0xdc8832,4)
      if(truck)strip(.027,.504,.071,.22,0xdee3e8,4)
     }else{
      strip(.032,.951,.646,.862,0xf13e26,4)
@@ -321,8 +332,8 @@ function modelCar(kind,detail=true){
   }
   if(!nose){
    if(detail){
-    if(!truck&&!jeep&&kind!==1)tube(Array.from({length:13},(_,i)=>{const f=(i-6)/9;return [extent(q,y)*f,y-.036-.037*f*f,-endDepth(f,y)-.009]}),.011,rim,3)
-    slab(0,y-.091,-D-corner(1)-.019,.129,.049,.059,truck?graphite:rim,truck?0:3)
+    if(!truck&&!jeep&&kind!==1&&!electric)tube(Array.from({length:13},(_,i)=>{const f=(i-6)/9;return [extent(q,y)*f,y-.036-.037*f*f,-endDepth(f,y)-.009]}),.011,rim,3)
+    if(!electric)slab(0,y-.091,-D-corner(1)-.019,.129,.049,.059,truck?graphite:rim,truck?0:3)
    }
   }
   if(detail&&!jeep){
@@ -340,7 +351,7 @@ function modelCar(kind,detail=true){
   },(u,t)=>[Math.cos(u*tau)*Math.cos(t*tau),Math.sin(u*tau)*Math.cos(t*tau),-Math.sin(t*tau)],rubber,0)
   ellipse(0,1.018,-D-.192,.291,.291,.104,0x474644,3)
  }
- if(fastback){
+ if(fastback&&!electric){
   const light=[]
   for(let i=-7;i<=7;i++)light.push([.079*i,S-.122,-D-corner(1)+corner(i/10)-.022])
   tube(light,.018,red,4)

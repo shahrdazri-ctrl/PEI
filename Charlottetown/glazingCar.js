@@ -12,16 +12,19 @@
   k*topWidth(u),headHeight(u)+crown*(1-.61*k*k-.39*k**6),
   roofSpan(u)+(.042*(u**4)-.055*((1-u)**5))*(1-k*k)]
  const sillHeight=u=>{
-  let kick=(suv?.124:rounded?.119:truck?.011:boxy?.037:.065)*smooth((.28-u)/.28)
+  let kick=(electric?.021:suv?.124:rounded?.119:truck?.011:boxy?.037:.065)*smooth((.28-u)/.28)
   return rail(shoulder(u))+.021+.021*(1-u)+kick
  }
  const shoulderWidth=q=>extent(q,rail(q))
  const cabin=(u,t,s,off=0)=>{
   const e=shoulder(u)
   const bottom=shoulderWidth(e)-.044-.051*cut(u)**8
-  const top=topWidth(u)-.008
+  const top=topWidth(u)-(electric?0:.008)
   const x=interp(bottom,top,t)+Math.sin(t*pi)*(boxy?.019:.032)
-  const y=interp(sillHeight(u),headHeight(u)-(boxy?.059:.052),t)
+  // With the panoramic roof there is no upright lip where the glass
+  // meets the header. Ease the top edge into a continuous roof profile.
+  const lip=electric?.038*(1-cut(u)**2):boxy?.059:.052
+  const y=interp(sillHeight(u),headHeight(u)-lip,t)+(electric?.016*Math.sin(t*pi):0)
   return [s*(x+off),y,interp(e,roofSpan(u),t)]
  }
  const ns=detail?16:6,nt=detail?6:2,nw=detail?14:6
@@ -53,8 +56,8 @@
    pillar(low-.009,low+.009,high-.009,high+.009)
    grid(ns,1,(u,t)=>cabin(u,.937+t*.063,s,.017),side(s),canvas)
   }else{
-   const base=cargo?.524:truck?.044:suv?.067:hatch?.094:sedan?.17:van?.104:.128
-   const top=cargo?.532:truck?.053:suv?.193:hatch?.161:sedan?.143:van?.122:.134
+   const base=electric?.087:cargo?.524:truck?.044:suv?.067:hatch?.094:sedan?.17:van?.104:.128
+   const top=electric?.095:cargo?.532:truck?.053:suv?.193:hatch?.161:sedan?.143:van?.122:.134
    pillar(0,base,0,top,white,1)
    if(!cargo){
     pillar(low-.021,low+.023,high-.031,high+.029)
@@ -67,14 +70,14 @@
   pillar(.968,1,.968,1,white,1,.013)
   grid(4,2,(u,t)=>cabin(.876+.112*u,.006+t*.236*u,s,.017),side(s),graphite)
   if(detail){
-   const bright=suv||sedan||fastback||ute
+   const bright=!electric&&(suv||sedan||fastback||ute)
    for(let t of [.009,.989]){
     const stroke=t<.5&&bright
     tube(line(ns,u=>cabin(u,t,s,.01)),stroke?.0135:.011,stroke?rim:graphite,stroke?3:0,4)
    }
    if(suv)tube(line(9,t=>cabin(interp(.067,.193,t),t,s,.019)),.011,rim,3)
    tube(line(nt,t=>cabin(.969,t,s,.018)),.009,0x101518)
-   const start=cabin(.939,.076,s)
+   const start=cabin(electric?.91:.939,.076,s)
    const x=(B+(truck?.139:.096))*s,y=start[1]+(truck?.076:.059),q=start[2]-.086
    const w=truck?.151:.126,h=truck?.092:.072,d=truck?.124:.098
    tube([start,[s*(B-.012),y-.081,q+.021],[x-.029*s,y-.042,q+.018]],.037,graphite,0,7)
@@ -93,6 +96,10 @@
   const end=s===1?1:0,c=shoulder(end)
   const shield=(u,t,off=0)=>{
    const k=2*u-1,pt=cabin(end,t,1),bulge=1-k*k
+   if(electric){
+    const high=roofPoint(k,end),crownY=high[1]-headHeight(end)
+    return [k*pt[0],pt[1]+interp(.036*bulge,crownY,t),pt[2]+interp(s*.076*bulge,high[2]-roofSpan(end),t)+s*off]
+   }
    return [k*pt[0],pt[1]+.032*bulge,pt[2]+s*((.094-.034*t)*bulge+off)]
   }
   grid(nw,nt,(u,t)=>shield(u,t),front(s),0x263744,2)
@@ -106,7 +113,7 @@
    const k=2*u-1
    return between([k*shoulderWidth(c),rail(c)-.008+.053*(1-k*k),c],shield(u,0),t)
   },front(s),s<0&&!truck?white:graphite,s<0&&!truck?1:0)
-  grid(nw,2,(u,t)=>between(shield(u,1),roofPoint(2*u-1,end),t),front(s),edgePaint,edgeMaterial)
+  if(!electric)grid(nw,2,(u,t)=>between(shield(u,1),roofPoint(2*u-1,end),t),front(s),edgePaint,edgeMaterial)
   for(const e of [0,1]){
    const dir=e?1:-1,w=s>0?.036:truck?.042:.062
    grid(2,nt,(u,t)=>shield(e-dir*u*w,t,.014),front(s),edgePaint,edgeMaterial)
@@ -116,7 +123,7 @@
    }
   }
   if(detail){
-   for(const t of [.019,.981])tube(line(nw,u=>shield(u,t,.012)),t<.5?.019:.012,0x1a1c1f)
+   for(const t of (electric?[.019]:[.019,.981]))tube(line(nw,u=>shield(u,t,.012)),electric?.009:t<.5?.019:.012,0x1a1c1f)
    if(s<0&&!truck&&!cargo)for(let i=1;i<9;i++){
     tube(line(7,u=>shield(.067+u*.866,.057+.093*i,.005)),.0023,0x525250,0,3)
    }
@@ -149,7 +156,7 @@
     tube(line(12,at),.032,suv?0xa8a8a4:graphite,suv?3:0,6)
    }
   }
-  if(!van&&!cabrio&&!jeep){
+  if(!van&&!cabrio&&!jeep&&!electric){
    const [x,y,z]=roofPoint(0,.163)
    ellipse(x,y+.017,z,.041,.026,.108,graphite)
    tube([[0,y+.024,z+.067],[0,y+.09,z-.044],[0,y+.038,z-.061]],.022,black)
