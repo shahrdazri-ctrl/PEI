@@ -96,6 +96,8 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 
 ## Checks
 
+- The offline light bake keeps samples in `.cache/` between edits. It retraces changed geometry and nearby surfaces within reach of the rays. The viewer needs only the files under `assets/`. Use `python3 bake.py --rays 64 --ground 32 --fresh` to rebuild the cache or add `--no-cache` to bypass it.
+- `python3 qa/light_cache.py` compares incremental and full lighting after geometry and foliage changes, including an atlas resize.
 - `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.
 - `npm test` checks vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
