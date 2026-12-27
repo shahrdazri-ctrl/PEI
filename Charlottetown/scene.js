@@ -191,6 +191,7 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE fitzroyBlueRow
 // INCLUDE fitzroyRedDoors
 // INCLUDE fitzroyShutters
+// INCLUDE fitzroyCourt
 // INCLUDE fitzroyOffRoad
 // INCLUDE geraldLane
 // INCLUDE edenLane
