@@ -2224,6 +2224,766 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "fitzroyEast/Fitzroy \u2022 brick chimney blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      41.79,
+      5.71,
+      111.11,
+      6.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.0,
+        -1.5,
+        -5.3
+      ],
+      [
+        -2.5,
+        1.6,
+        6.9
+      ],
+      [
+        2.4,
+        -0.7,
+        -1.1
+      ]
+    ],
+    "rmsPx": 3.3,
+    "sensitivityMetres": [
+      0.17,
+      0.15,
+      0.23,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 blue stack": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      41.76,
+      1.07,
+      111.08,
+      10.62
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        -0.1,
+        -8.5
+      ],
+      [
+        -0.7,
+        1.6,
+        2.4
+      ],
+      [
+        4.2,
+        -2.9,
+        4.1
+      ]
+    ],
+    "rmsPx": 3.72,
+    "sensitivityMetres": [
+      0.17,
+      0.12,
+      0.24,
+      0.23
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 grey fourplex": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      48.42,
+      15.66,
+      137.05,
+      4.63
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        1.2,
+        -0.9
+      ],
+      [
+        1.0,
+        -1.2,
+        -1.2
+      ],
+      [
+        -1.9,
+        -0.0,
+        -1.1
+      ],
+      [
+        1.3,
+        null,
+        4.0
+      ]
+    ],
+    "rmsPx": 1.62,
+    "sensitivityMetres": [
+      0.13,
+      0.24,
+      0.2,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 grey fourplex entry": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      48.27,
+      2.22,
+      137.21,
+      3.08
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        1.1,
+        -2.0
+      ],
+      [
+        -3.9,
+        -0.4,
+        -0.0
+      ],
+      [
+        3.2,
+        -0.9,
+        2.3
+      ]
+    ],
+    "rmsPx": 2.04,
+    "sensitivityMetres": [
+      0.15,
+      0.16,
+      0.35,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 recessed balconies": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      64.82,
+      25.67,
+      106.51,
+      14.5
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.1,
+        -4.6
+      ],
+      [
+        0.2,
+        -0.5,
+        -2.5
+      ],
+      [
+        null,
+        1.6,
+        2.3
+      ],
+      [
+        null,
+        -0.9,
+        5.2
+      ]
+    ],
+    "rmsPx": 2.52,
+    "sensitivityMetres": [
+      0.15,
+      0.3,
+      0.2,
+      0.18
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 west balcony stack": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      57.42,
+      3.16,
+      106.52,
+      13.71
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        0.4
+      ],
+      [
+        0.4,
+        -0.4,
+        -0.4
+      ]
+    ],
+    "rmsPx": 0.41,
+    "sensitivityMetres": [
+      0.2,
+      0.2,
+      0.51,
+      0.4
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 east balcony stack": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      72.02,
+      3.22,
+      106.62,
+      13.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        1.2,
+        -2.7
+      ],
+      [
+        -1.5,
+        -0.2,
+        -2.6
+      ],
+      [
+        -3.1,
+        -1.2,
+        0.2
+      ],
+      [
+        3.6,
+        0.2,
+        11.0
+      ]
+    ],
+    "rmsPx": 3.69,
+    "sensitivityMetres": [
+      0.14,
+      0.12,
+      0.18,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 west canopy": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      57.93,
+      17.75,
+      106.82,
+      4.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.1,
+        -1.1,
+        -1.4
+      ],
+      [
+        -1.1,
+        1.1,
+        1.4
+      ]
+    ],
+    "rmsPx": 1.2,
+    "sensitivityMetres": [
+      0.2,
+      0.63,
+      0.49,
+      0.13
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 light grey gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      74.98,
+      10.21,
+      133.85,
+      6.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        1.6,
+        -0.3
+      ],
+      [
+        null,
+        -0.9,
+        -2.7
+      ],
+      [
+        -0.3,
+        -0.7,
+        3.2
+      ]
+    ],
+    "rmsPx": 1.63,
+    "sensitivityMetres": [
+      0.19,
+      0.23,
+      0.24,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 horizontal cedar band": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      65.53,
+      10.71,
+      133.75,
+      3.83
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.6,
+        -0.3,
+        0.6
+      ],
+      [
+        -2.8,
+        0.9,
+        -2.5
+      ],
+      [
+        -0.9,
+        -0.6,
+        1.8
+      ]
+    ],
+    "rmsPx": 2.12,
+    "sensitivityMetres": [
+      0.15,
+      0.22,
+      0.23,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 paired portico": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      71.84,
+      2.71,
+      133.28,
+      3.78
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.8,
+        3.5,
+        -2.4
+      ],
+      [
+        7.9,
+        -7.5,
+        0.5
+      ],
+      [
+        -1.3,
+        1.4,
+        1.8
+      ]
+    ],
+    "rmsPx": 4.17,
+    "sensitivityMetres": [
+      0.17,
+      0.12,
+      0.24,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 dark corner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      70.02,
+      19.56,
+      133.91,
+      6.58
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.7,
+        -1.3,
+        -0.3
+      ],
+      [
+        null,
+        1.5,
+        -2.7
+      ],
+      [
+        1.7,
+        -0.2,
+        3.2
+      ]
+    ],
+    "rmsPx": 1.84,
+    "sensitivityMetres": [
+      0.16,
+      0.33,
+      0.25,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 short east canopy": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      79.66,
+      3.92,
+      104.79,
+      4.63
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.8,
+        -0.8,
+        -2.2
+      ],
+      [
+        1.7,
+        -1.9,
+        2.1
+      ],
+      [
+        -1.5,
+        3.8,
+        -0.2
+      ],
+      [
+        1.2,
+        -0.6,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.74,
+    "sensitivityMetres": [
+      0.12,
+      0.17,
+      0.37,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 taxi": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      93.7,
+      6.54,
+      107.14,
+      3.43
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.1,
+        -1.0,
+        -1.7
+      ],
+      [
+        -7.2,
+        1.2,
+        -0.3
+      ],
+      [
+        -3.2,
+        0.6,
+        -0.2
+      ],
+      [
+        3.9,
+        -0.7,
+        2.4
+      ]
+    ],
+    "rmsPx": 3.09,
+    "sensitivityMetres": [
+      0.14,
+      0.13,
+      0.18,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 taxi sign": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      92.06,
+      1.99,
+      107.31,
+      3.11
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -1.6,
+        -1.3
+      ],
+      [
+        1.6,
+        1.8,
+        -0.2
+      ],
+      [
+        -1.5,
+        -0.1,
+        1.5
+      ]
+    ],
+    "rmsPx": 1.27,
+    "sensitivityMetres": [
+      0.17,
+      0.12,
+      0.27,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 salmon gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      107.41,
+      6.67,
+      107.53,
+      6.93
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.5,
+        -2.5,
+        -1.4
+      ],
+      [
+        -2.4,
+        2.4,
+        1.3
+      ]
+    ],
+    "rmsPx": 2.15,
+    "sensitivityMetres": [
+      0.27,
+      0.29,
+      0.53,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 salmon veranda": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      108.54,
+      8.3,
+      108.79,
+      3.57
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        -1.7,
+        -1.2
+      ],
+      [
+        -1.6,
+        1.7,
+        1.2
+      ]
+    ],
+    "rmsPx": 1.54,
+    "sensitivityMetres": [
+      0.3,
+      0.34,
+      0.5,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 salmon entrance": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      110.72,
+      2.43,
+      107.38,
+      3.34
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.2,
+        -8.7
+      ],
+      [
+        0.2,
+        -0.2,
+        7.9
+      ]
+    ],
+    "rmsPx": 4.8,
+    "sensitivityMetres": [
+      0.39,
+      0.18,
+      0.58,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 east corner return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      79.21,
+      2.96,
+      104.07,
+      14.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.1,
+        2.0,
+        -4.8
+      ],
+      [
+        1.8,
+        -0.8,
+        1.9
+      ],
+      [
+        0.7,
+        -1.0,
+        2.1
+      ]
+    ],
+    "rmsPx": 2.23,
+    "sensitivityMetres": [
+      0.2,
+      0.18,
+      0.54,
+      0.39
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "fitzroyWest/Fitzroy \u2022 central portico": {
     "xwhz_key": [
       "centre",
