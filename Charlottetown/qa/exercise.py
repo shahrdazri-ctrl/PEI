@@ -1,0 +1,107 @@
+"""QA for the interactive controls and dynamics. Requires the local study build."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from argparse import ArgumentParser
+import json,shutil,time
+project=Path(__file__).resolve().parent.parent
+parser=ArgumentParser()
+parser.add_argument("--file",type=Path,default=project/'qa/test.html')
+parser.add_argument("--out",type=Path,default=project/'qa/frames')
+parser.add_argument("--tag",default='ctrl')
+parser.add_argument("--size",default='944x562')
+parser.add_argument("--test",nargs='+',default=['walk','drive','atlas','weather'])
+args=parser.parse_args()
+w,h=map(int,args.size.split('x'))
+args.out.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which('chromium'),args=['--enable-unsafe-swiftshader'])
+    p=browser.new_page(viewport={'width':w,'height':h}); p.set_default_timeout(180000)
+    errors=[]
+    start=time.perf_counter()
+    def record(msg):
+        errors.append(str(msg))
+        print("Problem",msg,flush=True)
+    p.on('pageerror',record)
+    p.on('console',lambda msg:record(msg.text) if msg.type=='error' else None)
+    p.set_content(args.file.read_text())
+    p.wait_for_selector('#loading',state="detached")
+    def run(cmd,arg=None):
+        return p.evaluate('arg=>{const st=window.__study;'+cmd+'}',arg)
+    def snap(name,clean=False):
+        p.evaluate('async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
+        if clean:p.evaluate("document.body.classList.add('clean')")
+        p.screenshot(path=args.out/(args.tag+name+'.jpg'),quality=93)
+        if clean:p.evaluate("document.body.classList.remove('clean')")
+        print(name,round(time.perf_counter()-start,1),run('return st.status()'),flush=True)
+    print("Start",run("return [st.parcelCount(),st.records,st.count,st.inspectRoads()]"))
+    if 'walk' in args.test:
+        rows=run("""let result=[];
+        for(let i of [1,3,10,20]){
+         st.jump(i);let from=st.status()
+         for(let j=0;j<60;j++)st.checkMove(.09,0)
+         const to=st.status(),dist=Math.hypot(to.x-from.x,to.z-from.z)
+         result.push([i,+dist.toFixed(2)])
+        }
+        st.jump(2)
+        return result""")
+        print('corridor checks', rows)
+        assert run("return st.parcelCount()>55")
+        assert all(k>5.25 for i,k in rows)
+        snap('Home')
+        p.keyboard.down('ArrowLeft')
+        p.evaluate("async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}")
+        dragging=run('return st.detail()')
+        p.keyboard.up('ArrowLeft')
+        p.wait_for_function("!window.__study.detail().reduced")
+        still=run('return st.detail()')
+        print("Adaptive rendering",dragging,still)
+        assert still['ratio']==still['stillRatio']
+        if dragging['software']:assert dragging['reduced'] and dragging['ratio']<still['ratio']
+    if 'drive' in args.test:
+        rows=run("""let result=[];
+         for(let i of [2,1,3,10,20]){
+          st.jump(i);st.enterCar()
+          for(let step=0;step<60;step++)st.step(.05,1,0,false)
+          const m=st.status()
+          for(let step=0;step<29;step++)st.step(.05,0,0,true)
+          const n=st.status()
+          for(let step=0;step<19;step++)st.step(.05,-1,.32,false)
+          const a=st.status()
+          st.exitCar()
+          result.push([i,m.driving,m.speed,n.speed,a.speed,a.h-m.h])
+         }
+         st.jump(1);st.enterCar();return result""")
+        print("Accelerate, brake, reverse, turn",rows)
+        snap('Drive')
+        p.keyboard.press("v")
+        snap("Hood")
+        p.keyboard.press('f')
+        assert not run("return st.status().driving")
+    if 'atlas' in args.test:
+        p.locator('#openMap').click()
+        snap('Map')
+        p.locator('#find').fill('Pizza')
+        p.locator('#list button').first.click()
+        assert run('return st.status().selected')==19
+        p.set_viewport_size({'width':390,'height':844})
+        p.keyboard.press('m')
+        snap("MapMobile")
+        p.locator('#find').fill('Midtown')
+        p.locator('#list button').first.click()
+        assert run("return st.status().selected")==14
+        p.set_viewport_size({'width':w,'height':h})
+    if 'weather' in args.test:
+        for i,icon in enumerate(['Day','Gold','Dusk','Rain']):
+            run('st.jump(1)')
+            p.locator('#light').click()
+            p.locator('#presets button').nth(i).click()
+            p.locator('#atmosphere .close').click()
+            print(run("return st.inspectWeather()"))
+            snap(icon,True)
+        p.locator('#light').click()
+        p.locator('#hour').fill("23")
+        p.locator('#atmosphere .close').click()
+        snap("Night",True)
+    browser.close()
+    if errors:raise RuntimeError(errors)
+    print("Passed")

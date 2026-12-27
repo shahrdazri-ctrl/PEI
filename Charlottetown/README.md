@@ -1,39 +1,69 @@
-# Charlottetown | Maloney Drive and Queen Street
+# Charlottetown in Three.js
 
-Open Charlottetown.html in a WebGL 2 browser. This build contains the scene, Three.js and rendering assets. The Street View button opens Google’s viewer and requires a network connection. Maps availability can vary by browser, region and panorama. No panorama images are packaged in the model.
+Open **Charlottetown.html** in a current WebGL 2 browser. The model, controls, textures and lighting data are all in that one file. Only the optional Street View comparison needs an internet connection. On a computer with a software graphics renderer, initial loading and long views can take several seconds.
 
-## Explore the scene
+The first view faces the light-blue house identified as No. 26, near the parking area on Maloney Drive. Try **Play** for a tour, **Map** to jump to a place, or **Drive** to explore by road. Choose a time or rain level in the lighting panel. **Street View** opens the nearest saved panorama in Google's embedded viewer. The two lenses and eye heights can differ. Choose **Return to 3D** to close the comparison.
 
-Choose No. 26 for the light blue house near the parking area. The Play button takes you out of Maloney Drive, past the pharmacy, along Queen Street and up to the northern crossing. South, Gables and Balconies take you to the southern stretch. Above shows the extent of the geometry. The position bar scrolls on narrow screens.
+## Controls
 
-- Drag to look. Move with W A S D, the mouse wheel, or a two-finger drag. Hold Shift to walk faster.
-- Left and right arrows turn the camera. Plus and minus adjust the field of view.
-- Turn on Traffic to start the animated cars and walkers. The automated tour also enables movement. Traffic is a simple simulation with preset routes and no collision detection.
-- Choose Street View to open the nearest saved panorama facing approximately the same way. The two cameras can have different fields of view. Use Return to 3D to close it.
+| Action | Keyboard and mouse |
+| --- | --- |
+| Look around | Drag, or turn with left and right arrows on foot |
+| Walk | W A S D, wheel or two-finger drag. Hold Shift to move faster |
+| Enter a car | C |
+| Accelerate, steer and reverse | W, A D, S or the arrow keys |
+| Brake | Space |
+| Switch between chase and hood cameras | V |
+| Leave the car | F |
+| Zoom | Plus and minus |
+| Open the map or search for a destination | M |
+| Toggle overhead view | B. Click a modeled street to land there |
+| Return to the light-blue house | H |
+| Toggle traffic and pedestrians | T. Driving and tours keep traffic running |
+| Hide the interface for a screenshot | P. Press P again, tap or use Escape to restore it |
 
-## Extent and uncertainty
+On a touch screen, drag to look and use the on-screen pad and pedals. Tap the compass to align with the road or straighten the driving camera. The rendering resolution and visible detail adapt during movement on slower devices.
 
-This is a work in progress. The walkable limits span approximately 173 m along Maloney Drive and 403 m along Queen Street. Side streets have only the portions visible from those corridors. The full city and 10 km radius remain unbuilt. Blank terrain and abrupt street ends indicate the current modelling limits.
+## What is modeled
 
-Google Street View was the geographic and architectural reference. The model uses 18 panorama positions on Maloney Drive and 40 on Queen Street. Camera-positions.csv lists the local coordinates and public panorama IDs. Positive X runs roughly northwest and negative Z runs down Maloney Drive from Queen. One scene unit represents one metre. That convention does not establish survey accuracy.
+This is a partial reconstruction of Charlottetown, Prince Edward Island. It covers Maloney Drive from Queen Street to the parking area, about 496 m of Queen Street, about 265 m along Eden Street and the first 135 m along University Avenue by Eden. The interactive map shows the roads you can explore. The city and the full 10 km radius are incomplete. Street ends, gaps in distant scenery and empty terrain are visible at the boundaries.
 
-A few pharmacy corners were fitted from corresponding image columns in several views. Other building widths, positions, and heights are estimated visually. Panorama capture dates differ. The ground is level, the façades are simplified, and building backs, hidden surfaces, vehicles and vegetation are approximations. Interiors are absent. Lighting and sky are synthetic. Moving cars and walkers are illustrative. The renders are stylized and the area is not suitable for measurement or navigation.
+The project uses observations from 104 distinct Google Street View camera positions on those four streets. No satellite imagery, other building data or other street maps supplied the layout. Camera-positions.csv lists the local coordinates and links to the source panoramas. Google imagery is viewed through the comparison button and is not packaged. The supplied JPEGs are renders of the 3D model. Panorama dates differ, and some locations have inconsistent address labels. Access and the available images can change.
 
-## Rebuild and check
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 54 building fronts and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
-Use a recent Node.js installation. Run `npm ci` followed by `npm run build` in the extracted project folder. Open the regenerated Charlottetown.html. The source is organized into scene.js and the modules it includes. The viewer controls and reference stops are in explore.js and template.html.
+The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
-- Run `python3 coverage.py` to export camera positions, check unique panorama IDs and verify that street-level buttons land at those positions.
-- Run `python3 survey.py` with NumPy installed to reproduce the pharmacy fit in survey.json. The candidate count measures camera focal length samples. It does not count artistic revisions or provide a citywide accuracy estimate.
-- Preview.jpg and House.jpg are screenshots of the actual 3D scene. They contain no Street View photography.
+## Rebuild
 
-## Changes checked in this build
+Use Node.js 20 or newer. In the extracted Charlottetown directory run `npm ci`, then `npm run build`. The release contains the precomputed lighting, so no Python install is needed to rebuild the standalone viewer.
 
-The plaza was split into separate buildings and the pharmacy entrance recessed. The northern courtyard, stairs and solar array were adjusted from opposing views. The south block now includes different gables, a yellow solar-roof house, the apartment balconies and the frontages visible near 380 Queen. The No. 26 driveway, roof, bin and lawn were revised after comparing street-level renders. Test passes also checked the sidewalk openings, utility lines, shadow coverage, traffic and portrait layout.
+The entry point is scene.js. build.js expands the INCLUDE directives and bundles the result into template.html. The camera locations and named viewpoints are in cameras.json and places.json. The layout uses local street coordinates in maloney.js, queen.js, eden.js and university.js. Other modules implement specific buildings, props, plants, vehicles, the scene renderer and controls.
 
-## Materials and libraries
+For geometry edits, install the Python dependencies in requirements.txt. Run the following commands from the project folder to regenerate the lighting, camera list, correspondence reports and viewer.
 
-Three.js is distributed under the MIT licence in THREE-LICENSE.txt. Generic surface textures are from Poly Haven under CC0. They supply material appearance only. No separate geographic dataset was used.
+```sh
+node build.js --geometry
+python3 probes.py
+python3 bake.py --rays 64 --ground 32
+python3 coverage.py
+python3 fit.py
+python3 tiepoints.py
+npm run build
+```
+
+probes.py samples the modeled scene for approximate local reflections. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
+
+## Checks
+
+- `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
+- With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
+- `node build.js --study` creates qa/test.html with camera and simulation inspection hooks. Use `python3 qa/exercise.py` to check walking, driving, the map, mobile layout and weather.
+- `python3 qa/package.py` recreates the source archive in the parent directory.
+
+## Credits
+
+Three.js is distributed under the MIT licence included in THREE-LICENSE.txt. The following Poly Haven textures are CC0 materials used for surface appearance.
 
 - [Asphalt 02](https://polyhaven.com/a/asphalt_02)
 - [Asphalt 04](https://polyhaven.com/a/asphalt_04)
@@ -41,4 +71,4 @@ Three.js is distributed under the MIT licence in THREE-LICENSE.txt. Generic surf
 - [Brushed Concrete](https://polyhaven.com/a/brushed_concrete)
 - [Grass Ground](https://polyhaven.com/a/grass_ground)
 - [Grey Roof 01](https://polyhaven.com/a/grey_roof_01)
-
+- [Maple](https://polyhaven.com/a/maple)

@@ -1,0 +1,21 @@
+"""Package the runtime, current source tree and QA tools, excluding scratch data."""
+import argparse
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--output',type=Path,default=root.parent/'Charlottetown-Source.zip')
+args=parser.parse_args()
+files = set()
+for pattern in ('*.js','*.json','*.html','*.css','*.md','*.txt','*.py','*.jpg','*.csv','assets/*','qa/*.js','qa/*.py','measurements/*.json','survey/*.json'):
+    files.update(f for f in root.glob(pattern) if f.is_file())
+for name in ['survey.py','survey.json','inspect.js','assets/leafy_grass.jpg','assets/roof_slates_02.jpg']:
+    files.discard(root/name)
+for name in ['Charlottetown.html','assets/local-light.webp','assets/contact.webp','assets/ao.bin','assets/pavement.webp','Camera-positions.csv','README.md','THREE-LICENSE.txt','package-lock.json']:
+    assert root/name in files,name
+with ZipFile(args.output,'w',ZIP_DEFLATED,compresslevel=8) as out:
+    for f in sorted(files):
+        out.write(f,'Charlottetown/'+f.relative_to(root).as_posix())
+with ZipFile(args.output) as out:
+    assert out.testzip() is None
+    print(len(out.namelist()),'files packaged',args.output.stat().st_size,'bytes')

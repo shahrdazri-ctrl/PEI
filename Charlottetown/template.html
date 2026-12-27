@@ -1,39 +1,86 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Charlottetown · Queen Street</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#182d2f;color:white;font:15px Arial,Helvetica,sans-serif;overflow:hidden;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
-button{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px Arial;color:inherit;border:none;background:none;cursor:pointer;padding:0 15px;height:44px;border-radius:24px;white-space:nowrap}button:hover{background:#ffffff25}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
-header,footer{position:fixed;left:0;right:0;display:flex;pointer-events:none;padding:30px 36px}header{top:0;align-items:flex-start;justify-content:space-between;background:linear-gradient(#0c212a8c,transparent);padding-bottom:70px}footer{bottom:0;align-items:center;flex-direction:column;gap:17px;background:linear-gradient(transparent,#09181691);padding-top:46px}
-h1{letter-spacing:-1px;font-size:34px;line-height:1;margin:0 0 10px;font-weight:600}small{display:flex;align-items:center;gap:5px;font-size:14px}small svg{width:15px;height:15px}
-nav,.tools,.hints{display:flex;align-items:center;gap:8px;pointer-events:auto}
-.tools button,nav,.round{background:#142425ed;box-shadow:0 4px 16px #10191622;backdrop-filter:blur(14px);border:1px solid #ffffff24}button.icon{padding:0;width:44px}.tools button:hover,.round:hover{background:#253c3d}
-nav{border-radius:36px;padding:6px;gap:2px}nav button.active,.tools button.active{background:#ddf691;color:#1d322c}nav button.active svg{stroke-width:2}
-.hints{font-size:13px;text-shadow:0 1px 4px #111;gap:10px}.hints i{background:#ffffffa0;width:3px;height:3px;border-radius:50%}.hints svg{width:17px}
-dialog{color:#233734;max-width:min(425px,94vw);border:0;border-radius:22px;padding:26px;font-size:15px;line-height:1.5}dialog::backdrop{background:#06161688}dialog h2{margin:0;letter-spacing:-.6px}dialog button{background:#1d3431;color:white;width:100%}dialog button:hover{background:#48605a}
-#viewer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#142425}body.compare header,body.compare footer{display:none}
-#back{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2} [hidden]{display:none!important}
-#dial{position:fixed;right:32px;bottom:35px;pointer-events:auto;width:50px;height:50px;display:flex;align-items:center;justify-content:center}
-#dial svg{width:30px;height:30px;stroke:none;fill:#fff}
-#distance{position:fixed;bottom:49px;left:36px;font-size:13px;letter-spacing:.2px;text-shadow:0 1px 4px #111}
-@media(max-width:1480px){#dial,#distance{display:none}}
-@media(max-width:1210px){header{padding:21px 16px 58px}h1{font-size:25px;letter-spacing:-.85px}small{font-size:12px}.tools{gap:5px}.tools button{padding:0 11px;font-size:12px;height:39px}.tools .icon{width:38px}footer{padding:35px 5px 18px}nav{overflow-x:auto;max-width:96vw;justify-content:flex-start;scrollbar-width:none;width:auto;border-radius:22px;padding:5px;justify-content:space-between}nav button,nav button.icon{flex:none;width:71px;height:52px;border-radius:17px;flex-direction:column;font-size:11px;padding:1px;gap:5px}.hints{font-size:12px}#live span{display:none} #live{width:39px}}
-@media(max-width:410px){h1{font-size:20px}small{font-size:11px}header{padding:17px 9px}.tools button{font-size:11px;gap:5px;padding:0 7px}} </style></head><body>
-<div role="status" id="loading" style="position:fixed;inset:0;display:grid;place-items:center;background:#152728;z-index:6;color:#ddf691">Preparing the streets…</div>
-<script>window.addEventListener('error',function(){const el=document.getElementById('loading');if(el)el.textContent="Couldn’t start 3D. Open the downloaded file in a browser with WebGL 2 enabled."})</script>
-<iframe id="viewer" hidden allowfullscreen title="Google Street View"></iframe><button hidden id="back" class="round">Return to 3D</button>
-<header><div><h1>Charlottetown</h1><small><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></svg>Prince Edward Island</small></div>
-<div class="tools"><button id="live" title="Toggle traffic and pedestrians" aria-label="Animate traffic and pedestrians" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 16v-5l3-6h12l3 6v5zM3 11h18M6 14h2m8 0h2M5 16v3m14-3v3"/></svg><span>Traffic</span></button><button id="compare" title="Open the closest Google Street View panorama"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.3"/><path d="M8 15V9q4-2 8 0v6M10 13v8h4v-8M6 16c-6 1-6 4 1 5m11-5c6 1 6 4-1 5"/></svg>Street View</button>
-<button id="info" class="icon" title="About the model" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button></div></header>
-<footer><div class="hints" id="hints"></div>
-<nav aria-label="Street locations">
-<button id="play" class="icon" aria-label="Play street tour" title="Play tour"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg></button>
-<button data-s="0"><svg viewBox="0 0 24 24"><path d="M12 3v19M3 5h15l3 3-3 3H3zM20 14H6l-3 3 3 3h14z"/></svg>Pharmacy</button>
-<button data-s="9"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg>Balconies</button><button data-s="8"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11H3M10 20v-7h4v7"/></svg>Gables</button><button data-s="7"><svg viewBox="0 0 24 24"><path d="M12 3v18m-6-6 6 6 6-6"/></svg>South</button><button data-s="1"><svg viewBox="0 0 24 24"><path d="M8 3 3 21M16 3l5 18M12 3v3m0 4v4m0 4v3"/></svg>Queen St</button>
-<button data-s="5"><svg viewBox="0 0 24 24"><path d="M3 21V6l8-3v18M3 21h18V9h-10m-5 0h2m-2 4h2m-2 4h2m6-4h4m-4 4h4"/></svg>Courtyard</button>
-<button data-s="6"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M5 10v4m5-4v4m5-4v4m5-4v4"/></svg>Crossing</button>
-<button data-s="2" class="active"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg>No. 26</button>
-<button data-s="3"><svg viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-4 8 4 15 0v11c-7 4-9-4-15 0"/></svg>Maloney</button>
-<button data-s="4"><svg viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8zm-10 11 10 6 10-6M2 17l10 6 10-6"/></svg>Above</button></nav>
-<div id="distance"></div><button id="dial" class="round" title="Face down the street" aria-label="Face down the street"><svg viewBox="0 0 32 32"><path fill="#ddf691" d="M16 1l5 15H11z"/><path d="M16 31l5-15H11z"/></svg></button></footer>
-<dialog id="about"><h2>Queen Street and Maloney Drive</h2><p>This model follows 58 Google Street View camera positions in Charlottetown, Prince Edward Island. One Three.js unit represents one metre.</p><p>Street-facing details were modelled by eye. Dimensions, slopes, vegetation and hidden surfaces are approximate. The scene is level and the buildings have no interiors.</p><p>Drag to look around. Use WASD or scroll to move within the streets. Arrow keys turn the camera. On a touchscreen, use two fingers to travel. Select Traffic to animate cars and pedestrians. Choose Street View to check the nearest panorama online.</p><button id="close">Back to the drive</button></dialog>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15221f"><title>Charlottetown · Street explorer</title>
+<style>/*STYLES*/</style></head>
+<body>
+<div role="status" id="loading">
+ <div class="loadInner"><span class="eyebrow">Prince Edward Island</span><div class="loadTitle">Charlottetown</div><div class="bar"><i></i></div><span id="status">Preparing the streets…</span></div>
+</div>
+<script>window.addEventListener('error',function(){const el=document.getElementById('status');if(el)el.textContent="Couldn’t start 3D. Open this file in a browser with WebGL 2 enabled."})</script>
+<iframe id="viewer" hidden allowfullscreen title="Google Street View"></iframe>
+<button hidden id="back" class="round"><svg viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7M2 12h20"/></svg>Return to 3D</button>
+<header>
+ <button id="identity" title="Open the street map" aria-label="Open the street map">
+  <div class="eyebrow"><svg viewBox="0 0 20 20"><path d="M16 8Q16 12 10 18Q4 12 4 8a6 6 0 1 1 12 0Z"/><circle cx="10" cy="8" r="2.2"/></svg> Charlottetown <span>· PEI</span></div>
+  <h1 id="distance">Maloney Drive</h1>
+ </button>
+ <div class="tools">
+  <button id="live" title="Traffic and pedestrians" aria-label="Traffic and pedestrians" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 15h9l2-12 3 16 2-9 1 5h3"/></svg><span>Traffic</span></button>
+  <button id="light" class="icon" title="Time and weather" aria-label="Time and weather"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M20 4l-2.2 2.2M6.2 17.8 4 20"/></svg></button>
+  <button id="compare" title="Open the nearest Google Street View photo" aria-label="Street View"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.4"/><path d="M7 14v-4q0-2 5-2t5 2v4h-2l-1 7h-4l-1-7zM5 16C-4 18 4 22 8 22m11-6c9 2 1 6-3 6"/></svg><span>Street View</span></button>
+  <button id="info" class="icon" title="Controls and model information" aria-label="Information"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 11h2v5m-2 0h4M12 7h.01"/></svg></button>
+ </div>
+</header>
+<aside class="overlay">
+ <button id="mini" aria-label="Open map" title="Open map · M"><canvas id="radar"></canvas><b>N</b></button>
+ <div class="locationTag" id="place"></div>
+ <div id="gauge" hidden><span id="velocity">0</span><b>km/h</b><strong id="gear">D</strong></div>
+ <div id="hint" role="status" hidden></div>
+</aside>
+<footer>
+ <div id="hints"></div>
+ <nav aria-label="Street controls">
+  <button id="play" class="icon" title="Play tour" aria-label="Play tour"><svg viewBox="0 0 24 24"><path d="M6.8 4.5 19 12 6.8 19.5z" stroke-width="2" fill="currentColor"/></svg></button>
+  <button id="openMap" title="Map & places · M"><svg viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zm6-3v17m8-14v17"/></svg>Places</button>
+  <i></i>
+  <button id="walk" class="active" title="Walk on foot · F"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M7 14V9l5-2 3 5 4 1m-7-6-2 8-4 6m4-8 5 3 1 5"/></svg>Walk</button>
+  <button id="drive" title="Enter a car · C"><svg viewBox="0 0 24 24"><path d="M3 16v-5l3-6h12l3 6v5zM3 11h18M6 14h2m8 0h2M5 16v3m14-3v3"/></svg>Drive</button>
+  <i></i>
+  <button id="home" data-s="2" aria-label="Go to 26 Maloney Drive" title="26 Maloney Drive · H"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h4v-7h6v7h4V9"/></svg><span>No. 26</span></button>
+  <button id="bird" class="icon" data-s="4" aria-label="Aerial view" title="From above · B"><svg viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8zm-10 11 10 6 10-6M2 17l10 6 10-6"/></svg></button>
+ </nav>
+ <div class="viewTools">
+  <button id="dial" aria-label="Face along the street" title="Align to street"><svg viewBox="0 0 32 32"><path fill="var(--active)" d="M16 1l5 15H11z"/><path fill="#fff" d="M16 31l5-15H11z"/></svg></button>
+  <div id="zoom"><button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button></div>
+  <button id="photo" aria-label="Hide controls" title="Hide controls · P"><svg viewBox="0 0 24 24"><path d="M2 8h5l2-4h6l2 4h5v12H2z"/><circle cx="12" cy="14" r="3.8"/></svg></button>
+ </div>
+</footer>
+<div id="touch" class="overlay"><div id="pad"><div></div></div><button id="accelerate" aria-label="Accelerate"><svg viewBox="0 0 24 24"><path d="M6 12l6-6 6 6m-12 6 6-6 6 6"/></svg></button><button id="brake" aria-label="Brake and reverse"><svg viewBox="0 0 24 24"><path d="M6 6l6 6 6-6M6 12l6 6 6-6"/></svg></button></div>
+<dialog id="map">
+ <div class="directory">
+  <div class="index">
+   <div class="mapTitle"><h2>Places</h2><button class="close icon" aria-label="Close map">×</button></div>
+   <input id="find" type="search" placeholder="Find a place or street" autocomplete="off" aria-label="Find a place or street">
+   <div id="list"></div>
+  </div>
+  <div class="cartography">
+   <canvas id="atlas"></canvas>
+   <div class="credit">Street View camera positions · <span id="pointCount"></span></div>
+   <div class="mapZoom"><button id="mapMore" aria-label="Zoom map in">+</button><button id="mapLess" aria-label="Zoom map out">−</button></div>
+   <button class="close icon" aria-label="Close map">×</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="atmosphere">
+ <div class="mapTitle"><h2>Light &amp; weather</h2><button class="close icon" aria-label="Close weather controls">×</button></div>
+ <div id="presets"></div>
+ <label for="hour">Local time <output id="timeLabel"></output></label>
+ <input id="hour" type="range" min="0" max="23.99" value="13.5" step=".01">
+ <label for="clouds">Cloud cover <output id="cloudLabel"></output></label>
+ <input type="range" id="clouds" min="0" max="1" value=".28" step=".01">
+ <label for="shower">Rain <output id="rainLabel"></output></label>
+ <input type="range" id="shower" min="0" max="1" value="0" step=".01">
+ <button id="resetWeather" class="solid">Restore daylight</button>
+</dialog>
+<dialog id="about">
+ <div class="mapTitle"><h2>Charlottetown</h2><button class="close icon" aria-label="Close">×</button></div>
+ <p id="extent"></p>
+ <div class="guide">
+  <span>Move</span><b>W A S D</b><span>Look around</span><b>Drag</b><span>Run</span><b>Shift</b><span>Drive or walk</span><b>C / F</b><span>Change driving view</span><b>V</b><span>Brake</span><b>Space</b><span>Map</span><b>M</b><span>Hide controls</span><b>P</b>
+ </div>
+ <p>Tap a place or road on the map to jump there. Use the round pad to move on a touchscreen. Tap the scene to restore hidden controls.</p>
+ <p>One unit represents one metre. Dimensions and terrain are approximate. Parts hidden in the photos are simplified. Traffic and weather are simulated. Street View opens Google’s online viewer at the nearest recorded position.</p>
+ <button id="close" class="solid">Back to the street</button>
+</dialog>
 <script>/*BUNDLE*/</script></body></html>

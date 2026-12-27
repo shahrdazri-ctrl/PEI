@@ -13,4 +13,5 @@ An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. Al
 ## Project history
 
 - [The first Maloney Drive walkthrough](maloney/) follows 18 camera positions from Queen Street to the parking area.
-- [Maloney Drive and Queen Street](Charlottetown/) adds the cross street, materials and an expanded camera study.
+- [Maloney Drive and Queen Street](https://github.com/shahrdazri-ctrl/PEI/tree/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown) adds the cross street, materials and an expanded camera study.
+- [Eden Street and University Avenue](Charlottetown/) adds driving, walking, changing light and weather, and 104 reference positions across four roads.

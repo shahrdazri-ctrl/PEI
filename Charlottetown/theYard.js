@@ -1,0 +1,90 @@
+// Terrain and landscaping at the driveway.
+function softstep(a,b,t){let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
+function stripYard(p,u,v0,n,m,getPoint){
+ const pos=[],fields=[],ix=[]
+ for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+  let idx=pos.length/3
+  let [x,y,z,g,t,c]=getPoint(i/n,j/m)
+  pos.push(x-u,y,z-v0)
+  fields.push(g,t,c)
+  if(i&&j)ix.push(idx-n-2,idx-n-1,idx,idx,idx-1,idx-n-2)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+ geo.setAttribute('fields',new T.Float32BufferAttribute(fields,3))
+ geo.setIndex(ix);geo.computeVertexNormals()
+ part(p,geo,u,0,v0,1,1,1,white,'yard')
+}
+function yardHeight(x,s){
+ const edge=path(s)+.5*path(s,2)
+ const t=Math.max(0,x-edge)
+ let border=softstep(111.7,114.761,s)*softstep(139.5,135.364,s)*softstep(29.5,24.135,x)
+ let lawn=softstep(120.392,124.158,s)*softstep(136.372,130.48,s)
+ let hill=.015+softstep(-1.08,5.788,t)*(.187+.838*lawn)
+ hill-=.517*softstep(15.716,24.643,x)*lawn
+ hill+=.04*Math.sin(s*1.78+x*.652)*Math.cos(x*1.27)*Math.min(t,1)
+ return .016+border*hill
+}
+{
+ const edge=s=>driveMargin(s,1)
+ const drive=x=>117.616+.23*Math.sin(.41*x)+.584*softstep(9.41,17.314,x)+.711*softstep(17.3,23.42,x)
+ const walk=x=>126.879+.51*Math.sin((x-6.17)*.347)+.787*softstep(10.28,13.473,x)
+ function get(x,s){
+  const d=Math.abs(s-drive(x))-(1.596-.49*softstep(7.1,16.45,x)+.173*Math.sin(x*.919))
+  const w=Math.abs(s-walk(x))-(.242+.026*Math.sin(x*6.381))
+  const gravel=softstep(.26,-.221,d)*softstep(28.182,22.763,x)
+  const worn=softstep(.154,-.139,w)*softstep(14.414,13.287,x)*(.553+.447*softstep(7.902,9.276,x))
+  const ruts=.142+.702*softstep(.51,0,Math.abs(Math.abs(s-drive(x))-.668))
+  return [gravel,worn,ruts]
+ }
+ stripYard(root,16,-126,137,184,(u,v0)=>{
+  let s=111.7+27.8*v0,road=edge(s)-.031
+  let x=road+u*(29.51-road)
+  let [g,t,c]=get(x,s)
+  return [x,yardHeight(x,s)-.016*c*g-.009*t,-s,g,t,c]
+ })
+ // INCLUDE tufts
+}
+ // Rounded black waste carts, hinges, hollow grab handle and twin wheels.
+ function wheelie(x,s,yaw,c,scale=1,height=0){
+   let cart=group(x,height,-s,yaw)
+   cart.scale.setScalar(scale)
+   const mat=new T.CylinderGeometry(.424,.332,.878,4,1)
+   mat.rotateY(pi/4)
+   part(cart,mat,0,.533,0,.885,1,1.021,c)
+   box(cart,0,.988,0,.598,.062,.692,c)
+   box(cart,0,1.048,0,.583,.076,.667,c)
+   for(let a of [-1,1]){
+    post(cart,a*.262,.124,-.204,.119,.087,0x191b1b).rotation.z=pi*.5
+    post(cart,a*.311,.124,-.204,.061,.013,0x50504b).rotation.z=pi*.5
+    box(cart,a*.214,.964,-.36,.081,.187,.103,c)
+    box(cart,a*.129,1.088,0,.059,.04,.482,c)
+   }
+   post(cart,0,.978,-.435,.026,.557,0x47484a).rotation.z=pi*.5
+   box(cart,0,1.092,.302,.214,.016,.079,iron)
+   shade(cart,0,0,1.32,1.46)
+ }
+{
+ for(let [x,s,a] of [[6.956,39.38,1.89],[6.142,39.659,1.376],[8.191,51.119,-1.173],[8.882,51.239,-1.627],[9.267,65.963,1.449],[9.931,65.74,1.245],[8.949,77.525,-1.661],[8.943,78.555,-1.597],[9.14,95.52,-1.691],[9.04,94.517,-1.107],[7.445,105.947,1.571]]){
+  wheelie(x,s,a,[6.956,8.882,9.267,8.949,9.14].includes(x)?0x3c5135:0x25292c,.98,.026)
+ }
+ wheelie(7.354,120.168,-.18,0x252a2e,.963,.006)
+ wheelie(17.744,122.927,.829,0x374c29,1,yardHeight(17.744,122.927))
+ wheelie(-2.355,136.947,1.662,0x272b2b,1,.025)
+ wheelie(-2.123,136.146,1.433,0x475f3b,.961,.026)
+ wheelie(-1.951,135.331,1.547,0x344834,.995,.028)
+ let co=group(5.633,0,-145.324,-.136)
+ wheelie(5.217,146.848,.377,0x30353b,1,.019)
+ wheelie(5.213,147.61,.331,0x24282c,.942,.021)
+ wheelie(6.188,145.769,.469,0x4c673c,.969,.026)
+ wheelie(6.981,145.63,.363,0x455a35,.96,.024)
+ // Wooden marker and a low garden cart by the utility pole
+ beam(root,[9.327,.061,-136.41],[9.4,1.72,-136.12],.033,0xd2ac67)
+ const wagon=group(10.181,.131,-137.287,-.088)
+ box(wagon,0,.17,0,.529,.223,.737,0x313437)
+ for(let a of [-1,1]){
+   beam(wagon,[a*.163,.233,.32],[a*.171,.723,.602],.015,0x787870)
+   post(wagon,a*.246,.076,-.218,.106,.072,0x171819).rotation.z=pi*.5
+ }
+ beam(wagon,[-.17,.72,.605],[.17,.72,.605],.015,0x797771)
+}

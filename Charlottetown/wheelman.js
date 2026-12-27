@@ -1,0 +1,166 @@
+// Bicycle model with continuous road and static-body checks, axle load and steering lag.
+const motorSpace=new T.Group()
+scene.add(motorSpace)
+const hero=car(0,0,pi,0x336477,1,motorSpace)
+const pilot=hero.userData.vehicle
+pilot.hidden=true
+drivingShadow(hero,1)
+const stopGlow=new T.MeshBasicMaterial({color:0xff3621,toneMapped:false})
+const taillights=group(0,0,0,0,hero)
+for(let k of [-1,1]){
+ let lens=new T.Mesh(new T.BoxGeometry(.361,.058,.036),stopGlow)
+ lens.position.set(k*.646,.884,-2.277);taillights.add(lens)
+}
+const driverState={yaw:0,v:0,steer:0,roll:0,pitch:0,last:0,cam:0,drag:0,turn:0,view:0,viewPitch:0,road:null,impact:0}
+const wheelPoint=new T.Vector3()
+function walkHeight(){
+ let surface=nearestSegment(x,z,null,true)
+ if(x>driveMargin(-z,1)&&z< -111.7&&z>=-138.773)return yardHeight(x,-z)
+ if(surface.error<.16)return 0
+ return .094
+}
+function revertVehicle(){
+ pilot.hidden=true;hero.visible=false
+ driverState.v=0
+ driving=false
+ document.body.classList.remove('inCar')
+ $('gauge').hidden=true
+}
+function unseat(dismount=false){
+ if(!driving)return
+ const body=driverState
+ revertVehicle()
+ if(dismount){
+  for(let side of [-1,1]){
+   let dx=x+1.679*side*Math.cos(body.yaw),dz=z+1.679*side*Math.sin(body.yaw)
+   if(walkable(dx,dz)){x=dx;z=dz;break}
+  }
+ }
+ heading=body.yaw/rad;pitch=-1;fov=68
+ dirty=true
+}
+function driveAt(){
+ if(driving){swapView();return}
+ if(bird)jump(1)
+ pause();select(-1)
+ const loc=nearestSegment(x,z)
+ const along=Math.cos((heading-loc.angle)*rad)
+ const direction=loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1
+ const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:1.06)
+ let found=false
+ for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
+  let s=clamp(loc.s+move,2.61,row.distance-2.61)
+  let [X,Z,a]=followLane(row,s,offset)
+  let rot=a+(direction<0?pi:0)
+  if(vehicleClear(X,Z,rot,true)){
+   x=X;z=Z;heading=rot/rad;found=true;break
+  }
+ }
+ if(!found){notifyUser('Move closer to a clear section of road.');return}
+ Object.assign(driverState,{v:0,steer:0,yaw:heading*rad,cam:heading*rad,view:0,viewPitch:0,roll:0,pitch:0,turn:0,road:row,impact:0})
+ driving=true
+ document.body.classList.add('inCar')
+ $('gauge').hidden=false;pilot.hidden=false;hero.visible=true
+ pitch=-8;fov=63;dirty=true
+ notifyUser(matchMedia('(pointer:coarse)').matches?'Steer with the pad. Use the pedals on the right.':'W to accelerate   ·   S to reverse   ·   V for hood view')
+ updateDriver(0,0,0,0)
+}
+function swapView(){
+ if(!driving)return
+ driverState.view=1-driverState.view
+ driverState.turn=driverState.viewPitch=0;fov=driverState.view?70:63
+ dirty=true
+}
+function vehicleClear(X,Z,angle,active=true){
+ const cx=Math.sin(angle),cz=-Math.cos(angle)
+ for(let off of [-1.369,0,1.369]){
+  const a=X+cx*off,b=Z+cz*off
+  let edge=nearestSegment(a,b,null,true)
+  if(edge.error>-.78||meets(a,b,.787))return false
+  if(active&&typeof traffic!=='undefined'){
+   for(let obj of traffic){
+    let model=obj.model
+    if(!model||model.userData.vehicle.hidden||!model.visible)continue
+    let dx=a-obj.x,dz=b-obj.z
+    if(Math.abs(dx*obj.dx+dz*obj.dz)<obj.half+.707&&Math.abs(dx*obj.dz-dz*obj.dx)<obj.width+.809)return false
+   }
+   for(let w of people){
+    if((a-w.x)**2+(b-w.z)**2<1.347)return false
+   }
+  }
+ }
+ return true
+}
+function updateDriver(dt,accel,lateral,braking){
+ const b=driverState
+ const sub=dt>0?Math.ceil(dt/.015):1,t=dt/sub
+ let approach=nearestSegment(x,z,null,true)
+ let top=approach.road===routes.m?6.13:approach.road===routes.e?11.9:17.164
+ const before=b.v
+ let hit=false
+ for(let j=0;j<sub;j++){
+  let oppose=b.v*accel<-.07
+  if(braking||oppose){
+   let q=(braking?11.93:8.645)*t
+   b.v=Math.sign(b.v)*Math.max(0,Math.abs(b.v)-q)
+  }else if(accel!==0){
+   b.v+=accel*(accel>0?4.637:3.026)*t
+  }
+  let drag=(accel?.021:.453)+.0187*b.v*b.v
+  b.v=Math.sign(b.v)*Math.max(0,Math.abs(b.v)-drag*t)
+  b.v=clamp(b.v,-5.42,Math.max(top,Math.abs(before)-dt*4.72))
+  let steering=lateral*(.61/(1+.0132*b.v*b.v))
+  if(approach.road===routes.m&&Math.abs(lateral)<.08&&b.v>.25){
+   const here=nearestSegment(x,z,routes.m),s=Math.sign(Math.cos(b.yaw-here.angle*rad))
+   const [mx,mz]=followLane(routes.m,here.s+s*5.36,s*.213)
+   let diff=Math.atan2(mx-x,z-mz)-b.yaw
+   steering=clamp(.99*Math.sin(diff),-.293,.293)
+  }
+  b.steer+=(steering-b.steer)*(1-Math.exp(-t*(lateral?6.03:8.902)))
+  const delta=b.v*t*Math.tan(b.steer)/2.744,mid=b.yaw+delta*.53
+  let X=x+Math.sin(mid)*b.v*t,Z=z-Math.cos(mid)*b.v*t
+  if(Math.abs(b.v)>.001){
+   if(vehicleClear(X,Z,b.yaw+delta)){
+    x=X;z=Z;b.yaw+=delta
+    pilot.spin+=t*b.v/designs[pilot.kind][2]
+   }else{
+    b.v=0;hit=true;break
+   }
+  }
+ }
+ let av=dt===0?0:(b.v-before)/dt
+ b.roll+=((-.0032*b.v*b.v*Math.tan(b.steer))-b.roll)*(1-Math.exp(-dt*7.1))
+ b.pitch+=(clamp(-av*.0034,-.027,.043)-b.pitch)*(1-Math.exp(-dt*7.54))
+ hero.position.set(x,.038+.003213*Math.sin(pilot.spin*.597),z)
+ hero.rotation.set(b.pitch,pi-b.yaw,b.roll,'YXZ')
+ taillights.visible=braking||accel<0||hit;pilot.brake=taillights.visible
+ b.cam+=(b.yaw-b.cam)*(1-Math.exp(-dt*7.3))
+ if(!ptr.size&&performance.now()>b.drag+990&&Math.abs(b.v)>.55){
+  let r=1-Math.exp(-dt*3.58);b.turn-=r*b.turn;b.viewPitch-=r*b.viewPitch
+ }
+ heading=(b.view?b.yaw:b.cam)/rad+b.turn
+ pitch=(b.view?-3.64:-10.76)+b.viewPitch
+ if(hit&&performance.now()-b.impact>2500){
+  b.impact=performance.now()
+  if(approach.s<4.4||approach.s>approach.road.distance-4.4)notifyUser('End of this modeled section')
+ }
+ $('velocity').textContent=Math.round(Math.abs(b.v)*3.6)
+ $('gear').textContent=b.v<-.01?'R':braking?'P':'D'
+ b.road=approach.road
+ if(Math.abs(before)+Math.abs(b.v)>.001||Math.abs(b.cam-b.yaw)>.0004||Math.abs(b.turn)+Math.abs(b.viewPitch)>.008||Math.abs(b.pitch)+Math.abs(b.roll)>.001||hit||braking)dirty=true
+}
+function chaseView(){
+ const b=driverState
+ let theta=heading*rad,h=Math.sin(theta),k=-Math.cos(theta)
+ let dist=6.82+.067*Math.abs(b.v)
+ let height=3.022-.059*b.viewPitch
+ if(b.view)return [x+.832*Math.sin(b.yaw),1.656+.034*Math.sin(pilot.spin*.007),z-.832*Math.cos(b.yaw)]
+ for(let d=1.8;d<dist;d+=.34){
+  if(meets(x-h*d,z-k*d,.321)&&d>2.52){
+   height+=Math.max(0,dist-d)*.135
+   dist=d-.192;break
+  }
+ }
+ return [x-h*dist,clamp(height,1.398,5.86),z-k*dist]
+}
+revertVehicle()

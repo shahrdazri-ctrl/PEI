@@ -1,0 +1,116 @@
+import occlusion from './assets/contact.webp'
+import occlusionBounds from './assets/bounds.json'
+pending++
+const groundAO=loader.load(occlusion,()=>{pending--;dirty=true},undefined,()=>{pending--})
+groundAO.flipY=false
+groundAO.anisotropy=4
+const aoRect=new T.Vector4(...occlusionBounds)
+const receiveContact=new Set(['grass','road','cement','lot','street','lawn','mark','yard','lane','tuft'])
+const insertVarying=shader=>{
+ shader.vertexShader='varying vec3 worldP;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n worldP=(modelMatrix*vec4(transformed,1.)).xyz;')
+ shader.fragmentShader='varying vec3 worldP;\n'+shader.fragmentShader
+}
+function surfaceMaterial(m){
+ const sh=m==='shade'
+ if(sh)return new T.MeshBasicMaterial({map:maps.shade,transparent:true,depthWrite:false,opacity:window.__bakeData ? .34 : 1})
+ const mat=new T.MeshLambertMaterial({vertexColors:true,map:maps[m]||null,side:T.DoubleSide})
+ const paved=m==='road'||m==='lot'||m==='cement'||m==='street'||m==='lane'
+ const grass=m==='grass'||m==='lawn'
+ const shine=m==='paint'||m==='glass'
+ const shadow=receiveContact.has(m)
+ if(m==='drape'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.741}
+ mat.onBeforeCompile=shader=>{
+  if(paved||shine||m==='sheet')brighten(shader)
+  if(m==='lamp'){shader.uniforms.skyDay=weatherUniforms.skyDay;shader.fragmentShader='uniform float skyDay;\n'+shader.fragmentShader}
+  if(shadow||shine||m==='sheet'||m==='side'||m==='plain'||m==='brick')insertVarying(shader)
+  let effects=''
+  if(paved)effects+=`
+    vec2 p=vMapUv;
+    vec3 base=texture2D(map,mat2(.24,-.18,.18,.24)*p+.2).rgb;
+    diffuseColor.rgb *= clamp(.73+1.08*base,vec3(.73),vec3(1.14));
+  `
+  if(m==='lane')effects+=laneMaterial(shader)
+  if(m==='barkpole')effects+='diffuseColor.rgb*=vec3(3.28,4.93,5.88);'
+  if(m==='cement')effects+='diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.63,.59,.55))*vec3(1.94,1.97,2.04);'
+  if(grass)effects+=`
+    vec2 p=vMapUv;
+    float wear=sin(4.12*p.x+sin(5.27*p.y))*cos(6.14*p.y+sin(p.x*6.14));
+    vec3 detail=texture2D(map,mat2(.31,-.22,.22,.31)*p).rgb;
+    diffuseColor.rgb*=mix(vec3(.92,.91,.79),vec3(1.17,1.21,1.05),.5+.5*wear);
+    diffuseColor.rgb*=.821+2.15*min(detail,vec3(.23));
+    float tint=texture2D(map,p*.365+vec2(.321,.77)).g;
+    diffuseColor.rgb*=mix(vec3(1.184,.912,.837),vec3(.845,1.164,.981),smoothstep(.031,.235,tint));
+    diffuseColor.rgb+=vec3(.009,.016,.006);
+  `
+  if(m==='yard')effects+=yardMaterial(shader)
+  if(m==='tuft')shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=outgoingLight*.81+diffuseColor.rgb*.132;\n#include <opaque_fragment>')
+  if(shadow){
+    shader.uniforms.contactAO={value:groundAO}
+    shader.uniforms.contactBounds={value:aoRect}
+    shader.fragmentShader='uniform sampler2D contactAO; uniform vec4 contactBounds;\n'+shader.fragmentShader
+    effects+=`
+     vec2 coord=(worldP.xz-contactBounds.xy)/contactBounds.zw;
+     float exposure=texture2D(contactAO,coord).r;
+     diffuseColor.rgb*=vec3(exposure*exposure*.84+.16, exposure*.99+.01,exposure*.93+.07);
+    `
+  }
+  if(m==="bark")effects+=`diffuseColor.rgb *= vec3(1.51,2.16,2.99);`
+  if(m==='brick')effects+=`
+    diffuseColor.rgb*=vec3(1.96,2.18,2.12);
+  `
+  if(m==='side'||m==='brick'||m==='plain'){
+   effects+=`
+    float contact=smoothstep(.01,.63,worldP.y);
+    diffuseColor.rgb*=mix(vec3(.76,.73,.69),vec3(1.),contact);
+   `
+  }
+  shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+effects)
+  if(shine)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 normalW=inverseTransformDirection(normal,viewMatrix);
+    vec3 dir=reflect(normalize(worldP-cameraPosition),normalW);
+    float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
+    vec3 reflection=surrounding(worldP,dir,normalW.xz*3.75,189.);
+    float panel=sin(worldP.x*9.421+worldP.z*11.1);
+    float gloss=clamp(f*.52+${m==='glass'?.249:.13},0.,.734);
+    outgoingLight=mix(outgoingLight,reflection,gloss);
+    ${m==='glass'?`
+    float lightVar=cos(worldP.x*.521+worldP.z*.435)+sin(floor((worldP.y+.027)/3.331)*6.708)*.26;
+    vec3 warm=vec3(.727,.391,.146)*(.87+.13*panel);
+    outgoingLight+=warm*smoothstep(.11,.764,lightVar)*(1.-skyDay)*.64;
+    `:''}
+    #include <opaque_fragment>`)
+  if(m==='sheet')shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 n=inverseTransformDirection(normal,viewMatrix);
+    vec3 dir=reflect(normalize(worldP-cameraPosition),n);
+    vec3 env=surrounding(worldP,dir,n.xz*2.9,132.);
+    float metalF=.055+.174*pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
+    outgoingLight=outgoingLight*(1.-metalF)+env*metalF+vec3(.742,.674,.578)*pow(max(0.,dot(skySun,dir)),41.)*.34*illumination;
+    #include <opaque_fragment>`)
+  if(m==='lamp')shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    outgoingLight+=vec3(3.6,2.78,1.89)*(1.-skyDay);
+    #include <opaque_fragment>`)
+  if(paved)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    vec2 patchCoord=worldP.xz;
+    float k=texture2D(skyPattern,patchCoord*.042).r;
+    float grit=texture2D(skyPattern,patchCoord*.521).r;
+    float nearGround=1.-smoothstep(.119,.63,worldP.y);
+    outgoingLight*=1.012+.117*(k-.5)+.126*(grit-.5);
+    vec3 view=normalize(cameraPosition-worldP);
+    float grazing=pow(clamp(1.-view.y,0.,1.),4.);
+    if(wetness>.01){
+      float level=.734-wetness*.413;
+      float layer=smoothstep(level-.117,level+.215,k+(grit-.5)*.342)*nearGround;
+      float flow=texture2D(skyPattern,patchCoord*.31+drift*.069).r;
+      vec3 normalW=normalize(vec3((grit-.5)*.092,1.,(flow-.5)*.093));
+      vec3 reflection=surrounding(worldP,reflect(-view,normalW),vec2(0.),60.);
+      outgoingLight=mix(outgoingLight*(1.-wetness*.436),reflection,(.045+.68*grazing)*(.33+.67*layer)*wetness);
+    }else{
+      float wetGlint=pow(max(0.,dot(skySun,reflect(-view,vec3(0.,1.,0.)))),15.);
+      outgoingLight+=vec3(1.,.921,.809)*wetGlint*.075*(1.-overcast)*illumination;
+    }
+    #include <opaque_fragment>`)
+ }
+ mat.customProgramCacheKey=()=>'town-'+m
+ return mat
+}
+

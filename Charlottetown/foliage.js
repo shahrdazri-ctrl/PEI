@@ -1,49 +1,279 @@
-// Cutout sprays drawn as progressively smaller branching twigs with paired leaves.
-function leaves(){
- const map=texture(512,(g,n)=>{
- function leaf(x,y,a,l){
- g.save();g.translate(x,y);g.rotate(a);g.scale(l,l)
- let c=range(111,245)
- g.fillStyle='rgb('+c+','+c+','+c*.89+')';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-.58,-.68,0,-1);g.quadraticCurveTo(.65,-.5,0,0);g.fill()
- g.fillStyle='#fff3';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(.65,-.5,0,-1);g.fill();g.restore()
- }
- function twig(x,y,a,l,n){
- let u=x+Math.sin(a)*l,v=y-Math.cos(a)*l
- g.strokeStyle='#695840';g.lineWidth=n*.52+.66;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()
- if(n)for(let j=0;j<4;j++){let t=.39+.2*j;twig(x+(u-x)*t,y+(v-y)*t,a+range(.21,1.09)*(j%2?1:-1),l*range(.56,.74),n-1)}
- else for(let j=0;j<9;j++)leaf(x+(u-x)*r(),y+(v-y)*r(),a+range(-1.65,1.65),range(6,19))
- }
- for(let k=0;k<10;k++)twig(256,256,k*.628,range(76,111),3)
- })
- map.anisotropy=2;map.wrapS=map.wrapT=T.ClampToEdgeWrapping
- const mat=new T.MeshLambertMaterial({map,alphaTest:.34,side:T.DoubleSide})
- let pos=[],norm=[],uv=[],ix=[]
- for(let j=0;j<8;j++){
- let a=j*2.4,d=range(.16,.54),cv=v(d*Math.cos(a),range(-.39,.39),d*Math.sin(a))
- let n=cv.clone().normalize(),e=v(.23,1,.18).cross(n).normalize(),b=n.clone().cross(e)
- let start=pos.length/3
- for(let i=0;i<4;i++){
- let x=i%2,y=i>>1,q=cv.clone().addScaledVector(e,(x-.5)*1.79).addScaledVector(b,(y-.5)*1.59)
- pos.push(...q.toArray());norm.push(...q.normalize().toArray());uv.push(x,y)
- }
- ix.push(start,start+1,start+2,start+2,start+1,start+3)
- }
- let geo=new T.BufferGeometry()
- for(let [name,arr,num] of [['position',pos,3],['normal',norm,3],['uv',uv,2]])geo.setAttribute(name,new T.Float32BufferAttribute(arr,num))
- geo.setIndex(ix)
- const clusters=new Map()
- for(let a of sprays){
- let key=Math.floor(a[0]/22)+','+Math.floor(a[2]/22)
- if(!clusters.has(key))clusters.set(key,[])
- clusters.get(key).push(a)
- }
- for(let list of clusters.values()){
- const mesh=new T.InstancedMesh(geo,mat,list.length),dummy=new T.Object3D()
- list.forEach(([x,y,z,w,h,d,c],i)=>{
- dummy.position.set(x,y,z);dummy.rotation.y=r()*tau;dummy.scale.set(w,h,d)
- dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)
- mesh.setColorAt(i,new T.Color(c).multiplyScalar(range(1.15,2.34)))
- })
- mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh)
+// Branch geometry is built in world space. The light baker uses the same geometry,
+// with small porous octahedra inside the leafy parts for indirect sky obstruction.
+const sprays=[],twigs=[],windClock={value:0}
+const greens=[0x506930,0x838c36,0x5a7335,0x778c34,0x39542b]
+const leafColors=new Map()
+function pushFrond(origin,target,width,col,lum,kind=0,lean=0){
+ const D=target.clone().sub(origin)
+ if(D.lengthSq()<.00001)return
+ twigs.push([origin,D,width,col,lum,kind,lean])
+}
+function rosette(x,y,z,w,h,d,c,count=7,kind=0){
+ const start=v(x,y-h*.63,z),angle=r()*tau
+ for(let j=0;j<count;j++){
+  let a=angle+j*2.39996,cy=range(.02,1.33)
+  let origin=start.clone().add(v(Math.sin(a)*w*.1,range(-.15,.35)*h,Math.cos(a)*d*.1))
+  let end=v(x+w*Math.sin(a)*range(.56,1.16),y+h*cy,z+d*Math.cos(a)*range(.57,1.14))
+  pushFrond(origin,end,(w+d)*range(.56,.83),c,range(.73,1.58)+cy*.32,kind,range(-1.35,1.35))
  }
 }
+function spray(x,y,z,w,h,d,c){
+ sprays.push([x,y,z,w,h,d,c])
+ const save=seed
+ rosette(x,y,z,w,h,d,c,w>.27?8:4,w<.22?2:0)
+ seed=save
+}
+function treeSeed(x,z){
+ const s=seed
+ seed=(Math.imul(91291,Math.floor(x*67.2))^Math.imul(22561,Math.floor(z*83.7))^0x97bda21)>>>0
+ return s
+}
+function trunk(x,z){
+ const verts=[],tex=[],ix=[]
+ const position=v(x,0,z)
+ function woodPath(points,radii,n=6){
+  let u0=range(0,3),v0=range(0,3),side=v(.02,0,.97)
+  const seam=r()*tau
+  for(let i=0;i<points.length;i++){
+   const p=points[i],base=verts.length/3
+   let u=points[Math.min(points.length-1,i+1)].clone().sub(points[Math.max(0,i-1)]).normalize()
+   if(Math.abs(u.dot(side))>.96)side.set(1,0,0)
+   let e=v().crossVectors(u,side).normalize()
+   side=v().crossVectors(e,u).normalize()
+   if(i)v0+=p.distanceTo(points[i-1])*.49
+   for(let j=0;j<=n;j++){
+    let a=j/n*tau
+    let rad=radii[i]*(1+.14*Math.cos(a*5+seam)*Math.max(.2,1-.2*i)+.035*Math.cos(a*3+.39*i))
+    let q=p.clone().addScaledVector(e,rad*Math.cos(a)).addScaledVector(side,rad*Math.sin(a)).sub(position)
+    verts.push(q.x,q.y,q.z)
+    tex.push(u0+j/n*Math.max(.2,radii[0]*2.54),v0)
+    if(j<n&&i){
+     let c=base+j,t=c-n-1
+     ix.push(t,c,t+1,t+1,c,c+1)
+    }
+   }
+  }
+ }
+ function place(){
+  let geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.Float32BufferAttribute(verts,3))
+  geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2))
+  geo.setIndex(ix)
+  geo.computeVertexNormals()
+  part(root,geo,x,0,z,1,1,1,0xe5f1e9,'bark')
+ }
+ return {woodPath,place}
+}
+function tree(x,s,height,w,c=pick(greens),n=24){
+ const z=-s
+ if(w<height*.155)return fir(x,s,w,height,c)
+ const old=treeSeed(x,z)
+ const {woodPath,place}=trunk(x,z)
+ const crown=w*range(.89,1.07),phase=r()*tau,rad=Math.max(.081,Math.min(w*.121,height*.02)*range(.8,1.12))
+ const leanX=range(-.108,.109)*w,leanZ=range(-.12,.128)*w
+ const point=t=>v(x+(leanX+.048*w*Math.sin(7*t+phase))*t,height*t,z+(leanZ+.041*w*Math.cos(9*t+phase))*t)
+ const bend=(p,a,d,y)=>p.clone().add(v(Math.sin(a)*d,y,Math.cos(a)*d))
+ const ground=point(.014)
+ const length=n<11?6:10
+ const butt=rad*1.51
+ woodPath([point(-.019),point(.014),point(.075),point(.163),point(.249),point(.336),point(.48),point(.63),point(.805),point(.929)],
+ [butt*1.38,butt,rad,rad*.974,rad*.927,rad*.84,rad*.63,rad*.447,rad*.22,rad*.028],n<11?7:11)
+ if(n>=11)for(let i=0;i<6;i++){
+  let a=phase+i*1.04,d=range(2.4,4.7)*rad
+  woodPath([point(.064),bend(ground,a,.91*rad,.021),v(x+Math.sin(a)*d,-.092,z+Math.cos(a)*d)],[rad*.41,rad*.62,rad*.125],5)
+ }
+ shade(root,x,z,rad*13.1,rad*12.88)
+ for(let i=0;i<length;i++){
+  const a=i*2.39996+phase+range(-.23,.24)
+  const t=(i+.3)/length
+  const p0=point(.225+t*.456+range(-.02,.033))
+  const reach=crown*range(.57,.87)*Math.sqrt(1-.83*t*t)
+  const h=height*(.462+.423*t+range(-.037,.063))
+  const dy=h-p0.y
+  let p1=bend(p0,a+.14,reach*.273,dy*.391)
+  let p2=bend(p0,a+.03,reach*.583,dy*.614)
+  let p3=bend(p0,a,reach*.806,dy*.705)
+  let p4=bend(p0,a+.044,reach,dy)
+  const rw=rad*range(.341,.58)*(1-t*.41)
+  woodPath([p0,p1,p2,p3,p4],[rw,rw*.81,rw*.5,rw*.29,.011],n<11?4:6)
+  for(let j=0;j<(n<11?3:5);j++){
+   const orig=[p1,p2,p2,p3,p3][j]
+   let th=a+[-.85,.56,-.52,1.44,-1.46][j]+range(-.16,.16)
+   let run=crown*range(.21,.52)
+   let tip=bend(orig,th,run,height*range(.045,.234))
+   if(j===4)tip=p4
+   const mid=bend(orig,th+.19,run*.61,(tip.y-orig.y)*.39)
+   if(j!==4)woodPath([orig,mid,tip],[rw*.42,rw*.25,.006],4)
+   const size=Math.min(w*.35,height*.125)*range(.88,1.18)
+   sprays.push([tip.x,tip.y,tip.z,size*.86,size*.92,size*.86,c])
+   let fraction=tip.y/height
+   const brightness=.47+fraction*.94+range(-.16,.13)
+   const heads=n<11?6:10
+   for(let k=0;k<heads;k++){
+    let ang=phase+k*2.39996+range(-.22,.22),rise=range(-.43,1.17)
+    const endpoint=bend(tip,ang,size*range(.59,1.14),size*rise)
+    let origin=tip.clone().lerp(j===4?p3:mid,k%3===0?.54:range(.02,.21))
+    if(k%3===0)endpoint.y-=size*.32
+    pushFrond(origin,endpoint,size*range(1.09,1.71),c,brightness*range(.67,1.71)+rise*.21,0,range(-1.61,1.61))
+   }
+  }
+ }
+ const top=point(.904)
+ rosette(top.x,top.y,top.z,w*.31,w*.29,w*.31,c,18)
+ place()
+ seed=old
+}
+function fir(x,s,w,h,c){
+ const z=-s,old=treeSeed(x,z),{woodPath,place}=trunk(x,z)
+ woodPath([v(x,-.05,z),v(x,.17*h,z),v(x+.026*w,h,z)],[.061*w,.048*w,.012],7)
+ const layers=h>5?17:10
+ for(let j=0;j<layers;j++){
+  let t=j/layers,y=h*(.145+.795*t)
+  let width=w*(1-.912*t)*(.97+.082*Math.sin(j*8))
+  sprays.push([x,y,z,width,h/layers*.75,width,c])
+  for(let i=0;i<9;i++){
+   let a=i*.69813+j*2.3999,l=width*range(.78,1.21)
+   let start=v(x,y,z),end=v(x+Math.sin(a)*l,y+range(-.05,.02)*h,z+Math.cos(a)*l)
+   pushFrond(start,end,width*range(.83,1.38),c,range(.73,1.56)+t*.26,1,range(-.5,.5))
+   pushFrond(start,end.clone().add(v(.08*w,.095*h,.045*w)),width*.79,c,range(1.08,1.53),1,1.35)
+  }
+ }
+ shade(root,x,z,2.89*w,2.69*w)
+ place();seed=old
+}
+function bush(x,s,w,h,c=pick(greens)){
+ const z=-s,save=treeSeed(x,z)
+ shade(root,x,z,2.65*w,2.62*w)
+ sprays.push([x,h*.512,z,w*.89,h*.54,w*.89,c])
+ let count=w>1?63:34
+ for(let j=0;j<count;j++){
+  const a=j*2.3999+range(-.29,.31)
+  const d=Math.sqrt(r())*.92
+  const f=Math.sqrt(1-d*d)
+  let start=v(x+Math.sin(a)*d*w*.31,h*range(.01,.17),z+Math.cos(a)*d*w*.34)
+  let tip=v(x+Math.sin(a)*d*w*range(.66,1.13),h*range(.79,1.2)*f,z+Math.cos(a)*d*w*range(.68,1.1))
+  pushFrond(start,tip,range(.56,.98)*w,c,range(.74,1.71)+f*.31,2,range(-1.61,1.61))
+ }
+ seed=save
+}
+
+// Draw individual buds, veins and lobes on a twig texture. Multiple textures keep
+// broad leaves, rounded shrub leaves and short conifer needles distinct.
+function frondTexture(kind){
+ const tex=texture(512,(g,n)=>{
+  g.lineCap='round'
+  const tone=(c,t=1)=>'rgb('+Math.round(c*t)+','+Math.round(c)+','+Math.round(c*.89)+')'
+  function leaf(x,y,a,w,h,c){
+   g.save()
+   g.translate(x,y);g.rotate(a);g.scale(w,h)
+   g.fillStyle=tone(c,range(.94,1.08));g.beginPath();g.moveTo(0,0)
+   if(kind===0){
+    const border=[[-.43,-.09],[-.4,-.22],[-.72,-.415],[-.548,-.42],[-.562,-.62],[-.257,-.54],[-.315,-.81],[-.163,-.747],[0,-1.08],[.154,-.789],[.315,-.84],[.255,-.537],[.571,-.65],[.516,-.45],[.71,-.44],[.389,-.227],[.418,-.13]]
+    for(let [u,v] of border)g.lineTo(u,v)
+   }else{
+    g.bezierCurveTo(-.43,-.14,-.72,-.58,0,-1)
+    g.bezierCurveTo(.63,-.76,.61,-.21,0,0)
+   }
+   g.closePath();g.fill()
+   g.fillStyle='#08140a30'
+   g.beginPath();g.moveTo(0,0);g.lineTo(0,-.98);g.quadraticCurveTo(.76,-.42,0,0);g.fill()
+   g.strokeStyle='#fffcce58';g.lineWidth=.026
+   g.beginPath();g.moveTo(0,.045);g.lineTo(0,-.91);g.stroke()
+   g.restore()
+  }
+  function branch(x,y,a,l,k,shade){
+   const dx=Math.sin(a)*l,dy=-Math.cos(a)*l
+   const offset=.065*l*Math.sin(x)
+   g.beginPath();g.strokeStyle=kind===1?'#85785d':'#75695a'
+   g.lineWidth=.8+.93*k;g.moveTo(x,y)
+   g.quadraticCurveTo(x+dx*.58+offset,y+dy*.57,x+dx,y+dy);g.stroke()
+   if(k>0){
+    const children=k===3?9:5
+    for(let i=0;i<children;i++){
+     let f=.22+.76*i/(children-1)
+     let side=i%2===0?1:-1
+     let theta=side*range(.43,1.16)*(i===children-1?.19:1)
+     const next=l*(k===3?.552:.487)*range(.69,1.23)
+     branch(x+dx*f+offset*f*(1-f)*2,y+dy*f,a+theta,next,k-1,shade*range(.88,1.11))
+    }
+   }else{
+    for(let j=0;j<(kind===1?22:7);j++){
+     let f=r(),theta=(j%2===0?-1:1)*range(.23,1.516)
+     let size=kind===1?range(12,35):kind===0?range(9,28):range(17,34)
+     let c=Math.min(250,range(150,244)*shade)
+     leaf(x+dx*f,y+dy*f,a+theta,size*(kind===1?.093:kind===2?.61:.83),size,c)
+    }
+   }
+  }
+  branch(256,514,.012,259,3,1)
+  branch(256,500,-.41,233,2,.93)
+  branch(256,501,.43,245,2,1.02)
+ })
+ tex.anisotropy=2;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping
+ return tex
+}
+function foliageMat(kind){
+ let mat=new T.MeshLambertMaterial({map:frondTexture(kind),alphaTest:kind===1?.285:.34,side:T.DoubleSide})
+ mat.onBeforeCompile=shader=>{
+  shader.uniforms.windClock=windClock
+  shader.uniforms.illumination=weatherUniforms.illumination
+  shader.fragmentShader="uniform float illumination;\n"+shader.fragmentShader
+  shader.vertexShader='uniform float windClock;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+    #include <begin_vertex>
+    vec3 world=instanceMatrix[3].xyz;
+    float wave=sin(dot(world.xz,vec2(.51,.33))+windClock*1.77)+.36*sin(2.14*windClock+world.x*1.72);
+    transformed.x+=wave*.026*uv.y*uv.y;
+  `)
+  shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    outgoingLight=outgoingLight*.744+diffuseColor.rgb*vec3(.246,.286,.263)*illumination;
+    #include <opaque_fragment>`)
+ }
+ return mat
+}
+function leaves(){
+ const mats=[0,1,2].map(foliageMat)
+ const geo=new T.PlaneGeometry(1,1,2,2)
+ geo.translate(0,.5,0)
+ const pos=geo.attributes.position
+ for(let i=0;i<pos.count;i++){
+  const y=pos.getY(i),x=pos.getX(i)
+  pos.setXYZ(i,x*(.54+.49*y),y,.11*Math.sin(y*pi)-x*x*.32)
+ }
+ geo.computeVertexNormals()
+ const clusters=new Map()
+ for(let leaf of twigs){
+  const [p,D,width,c,lum,kind]=leaf
+  let key=kind+','+Math.floor(p.x/24)+','+Math.floor(p.z/24)
+  if(!clusters.has(key))clusters.set(key,[])
+  clusters.get(key).push(leaf)
+ }
+ let matrix=new T.Matrix4(),col=new T.Color()
+ const mid=new T.PlaneGeometry(1,1,1,1).translate(0,.5,0)
+ const far=mid.clone()
+ for(let list of clusters.values()){
+  let levels=[]
+  for(let level=0;level<3;level++){
+  const nth=[1,2,5][level]
+  const mesh=new T.InstancedMesh([geo,mid,far][level],mats[list[0][5]],Math.ceil(list.length/nth))
+  levels.push(mesh)
+  list.forEach(([p,D,width,c,lum,kind,roll],i)=>{
+   if(i%nth!==0)return
+   i=Math.floor(i/nth)
+   const l=D.length(),n=D.clone().normalize()
+   let h=v().crossVectors(n,v(.1,.92,.28)).normalize().applyAxisAngle(n,roll)
+   let k=v().crossVectors(h,n)
+   matrix.makeBasis(h.multiplyScalar(width*[1,1.26,1.832][level]),D.clone().multiplyScalar([1,1.144,1.26][level]),k.multiplyScalar(Math.min(l,width)))
+   matrix.setPosition(p)
+   mesh.setMatrixAt(i,matrix)
+   mesh.setColorAt(i,col.set(c).multiplyScalar(Math.max(.24,lum)*1.31))
+  })
+  mesh.castShadow=true;mesh.receiveShadow=true
+  mesh.computeBoundingSphere()
+  scene.add(mesh)
+  }
+  const sphere=levels[0].boundingSphere
+  boughs.push([sphere.center,sphere.radius,levels])
+ }
+ twigs.length=0
+}
+

@@ -78,16 +78,16 @@ decal(signs,2.35,3.82,.52,4.4,1.04,'BLUE RIBBON','#234797')
 for(let i=0;i<5;i++)box(signs,-2.78+i*1.31,1.51,.61,1.27,1.69,.033,pick([0x275198,0x3568a1,0x3b84a7]))
 // Alignment fitted to the Queen Street series
 const street=group(0,0,9.08,.089)
-patch(street,-28,0,508,10.64,0xfaf8f2,'road',.029)
+patch(street,1,0,566,10.64,0xfaf8f2,'road',.029)
 patch(root,-.03,2.44,5.47,5.19,0xf6f4f1,'road',.032)
 patch(street,9,24.88,110,32.72,0xfff7f2,'lot',.013)
-for(let [a,b] of [[-274,-89],[-43,-5],[1,69],[94,145],[164,225]])patch(street,(a+b)/2,0,b-a,.104,0xffcc54,'plain',.042)
+for(let [a,b] of [[-274,-89],[-43,-5],[1,69],[94,145],[164,280]])patch(street,(a+b)/2,0,b-a,.104,0xffcc54,'plain',.042)
 for(let a of [-1,1]){
- for(let x=-267;x<193;x+=1.55){
- let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||Math.abs(x-156)<5?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-80)<6:Math.abs(x)<3.5||Math.abs(x-80)<6||Math.abs(x+27)<5
+ for(let x=-267;x<282;x+=1.55){
+ let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||(a===1&&(Math.abs(x-154)<4.5||Math.abs(x-225)<4.6))||(a===-1&&Math.abs(x-168)<4.1)?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-80)<6:Math.abs(x)<3.5||Math.abs(x-80)<6||Math.abs(x+27)<5
  if(gap)continue
- box(street,x,.065,5.33*a,1.539,.147,.22,0xbfb8ac)
- box(street,x,.05,a===1?(x<-83?6.15:7.63):-6.15,1.532,.109,1.52,0xc7bdac,'plain')
+ box(street,x,.065,5.33*a,1.539,.147,.22,0xbfb8ac,'cement')
+ box(street,x,.05,a===1?(x<-83||x>150?6.15:7.63):-6.15,1.532,.109,1.52,0xded8cb,'cement')
  }
 }
 for(let x of [-74,-3.2,87.9,160.42]){
@@ -133,9 +133,11 @@ for(let x of [-1.05,0,1.05])box(trailer,x,1.31,-2.17,.052,2.04,.065,white)
 for(let x of [-4,31,72]){
  post(street,x,5.36,6.23,.158,10.72,0x827763)
  beam(street,[x,8.19,6.21],[x,8.55,3.45],.05,iron);box(street,x,8.49,3.3,.31,.16,.68,iron)
+ luminaire(street,x,8.31,3.29);box(street,x,8.392,3.3,.256,.046,.621,white,"lamp")
 }
 for(let x of [14,54]){
  post(street,x,4.1,20,.094,8.2,iron);box(street,x,8.24,20,1.35,.228,.58,iron)
+ luminaire(street,x,7.97,20,false);box(street,x,8.106,20,1.207,.054,.466,white,"lamp")
 }
 let roadside=group(-28.9,0,10.8,pi/2,street)
 for(let x of [-1.21,1.21]){post(roadside,x,3.52,0,.14,7.04,metal);post(roadside,x,.19,0,.36,.38,stone)}

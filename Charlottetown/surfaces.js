@@ -1,3 +1,4 @@
+import maple from './assets/maple.jpg'
 import asphalt from './assets/asphalt_04.jpg'
 import grass from './assets/grass_ground.jpg'
 import tiles from './assets/grey_roof_01.jpg'
@@ -6,14 +7,14 @@ import cement from './assets/brushed_concrete.jpg'
 import lot from './assets/asphalt_02.jpg'
 const photos={},loader=new T.TextureLoader()
 let pending=0
-for(let [name,url] of Object.entries({grass,road:asphalt,roof:tiles,brick:bricks,cement,lot})){
+for(let [name,url] of Object.entries({grass,bark:maple,road:asphalt,roof:tiles,brick:bricks,cement,lot})){
  pending++
  const t=photos[name]=loader.load(url,()=>{pending--;dirty=true},undefined,()=>{pending--;console.warn("Could not load",name)})
  t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8
 }
 function sign(p,x,y,z,w,h,bg,draw,angle=0){
  const canvas=document.createElement('canvas')
- canvas.width=1024;canvas.height=Math.max(64,Math.min(1536,Math.round(1024*h/w)))
+ const px=Math.min(256,1280/Math.max(w,h));canvas.width=Math.max(96,Math.ceil(px*w));canvas.height=Math.max(48,Math.ceil(px*h))
  const g=canvas.getContext('2d')
  g.fillStyle=bg;g.fillRect(0,0,canvas.width,canvas.height)
  g.scale(canvas.width/w,canvas.height/h)

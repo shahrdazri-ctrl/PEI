@@ -1,0 +1,120 @@
+function fleetMaterial(r,kind){
+ const [L,B,R,W,S,H,back,bow,rear,hood]=designs[kind]
+ const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
+ material.onBeforeCompile=s=>{
+  brighten(s)
+  const head='varying vec3 cabinP;varying vec3 eyeLocal;attribute float braking;varying float brake;attribute vec2 finish;attribute float roll;varying float surface; varying vec3 pWorld;\n'
+  const spin='float spin=step(.01,abs(finish.y))*roll;mat2 wheelRot=mat2(cos(spin),sin(spin),-sin(spin),cos(spin));\n'
+  s.vertexShader=head+s.vertexShader.replace('#include <color_vertex>',`
+    surface=finish.x; brake=braking*step(3.5,finish.x)*step(0.,-position.z);
+    vColor=color;
+    if(abs(surface-1.)<.1)vColor*=instanceColor;
+  `).replace('#include <beginnormal_vertex>',spin+'\n#include <beginnormal_vertex>\nobjectNormal.yz=wheelRot*objectNormal.yz;')
+  .replace('#include <begin_vertex>',`#include <begin_vertex>
+    vec2 pivot=vec2(${r.toFixed(4)},finish.y);
+    transformed.yz=wheelRot*(transformed.yz-pivot)+pivot;
+    pWorld=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
+    cabinP=transformed;eyeLocal=(cameraPosition-pWorld)*mat3(modelMatrix*instanceMatrix);
+  `)
+  s.fragmentShader=`
+    varying vec3 cabinP;
+    varying vec3 eyeLocal;
+    varying float brake;
+    varying float surface;
+    varying vec3 pWorld;
+    float shape3D(vec3 o,vec3 ray,vec3 center,vec3 radii){
+      vec3 p=(o-center)/radii,d=normalize(ray/radii);
+      float t=max(0.,-dot(p,d));
+      return 1.-smoothstep(.883,1.046,length(p+t*d));
+    }
+    vec3 upholstery(vec3 p,vec3 dir){
+      float sill=${S.toFixed(3)},top=${H.toFixed(3)},depth=top-sill;
+      float setback=${(hood-.361).toFixed(3)};
+      vec3 direction=normalize(dir);
+      float silhouette=0.;
+      for(int i=0;i<2;i++){
+       float a=float(i)*2.-1.;
+       vec3 seat=vec3(.411*a,sill-.037,setback);
+       silhouette=max(silhouette,shape3D(p,direction,seat,vec3(.288,.273,.117)));
+       seat+=vec3(0.,depth*.426,-.046);
+       silhouette=max(silhouette,shape3D(p,direction,seat,vec3(.161,.118,.071)));
+       seat.z=${(rear+.246).toFixed(3)};
+       silhouette=max(silhouette,shape3D(p,direction,seat,vec3(.144,.115,.081)));
+      }
+      float low=smoothstep(sill-.127,sill+.213,p.y+.773*direction.y);
+      float shade=1.-.593*smoothstep(top-.257,top-.048,p.y);
+      float light=.38*low*shade+.02;
+      return mix(vec3(.133,.155,.167)*light,vec3(.011,.012,.013),silhouette);
+    }
+   `+s.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 V=normalize(cameraPosition-pWorld),N=inverseTransformDirection(normal,viewMatrix);
+   vec3 R=reflect(-V,N),L=skySun;
+   float fresnel=pow(1.-max(0.,dot(V,N)),4.);
+   float sharp=pow(max(dot(L,R),0.),97.);
+   float skyLevel=smoothstep(-.18,.89,R.y);
+   vec3 reflected=surrounding(pWorld,R,vec2(0.),374.);
+   float low=smoothstep(.012,.95,pWorld.y);
+   outgoingLight*=mix(.55,1.,low);
+   if(surface>.4){
+    float metal=surface>2.4?.42:.118;
+    if(surface>3.5)metal=.18;
+    bool glass=surface>1.5&&surface<2.5;
+    if(glass)metal=.223;
+    float f=(metal+.43*fresnel)*(.49+.51*low);
+    outgoingLight=mix(outgoingLight,reflected,f)+sharp*vec3(1.,.97,.84)*(.33+metal)*illumination*(1.-overcast);
+    if(glass){
+     vec3 inside=upholstery(cabinP,-eyeLocal)*illumination;
+     float shade=1.-smoothstep(.51,1.15,N.y)*.219;
+     vec3 neutral=mix(reflected,vec3(dot(reflected,vec3(.322,.564,.114))),.353);
+     outgoingLight=mix(inside,neutral,clamp(f,.104,.827))*shade+vec3(.002,.006,.009)*illumination;
+     outgoingLight+=.32*vec3(.912,.917,.847)*sharp*illumination*(1.-overcast);
+    }
+   }
+   if(surface>3.5)outgoingLight+=(1.-skyDay)*diffuseColor.rgb*1.26+brake*vec3(1.592,.08,.037);
+   #include <opaque_fragment>`)
+ }
+ material.customProgramCacheKey=()=>'vehicle-'+r+'-'+kind
+ return material
+}
+function carPool(kind,detail){
+ const key=kind*2+Number(detail)
+ if(autoBatches.has(key))return autoBatches.get(key)
+ const max=cars.filter(c=>c.kind===kind).length+3
+ const geo=modelCar(kind,detail),mat=fleetMaterial(designs[kind][2],kind)
+ geo.setAttribute('braking',new T.InstancedBufferAttribute(new Float32Array(max),1).setUsage(T.DynamicDrawUsage))
+ geo.setAttribute('roll',new T.InstancedBufferAttribute(new Float32Array(max),1).setUsage(T.DynamicDrawUsage))
+ const mesh=new T.InstancedMesh(geo,mat,max)
+ mesh.name='Vehicle '+kind+(detail?' close':' far')
+ mesh.instanceMatrix.setUsage(T.DynamicDrawUsage)
+ mesh.count=0
+ mesh.castShadow=false;mesh.receiveShadow=true
+ mesh.frustumCulled=false
+ scene.add(mesh);autoBatches.set(key,mesh);return mesh
+}
+const autoVolume=new T.Frustum(),autoSphere=new T.Sphere(v(),3.74)
+function renderCars(eye,overview){
+ camera.updateMatrixWorld()
+ autoVolume.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+ for(const pool of autoBatches.values())pool.count=0
+ for(let o of cars){
+  if(o.hidden)continue
+  if(o.moving){
+   o.q.updateWorldMatrix(true,false)
+   o.matrix.copy(o.q.matrixWorld)
+  }
+  const pos=autoSphere.center.setFromMatrixPosition(o.matrix)
+  let d=(eye.x-pos.x)**2+(eye.z-pos.z)**2
+  if(overview&&d>300**2&&o.moving)continue
+  if(!overview&&(d>(movingDetail?119:174)**2||(d>7**2&&!autoVolume.intersectsSphere(autoSphere))))continue
+  const pool=carPool(o.kind,!overview&&d<(movingDetail?17:32)**2&&autoVolume.intersectsSphere(autoSphere)),k=pool.count++
+  pool.setMatrixAt(k,o.matrix);pool.setColorAt(k,o.color)
+  pool.geometry.attributes.roll.setX(k,o.spin)
+  pool.geometry.attributes.braking.setX(k,o.brake?1:0)
+ }
+ for(const pool of autoBatches.values()){
+  pool.visible=pool.count>0
+  if(!pool.visible)continue
+  pool.instanceColor.needsUpdate=pool.instanceMatrix.needsUpdate=true
+  pool.geometry.attributes.roll.needsUpdate=pool.geometry.attributes.braking.needsUpdate=true
+ }
+}

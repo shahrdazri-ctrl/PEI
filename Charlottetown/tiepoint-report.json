@@ -1,0 +1,2716 @@
+{
+  "blue/Gutter west": {
+    "position": [
+      14.645,
+      131.39,
+      3.86
+    ],
+    "rmsPowerPx": 2.73,
+    "offsetsPx": [
+      [
+        -4.97,
+        0.1
+      ],
+      [
+        -0.27,
+        -0.51
+      ],
+      [
+        0.09,
+        -6.38
+      ],
+      [
+        0.6,
+        2.21
+      ],
+      [
+        1.79,
+        0.31
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Gutter east": {
+    "position": [
+      14.732,
+      123.345,
+      3.785
+    ],
+    "rmsPowerPx": 4.16,
+    "offsetsPx": [
+      [
+        0.69,
+        -1.59
+      ],
+      [
+        -2.95,
+        9.72
+      ],
+      [
+        -4.91,
+        -7.84
+      ],
+      [
+        0.72,
+        0.17
+      ],
+      [
+        -0.39,
+        -0.63
+      ],
+      [
+        3.65,
+        1.34
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Front corner east": {
+    "position": [
+      15.127,
+      123.638,
+      1.068
+    ],
+    "rmsPowerPx": 4.04,
+    "offsetsPx": [
+      [
+        3.39,
+        0.49
+      ],
+      [
+        1.16,
+        0.11
+      ],
+      [
+        -0.44,
+        10.76
+      ],
+      [
+        -0.88,
+        -5.55
+      ],
+      [
+        -1.29,
+        -0.92
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Front corner west": {
+    "position": [
+      15.008,
+      130.984,
+      1.019
+    ],
+    "rmsPowerPx": 1.64,
+    "offsetsPx": [
+      [
+        -0.16,
+        0.26
+      ],
+      [
+        0.6,
+        -0.12
+      ],
+      [
+        -0.09,
+        -4.5
+      ],
+      [
+        -0.1,
+        0.93
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Door threshold": {
+    "position": [
+      15.221,
+      127.292,
+      1.419
+    ],
+    "rmsPowerPx": 4.0,
+    "offsetsPx": [
+      [
+        0.73,
+        1.51
+      ],
+      [
+        -0.62,
+        10.71
+      ],
+      [
+        -1.19,
+        -6.19
+      ],
+      [
+        -0.51,
+        -0.1
+      ],
+      [
+        0.35,
+        -1.38
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Door head": {
+    "position": [
+      15.233,
+      127.295,
+      3.535
+    ],
+    "rmsPowerPx": 4.0,
+    "offsetsPx": [
+      [
+        0.78,
+        0.64
+      ],
+      [
+        -0.76,
+        11.07
+      ],
+      [
+        -1.04,
+        -4.97
+      ],
+      [
+        -0.46,
+        2.3
+      ],
+      [
+        0.47,
+        -2.12
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Chimney": {
+    "position": [
+      17.653,
+      126.816,
+      6.345
+    ],
+    "rmsPowerPx": 5.49,
+    "offsetsPx": [
+      [
+        -0.58,
+        -0.9
+      ],
+      [
+        0.1,
+        8.74
+      ],
+      [
+        -2.92,
+        -5.12
+      ],
+      [
+        -1.23,
+        15.45
+      ],
+      [
+        2.28,
+        -0.13
+      ],
+      [
+        0.6,
+        -1.85
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Rear corner east": {
+    "position": [
+      24.756,
+      123.538,
+      7.965
+    ],
+    "rmsPowerPx": 1.61,
+    "offsetsPx": [
+      [
+        -0.16,
+        1.41
+      ],
+      [
+        0.19,
+        -4.15
+      ],
+      [
+        -0.89,
+        0.63
+      ],
+      [
+        0.48,
+        0.25
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Rear corner west": {
+    "position": [
+      21.884,
+      131.96,
+      6.982
+    ],
+    "rmsPowerPx": 6.31,
+    "offsetsPx": [
+      [
+        -10.68,
+        2.1
+      ],
+      [
+        3.38,
+        11.28
+      ],
+      [
+        1.64,
+        -4.66
+      ],
+      [
+        2.13,
+        -5.67
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Stair post": {
+    "position": [
+      14.071,
+      125.93,
+      2.05
+    ],
+    "rmsPowerPx": 7.82,
+    "offsetsPx": [
+      [
+        -7.83,
+        1.88
+      ],
+      [
+        -3.39,
+        12.38
+      ],
+      [
+        -12.73,
+        -9.61
+      ],
+      [
+        -1.83,
+        -0.46
+      ],
+      [
+        11.04,
+        -1.21
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Utility pole": {
+    "position": [
+      8.006,
+      135.359,
+      0.365
+    ],
+    "rmsPowerPx": 15.63,
+    "offsetsPx": [
+      [
+        2.32,
+        -8.98
+      ],
+      [
+        0.37,
+        -6.02
+      ],
+      [
+        0.32,
+        27.81
+      ],
+      [
+        -1.68,
+        42.13
+      ],
+      [
+        -0.01,
+        0.44
+      ],
+      [
+        -5.86,
+        -19.56
+      ],
+      [
+        -1.53,
+        -18.09
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Power attachment": {
+    "position": [
+      8.586,
+      135.18,
+      9.121
+    ],
+    "rmsPowerPx": 9.86,
+    "offsetsPx": [
+      [
+        2.3,
+        -6.7
+      ],
+      [
+        3.07,
+        22.34
+      ],
+      [
+        2.9,
+        -0.68
+      ],
+      [
+        0.32,
+        -14.48
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Path foot": {
+    "position": [
+      7.269,
+      126.974,
+      0.173
+    ],
+    "rmsPowerPx": 13.07,
+    "offsetsPx": [
+      [
+        1.49,
+        -4.27
+      ],
+      [
+        0.43,
+        35.8
+      ],
+      [
+        -5.05,
+        -0.64
+      ],
+      [
+        1.87,
+        -5.88
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Bin": {
+    "position": [
+      7.318,
+      120.156,
+      -0.061
+    ],
+    "rmsPowerPx": 7.46,
+    "offsetsPx": [
+      [
+        -0.11,
+        -16.63
+      ],
+      [
+        -0.51,
+        3.45
+      ],
+      [
+        0.24,
+        1.89
+      ],
+      [
+        -0.71,
+        -1.96
+      ],
+      [
+        -0.11,
+        16.1
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Main shrub": {
+    "position": [
+      10.849,
+      132.72,
+      0.122
+    ],
+    "rmsPowerPx": 10.69,
+    "offsetsPx": [
+      [
+        -3.45,
+        -13.44
+      ],
+      [
+        2.78,
+        -21.02
+      ],
+      [
+        2.51,
+        2.02
+      ],
+      [
+        -8.53,
+        4.88
+      ],
+      [
+        0.46,
+        -22.02
+      ],
+      [
+        2.16,
+        11.47
+      ]
+    ],
+    "evaluations": 10
+  },
+  "blue/Maple trunk": {
+    "position": [
+      31.861,
+      118.126,
+      0.233
+    ],
+    "rmsPowerPx": 3.95,
+    "offsetsPx": [
+      [
+        -3.73,
+        2.23
+      ],
+      [
+        2.97,
+        -5.54
+      ],
+      [
+        -1.76,
+        1.31
+      ],
+      [
+        -0.77,
+        4.23
+      ],
+      [
+        0.24,
+        1.77
+      ],
+      [
+        2.36,
+        -9.83
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Townhouse near corner": {
+    "position": [
+      6.584,
+      146.668,
+      0.291
+    ],
+    "rmsPowerPx": 13.63,
+    "offsetsPx": [
+      [
+        15.52,
+        -20.1
+      ],
+      [
+        -4.03,
+        -19.69
+      ],
+      [
+        -0.49,
+        -16.36
+      ],
+      [
+        -5.55,
+        -23.86
+      ],
+      [
+        1.97,
+        17.06
+      ],
+      [
+        -5.75,
+        8.69
+      ],
+      [
+        0.08,
+        -16.7
+      ]
+    ],
+    "evaluations": 12
+  },
+  "blue/Townhouse rear corner": {
+    "position": [
+      14.943,
+      147.033,
+      1.214
+    ],
+    "rmsPowerPx": 4.27,
+    "offsetsPx": [
+      [
+        -1.76,
+        -5.98
+      ],
+      [
+        -1.47,
+        -1.12
+      ],
+      [
+        -0.76,
+        6.57
+      ],
+      [
+        0.86,
+        -9.09
+      ],
+      [
+        -0.78,
+        -1.26
+      ],
+      [
+        2.1,
+        5.38
+      ],
+      [
+        1.01,
+        -7.03
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Rear cream chimney": {
+    "position": [
+      28.962,
+      150.192,
+      13.669
+    ],
+    "rmsPowerPx": 3.77,
+    "offsetsPx": [
+      [
+        -0.2,
+        -1.07
+      ],
+      [
+        0.71,
+        2.41
+      ],
+      [
+        -0.8,
+        9.63
+      ],
+      [
+        -0.53,
+        -4.05
+      ],
+      [
+        1.39,
+        -4.75
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Townhouse eave near": {
+    "position": [
+      6.806,
+      146.923,
+      7.564
+    ],
+    "rmsPowerPx": 6.86,
+    "offsetsPx": [
+      [
+        17.82,
+        -5.35
+      ],
+      [
+        -0.05,
+        -1.78
+      ],
+      [
+        2.16,
+        1.9
+      ],
+      [
+        -2.97,
+        3.2
+      ],
+      [
+        1.83,
+        -9.52
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Townhouse far": {
+    "position": [
+      1.301,
+      173.166,
+      1.145
+    ],
+    "rmsPowerPx": 9.67,
+    "offsetsPx": [
+      [
+        -0.82,
+        -6.42
+      ],
+      [
+        -0.5,
+        1.37
+      ],
+      [
+        0.29,
+        14.9
+      ],
+      [
+        10.34,
+        19.38
+      ]
+    ],
+    "evaluations": 14
+  },
+  "blue/Townhouse eave far": {
+    "position": [
+      0.753,
+      176.477,
+      7.662
+    ],
+    "rmsPowerPx": 4.31,
+    "offsetsPx": [
+      [
+        -4.34,
+        2.14
+      ],
+      [
+        6.3,
+        -0.21
+      ],
+      [
+        1.84,
+        -6.72
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Townhouse 32": {
+    "position": [
+      3.223,
+      164.731,
+      3.092
+    ],
+    "rmsPowerPx": 10.23,
+    "offsetsPx": [
+      [
+        1.5,
+        -0.05
+      ],
+      [
+        -4.87,
+        -10.97
+      ],
+      [
+        0.6,
+        18.09
+      ],
+      [
+        18.99,
+        -1.69
+      ]
+    ],
+    "evaluations": 11
+  },
+  "blue/Townhouse 30": {
+    "position": [
+      5.022,
+      154.894,
+      3.409
+    ],
+    "rmsPowerPx": 14.08,
+    "offsetsPx": [
+      [
+        0.69,
+        28.68
+      ],
+      [
+        -0.22,
+        -5.11
+      ],
+      [
+        18.09,
+        -3.55
+      ]
+    ],
+    "evaluations": 11
+  },
+  "blue/Cream gable near": {
+    "position": [
+      26.429,
+      144.843,
+      9.557
+    ],
+    "rmsPowerPx": 5.5,
+    "offsetsPx": [
+      [
+        0.29,
+        -8.13
+      ],
+      [
+        0.6,
+        -9.3
+      ],
+      [
+        -0.55,
+        9.4
+      ],
+      [
+        -5.36,
+        3.4
+      ],
+      [
+        1.38,
+        4.32
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/End of parking": {
+    "position": [
+      -1.577,
+      175.841,
+      1.282
+    ],
+    "rmsPowerPx": 4.0,
+    "offsetsPx": [
+      [
+        1.6,
+        0.63
+      ],
+      [
+        -10.93,
+        -0.29
+      ],
+      [
+        0.13,
+        -1.54
+      ],
+      [
+        1.53,
+        -0.79
+      ]
+    ],
+    "evaluations": 10
+  },
+  "blue/Curb bin": {
+    "position": [
+      -2.459,
+      137.083,
+      0.945
+    ],
+    "rmsPowerPx": 3.22,
+    "offsetsPx": [
+      [
+        -0.56,
+        2.53
+      ],
+      [
+        -0.53,
+        -3.75
+      ],
+      [
+        3.78,
+        -5.18
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Pole top": {
+    "position": [
+      8.632,
+      135.061,
+      8.935
+    ],
+    "rmsPowerPx": 8.72,
+    "offsetsPx": [
+      [
+        6.09,
+        -3.93
+      ],
+      [
+        2.22,
+        -10.18
+      ],
+      [
+        2.19,
+        -11.08
+      ],
+      [
+        4.41,
+        11.16
+      ],
+      [
+        1.92,
+        17.98
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/White hall roof edge": {
+    "position": [
+      -15.167,
+      117.804,
+      6.632
+    ],
+    "rmsPowerPx": 11.5,
+    "offsetsPx": [
+      [
+        11.63,
+        19.36
+      ],
+      [
+        -12.83,
+        -15.12
+      ],
+      [
+        -5.19,
+        -5.53
+      ],
+      [
+        7.07,
+        6.88
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White hall wall start": {
+    "position": [
+      -14.415,
+      119.094,
+      1.787
+    ],
+    "rmsPowerPx": 7.01,
+    "offsetsPx": [
+      [
+        1.34,
+        -7.77
+      ],
+      [
+        -0.82,
+        -5.1
+      ],
+      [
+        -2.3,
+        4.0
+      ],
+      [
+        1.76,
+        16.72
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White hall roof end": {
+    "position": [
+      -13.421,
+      136.479,
+      6.474
+    ],
+    "rmsPowerPx": 5.29,
+    "offsetsPx": [
+      [
+        0.29,
+        -8.42
+      ],
+      [
+        -0.53,
+        0.16
+      ],
+      [
+        0.2,
+        9.83
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White hall apex": {
+    "position": [
+      -12.489,
+      127.758,
+      13.004
+    ],
+    "rmsPowerPx": 7.31,
+    "offsetsPx": [
+      [
+        0.92,
+        -8.48
+      ],
+      [
+        -0.27,
+        -5.28
+      ],
+      [
+        -1.93,
+        4.39
+      ],
+      [
+        1.22,
+        17.39
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/White hall wall end": {
+    "position": [
+      -13.54,
+      136.007,
+      1.585
+    ],
+    "rmsPowerPx": 5.83,
+    "offsetsPx": [
+      [
+        -0.12,
+        -9.35
+      ],
+      [
+        0.24,
+        0.2
+      ],
+      [
+        -0.11,
+        10.8
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White hall stair bottom": {
+    "position": [
+      -10.737,
+      125.445,
+      0.628
+    ],
+    "rmsPowerPx": 11.41,
+    "offsetsPx": [
+      [
+        4.08,
+        -21.23
+      ],
+      [
+        -2.59,
+        -3.7
+      ],
+      [
+        -6.8,
+        3.87
+      ],
+      [
+        4.68,
+        21.7
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/White hall high gable start": {
+    "position": [
+      -12.739,
+      126.666,
+      7.079
+    ],
+    "rmsPowerPx": 8.39,
+    "offsetsPx": [
+      [
+        2.59,
+        -13.7
+      ],
+      [
+        -2.66,
+        -3.98
+      ],
+      [
+        -1.53,
+        3.93
+      ],
+      [
+        1.89,
+        18.03
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Dumpster at hall": {
+    "position": [
+      -10.274,
+      120.523,
+      0.044
+    ],
+    "rmsPowerPx": 10.89,
+    "offsetsPx": [
+      [
+        -11.82,
+        -11.66
+      ],
+      [
+        6.6,
+        -4.31
+      ],
+      [
+        11.17,
+        4.09
+      ],
+      [
+        -9.57,
+        19.45
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Landing entrance": {
+    "position": [
+      -13.138,
+      126.12,
+      1.788
+    ],
+    "rmsPowerPx": 7.59,
+    "offsetsPx": [
+      [
+        1.39,
+        -11.63
+      ],
+      [
+        -0.34,
+        -5.18
+      ],
+      [
+        -4.04,
+        5.11
+      ],
+      [
+        2.38,
+        15.78
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Black carts": {
+    "position": [
+      -6.74,
+      115.509,
+      0.349
+    ],
+    "rmsPowerPx": 4.6,
+    "offsetsPx": [
+      [
+        -0.63,
+        -1.38
+      ],
+      [
+        1.15,
+        -3.26
+      ],
+      [
+        -0.73,
+        10.6
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/White gable beyond": {
+    "position": [
+      -37.642,
+      153.735,
+      13.588
+    ],
+    "rmsPowerPx": 1.33,
+    "offsetsPx": [
+      [
+        -0.02,
+        -1.89
+      ],
+      [
+        0.02,
+        1.87
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Cream row last": {
+    "position": [
+      -4.279,
+      99.659,
+      6.509
+    ],
+    "rmsPowerPx": 9.02,
+    "offsetsPx": [
+      [
+        -3.51,
+        -17.03
+      ],
+      [
+        8.88,
+        -0.56
+      ],
+      [
+        -1.8,
+        10.19
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Cream row near door": {
+    "position": [
+      -3.211,
+      79.0,
+      2.474
+    ],
+    "rmsPowerPx": 2.85,
+    "offsetsPx": [
+      [
+        -0.0,
+        -3.96
+      ],
+      [
+        0.0,
+        4.09
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Cream row last door": {
+    "position": [
+      -4.022,
+      94.726,
+      3.116
+    ],
+    "rmsPowerPx": 5.48,
+    "offsetsPx": [
+      [
+        -0.03,
+        -9.1
+      ],
+      [
+        0.03,
+        6.09
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Cream row first corner": {
+    "position": [
+      -2.841,
+      74.343,
+      6.435
+    ],
+    "rmsPowerPx": 2.36,
+    "offsetsPx": [
+      [
+        -0.01,
+        -3.36
+      ],
+      [
+        0.01,
+        3.3
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Yellow row end": {
+    "position": [
+      -3.516,
+      57.773,
+      6.318
+    ],
+    "rmsPowerPx": 3.76,
+    "offsetsPx": [
+      [
+        1.4,
+        -6.4
+      ],
+      [
+        -4.41,
+        2.22
+      ],
+      [
+        1.84,
+        3.78
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Yellow annex": {
+    "position": [
+      -5.462,
+      60.151,
+      2.716
+    ],
+    "rmsPowerPx": 3.83,
+    "offsetsPx": [
+      [
+        0.0,
+        -5.15
+      ],
+      [
+        -0.0,
+        5.66
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Yellow door 5": {
+    "position": [
+      -3.102,
+      48.432,
+      2.721
+    ],
+    "rmsPowerPx": 5.78,
+    "offsetsPx": [
+      [
+        0.02,
+        -5.15
+      ],
+      [
+        -0.02,
+        10.36
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Yellow door 7": {
+    "position": [
+      -3.257,
+      49.986,
+      3.007
+    ],
+    "rmsPowerPx": 6.05,
+    "offsetsPx": [
+      [
+        0.04,
+        -5.3
+      ],
+      [
+        -0.05,
+        10.87
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Blue apartments near end": {
+    "position": [
+      -18.273,
+      15.232,
+      9.998
+    ],
+    "rmsPowerPx": 1.66,
+    "offsetsPx": [
+      [
+        0.02,
+        -2.33
+      ],
+      [
+        -0.02,
+        2.36
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Blue apartments paired window": {
+    "position": [
+      -17.586,
+      22.954,
+      8.857
+    ],
+    "rmsPowerPx": 0.99,
+    "offsetsPx": [
+      [
+        0.01,
+        -1.39
+      ],
+      [
+        -0.01,
+        1.41
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Tree by yellow annex": {
+    "position": [
+      -2.613,
+      66.178,
+      0.527
+    ],
+    "rmsPowerPx": 1.18,
+    "offsetsPx": [
+      [
+        -0.02,
+        -1.62
+      ],
+      [
+        0.02,
+        1.73
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Yellow near corner": {
+    "position": [
+      -2.051,
+      23.635,
+      0.461
+    ],
+    "rmsPowerPx": 1.18,
+    "offsetsPx": [
+      [
+        -0.03,
+        0.03
+      ],
+      [
+        -0.78,
+        -1.3
+      ],
+      [
+        1.24,
+        2.13
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Yellow door 1": {
+    "position": [
+      -2.416,
+      31.519,
+      2.485
+    ],
+    "rmsPowerPx": 3.02,
+    "offsetsPx": [
+      [
+        -1.62,
+        -1.54
+      ],
+      [
+        4.19,
+        -0.75
+      ],
+      [
+        -0.71,
+        5.16
+      ],
+      [
+        1.82,
+        4.4
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Yellow door 3": {
+    "position": [
+      -2.52,
+      33.047,
+      2.713
+    ],
+    "rmsPowerPx": 3.56,
+    "offsetsPx": [
+      [
+        0.15,
+        -5.01
+      ],
+      [
+        -1.98,
+        3.27
+      ],
+      [
+        0.28,
+        -0.06
+      ],
+      [
+        2.44,
+        7.45
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Yellow seam 2": {
+    "position": [
+      -2.675,
+      40.487,
+      5.99
+    ],
+    "rmsPowerPx": 7.64,
+    "offsetsPx": [
+      [
+        -1.64,
+        -1.15
+      ],
+      [
+        0.83,
+        19.79
+      ],
+      [
+        1.61,
+        -1.63
+      ],
+      [
+        4.84,
+        -6.49
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Corner near": {
+    "position": [
+      3.757,
+      9.47,
+      0.921
+    ],
+    "rmsPowerPx": 5.79,
+    "offsetsPx": [
+      [
+        -1.99,
+        9.13
+      ],
+      [
+        0.0,
+        -9.85
+      ],
+      [
+        -0.89,
+        3.97
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Corner eave near": {
+    "position": [
+      3.581,
+      9.442,
+      4.285
+    ],
+    "rmsPowerPx": 2.15,
+    "offsetsPx": [
+      [
+        -2.95,
+        2.32
+      ],
+      [
+        2.36,
+        -2.32
+      ],
+      [
+        0.47,
+        1.56
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Corner side left": {
+    "position": [
+      3.316,
+      20.504,
+      1.048
+    ],
+    "rmsPowerPx": 0.51,
+    "offsetsPx": [
+      [
+        0.27,
+        0.94
+      ],
+      [
+        -0.0,
+        -0.32
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Corner large window": {
+    "position": [
+      3.815,
+      12.923,
+      3.418
+    ],
+    "rmsPowerPx": 3.42,
+    "offsetsPx": [
+      [
+        2.51,
+        0.39
+      ],
+      [
+        -4.67,
+        -4.08
+      ],
+      [
+        0.54,
+        4.99
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Corner smaller window": {
+    "position": [
+      3.628,
+      15.964,
+      3.32
+    ],
+    "rmsPowerPx": 0.88,
+    "offsetsPx": [
+      [
+        0.18,
+        -1.45
+      ],
+      [
+        -1.26,
+        0.1
+      ],
+      [
+        0.72,
+        0.65
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Corner twin dormer near": {
+    "position": [
+      3.856,
+      12.101,
+      5.642
+    ],
+    "rmsPowerPx": 5.59,
+    "offsetsPx": [
+      [
+        5.12,
+        1.23
+      ],
+      [
+        -3.73,
+        -7.52
+      ],
+      [
+        2.63,
+        9.09
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Corner twin dormer far": {
+    "position": [
+      3.827,
+      15.982,
+      5.81
+    ],
+    "rmsPowerPx": 7.47,
+    "offsetsPx": [
+      [
+        1.55,
+        -3.36
+      ],
+      [
+        0.99,
+        -7.83
+      ],
+      [
+        -2.39,
+        15.92
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Canopy right post": {
+    "position": [
+      6.327,
+      26.728,
+      0.426
+    ],
+    "rmsPowerPx": 1.6,
+    "offsetsPx": [
+      [
+        -0.03,
+        -2.36
+      ],
+      [
+        0.03,
+        2.16
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garden shed door": {
+    "position": [
+      7.116,
+      34.284,
+      2.555
+    ],
+    "rmsPowerPx": 2.14,
+    "offsetsPx": [
+      [
+        0.0,
+        -3.29
+      ],
+      [
+        -0.0,
+        2.74
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Gambrel peak": {
+    "position": [
+      13.444,
+      56.628,
+      6.156
+    ],
+    "rmsPowerPx": 5.27,
+    "offsetsPx": [
+      [
+        -1.26,
+        -5.79
+      ],
+      [
+        1.65,
+        -8.78
+      ],
+      [
+        -0.91,
+        0.52
+      ],
+      [
+        0.03,
+        10.32
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/White peak": {
+    "position": [
+      15.972,
+      73.712,
+      6.544
+    ],
+    "rmsPowerPx": 4.81,
+    "offsetsPx": [
+      [
+        2.39,
+        -8.48
+      ],
+      [
+        -6.54,
+        1.36
+      ],
+      [
+        2.08,
+        3.48
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/White porch corner": {
+    "position": [
+      13.963,
+      75.53,
+      0.774
+    ],
+    "rmsPowerPx": 1.62,
+    "offsetsPx": [
+      [
+        0.0,
+        -2.28
+      ],
+      [
+        -0.0,
+        2.31
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garden steps": {
+    "position": [
+      17.553,
+      90.374,
+      -0.135
+    ],
+    "rmsPowerPx": 6.82,
+    "offsetsPx": [
+      [
+        0.01,
+        9.35
+      ],
+      [
+        -0.02,
+        -9.93
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Charcoal side large pane": {
+    "position": [
+      17.642,
+      45.155,
+      2.194
+    ],
+    "rmsPowerPx": 2.13,
+    "offsetsPx": [
+      [
+        -0.12,
+        -2.25
+      ],
+      [
+        0.18,
+        -1.95
+      ],
+      [
+        -0.06,
+        4.28
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Charcoal roof peak": {
+    "position": [
+      17.6,
+      45.9,
+      4.414
+    ],
+    "rmsPowerPx": 1.46,
+    "offsetsPx": [
+      [
+        -0.46,
+        -2.31
+      ],
+      [
+        0.81,
+        -0.62
+      ],
+      [
+        -0.35,
+        2.47
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Gambrel entrance door": {
+    "position": [
+      13.976,
+      54.648,
+      2.292
+    ],
+    "rmsPowerPx": 3.56,
+    "offsetsPx": [
+      [
+        -0.02,
+        -5.73
+      ],
+      [
+        0.01,
+        4.22
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Gambrel side rear eave": {
+    "position": [
+      29.629,
+      56.538,
+      3.841
+    ],
+    "rmsPowerPx": 1.79,
+    "offsetsPx": [
+      [
+        0.01,
+        -2.65
+      ],
+      [
+        -0.01,
+        2.4
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White porch narrow window right": {
+    "position": [
+      13.855,
+      70.395,
+      2.401
+    ],
+    "rmsPowerPx": 2.85,
+    "offsetsPx": [
+      [
+        0.0,
+        -3.99
+      ],
+      [
+        -0.0,
+        4.06
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/White porch narrow window left": {
+    "position": [
+      13.956,
+      74.751,
+      2.349
+    ],
+    "rmsPowerPx": 3.21,
+    "offsetsPx": [
+      [
+        0.0,
+        -4.49
+      ],
+      [
+        -0.0,
+        4.58
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Garden ridge left": {
+    "position": [
+      20.889,
+      94.505,
+      5.662
+    ],
+    "rmsPowerPx": 0.94,
+    "offsetsPx": [
+      [
+        -0.02,
+        -1.28
+      ],
+      [
+        0.03,
+        1.37
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Garden metal eave left": {
+    "position": [
+      17.886,
+      94.314,
+      3.985
+    ],
+    "rmsPowerPx": 1.3,
+    "offsetsPx": [
+      [
+        -0.02,
+        -1.76
+      ],
+      [
+        0.02,
+        1.92
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Mint porch apex": {
+    "position": [
+      14.72,
+      108.642,
+      5.264
+    ],
+    "rmsPowerPx": 2.39,
+    "offsetsPx": [
+      [
+        -0.03,
+        -3.26
+      ],
+      [
+        0.04,
+        3.5
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Mint door top": {
+    "position": [
+      14.788,
+      109.104,
+      3.155
+    ],
+    "rmsPowerPx": 1.16,
+    "offsetsPx": [
+      [
+        -0.0,
+        -1.6
+      ],
+      [
+        0.0,
+        1.69
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Mint passenger tail light": {
+    "position": [
+      14.423,
+      102.206,
+      0.845
+    ],
+    "rmsPowerPx": 8.47,
+    "offsetsPx": [
+      [
+        2.01,
+        -15.0
+      ],
+      [
+        -9.43,
+        1.05
+      ],
+      [
+        2.82,
+        10.2
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Gambrel driveway garage": {
+    "position": [
+      30.297,
+      63.836,
+      4.042
+    ],
+    "rmsPowerPx": 0.61,
+    "offsetsPx": [
+      [
+        -0.0,
+        0.87
+      ],
+      [
+        0.0,
+        -0.86
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Gambrel parked blue trunk": {
+    "position": [
+      19.291,
+      64.559,
+      1.179
+    ],
+    "rmsPowerPx": 2.91,
+    "offsetsPx": [
+      [
+        -0.01,
+        -4.22
+      ],
+      [
+        0.01,
+        4.0
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garden pergola far top": {
+    "position": [
+      13.299,
+      91.272,
+      3.393
+    ],
+    "rmsPowerPx": 1.71,
+    "offsetsPx": [
+      [
+        -0.02,
+        -2.23
+      ],
+      [
+        0.02,
+        2.59
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White veranda drain": {
+    "position": [
+      14.084,
+      69.518,
+      0.837
+    ],
+    "rmsPowerPx": 2.67,
+    "offsetsPx": [
+      [
+        0.01,
+        -3.74
+      ],
+      [
+        -0.01,
+        3.81
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/White wooden steps": {
+    "position": [
+      13.172,
+      76.425,
+      0.347
+    ],
+    "rmsPowerPx": 3.85,
+    "offsetsPx": [
+      [
+        0.01,
+        -5.36
+      ],
+      [
+        -0.01,
+        5.51
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Dark driveway minivan headlamp": {
+    "position": [
+      9.132,
+      42.224,
+      0.737
+    ],
+    "rmsPowerPx": 2.18,
+    "offsetsPx": [
+      [
+        -1.55,
+        -2.46
+      ],
+      [
+        -0.4,
+        4.1
+      ],
+      [
+        1.53,
+        -0.8
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Dark driveway rail end": {
+    "position": [
+      10.702,
+      41.439,
+      0.842
+    ],
+    "rmsPowerPx": 6.55,
+    "offsetsPx": [
+      [
+        -0.46,
+        1.49
+      ],
+      [
+        0.6,
+        4.24
+      ],
+      [
+        -0.17,
+        -15.38
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Corner silver maple foot": {
+    "position": [
+      6.02,
+      38.551,
+      0.337
+    ],
+    "rmsPowerPx": 3.39,
+    "offsetsPx": [
+      [
+        -5.39,
+        -0.56
+      ],
+      [
+        0.8,
+        -4.53
+      ],
+      [
+        3.75,
+        2.11
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Black SUV front badge": {
+    "position": [
+      16.75,
+      81.377,
+      0.924
+    ],
+    "rmsPowerPx": 1.43,
+    "offsetsPx": [
+      [
+        0.65,
+        0.01
+      ],
+      [
+        0.0,
+        2.51
+      ],
+      [
+        -0.71,
+        -2.24
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garden lattice left": {
+    "position": [
+      15.901,
+      93.98,
+      1.875
+    ],
+    "rmsPowerPx": 1.91,
+    "offsetsPx": [
+      [
+        0.67,
+        -3.08
+      ],
+      [
+        -0.12,
+        3.36
+      ],
+      [
+        -0.77,
+        0.26
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garden lattice right": {
+    "position": [
+      14.267,
+      87.597,
+      2.072
+    ],
+    "rmsPowerPx": 8.75,
+    "offsetsPx": [
+      [
+        -20.62,
+        -0.34
+      ],
+      [
+        -0.13,
+        4.38
+      ],
+      [
+        3.59,
+        -1.28
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Garden front canopy right tip": {
+    "position": [
+      15.552,
+      88.907,
+      3.611
+    ],
+    "rmsPowerPx": 2.74,
+    "offsetsPx": [
+      [
+        1.43,
+        -0.6
+      ],
+      [
+        -0.28,
+        -5.63
+      ],
+      [
+        -1.14,
+        3.08
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/Mint deck south post": {
+    "position": [
+      12.803,
+      107.315,
+      1.587
+    ],
+    "rmsPowerPx": 4.53,
+    "offsetsPx": [
+      [
+        0.02,
+        -9.59
+      ],
+      [
+        1.38,
+        5.1
+      ],
+      [
+        -1.38,
+        1.13
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Mint deck north post": {
+    "position": [
+      11.691,
+      109.921,
+      1.647
+    ],
+    "rmsPowerPx": 3.27,
+    "offsetsPx": [
+      [
+        0.02,
+        -6.74
+      ],
+      [
+        2.54,
+        1.32
+      ],
+      [
+        -1.69,
+        2.74
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Mint door window centre": {
+    "position": [
+      14.763,
+      109.122,
+      2.638
+    ],
+    "rmsPowerPx": 1.14,
+    "offsetsPx": [
+      [
+        0.0,
+        1.68
+      ],
+      [
+        0.62,
+        0.57
+      ],
+      [
+        -0.44,
+        -2.02
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Teal garage top adjusted": {
+    "position": [
+      39.733,
+      106.338,
+      6.653
+    ],
+    "rmsPowerPx": 0.99,
+    "offsetsPx": [
+      [
+        0.04,
+        0.71
+      ],
+      [
+        -0.02,
+        -2.13
+      ],
+      [
+        0.05,
+        0.92
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Teal building door centre": {
+    "position": [
+      38.18,
+      105.94,
+      2.383
+    ],
+    "rmsPowerPx": 0.93,
+    "offsetsPx": [
+      [
+        -0.0,
+        1.16
+      ],
+      [
+        -0.15,
+        1.2
+      ],
+      [
+        0.06,
+        -1.55
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Garage pickup tailgate": {
+    "position": [
+      27.448,
+      65.908,
+      1.695
+    ],
+    "rmsPowerPx": 0.28,
+    "offsetsPx": [
+      [
+        -0.0,
+        -0.4
+      ],
+      [
+        0.0,
+        0.4
+      ]
+    ],
+    "evaluations": 3
+  },
+  "blue/Charcoal parking crossover roof": {
+    "position": [
+      -1.041,
+      138.499,
+      1.39
+    ],
+    "rmsPowerPx": 15.56,
+    "offsetsPx": [
+      [
+        -30.44,
+        -4.3
+      ],
+      [
+        3.99,
+        3.11
+      ],
+      [
+        -4.52,
+        13.39
+      ],
+      [
+        -2.67,
+        -33.34
+      ],
+      [
+        0.09,
+        -23.9
+      ],
+      [
+        -7.95,
+        14.24
+      ],
+      [
+        4.02,
+        15.65
+      ]
+    ],
+    "evaluations": 9
+  },
+  "blue/Grey parking sedan roof": {
+    "position": [
+      -2.667,
+      147.124,
+      1.143
+    ],
+    "rmsPowerPx": 9.88,
+    "offsetsPx": [
+      [
+        0.04,
+        -20.07
+      ],
+      [
+        -2.44,
+        3.76
+      ],
+      [
+        1.31,
+        0.65
+      ],
+      [
+        7.01,
+        -18.24
+      ],
+      [
+        6.67,
+        11.13
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Dark grey parking sedan roof": {
+    "position": [
+      -2.458,
+      150.368,
+      1.305
+    ],
+    "rmsPowerPx": 10.0,
+    "offsetsPx": [
+      [
+        3.19,
+        -19.33
+      ],
+      [
+        -7.61,
+        0.72
+      ],
+      [
+        1.7,
+        0.63
+      ],
+      [
+        6.62,
+        17.04
+      ],
+      [
+        3.65,
+        -14.39
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Black crossover roof": {
+    "position": [
+      -2.888,
+      154.941,
+      1.614
+    ],
+    "rmsPowerPx": 8.63,
+    "offsetsPx": [
+      [
+        0.04,
+        -15.29
+      ],
+      [
+        11.8,
+        -2.96
+      ],
+      [
+        -2.83,
+        -0.46
+      ],
+      [
+        -4.99,
+        11.33
+      ],
+      [
+        2.92,
+        12.9
+      ],
+      [
+        5.47,
+        -12.03
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Charcoal sedan beyond gap roof": {
+    "position": [
+      -4.742,
+      164.553,
+      1.477
+    ],
+    "rmsPowerPx": 10.19,
+    "offsetsPx": [
+      [
+        10.58,
+        -9.67
+      ],
+      [
+        -1.76,
+        -2.59
+      ],
+      [
+        1.78,
+        24.52
+      ],
+      [
+        3.06,
+        -1.42
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/City cab roof": {
+    "position": [
+      -5.11,
+      168.145,
+      1.5
+    ],
+    "rmsPowerPx": 6.24,
+    "offsetsPx": [
+      [
+        0.4,
+        -10.65
+      ],
+      [
+        -0.06,
+        3.13
+      ],
+      [
+        2.33,
+        -10.24
+      ]
+    ],
+    "evaluations": 6
+  },
+  "blue/Charcoal cab roof": {
+    "position": [
+      -5.542,
+      170.765,
+      1.596
+    ],
+    "rmsPowerPx": 3.66,
+    "offsetsPx": [
+      [
+        -3.37,
+        0.52
+      ],
+      [
+        2.05,
+        0.83
+      ],
+      [
+        0.87,
+        -7.94
+      ]
+    ],
+    "evaluations": 7
+  },
+  "blue/Pale crossover roof": {
+    "position": [
+      -6.497,
+      174.812,
+      1.666
+    ],
+    "rmsPowerPx": 9.23,
+    "offsetsPx": [
+      [
+        -17.51,
+        -1.03
+      ],
+      [
+        0.78,
+        1.71
+      ],
+      [
+        16.56,
+        1.52
+      ],
+      [
+        0.76,
+        -9.67
+      ]
+    ],
+    "evaluations": 9
+  },
+  "blue/Last parked car roof": {
+    "position": [
+      -4.95,
+      174.984,
+      1.886
+    ],
+    "rmsPowerPx": 3.15,
+    "offsetsPx": [
+      [
+        4.45,
+        2.83
+      ],
+      [
+        -3.05,
+        -0.8
+      ],
+      [
+        0.68,
+        -4.61
+      ]
+    ],
+    "evaluations": 5
+  },
+  "blue/End of pavement RH corner": {
+    "position": [
+      -1.546,
+      177.65,
+      0.862
+    ],
+    "rmsPowerPx": 4.36,
+    "offsetsPx": [
+      [
+        0.58,
+        0.26
+      ],
+      [
+        2.57,
+        1.55
+      ],
+      [
+        -9.45,
+        -3.93
+      ]
+    ],
+    "evaluations": 11
+  },
+  "blue/Farthest path": {
+    "position": [
+      -0.654,
+      175.777,
+      0.517
+    ],
+    "rmsPowerPx": 4.21,
+    "offsetsPx": [
+      [
+        -0.01,
+        -1.89
+      ],
+      [
+        1.69,
+        7.52
+      ],
+      [
+        -4.79,
+        -4.51
+      ]
+    ],
+    "evaluations": 8
+  },
+  "blue/Yellow marker base": {
+    "position": [
+      -4.384,
+      133.018,
+      0.465
+    ],
+    "rmsPowerPx": 2.84,
+    "offsetsPx": [
+      [
+        -0.54,
+        -3.51
+      ],
+      [
+        0.32,
+        5.94
+      ],
+      [
+        0.62,
+        -0.45
+      ]
+    ],
+    "evaluations": 4
+  },
+  "blue/Waste court low corner": {
+    "position": [
+      -2.037,
+      129.994,
+      0.976
+    ],
+    "rmsPowerPx": 31.08,
+    "offsetsPx": [
+      [
+        0.36,
+        -3.99
+      ],
+      [
+        0.46,
+        62.03
+      ]
+    ],
+    "evaluations": 14
+  },
+  "blue/Front waste cart": {
+    "position": [
+      -2.244,
+      135.035,
+      0.998
+    ],
+    "rmsPowerPx": 9.62,
+    "offsetsPx": [
+      [
+        3.04,
+        -3.38
+      ],
+      [
+        -1.51,
+        -3.0
+      ],
+      [
+        0.44,
+        22.87
+      ]
+    ],
+    "evaluations": 7
+  }
+}
