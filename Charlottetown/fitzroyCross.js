@@ -15,47 +15,7 @@
  parkCustom(park,'Grey crossover by the red door',1.878,4.505,1.785,body)
  shade(q,0,0,2.862,6.291)
  shade(q,0,-.081,2.433,5.843)
- // Smooth panels share vertices within one bend. Adjacent panels keep
- // separate normals at the pressed shoulder line and glass rubber.
- function panel(nx,ny,point,c,m='sheet',flip=false){
-  const pts=[],ix=[]
-  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
-   const id=pts.length/3
-   pts.push(...point(i/nx,j/ny))
-   if(!i||!j)continue
-   let a=id-nx-2,b=a+1,d=id-1
-   if(flip)ix.push(a,d,b,b,d,id)
-   else ix.push(a,b,d,b,id,d)
-  }
-  const g=new T.BufferGeometry()
-  g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
-  g.setIndex(ix);g.computeVertexNormals()
-  part(q,g,0,0,0,1,1,1,c,m)
- }
- // Extrude each bead once along its centreline. Transport the frame
- // through bends to avoid seams in the gutters and wheel surrounds.
- function cord(fn,n,r,c){
-  const path=Array.from({length:n+1},(_,i)=>v(...fn(i/n)))
-  const around=6,points=[],ix=[]
-  let normal
-  for(let j=0;j<=n;j++){
-   const tangent=path[Math.min(j+1,n)].clone().sub(path[Math.max(j-1,0)]).normalize()
-   if(!normal)normal=Math.abs(tangent.y)>.91?v(1,0,0):v(0,1,0)
-   normal.addScaledVector(tangent,-normal.dot(tangent)).normalize()
-   const cross=tangent.clone().cross(normal)
-   for(let i=0;i<around;i++){
-    const a=tau*i/around,k=around*j+i,b=around*j+(i+1)%around
-    const p=path[j].clone().addScaledVector(normal,r*Math.cos(a)).addScaledVector(cross,r*Math.sin(a))
-    points.push(p.x,p.y,p.z)
-    if(j)ix.push(k-around,b-around,k,b-around,b,k)
-   }
-  }
-  const g=new T.BufferGeometry()
-  g.setAttribute('position',new T.Float32BufferAttribute(points,3))
-  g.setIndex(ix);g.computeVertexNormals()
-  part(q,g,0,0,0,1,1,1,c)
- }
- const blend=(a,b,t)=>a+(b-a)*t
+ const {panel,cord,blend}=bodyPanels(q)
  const edge=z=>1.013-.082*z+.014*Math.cos(z*1.323)-.031*softstep(1.53,2.136,z)
  const width=z=>.909-.013*z*z-.143*softstep(1.838,2.21,Math.abs(z))
  const arch=z=>Math.abs(Math.abs(z+.103)-axle)

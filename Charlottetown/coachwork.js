@@ -363,3 +363,50 @@ function modelCar(kind,detail=true){
  g.setIndex(index);g.computeBoundingSphere()
  return g
 }
+
+// Sculpted parked vehicles use their own silhouettes and materials.
+// Keep the tessellation and the frame for trim in one place.
+function bodyPanels(q){
+ // Smooth panels share vertices within one bend. Adjacent panels keep
+ // separate normals at the pressed shoulder line and glass rubber.
+ function panel(nx,ny,point,c,m='sheet',flip=false){
+  const pts=[],ix=[]
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+   const id=pts.length/3
+   pts.push(...point(i/nx,j/ny))
+   if(!i||!j)continue
+   let a=id-nx-2,b=a+1,d=id-1
+   if(flip)ix.push(a,d,b,b,d,id)
+   else ix.push(a,b,d,b,id,d)
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+  g.setIndex(ix);g.computeVertexNormals()
+  part(q,g,0,0,0,1,1,1,c,m)
+ }
+ // Extrude each bead once along its centreline. Transport the frame
+ // through bends to avoid seams in the gutters and wheel surrounds.
+ function cord(fn,n,r,c){
+  const path=Array.from({length:n+1},(_,i)=>v(...fn(i/n)))
+  const around=6,points=[],ix=[]
+  let normal
+  for(let j=0;j<=n;j++){
+   const tangent=path[Math.min(j+1,n)].clone().sub(path[Math.max(j-1,0)]).normalize()
+   if(!normal)normal=Math.abs(tangent.y)>.91?v(1,0,0):v(0,1,0)
+   normal.addScaledVector(tangent,-normal.dot(tangent)).normalize()
+   const cross=tangent.clone().cross(normal)
+   for(let i=0;i<around;i++){
+    const a=tau*i/around,k=around*j+i,b=around*j+(i+1)%around
+    const p=path[j].clone().addScaledVector(normal,r*Math.cos(a)).addScaledVector(cross,r*Math.sin(a))
+    points.push(p.x,p.y,p.z)
+    if(j)ix.push(k-around,b-around,k,b-around,b,k)
+   }
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(points,3))
+  g.setIndex(ix);g.computeVertexNormals()
+  part(q,g,0,0,0,1,1,1,c)
+ }
+ const blend=(a,b,t)=>a+(b-a)*t
+ return {panel,cord,blend}
+}
