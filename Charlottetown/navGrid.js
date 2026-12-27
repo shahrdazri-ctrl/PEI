@@ -183,9 +183,12 @@ function navigationRoute(){
  ])walkLot(upperHill,a,b,w,e)
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre(eustonCuts),5.654,40)
- const hs=corridor('Hillsborough Street',hillsborough,[...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
+ const hs=corridor('Hillsborough Street',hillsborough,[...centre(atSquare.slice(0,-1)),...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
  const fz=corridor('Fitzroy Street',fitzroy,centre(fitzroyCuts),4.406,40)
  fz.oneWay=-1
+ const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts)],4.39,30)
+ ok.oneWay=1
+ walkLot(euston,4.013,43.072,186.758,219.861)
  walkLot(fitzroy,-36.138,128.39,-8.573,8.713)
  walkLot(fitzroy,80.621,106.913,7.175,22.997)
  walkLot(fitzroy,102.316,127.944,-10.403,-4.196)
@@ -203,12 +206,12 @@ function navigationRoute(){
  walkLot(upperHill,-386.446,-375.192,3.793,15.638)
  walkLot(upperHill,-359.208,-353.079,12.83,30.918)
  walkLot(upperHill,-369.734,-365.672,-7.321,6.787)
- walkLot(hillsborough,-187.218,-7.156,-8.772,8.555)
+ walkLot(hillsborough,-210.234,-7.156,-8.772,8.555)
  walkLot(hillsborough,-165.774,-155.087,4.518,25.928)
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null

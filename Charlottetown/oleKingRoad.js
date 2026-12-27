@@ -1,0 +1,61 @@
+// Street View source: One way into the square (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=bumzeGl58yaUfP7caLnhgw&heading=34&pitch=6&fov=77.24
+// The west entrance to the square. Keep the two longitudinal profiles
+// independent. The south verge has a loose stone edge, then a grass strip
+// between the cars and the path through the trees.
+const atSquare=[
+ [-210.234,-8.442,4.056],[-205.783,-8.42,4.131],[-199.085,-8.388,4.188],
+ [-198.118,-8.38,4.191],[-197.333,-8.376,4.207],[-192.847,-8.327,4.283],
+ [-188.426,-8.279,4.352],belowFitzroy[0]
+]
+const oleKingCuts=[
+ [6.87,188.418,197.056],[11.004,188.51,197.041],[16.056,188.557,197.129],
+ [23.185,188.616,197.263],[29.296,188.574,197.368],[33.322,188.55,197.421],
+ [36.271,188.467,197.272],[38.663,188.343,196.901],[43.072,188.284,196.872]
+]
+{
+ const p=euston,save=seed
+ seed=581650
+ const hsRun=curvingRoad(hillsborough,atSquare,0xb1a9a5,.0324,[false,false])
+ hsRun.walk(0,-210.234,-187.218,1.361,[[-210.24,-197.649]])
+ hsRun.walk(1,-210.234,-198.118,1.266,[[-198.341,-198.117]])
+ const road=curvingRoad(p,oleKingCuts,0xb2aaa9,.032,[false,true])
+ road.walk(0,6.87,43.072,1.473,[[6.832,7.172],[24.855,43.075]])
+ // Two flush corners are visible in the crossing looking west. Use the
+ // surveyed edge of Hillsborough as the inside edge of the junction.
+ const asphalt=[[4.365,187.218],[4.727,187.757],[5.323,188.131],[6.87,188.418],[6.87,197.091],
+  [5.468,197.183],[4.659,197.53],[4.191,198.118],[4.207,197.333],[4.283,192.847],[4.352,188.426]]
+ for(let j=0;j<asphalt.length;j++){
+  const F=j=>{let [x,z]=asphalt[j%asphalt.length];return [x-.006,.0329,z]}
+  face(p,[F(j),F(j+1),[5.793,.0329,192.758]],0xb1aaa6,'road')
+ }
+ const bevel=(coords,h=.058)=>{
+  let [x,z]=coords[0]
+  for(let i=1;i<coords.length-1;i++){
+   let [a,b]=coords[i],[u,t]=coords[i+1]
+   face(p,[[x,h,z],[a,h,b],[u,h,t]],0xdbcdbe,'cement')
+   face(p,[[a,.016,b],[u,.016,t],[u,h,t],[a,h,b]],0xa79f91)
+  }
+ }
+ bevel([[5.63,186.945],...asphalt.slice(0,4),[6.87,186.944]])
+ bevel([[5.445,198.137],...asphalt.slice(5,8)])
+ walkStrips.push([axis(p,4.981,187.153),axis(p,6.998,187.62),1.343])
+ walkStrips.push([axis(p,4.848,198.199),axis(p,5.984,197.579),1.292])
+ const stripe=(x,z,u,t,w=.139,c=0xe4e3dd)=>ribbon(p,x,z,u,t,w,c,'plain',.0446)
+ for(let x of [5.391,6.875])stripe(x,188.431,x-.096,197.124,.157)
+ const yellow=0xe2bb63
+ stripe(-1.456,187.218,-1.568,210.234,.103,yellow)
+ stripe(-8.308,196.838,-6.072,196.841,.089,yellow)
+ stripe(-6.072,196.633,-6.072,197.099,.096,yellow)
+ noParkingRoundel(p,-7.022,205.803,pi*.5)
+ grate(p,3.639,187.592,.302)
+ // The visible transverse seam runs through the drain.
+ pavedPath(p,[[6.318,187.628],[4.262,187.633],[1.619,187.574],[-2.43,187.541],[-5.158,187.42],[-8.159,187.427]],.05,0x857976,'plain',.0382)
+ for(let j=0;j<26;j++){
+  let x=range(7.776,40.712),z=range(188.796,196.683)
+  let pts=[[x,z]]
+  for(let k=0;k<8;k++)pts.push([x+=range(-.046,.296),z+=range(-.211,.248)])
+  pavedPath(p,pts,range(.01,.024),0x796c66,'plain',.0377)
+ }
+ seed=save
+}
