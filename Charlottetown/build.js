@@ -3,6 +3,7 @@ import fs from "node:fs"
 import path from "node:path"
 import {deflateSync} from "node:zlib"
 import {include,sceneFile,geometrySection} from './sourceFiles.js'
+const {version}=JSON.parse(fs.readFileSync('package.json','utf8'))
 const debug=process.argv.includes('--study')
 const target=debug?'qa/test.html':'Charlottetown.html'
 let base=fs.readFileSync('scene.js','utf8')
@@ -62,6 +63,7 @@ if(writeGeo){
   bundle:true,minify:true,format:'iife',write:false,target:'es2022'
  })
  const page=fs.readFileSync('index.html','utf8')
+  .replace('<title>Charlottetown · Street explorer</title>',()=>`<meta name="application-version" content="${version}"><title>Charlottetown ${version} · Street explorer</title>`)
   .replace('src="./House.jpg"',()=>'src="data:image/jpeg;base64,'+fs.readFileSync('House.jpg').toString('base64')+'"')
   .replace('<link rel="stylesheet" href="./ui.css">',()=>'<style>'+fs.readFileSync('ui.css','utf8')+'</style>')
   .replace('<script type="module" src="./src/main.js"></script>',()=>'<script>'+outputFiles[0].text+'</script>')

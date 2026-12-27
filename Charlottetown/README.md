@@ -187,6 +187,7 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 
 ## Checks
 
+- After `npm run offline`, run `python3 qa/portable.py`. It opens the HTML contents in a blank Chromium page with networking disabled, checks the release version, visits No. 26 and a second location, and verifies a Street View link. Add `--out qa/frames` to save both screenshots.
 - `npm run test:references` checks each CSV angle against the searchable directory and the camera used by the viewer. After `npm run study`, run `python3 qa/exercise.py --test sources references` to exercise the desktop and phone controls.
 - The offline light bake keeps samples in `.cache/` between edits. It retraces changed geometry and nearby surfaces within reach of the rays. The viewer needs only the files under `assets/`. Use `python3 bake.py --rays 64 --ground 32 --fresh` to rebuild the cache or add `--no-cache` to bypass it.
 - `python3 qa/light_cache.py` compares incremental and full lighting after geometry and foliage changes, including an atlas resize.
