@@ -63,3 +63,87 @@ function gardenFringe(p,a,b,radius,hh,n,col,high){
  geo.setIndex(ix);geo.computeVertexNormals()
  part(p,geo,0,0,0,1,1,1,0xffffff,'tuft')
 }
+
+// A trimmed hedge has a continuous dark core, bright leaf tips and a
+// ragged silhouette. The exponent sets the roundness of the sheared sides.
+// The core stays visible after the close-up leaf fans leave the draw list.
+function clippedShrub(p,x,y,z,w,h,d,col,roundness=.637){
+ const pts=[],tints=[],idx=[],base=new T.Color(col)
+ const signed=t=>Math.sign(t)*Math.abs(t)**roundness
+ function pt(a,b){
+  const r=pts.length/3
+  pts.push(...a)
+  tints.push(base.r*b,base.g*b,base.b*b)
+  return r
+ }
+ function pointAt(a,b){
+  const t=Math.max(0,Math.cos(b))**roundness,r=signed(Math.sin(b))
+  return [.5*w*t*signed(Math.cos(a))*(1+.066*r),h*(.5+.5*r),.5*d*t*signed(Math.sin(a))*(1+.065*r)]
+ }
+ const n=Math.ceil((w+d)*3.5+12),m=10
+ for(let j=0;j<=m;j++)for(let i=0;i<n;i++){
+  let u=pt(pointAt(i*tau/n,(j/m-.5)*pi),(.292+.307*j/m)*range(.731,1.048))
+  if(j===0)continue
+  let b=i+1===n?u+1-n:u+1
+  idx.push(u-n,u,b,b,b-n,u-n)
+ }
+ const core=new T.BufferGeometry()
+ core.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+ core.setAttribute('fields',new T.Float32BufferAttribute(tints,3))
+ core.setIndex(idx);core.computeVertexNormals()
+ part(p,core,x,y,z,1,1,1,0xffffff)
+ pts.length=tints.length=idx.length=0
+ // Texture cards break up the flat, shaded areas between the tips.
+ for(let j=0;j<Math.ceil((w*h+w*d+h*d)*9.4);j++){
+  const a=j*2.39996,b=range(-1.28,1.566)
+  const [dx,dy,dz]=pointAt(a,b)
+  const origin=p.localToWorld(v(x+.928*dx,y+dy-.131,z+.913*dz))
+  const tip=p.localToWorld(v(x+1.012*dx,y+dy+.019,z+1.022*dz))
+  pushFrond(origin,tip,range(.193,.442),col,range(.712,1.36),2,range(-1.411,1.424))
+ }
+ const count=Math.ceil(136*(w*h+w*d+h*d))
+ for(let j=0;j<count;j++){
+  const az=j*2.399963,b=range(-1.471,1.553)
+  const v0=pointAt(az,b),[dx,dy,dz]=v0
+  const angle=range(0,tau),k=range(.022,.069),u=Math.cos(angle)*k,t=Math.sin(angle)*k
+  const c=range(.716,1.417)*(.33+dy*.84/h)
+  const fat=range(.016,.06)
+  const tip=[dx*(1+fat/w)+t,dy+Math.sin(b)*fat+range(.008,.045),dz*(1+fat/d)-u]
+  const a=pt([dx*.965,dy-.039,dz*.972],c*.51)
+  pt([dx+u*.6,dy+.024,dz+t*.6],c)
+  pt(tip,c*1.22)
+  pt([dx-u*.6,dy-.003,dz-t*.6],c*.841)
+  idx.push(a,a+1,a+2,a+2,a+3,a)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+ g.setAttribute('fields',new T.Float32BufferAttribute(tints,3))
+ g.setIndex(idx)
+ g.computeVertexNormals()
+ part(p,g,x,y,z,1,1,1,0xffffff,'tuft')
+}
+// Broad, folded leaves radiate out and dip near their tips.
+function hostaClump(p,x,y,z,radius,h,tint,edge,qty=22){
+ const pts=[],fields=[],ix=[]
+ for(let j=0;j<qty;j++){
+  const a=j*2.4,f=(j+.5)/qty,k=h*(.46+.54*f)
+  const w=range(.118,.229)*radius,l=radius*(1-.61*f)*range(.8,1.21)
+  const blade=new T.Color(tint).multiplyScalar(range(.68,1.149))
+  const margin=new T.Color(edge).multiplyScalar(range(.73,1.218))
+  for(let n=0;n<5;n++){
+   let t=n*.25,u=t*t*l*.837+t*l*.161,hh=k*(Math.sin(t*2.041)+.258*t-.407*t*t)
+   for(let s=-1;s<2;s++){
+    let d=s*w*Math.max(.033,Math.sin(pi*t))**.568
+    pts.push(u*Math.cos(a)-d*Math.sin(a),hh+Math.abs(d)*.311,u*Math.sin(a)+d*Math.cos(a))
+    fields.push(...(s?margin:blade).toArray())
+    let i=pts.length/3-1
+    if(s>-1&&n)ix.push(i-4,i-3,i-1,i-1,i-3,i)
+   }
+  }
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
+ g.setAttribute('fields',new T.Float32BufferAttribute(fields,3))
+ g.setIndex(ix);g.computeVertexNormals()
+ part(p,g,x,y,z,1,1,1,0xffffff,'tuft')
+}
