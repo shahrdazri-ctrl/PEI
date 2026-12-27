@@ -212,7 +212,9 @@
       "fitzroyRoseDoor": ["Pink door at 186","fitzroyEast/Fitzroy • pink door blue","fitzroyEast/Fitzroy • three sash dormer"],
       "fitzroyRed": ["Red gables at 178","Hillsborough porch ramp","fitzroyWest/Fitzroy • red front gable","fitzroyWest/Fitzroy • arched red oriel","fitzroyWest/Fitzroy • ramp and porch","fitzroyWest/Fitzroy • red roof","hillsborough/Hillsborough • red east bay","hillsborough/Hillsborough • red east wall"],
       "fitzroyChimney": ["fitzroyEast/Fitzroy • brick chimney blue","fitzroyEast/Fitzroy • blue stack"],
-      "fitzroyGrey": ["fitzroyEast/Fitzroy • grey fourplex","fitzroyEast/Fitzroy • grey fourplex entry"]
+      "fitzroyGrey": ["fitzroyEast/Fitzroy • grey fourplex","fitzroyEast/Fitzroy • grey fourplex entry"],
+      "fitzroyRamp": ["fitzroyEast/Fitzroy • light grey gable","fitzroyEast/Fitzroy • horizontal cedar band","fitzroyEast/Fitzroy • paired portico","fitzroyEast/Fitzroy • dark corner"],
+      "fitzroy203": ["fitzroyEast/Fitzroy • recessed balconies","fitzroyEast/Fitzroy • west balcony stack","fitzroyEast/Fitzroy • east balcony stack","fitzroyEast/Fitzroy • west canopy","fitzroyEast/Fitzroy • short east canopy","fitzroyEast/Fitzroy • east corner return"]
     },
     "Summer Street": {
       "summer": ["Summer Street","Upper Prince crossing","Summer at University","summer/SummerOffice"],
