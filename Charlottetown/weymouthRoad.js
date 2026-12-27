@@ -16,7 +16,7 @@ const weymouthCuts=[
  const p=weymouth,save=seed
  seed=392112
  const road=curvingRoad(p,weymouthCuts,0xb3ada7,.0316,[false,false])
- road.walk(1,-215.127,-151.145,1.309,[[-214.828,-212.232],[-197.437,-194.81],[-168.181,-165.17]])
+ road.walk(1,-215.127,-151.145,1.309,[[-214.828,-212.232],[-197.437,-194.81],[-171.464,-169.213],[-158.621,-155.999]])
  road.walk(0,-187.533,-151.145,1.381,[[-187.543,-186.73],[-166.045,-154.961]])
  for(let j=0;j<weymouthCuts.length-1;j++){
   let [a,l,right]=weymouthCuts[j],[b,v,w]=weymouthCuts[j+1]
