@@ -138,7 +138,9 @@ for row in observations:
         station, heading = pick[:2]
         assert station == int(row['Station index'])
         pid = data['stations'][station][2]
-        pitch = 0
+        pitch = pick[5] if key == 'points' and len(pick)>5 else 0
+        if key == 'points' and len(pick)>5:
+            assert len(pick)==6 and (pid, heading, pitch, pick[4]) in original
         zoom = pick[4] if key == 'points' and len(pick) > 4 else .4
         if key == 'facades':
             subject = Path(file).stem + '/' + name

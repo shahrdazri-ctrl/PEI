@@ -140,8 +140,11 @@ def registers(root):
                             f'Unknown station {station} for {source} {label}')
                     pid = stations[station][2]
                     # Column five is an eave ordinate in fit.py, only a zoom in tiepoints.py.
-                    zoom = row[4] if key == 'points' and len(row) == 5 else .4
-                    pitch = 0
+                    zoom = row[4] if key == 'points' and len(row) >= 5 else .4
+                    pitch = row[5] if key == 'points' and len(row) > 5 else 0
+                    if key == 'points' and len(row) > 5:
+                        require(len(row)==6 and (pid, heading, pitch, zoom) in poses,
+                                f'Unknown point angle for {label} view {number}')
                     # Façade coordinates use a level projection for triangulation.
                     # Preserve source pitch and zoom independently of those pixels.
                     subject = path.stem + '/' + label
