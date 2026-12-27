@@ -179,7 +179,18 @@ const routeMap=(()=>{
  function go(i){map.close();jump(i)}
  function placeList(){
   list.replaceChildren();entries=[]
-  const search=$('find').value.trim().toLowerCase()
+  const value=$('find').value.trim()
+  const ref=readReference(value,lookup,presets)
+  if(ref){
+   const label=document.createElement('div')
+   label.className='groupLabel';label.textContent=ref.street
+   const button=document.createElement('button')
+   button.textContent=(ref.index>=0?presets[ref.index][0]:'Street View position')+' · '+ref.heading+'°'
+   button.onclick=()=>{map.close();visitReference(ref)}
+   list.append(label,button);entries.push(button)
+   return
+  }
+  const search=value.toLowerCase()
   for(let [street,group] of Object.entries(stations)){
    let found=presets.map(([name,pid],i)=>({i,name,pid})).filter(o=>o.pid&&lookup.get(o.pid)[3]===street&&(o.name+' '+street).toLowerCase().includes(search))
    if(!found.length)continue
@@ -195,7 +206,7 @@ const routeMap=(()=>{
     list.append(button);entries.push(button)
    }
   }
-  if(!entries.length){let line=document.createElement('p');line.textContent='No matching places.';list.append(line)}
+  if(!entries.length){let line=document.createElement('p');line.textContent=/^https:|^#sv=/.test(search)?'No matching Street View camera. Paste a link from the project CSV.':'No matching places.';list.append(line)}
  }
  function open(){
   pause();keys={};hover=-1;zoom=1;cursor=pinch=null;fingers.clear();midX=mid[0];midY=mid[1]
@@ -279,7 +290,12 @@ const routeMap=(()=>{
  }
  atlas.onpointercancel=e=>{lift(e);cursor=null}
  $('find').oninput=placeList
- $('find').onkeydown=e=>{if(e.key==='Enter'&&entries.length)entries[0].click()}
+ $('find').onkeydown=e=>{
+  if(e.key==='Enter'&&entries.length&&!e.isComposing){
+   // Closing the dialog returns focus to Places before the key's default action.
+   e.preventDefault();e.stopPropagation();entries[0].click()
+  }
+ }
  $('mapMore').onclick=()=>adjust(1.38);$('mapLess').onclick=()=>adjust(1/1.38)
  $('openMap').onclick=$('identity').onclick=$('mini').onclick=open
  $('pointCount').textContent=refs.length

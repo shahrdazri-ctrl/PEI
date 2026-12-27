@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from argparse import ArgumentParser
-import json,shutil,time
+import csv,json,shutil,time
 project=Path(__file__).resolve().parent.parent
 parser=ArgumentParser()
 parser.add_argument("--file",type=Path,default=project/'qa/test.html')
@@ -101,6 +101,34 @@ with sync_playwright() as pw:
             assert trial['travel'] > 35 and trial['progress'] > 32
             assert trial['speed'] > 5
         snap('Fitzroy',True)
+    if 'references' in args.test:
+        with (project/'Street-View.csv').open(encoding='utf-8', newline='') as source:
+            rows=list(csv.DictReader(source))
+        def find_reference(label):
+            return next(r for r in rows if r['Subject']==label)
+        def paste_reference(text):
+            p.locator('#openMap').click()
+            p.locator('#find').fill(text)
+            assert p.locator('#list button').count()==1
+            print('Paste view',p.locator('#list button').inner_text(),flush=True)
+            p.locator('#find').press('Enter')
+            assert not p.locator('#map').is_visible()
+        for title, key in [('Pharmacy','Street View link'),('26 Maloney Drive','Model view'),
+                           ('Fitzroy • brick chimney blue','Model view'),('End porches','Street View link')]:
+            row=find_reference(title)
+            paste_reference(row[key])
+            view=run('return st.status()')
+            assert run('return st.nearest()[2]')==row['Street View panorama ID']
+            assert view['h']+245==float(row['Heading']) and view['pitch']==float(row['Pitch'])
+            assert abs(view['fov']-float(row['Model view'].split(',')[-1]))<.02
+        p.locator('#openMap').click()
+        p.locator('#find').fill('#sv=missing,315,0,41')
+        assert p.locator('#list button').count()==0
+        p.locator('#map .close:visible').first.click()
+        target=find_reference('Wreath at 225 Euston')
+        p.evaluate('v=>location.hash=v',target['Model view'])
+        p.wait_for_function('id=>window.__study.nearest()[2]===id',arg=target['Street View panorama ID'])
+        snap('ReferenceLink', True)
     if 'atlas' in args.test:
         p.locator('#openMap').click()
         snap('Map')

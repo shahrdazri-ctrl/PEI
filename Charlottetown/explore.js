@@ -32,6 +32,18 @@ function jump(i){
  enableBob=false;trip=0;fitHeight=0
  if(window.__study)window.__study.h=null
 }
+function visitReference(view){
+ if(!view)return false
+ if(view.index>=0)jump(view.index)
+ else{
+  unseat();pause();select(-1);stopInput()
+  x=view.x;z=view.z;heading=view.heading-245;pitch=view.pitch;fov=view.fov
+  matchPlaza(view.street)
+  bird=false;enableBob=false;trip=0;fitHeight=0;dirty=true
+  if(window.__study)window.__study.h=null
+ }
+ return true
+}
 function pause(){
  if(!playing)return
  playing=false;$('play').innerHTML=startIcon;$('play').title='Start tour';$('play').setAttribute('aria-label','Start tour')
@@ -169,11 +181,16 @@ function frame(now){
  if(dirty)look()
  requestAnimationFrame(frame)
 }
-jump(2);requestAnimationFrame(frame)
+function visitHash(){
+ return location.hash.startsWith('#sv=')&&visitReference(readReference(location.hash,lookup,presets))
+}
+if(!visitHash())jump(2)
+addEventListener('hashchange',visitHash)
+requestAnimationFrame(frame)
 if(typeof __STUDY__!=='undefined'&&__STUDY__){
  window.__study={
   detail:()=>({software:!!soft,reduced:!!movingDetail,ratio:renderer.getPixelRatio(),stillRatio}),
-  status:()=>({x,z,mallView,h:heading,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
+  status:()=>({x,z,mallView,h:heading,pitch,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
   repaint:()=>dirty=true,
   traffic:()=>traffic.map(c=>[c.x,c.z,c.yaw,c.speed,c.present,c.passes]),
   walkers:()=>people.map(p=>[p.x,p.z,p.yaw,p.speed,p.progress,p.wait,p.crossings]),

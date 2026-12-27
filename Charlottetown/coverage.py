@@ -87,6 +87,14 @@ def registers(root):
                     views.append([label, link(pid, heading, 0, zoom), source, number, station,
                                   seen[pid][2], heading, 0, zoom, pid])
     page = index_models(root, seen, views, link)
+    actual = load(root / 'places.json')
+    views[0].append('Model view')
+    for row in views[1:]:
+        _, _, source, index, _, _, heading, pitch, zoom, pid = row[:10]
+        # Preserve the exact in-model FOV, including wide views clipped by Maps.
+        fov = actual[index-1][4] if source == 'places.json' else round(
+            math.degrees(2 * math.atan(math.tan(math.radians(41.31)) / 2 ** (zoom - .4))), 5)
+        row.append(f'#sv={pid},{heading},{pitch},{fov}')
     exports = {root / 'Model-references.md': page,
                root / 'Camera-positions.csv': table(cameras),
                root / 'Street-View.csv': table(views)}

@@ -4,6 +4,7 @@ import csv
 import json
 import math
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -62,6 +63,7 @@ for street in manifest['streets'].values():
                 reviews[entry['label']] = entry
                 totals['model-sources.json', entry['label']] += 1
 observations = rows('Street-View.csv')
+browser_cases = []
 seen = set()
 for row in observations:
     file, name, index = row['Source file'], row['Subject'], int(row['View number']) - 1
@@ -84,6 +86,9 @@ for row in observations:
         pid = data['stations'][station][2]
         pitch = 0
         zoom = pick[4] if key == 'points' and len(pick) > 4 else .4
+    vfov = (places[index][-1] if file == 'places.json' else
+            360/math.pi * math.atan(math.tan(41.31*math.pi/180) / 2**(zoom-.4)))
+    browser_cases.append([row['Street View link'], row['Model view'], pid, heading, pitch, vfov])
     args = check(row, pid)
     assert float(args['heading'][0]) == heading == float(row['Heading'])
     assert float(args['pitch'][0]) == pitch == float(row['Pitch'])
@@ -103,5 +108,6 @@ for href in links:
         assert (root/href.split('#')[0]).is_file(), href
 for model in models:
     assert f'[{model}]({model})' in page
+subprocess.run(['node', root/'qa/references.js'], input=json.dumps(browser_cases), text=True, check=True)
 print(len(mapped), 'model files indexed,', len(reviews), 'additional review angles')
 print(len(cameras), 'stations and', len(observations), 'directed Street View links verified')
