@@ -6,7 +6,7 @@
  const save=seed,p=euston
  seed=218225
  const q=group(206.495,0,135.216,pi-.0448,p)
- const blue=0x4b6782,trim=0xe7eced,edge=0xc6d1d2,ink=0x22272e,pine=0xbf8e61
+ const blue=0x567ba1,trim=0xe7eced,edge=0xc6d1d2,ink=0x22272e,pine=0xbf8e61
  const d=10.129,w=18.32,a=w*.5,h=7.294
  box(q,0,.484,-d*.5,w-.088,1.02,d-.024,0x83796e,'cement')
  box(q,0,4.079,-d*.5,w,6.457,d,blue,'side')
@@ -48,7 +48,7 @@
  function sash(frame,x,base,w,h,blind,bottom){
   const b=group(x,base,.034,0,frame)
   const glassW=w-.191,boxH=(h-.22)*.5
-  box(b,0,h*.5,.037,w-.098,h-.105,.091,0x627582)
+  box(b,0,h*.5,.016,w-.098,h-.105,.071,0x52617a)
   for(let i of [-1,1]){
    box(b,i*(w*.5-.037),h*.5,.069,.085,h,.106,trim)
    box(b,i*(w*.5-.099),h*.5,.065,.047,h-.083,.043,edge)
@@ -62,15 +62,15 @@
    box(b,0,h*.5+k*(h-.127)*.25,z,glassW,boxH,.038,k>0?0x678197:bottom,'glass')
   }
   if(blind){
-   box(b,0,h-.107-blind*.5,.092,glassW,blind,.021,0xbcc7cd,'glass')
+   box(b,0,h-.107-blind*.5,.109,glassW,blind,.016,0xb2c3ce,'glass')
    box(b,0,h-.117-blind,.121,glassW,.026,.025,0xb1babe)
-   for(let i=0;i<blind/.062;i++)box(b,0,h-.098-i*.062,.108,glassW,.007,.013,0x8f9b9f,'glass')
+   for(let i=0;i<blind/.062;i++)box(b,0,h-.098-i*.062,.121,glassW,.007,.013,0x8f9b9f,'glass')
   }
   return b
  }
  const upper=[-6.76,-4.023,-.981,2.021,3.871,6.58].map((x,i)=>
-  sash(q,x,[4.895,4.891,4.863,4.864,4.921,4.893][i],1.012,1.804,[.661,1.048,.728,1.177,.797,.998][i],i===0?0x313637:i===4?0x232c32:0x475968))
- const low=[-6.753,-.993,6.57].map((x,i)=>sash(q,x,1.614,1.045,2.102,[1.519,.818,1.013][i],i===1?0x51332e:0x343c46))
+  sash(q,x,[4.912,4.906,4.874,4.875,4.931,4.915][i],1.012,1.804,[.661,1.048,.728,1.177,.797,.998][i],i===0?0x313637:i===4?0x232c32:0x475968))
+ const low=[-6.753,-.993,6.57].map((x,i)=>sash(q,x,[1.656,1.621,1.602][i],1.045,2.102,[1.372,.942,1.013][i],i===1?0x30292c:0x343c46))
  sash(ends[0],-2.059,1.749,.779,1.967,1.067,0x3b4547)
  door(ends[0],-7.565,.574,0,trim)
  // Twin circular fans and a box air conditioner occupy opposite

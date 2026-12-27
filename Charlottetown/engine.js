@@ -1,3 +1,8 @@
+// Software WebGL spends most of its draw time filtering oblique
+// ground and foliage textures. Keep normal mipmaps there, reserve
+// extra samples for legible signs and preserve full filtering on GPUs.
+const filterLimit=renderer.capabilities.getMaxAnisotropy()||1
+const textureSamples=(limit,lettering=false)=>Math.min(filterLimit,soft?(lettering?4:1):limit)
 let movingDetail=false,stillRatio=1
 const lightCell=new T.Vector3(Infinity,0,Infinity)
 function setShadows(eye,above){

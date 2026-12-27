@@ -3,7 +3,7 @@ let pending=0
 for(let [name,url] of Object.entries({grass,bark:maple,road:asphalt,roof:tiles,brick:bricks,cement,lot})){
  pending++
  const t=photos[name]=loader.load(url,()=>{pending--;dirty=true},undefined,()=>{pending--;console.warn("Could not load",name)})
- t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8
+ t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=textureSamples(8)
 }
 function sign(p,x,y,z,w,h,bg,draw,angle=0){
  const canvas=document.createElement('canvas')
@@ -15,7 +15,7 @@ function sign(p,x,y,z,w,h,bg,draw,angle=0){
  g.font=face+' '+size+'px Arial';g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(str,a,b,max)
  }
  draw(g,txt)
- const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=textureSamples(8,true)
  const mesh=new T.Mesh(plane,new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:bg==='rgba(0,0,0,0)'?.443:0}))
  mesh.position.set(x,y,z);mesh.scale.set(w,h,1);mesh.rotation.y=angle;p.add(mesh);mesh.userData.modelFile=modelFile;labels.push(mesh);return mesh
 }

@@ -38,7 +38,14 @@
  for(let y of [3.672,5.019,5.741])box(pipe,0,y,-.014,.147,.031,.104,0x4c4e4d)
  // Terminate the drops on the surveyed light pole in the Fitzroy
  // road frame. The same pole is visible from Weymouth.
- const pt=q.worldToLocal(fitzroy.localToWorld(v(205.949,0,7.991)))
+ const pt=q.worldToLocal(fitzroy.localToWorld(v(205.785,0,7.871)))
+ // A pale sleeve, with two small tags, wraps the weathered post.
+ const marker=group(205.785,0,7.871,pi,fitzroy)
+ post(marker,1e-3,1.328,0,.144,.607,0xaab1b2)
+ for(let [y,w,h] of [[.782,.106,.238],[2.062,.151,.071],[2.431,.169,.066]]){
+  box(marker,0,y,.144,w,h,.013,0xced0c7)
+  box(marker,.012,y+.004,.153,w*.56,.009,.006,0x5b5853)
+ }
  for(let i=0;i<3;i++){
   serviceLine(q,[.047,6.026,.214],[pt.x-.017,7.391+.068*i,pt.z],.548+i*.078,.015)
   serviceLine(q,[-.371,4.313-.028*i,.118],[pt.x+.041,6.571+.038*i,pt.z],.46+.028*i,.009)

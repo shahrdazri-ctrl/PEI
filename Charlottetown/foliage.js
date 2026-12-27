@@ -208,7 +208,7 @@ function frondTexture(kind){
   branch(256,500,-.41,233,2,.93)
   branch(256,501,.43,245,2,1.02)
  })
- tex.anisotropy=2;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping
+ tex.anisotropy=textureSamples(2);tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping
  return tex
 }
 function foliageMat(kind){

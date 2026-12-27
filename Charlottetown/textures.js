@@ -1,6 +1,6 @@
 function texture(size,draw){
  const c=document.createElement('canvas');c.width=c.height=size;draw(c.getContext('2d'),size)
- const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t
+ const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=textureSamples(8);return t
 }
 
 const maps={...photos,

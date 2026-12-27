@@ -35,5 +35,7 @@
  sedan.userData.vehicle.subject='Burgundy car at the end of the lane'
  for(let [x,z,w,h] of [[-12.623,-33.462,4.166,12.256],[-9.198,-35.311,4.395,10.386],[-15.393,-23.062,3.117,9.875],[-5.782,-27.576,2.754,9.644]]){
   plant(q,x,z,w,h,0x304322)
+  const u=q.localToWorld(v(x,0,z))
+  mapleCrown(u.x,-u.z,w*1.24,h*.791,1.423,[0x314322,0x294020,0x32431e,0x425124])
  }
 }

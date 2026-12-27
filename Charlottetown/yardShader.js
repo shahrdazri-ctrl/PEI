@@ -19,7 +19,7 @@ maps.yard=maps.grass
 maps.lane=maps.lot
 pending++
 const roadPattern=loader.load(distress,()=>{pending--;dirty=true},undefined,()=>pending--)
-roadPattern.anisotropy=8
+roadPattern.anisotropy=textureSamples(8)
 roadPattern.wrapS=roadPattern.wrapT=T.RepeatWrapping
 // Generate the same edge interpolation used by the mesh. Its missing chips and
 // short grass are in metres, independent of the texture scale on adjacent lots.

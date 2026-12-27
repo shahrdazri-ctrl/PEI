@@ -21,7 +21,7 @@
   const bed=softstep(1.024,.863,z+.031*Math.cos(9*x))
   let y=level(x,z)
   if(z>sidewalk(x))y-=Math.min(z-sidewalk(x),.558)*.75
-  return [y,Math.max(bed,lane*.391),.104+lane*.458]
+  return [y,Math.max(bed,lane*.193),.121+lane*.239,.826]
  }
  gardenSurface(q,-9.536,9.492,-.188,6.294,surface,.124)
  for(let [u,t] of walks){
@@ -31,7 +31,7 @@
    const slope=Math.atan2(level(x,z-.259)-level(x,z+.259),.518)
    const slab=group(x,level(x,z)-.018,z,Math.atan2(t-u,span)+range(-.049,.041),q)
    slab.rotation.x=slope
-   box(slab,0,0,0,range(.663,.733),.091,span/n*range(.926,.988),pick([0x9a9487,0x8b8579,0xa6a091,0x898372]),'cement')
+   box(slab,0,0,0,range(.679,.757),.091,span/n*range(.843,.951),pick([0x9a9487,0x8b8579,0xa6a091,0x898372]),'cement')
    if(j===n-1)continue
    gardenFringe(q,[x-.274,z+span/n*.5],[x+.258,z+span/n*.5],.037,.056,38,[0x53642c,0x415026,0x6d7735],level)
   }
@@ -40,9 +40,10 @@
  for(let [x,radius] of plants){
   const z=range(.344,.591)+(x===2.951?.652:0),y=level(x,z)-.049
   const edge=x>4?0xb1c689:x===2.951?0xbeab52:0x86a654
-  hostaClump(q,x,y,z,radius,.431,0x395422,edge,26)
-  hostaClump(q,x+.113,y+.022,z+.119,radius*.731,.371,0x395324,edge,14)
-  gardenFringe(q,[x-.207,z-.039],[x+.184,z+.046],.136,.183,44,[0x283d1f,0x59652f,0x4d5522],level)
+  hostaClump(q,x,y,z,radius*1.125,.553,0x2b4c25,edge,39)
+  hostaClump(q,x+.098,y+.039,z+.119,radius*.956,.472,0x345326,edge,18)
+  hostaClump(q,x-.092,y+.052,z-.018,radius*.719,.46,0x253f1c,0x578343,11)
+  gardenFringe(q,[x-.207,z-.039],[x+.184,z+.046],.205,.27,62,[0x283d1f,0x59652f,0x4d5522],level)
  }
  // Warm and cool chips sit in the strip of stone under the windows.
  for(let j=0;j<366;j++){
