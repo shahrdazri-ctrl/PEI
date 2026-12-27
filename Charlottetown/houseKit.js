@@ -231,3 +231,59 @@ function pumpkin(q,x,y,z,r){
  }
  post(q,x,y+r*1.569,z,r*.106,r*.315,0x6e522d)
 }
+
+// Two cottages have a central wall gable flanked by narrow dormers.
+// Cut the main roof under the wall gable to leave the windows clear.
+// Use the separate eave, centre gable, flank and ridge heights from
+// each survey. The rear slope length is an estimate from the side lane.
+function threeGables(p,w,d,top,ridge,peak,cheek,main,sides,body,board,trim,shingle){
+ const eave=top+.041,drop=top-.985,half=w/2,end=main*.5
+ const depth=d*.411
+ box(p,0,.211,-d*.5,w,.42,d,0x89877e,'cement')
+ box(p,0,(drop+.419)*.5,-d*.5,w,drop-.419,d,body,board)
+ box(p,0,(drop+top)*.5,-.094,w-.018,top-drop,.188,body,board)
+ const peakZ=-depth
+ function sheet(x,u,z0,y0,z1,y1,c){
+  let a=group((x+u)/2,(y0+y1)/2,(z0+z1)/2,0,p)
+  a.rotation.x=Math.atan2(y0-y1,z1-z0)
+  box(a,0,0,0,u-x,.148,Math.hypot(y1-y0,z1-z0)+.011,c,'roof')
+ }
+ const depthAt=y=>(top-y)*depth/(ridge-top)
+ for(let s of [-1,1]){
+  for(let [z,h] of [[0,top],[-d,drop]])box(p,s*half,h*.5,z,.112,h,.119,trim)
+  face(p,[[s*half,drop,0],[s*half,top,0],[s*half,ridge,peakZ],[s*half,drop,-d]],body,board)
+  const a=s===1?end-.051:-half-.219,b=s===1?half+.219:-end+.051
+  sheet(a,b,peakZ,ridge,.265,eave,shingle)
+  box(p,(a+b)*.5,top-.055,.265,b-a,.156,.107,trim)
+  box(p,(a+b)*.5,top-.121,.142,b-a,.054,.281,trim)
+  box(p,(a+b)*.5,top+.022,.32,b-a,.053,.101,0xf9f7ef)
+  for(let [z0,y0,z1,y1] of [[peakZ,ridge,.269,eave],[-d-.189,drop,peakZ,ridge]]){
+   let x=s*(half+.217),a=group(x,(y0+y1)*.5,(z0+z1)*.5,0,p)
+   a.rotation.x=Math.atan2(y0-y1,z1-z0)
+   box(a,0,-.032,0,.103,.156,Math.hypot(y1-y0,z1-z0)+.103,trim)
+  }
+ }
+ sheet(-end+.051,end-.051,peakZ,ridge,depthAt(peak),peak,shingle)
+ sheet(-half-.214,half+.214,-d-.189,drop,peakZ,ridge,shingle)
+ box(p,0,ridge+.061,peakZ,w+.448,.08,.184,shingle,'roof')
+ box(p,0,drop,-d-.194,w+.474,.191,.091,trim)
+ function dormer(x,y0,apex,edge,front,span,overhang){
+  const f=group(x,0,front,0,p)
+  const run=front-depthAt(apex)+.263,mid=span*.5
+  face(f,[[-mid,y0,0],[mid,y0,0],[mid,edge,0],[0,apex,0],[-mid,edge,0]],body,board)
+  for(let s of [-1,1]){
+   face(f,[[s*mid,y0,0],[s*mid,edge,0],[s*mid,edge,-run],[s*mid,y0,-run]],body,board)
+   box(f,s*mid,(y0+edge)/2,.018,.082,edge-y0+.026,.071,trim)
+   const g=group(s*mid*.5,(apex+edge)*.5,-run*.5,0,f)
+   g.rotation.z=-s*Math.atan2(apex-edge,mid)
+   const length=Math.hypot(mid,apex-edge)
+   box(g,s*.096,.055,.096,length+.229,.119,run+.314,shingle,'roof')
+   box(g,s*.078,.001,run*.5+overhang,length+.257,.172,.102,trim)
+   box(g,s*.079,.063,run*.5+overhang+.059,length+.263,.059,.06,0xf5f4ed)
+   box(g,s*.066,-.084,run*.5+overhang*.494,length+.239,.043,overhang,0xe8e3d9)
+  }
+ }
+ dormer(0,top-.163,peak,cheek,.101,main,.211)
+ for(const [x,y0,apex,edge,front,span] of sides)dormer(x,y0,apex,edge,front,span,.222)
+ shade(p,0,-d*.5,w+3.073,d+3.918)
+}
