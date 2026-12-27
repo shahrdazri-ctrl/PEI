@@ -28,7 +28,7 @@
   post(lamp,0,0,.012,.039,.021,graphite).rotation.x=pi*.5
  }
  const spout=[[4.402,4.01,.121],[4.295,3.822,.08],[4.276,3.495,.091],
-  [4.274,.876,.093],[4.28,.766,.14],[4.326,.429,.947]]
+  [4.274,.876,.093],[4.28,.766,.14],[4.326,.557,.947]]
  pipe(q,spout,.055,porcelain)
  for(let y of [1.235,2.494,3.286])box(q,4.266,y,.091,.143,.04,.133,alloy)
  // Four clamps on the riser. The conduit bends below the meter

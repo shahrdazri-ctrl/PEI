@@ -37,9 +37,18 @@
  box(q,0,3.497,.286,8.959,.229,.114,graphite)
  box(q,0,3.406,.15,8.944,.056,.431,midnight)
  box(q,0,3.612,.334,8.963,.028,.078,blue)
+ // Sample the middle of each panel as well as the edges. Sampling
+ // only below the metal cap darkens the entire white triangular face.
  for(let z of [.265,-depth]){
-  const a=[[-w+.065,3.598,z],[w-.065,3.598,z],[w-.065,4.13,z],[0,ridge,z],[-w+.065,4.13,z]]
-  face(q,z<0?a.reverse():a,porcelain)
+  const point=(u,t)=>{
+   const x=(w-.065)*u,y=3.598+(ridge-3.598-1.701*Math.abs(u))*t
+   return [x,y,z]
+  }
+  for(let k=-11;k<11;k++)for(let j=0;j<6;j++){
+   const u=k/11,v=(k+1)/11,a=j/6,b=(j+1)/6
+   const corners=[point(u,a),point(v,a),point(v,b),point(u,b)]
+   face(q,z<0?corners.reverse():corners,porcelain)
+  }
  }
  const span=4.412,rise=ridge-top+.032,length=Math.hypot(span,rise)
  for(let s of [-1,1]){
@@ -71,6 +80,7 @@
  // INCLUDE fitzroyShopStairs
  // INCLUDE fitzroyShopLane
  // INCLUDE fitzroyShopService
+ // INCLUDE fitzroyShopYard
  shade(q,0,-7.319,11.174,18.819)
  seed=keep
 }

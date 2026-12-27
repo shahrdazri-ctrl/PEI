@@ -115,6 +115,10 @@ function yardMaterial(shader){
     float bound=smoothstep(1.8,2.39,vColor.z);
     vec3 lotTone=(stones*.41+bits*.56+vec3(.014))*vec3(.327,.332,.358);
     lotTone*=.648+low*1.784+smoothstep(.15,.32,big)*.148;
+    // Dark cuts and feathered bitumen repairs are encoded on the
+    // same sloping ground mesh as the older aggregate.
+    float repair=smoothstep(2.56,3.36,vColor.z);
+    lotTone*=1.-repair*(.426+.3*min(1.,low*4.));
     slate=mix(slate,lotTone,bound);
     sand=mix(sand,lotTone,bound);
     float seam=smoothstep(111.702,114.983,-P.y)*(1.-smoothstep(136.524,139.5,-P.y))*(1.-smoothstep(26.128,29.502,P.x));

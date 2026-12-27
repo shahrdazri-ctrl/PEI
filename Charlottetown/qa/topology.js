@@ -7,7 +7,22 @@ import * as T from 'three'
 import {geometrySection, include} from '../sourceFiles.js'
 const content=name=>fs.readFileSync(name+'.js','utf8')
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
- 'function label(){} function sign(){} function decal(){}\n'+
+ // Signs and wall artwork are pickable Three.js planes. Keep their
+ // geometry and source tag in the offline check, without a DOM canvas.
+ `function label(){}
+ function sign(p,x,y,z,w,h,bg,draw,angle=0){
+  if(![x,y,z,w,h,angle].every(Number.isFinite)||w<=0||h<=0)throw Error('Invalid sign plane in '+modelFile)
+  const mesh=new T.Mesh(plane)
+  mesh.position.set(x,y,z)
+  mesh.scale.set(w,h,1)
+  mesh.rotation.y=angle
+  mesh.userData.modelFile=modelFile
+  p.add(mesh)
+  return mesh
+ }
+ function decal(p,x,y,z,w,h,words,bg,col,angle=0){
+  return sign(p,x,y,z,w,h,bg,null,angle)
+ }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
  '; return {root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'

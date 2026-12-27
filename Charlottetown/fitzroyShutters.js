@@ -1,5 +1,15 @@
 // Street View source: Shutters at 236 (see Street-View.csv)
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=164&pitch=3&fov=73.12
+// Match the edge of the loading area on the other side of the house.
+function shopGrade(x,z){
+ const top=.411+.214*softstep(260,252.336,x)
+ const crest=softstep(129.737,131.677,z)
+ const walk=.088-Math.max(0,129.988+.004*(x-251)-z)*.462
+ const ramp=walk+.188*crest+(top-.276)*softstep(130.91,135.517,z)
+ const high=.154*softstep(135.166,145.019,z)+.171*softstep(140.042,150.541,z)
+ const service=.101*softstep(252.886,255.864,x)*softstep(143.78,146.11,z)
+ return ramp+high-service+.004*crest*Math.sin(3.71*x+1.713*z)
+}
 // The wall at 236 stands beyond the wide shared drive. The gable on
 // the drive side carries the high timber landing and a sloping addition.
 // The ground floors of the two neighbouring houses sit at different levels.
@@ -73,5 +83,6 @@
  // INCLUDE fitzroy236Entries
  // INCLUDE fitzroy236Landing
  // INCLUDE fitzroy236Paving
+ // INCLUDE fitzroy236Lane
  seed=keep
 }

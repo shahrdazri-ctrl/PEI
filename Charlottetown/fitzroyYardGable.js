@@ -4,7 +4,7 @@
 // opposite 228. All four upper sashes and parts of the lower row show.
 // The height and distance are coupled in this narrow run of views.
 // Continue only the visible mass behind the gable, without assigning a
-// house number or adding guessed openings on the hidden return.
+// house number. One lower sash is visible from the lane by 240.
 {
  const save=seed
  seed=441064
@@ -56,6 +56,17 @@
    }
   }
   box(f,0,ht*.5,.125,w-.071,.052,.041,white)
+ }
+ // An oblique look up the lane reveals a lower sash through the
+ // branches above the end of the timber fence.
+ const lane=group(250.881,2.887,154.675,pi,euston)
+ box(lane,0,.588,.019,.832,1.227,.093,white)
+ box(lane,0,.588,.071,.729,1.102,.052,0x252f32,'glass')
+ box(lane,0,.011,.106,.933,.064,.166,zinc)
+ box(lane,0,.598,.114,.751,.045,.055,zinc)
+ for(let s of [-1,1]){
+  box(lane,0,.596+s*.249,.109,.725,.017,.021,0x818584)
+  box(lane,s*.117,.596,.109,.012,1.085,.022,0x868986)
  }
  shade(q,0,-3.922,13.731,10.441)
  seed=save

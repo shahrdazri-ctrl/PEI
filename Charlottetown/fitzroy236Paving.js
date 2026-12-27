@@ -15,12 +15,13 @@
   return y+.005*Math.sin(x*4.28+z*2.143)*crest
  }
  gardenSurface(p,edge,251.666,129.666,148.799,(x,z)=>{
-  const bank=softstep(250.684,251.616,x)
+  const bank=softstep(249.92,250.678,x)*softstep(133.972,135.581,z)+
+   softstep(250.684,251.616,x)*softstep(135.581,133.972,z)
   const start=129.799+.044*softstep(245,251.2,x)
   const rise=sill(x,z)-Math.max(0,start-z)*.674
   const patch=softstep(242.33,242.64,x)
   const repair=softstep(246.979,246.715,x)*softstep(245.36,245.808,x)
-  return [rise-bank*.314*softstep(130.437,132.344,z),.714,.84,1.68+patch*(.823-repair*.106)]
+  return [rise+(shopGrade(x,z)-rise)*bank,.714,.84,1.68+patch*(.823-repair*.106)]
  },.229)
  // Put both the repaired and the older asphalt on the sloped ground
  // itself. A flat overlay here would cut into the ramp at the curb.
