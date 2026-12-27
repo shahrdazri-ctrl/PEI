@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Maloney Drive · Charlottetown</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182d2f;color:white;font:15px Arial,Helvetica,sans-serif;overflow:hidden;user-select:none}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button{display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px Arial;color:inherit;border:none;background:none;cursor:pointer;padding:0 15px;height:44px;border-radius:24px;white-space:nowrap}button:hover{background:#ffffff25}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+header,footer{position:fixed;left:0;right:0;display:flex;pointer-events:none;padding:30px 36px}header{top:0;align-items:flex-start;justify-content:space-between;background:linear-gradient(#0c212a8c,transparent);padding-bottom:70px}footer{bottom:0;align-items:center;flex-direction:column;gap:17px;background:linear-gradient(transparent,#09181691);padding-top:46px}
+h1{letter-spacing:-1.45px;font-size:34px;line-height:1;margin:0 0 10px;font-weight:600}small{display:flex;align-items:center;gap:5px;font-size:14px}small svg{width:15px;height:15px}
+nav,.tools,.hints{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.tools button,nav,.round{background:#142425ed;box-shadow:0 4px 16px #10191622;backdrop-filter:blur(14px);border:1px solid #ffffff24}button.icon{padding:0;width:44px}.tools button:hover,.round:hover{background:#253c3d}
+nav{border-radius:36px;padding:6px;gap:2px}nav button.active,.tools button.active{background:#ddf691;color:#1d322c}nav button.active svg{stroke-width:2}
+.hints{font-size:13px;text-shadow:0 1px 4px #111;gap:10px}.hints i{background:#ffffffa0;width:3px;height:3px;border-radius:50%}.hints svg{width:17px}
+dialog{color:#233734;max-width:min(425px,94vw);border:0;border-radius:22px;padding:26px;font-size:15px;line-height:1.5}dialog::backdrop{background:#06161688}dialog h2{margin:0;letter-spacing:-.6px}dialog button{background:#1d3431;color:white;width:100%}dialog button:hover{background:#48605a}
+#viewer{position:absolute;inset:0;width:100%;height:100%;border:0;background:#142425}body.compare header,body.compare footer{display:none}
+#back{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2} [hidden]{display:none!important}
+#dial{position:fixed;right:32px;bottom:35px;pointer-events:auto;width:50px;height:50px;display:flex;align-items:center;justify-content:center}
+#dial svg{width:30px;height:30px;stroke:none;fill:#fff}
+#distance{position:fixed;bottom:49px;left:36px;font-size:13px;letter-spacing:.2px;text-shadow:0 1px 4px #111}
+@media(max-width:990px){#dial,#distance{display:none}}
+@media(max-width:700px){header{padding:21px 16px 58px}h1{font-size:25px;letter-spacing:-.85px}small{font-size:12px}.tools{gap:5px}.tools button{padding:0 11px;font-size:12px;height:39px}.tools .icon{width:38px}footer{padding:35px 5px 18px}nav{width:min(98vw,440px);border-radius:22px;padding:5px;justify-content:space-between}nav button,nav button.icon{width:18.8%;height:52px;border-radius:17px;flex-direction:column;font-size:11px;padding:1px;gap:5px}.hints{font-size:12px}#compare span{display:none}}
+</style></head><body>
+<iframe id="viewer" hidden allowfullscreen title="Google Street View"></iframe><button hidden id="back" class="round">Return to 3D</button>
+<header><div><h1>Maloney Drive</h1><small><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="2.7"/></svg>Charlottetown, PEI</small></div>
+<div class="tools"><button id="compare" title="Open the closest Google Street View panorama"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.3"/><path d="M8 15V9q4-2 8 0v6M10 13v8h4v-8M6 16c-6 1-6 4 1 5m11-5c6 1 6 4-1 5"/></svg>Street View</button>
+<button id="info" class="icon" title="About the model" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button></div></header>
+<footer><div class="hints" id="hints"></div>
+<nav aria-label="Street locations">
+<button id="play" class="icon" aria-label="Play street tour" title="Play tour"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z" fill="currentColor"/></svg></button>
+<button data-s="0"><svg viewBox="0 0 24 24"><path d="M12 3v19M3 5h15l3 3-3 3H3zM20 14H6l-3 3 3 3h14z"/></svg>Queen St</button>
+<button data-s="1"><svg viewBox="0 0 24 24"><path d="M8 3 3 21M16 3l5 18M12 3v3m0 4v4m0 4v3"/></svg>Midway</button>
+<button data-s="2" class="active"><svg viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg>No. 26</button>
+<button data-s="3"><svg viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-4 8 4 15 0v11c-7 4-9-4-15 0"/></svg>Far end</button>
+<button data-s="4"><svg viewBox="0 0 24 24"><path d="m12 2 10 6-10 6L2 8zm-10 11 10 6 10-6M2 17l10 6 10-6"/></svg>Above</button></nav>
+<div id="distance"></div><button id="dial" class="round" title="Face down the street" aria-label="Face down the street"><svg viewBox="0 0 32 32"><path fill="#ddf691" d="M16 1l5 15H11z"/><path d="M16 31l5-15H11z"/></svg></button></footer>
+<dialog id="about"><h2>Maloney Drive</h2><p>This model follows 18 Google Street View camera positions in Charlottetown, Prince Edward Island. One Three.js unit represents one metre.</p><p>Street-facing details were modelled by eye. Dimensions, slopes, vegetation and hidden surfaces are approximate. The scene is level and the buildings have no interiors.</p><p>Drag to look around. Use W and S or scroll to move along the drive. A and D turn the camera. On a touchscreen, use two fingers to travel. Choose Street View to check the nearest panorama online.</p><button id="close">Back to the drive</button></dialog>
+<script>/*BUNDLE*/</script></body></html>

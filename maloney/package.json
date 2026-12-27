@@ -1,0 +1,15 @@
+{
+  "name": "maloney",
+  "version": "1.0.0",
+  "description": "Interactive street-scale model of Maloney Drive, Charlottetown",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.180.0"
+  }
+}
