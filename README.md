@@ -6,7 +6,7 @@ An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. Al
 
 [Main JavaScript module](Charlottetown/src/main.js) · [Scene assembly](Charlottetown/scene.js) · [Daylight and shadows](Charlottetown/src/daylight.js) · [Building geometry](Charlottetown/houseKit.js)
 
-Use Node.js 20.19 or a current release from 22.12 onward.
+Use Node.js 20.19 or a current release from 22.12 onward. From a fresh clone, run the following commands.
 
 ```sh
 cd Charlottetown
@@ -26,10 +26,16 @@ The current build connects 3.63 km across 12 streets. Start at the light-blue ho
 
 [Read the controls and build instructions](Charlottetown/README.md) · [View the editable city](Charlottetown/)
 
+## Source and generated files
+
+The JavaScript entry point in [src/main.js](Charlottetown/src/main.js) creates the Three.js renderer and camera. [scene.js](Charlottetown/scene.js) assembles the streets. Edit the JavaScript files to change the geometry. [index.html](Charlottetown/index.html) and [ui.css](Charlottetown/ui.css) provide the page controls and styles.
+
+The two self-contained HTML viewers are generated downloads. They bundle JavaScript, Three.js, textures and lighting for use offline. [Git attributes](.gitattributes) exclude those copies from the language statistics. The editable HTML pages are still counted.
+
 ## Project history
 
 - [The first Maloney Drive walkthrough](maloney/) follows 18 camera positions from Queen Street to the parking area.
 - [Maloney Drive and Queen Street](https://github.com/shahrdazri-ctrl/PEI/tree/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown) adds the cross street, materials and an expanded camera study.
 - [Eden Street and University Avenue](https://github.com/shahrdazri-ctrl/PEI/tree/909540ea667d3296b1e34805fc6f1f45909dfc91/Charlottetown) adds driving, walking, changing light and weather, and 104 reference positions across four roads.
 - [The expanded district](https://github.com/shahrdazri-ctrl/PEI/tree/d4d0e38ebc75203e9eaef4a93b70f8adead79c33/Charlottetown) connects Young, Upper Prince, Summer, Pond, Gerald, Walthen, Hillcrest and part of Upper Hillsborough. It includes 372 Street View reference positions, a switch between storefronts seen on different dates, and checks for collisions, lighting and navigation.
-- [The Three.js application](Charlottetown/src/) includes an ES module entry point, Vite development server, lighting loader and optional portable export.
+- [The Three.js application](https://github.com/shahrdazri-ctrl/PEI/tree/421091d26839faee064b440dfe89d14fa5ef2dd9/Charlottetown/src/) includes an ES module entry point, Vite development server, lighting loader and optional portable export.
