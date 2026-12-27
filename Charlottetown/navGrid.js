@@ -207,6 +207,8 @@ function navigationRoute(){
  walkLot(upperHill,-359.208,-353.079,12.83,30.918)
  walkLot(upperHill,-369.734,-365.672,-7.321,6.787)
  walkLot(hillsborough,-210.234,-7.156,-8.772,8.555)
+ walkLot(hillsborough,-210.234,-197.087,-34.833,-9.347)
+ walkLot(hillsborough,-196.977,-193.323,-28.51,-9.488)
  walkLot(hillsborough,-165.774,-155.087,4.518,25.928)
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)

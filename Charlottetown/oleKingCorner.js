@@ -41,7 +41,7 @@
  // Transformer, telephone leads and brace wire beside the crossing.
  powerRun(p,[[11.01,197.332,10.578,true],[38.622,196.872,10.963,false,true]],[6.548,6.746,8.129,10.163],.537,-1)
  powerRun(hillsborough,[[-159.054,-7.818,10.41,null],[-197.09,-8.32,10.76,false,true]],[6.004,6.149,6.846,9.761],.482,1)
- for(let [x,z,h,rot] of [[11.01,197.332,10.578,0],[38.622,196.872,10.963,0],[-8.32,197.09,10.76,pi*.5]]){
+ for(let [x,z,h,rot] of [[11.01,197.332,10.578,0],[38.622,196.872,10.963,0],[-8.32,197.09,10.76,0]]){
   const arm=group(x,h-.518,z,rot,p)
   box(arm,0,0,0,.128,.121,2.649,0x867156,'barkpole')
   for(let t of [-1,1]){
