@@ -139,7 +139,9 @@ with sync_playwright() as pw:
                 p.mouse.down()
                 p.wait_for_timeout(590)
                 p.mouse.up()
-            p.wait_for_selector('#map[open]',timeout=10000)
+            # Verify the input first. A software WebGL frame can delay layout.
+            assert p.locator('#map').evaluate('el=>el.open'), (action,name)
+            p.wait_for_selector('#map[open]',timeout=60000)
             file=p.locator('#find').input_value()
             label=p.locator('.sourceChoice').first.inner_text()
             url=p.locator('.sourcePhoto').first.get_attribute('href')
