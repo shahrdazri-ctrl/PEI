@@ -40,6 +40,15 @@ In the viewer, choose **Places → Sources**. Search by filename, subject or cam
 
 The first two lines of each location-specific JavaScript file link to a Street View photograph of the subject. For more angles, select a street in the index or search the CSV for a filename, landmark or measurement label. Filter by panorama ID to see every saved angle from one position. The **View type** column distinguishes original camera settings, level measurement frames and later comparisons. For example, open [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01). You can also paste a CSV link or **Model view** into **Places** in the current JavaScript project to jump to that view in 3D. [See how to update the references](Charlottetown/README.md#street-view-references).
 
+### Two reference examples
+
+These are renders from the Three.js scene. Each caption opens the Street View angle used to check it.
+
+| [Weymouth porch and mailbox](https://www.google.com/maps/@?api=1&map_action=pano&pano=IGe7d0fdy7zH0X6cDYbXww&heading=36&pitch=-1&fov=25.5) | [Side driveway on Maloney](https://www.google.com/maps/@?api=1&map_action=pano&pano=gBK0BEUxLNmcpeeZ_CJH7A&heading=330&pitch=-9&fov=100) |
+| --- | --- |
+| ![Blue shingles, house number, carved brackets and gutter](Charlottetown/Porch.jpg) | ![Driveway, concrete path, utility pole and wire fence](Charlottetown/Driveway.jpg) |
+| [Porch model](Charlottetown/weymouth190Porch.js) | [Driveway model](Charlottetown/westDrive.js) |
+
 ## Source and generated files
 
 The JavaScript entry point in [src/main.js](Charlottetown/src/main.js) creates the Three.js renderer and camera. [scene.js](Charlottetown/scene.js) assembles the streets. Edit the JavaScript files to change the geometry. [index.html](Charlottetown/index.html) and [ui.css](Charlottetown/ui.css) provide the page controls and styles.
