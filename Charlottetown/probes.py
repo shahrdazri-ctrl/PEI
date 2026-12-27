@@ -1,7 +1,7 @@
 """Bake local reflections from model geometry, never from Street View images.
 
 Directions are equirectangular strips. Alpha distinguishes the sky and stores an
-approximate ray distance for parallax correction. A 2-D lookup texture in the app
+coverage-weighted ray distance for parallax correction. A 2-D lookup texture
 associates model positions with a nearby strip. No browser readback is used.
 """
 from pathlib import Path
@@ -50,9 +50,16 @@ h,w=116,352
 cols=math.ceil(math.sqrt(len(spots)*h/w))
 rows=math.ceil(len(spots)/cols)
 atlas=np.zeros((rows*h,cols*w,4),dtype='uint8')
+# Average several rays in linear light so the glint of a narrow
+# object does not fill a whole angular pixel. The final atlas and
+# GPU storage stay at the same resolution.
+ss=int(os.environ.get('PROBE_SUPERSAMPLE','2'))
+if ss<1 or ss>4:
+    raise ValueError('PROBE_SUPERSAMPLE must be between 1 and 4')
+tw,th=w*ss,h*ss
 # Upper ranges are reserved for the procedural sky and lower ones for local ground.
-A=((np.arange(w)+.5)/w-.5)*math.tau
-E=(np.arange(h)+.5)*1.635/h-.543
+A=((np.arange(tw)+.5)/tw-.5)*math.tau
+E=(np.arange(th)+.5)*1.635/th-.543
 e,a=np.meshgrid(E,A,indexing='ij')
 dirs=np.stack([np.cos(e)*np.sin(a),np.sin(e),-np.cos(e)*np.cos(a)],axis=-1).reshape(-1,3).astype('f')
 sun=np.array([-.71,.72,-.38],dtype='f')
@@ -79,10 +86,23 @@ for j,eye in enumerate(spots):
     alpha=np.clip(np.round((np.log2(1+np.minimum(length,floor)))*4)*7+17,32,254)
     alpha[sky]=0
     c[np.logical_and(sky,~ground)]=.0
-    tile=np.c_[np.clip(c[:,::-1],0,1)**(1/2.2)*255,alpha].reshape(h,w,4).astype('uint8')
+    # Directions wrap horizontally inside one camera, never into
+    # another tile. Filter coverage and energy together so a ray
+    # that sees the sky cannot leave a black edge on a roof.
+    hit=(~sky).astype('f')
+    data=np.column_stack([c[:,::-1],alpha/255.,hit]).astype('f').reshape(th,tw,5)
+    radius=ss*2
+    pad=np.concatenate((data[:,-radius:],data,data[:,:radius]),axis=1)
+    blur=cv2.GaussianBlur(pad,(2*radius+1,)*2,ss*.542,borderType=cv2.BORDER_REPLICATE)
+    filt=blur[:,radius:-radius].reshape(h,ss,w,ss,5).mean(axis=(1,3))
+    radiance=filt[:,:,:3]/np.maximum(filt[:,:,4:],.001)
+    tile=np.empty((h,w,4),dtype='uint8')
+    tile[:,:,:3]=np.rint(np.clip(radiance,0,1)**(1/2.2)*255).astype('uint8')
+    # Keep six bits of filtered log distance to compress the alpha plane.
+    tile[:,:,3]=np.minimum(255,np.rint(filt[:,:,3]*(255/4))*4).astype('uint8')
     y,x=divmod(j,cols)
     atlas[y*h:y*h+h,x*w:x*w+w]=tile
 atlas=cv2.copyMakeBorder(atlas,0,0,0,0,cv2.BORDER_REPLICATE)
 cv2.imwrite(str(root/'assets'/'local-light.webp'),atlas,[cv2.IMWRITE_WEBP_QUALITY,82])
 (root/'assets'/'reflections.json').write_text(json.dumps(dict(grid=[cols,rows,w,h],positions=spots[:,[0,2]].round(2).astype(float).round(2).tolist()),separators=(',',':')))
-print(len(spots),'probes',atlas.shape[:2],'in',round(time.monotonic()-start,2),'s')
+print(len(spots),'probes',ss**2,'rays per pixel',atlas.shape[:2],'in',round(time.monotonic()-start,2),'s')

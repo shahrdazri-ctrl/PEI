@@ -213,7 +213,7 @@ During startup, the viewer prepares nearby geometry first. The lists in assets/c
 
 [src/signCanvas.js](src/signCanvas.js) records lettering as the scene is built and paints each texture when the sign enters viewing range. Measuring text and drawing gradients can trigger earlier painting. The sign callback preserves the geometry random seed so the viewer and baker agree on the surfaces in each cell. Run `npm run test:signs` for the drawing checks.
 
-probes.py samples the modeled scene for approximate local reflections. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
+probes.py samples the modeled scene for approximate local reflections. Each output pixel combines four rays by default to keep narrow wires and rooflines smooth. Set `PROBE_SUPERSAMPLE` from 1 to 4 to adjust the samples per axis. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
 
 ## Checks
 

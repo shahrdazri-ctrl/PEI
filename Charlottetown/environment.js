@@ -43,11 +43,14 @@ const ambientRadiance=shaderClimate+`
   vec3 ray=normalize(dir*max(23.,length(rel)*1.8)+rel);
   vec4 local=surfaceSample(center.zw,ray);
   float distance=exp2(max(0.,local.a*255.-17.)/28.)-1.;
-  if(local.a>.06){
+  // Avoid large parallax shifts for partially covered rays.
+  // A single wire otherwise produces a row of flickering points.
+  float confidence=smoothstep(.175,.39,local.a);
+  if(confidence>0.){
    vec3 corrected=normalize(dir*max(6.,distance+.069)+rel);
-   local=mix(local,surfaceSample(center.zw,mix(ray,corrected,.46)),.44);
+   local=mix(local,surfaceSample(center.zw,normalize(mix(ray,corrected,.46))),.44*confidence);
   }
-  float edge=smoothstep(.003,.038,local.a)*(1.-smoothstep(.746,.875,dir.y));
+  float edge=smoothstep(.044,.362,local.a)*(1.-smoothstep(.746,.875,dir.y));
   vec2 coord=dir.xz/(max(.065,dir.y)+.026)*vec2(.131,.12)+vec2(.392+drift*.00022,.41);
   float cloud=texture2D(skyPattern,coord).r;
   float cover=smoothstep(.834-overcast*.78,1.04-overcast*.78,cloud);
