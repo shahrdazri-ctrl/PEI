@@ -12,7 +12,8 @@
     "geometry": "node build.js --geometry",
     "test:traffic": "node qa/junctions.js 1800",
     "test:roads": "node qa/topology.js",
-    "test": "npm run test:roads && npm run test:traffic"
+    "test:vehicles": "node qa/fleet.js",
+    "test": "npm run test:vehicles && npm run test:roads && npm run test:traffic"
   },
   "keywords": [],
   "author": "",

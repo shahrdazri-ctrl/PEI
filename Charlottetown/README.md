@@ -95,7 +95,8 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 
 ## Checks
 
-- `npm test` checks the routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
+- `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.
+- `npm test` checks vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
 - With the development server running, `python3 qa/three.py` verifies the scene, renderer, camera and draw calls and captures wide and portrait overhead views. Use `--url` if Vite selected a port other than 5173.
 - With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
