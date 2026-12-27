@@ -18,6 +18,10 @@
  })
  pathSlope(p,-162.239,-9.003,-162.211,-11.23,.986,rise,'cement',0xb3afa4,3)
  apronLot(p,-169.932,-166.78,-26.338,-9.023,0xa29e9b,'lot',.079)
+ for(let j=0;j<3;j++){
+  const x=-166.708+j*.053
+  box(p,x,.346,-13.241,.094,.611,2.047,0x766953,'wood')
+ }
  ribbon(p,-166.79,-9.224,-166.79,-24.181,.067,0x3e3c3b,'wood',.103)
  walls(home,w,d,h,blue,1.046)
  box(home,0,h+.097,-5.006,9.413,.206,10.803,cap,'roof')
@@ -36,14 +40,18 @@
  function windowLight(q,x,y,z,wide,tall,lower=false){
   box(q,x,y,z,wide+.161,tall+.162,.09,sash)
   box(q,x,y,z+.059,wide+.043,tall+.045,.041,0x6e7c84)
-  box(q,x,y,z+.085,wide,tall,.04,0x34414e,'glass')
-  box(q,x,y+tall*.246,z+.122,wide-.053,tall*.456,.032,0x637587,'glass')
+  box(q,x,y,z+.085,wide,tall,.04,0x1e2a31,'glass')
+  box(q,x,y+tall*.246,z+.122,wide-.053,tall*.456,.032,0x415363,'glass')
   for(let s of [-1,1]){
    box(q,x+s*wide*.48,y,z+.138,.043,tall,.046,sash)
    box(q,x+s*wide/6,y+tall*.249,z+.157,.019,tall*.488,.022,0xe5e6e3)
    if(lower)box(q,x+s*wide/6,y-tall*.247,z+.119,.018,tall*.493,.019,sash)
   }
   box(q,x,y+tall*.246,z+.157,wide,.018,.021,0xe9e8e4)
+  const blinds=y>5&&x<.5
+  if(blinds)for(let j=0;j<(x<-1?19:8);j++)box(q,x,y+tall*.447-.036*j,z+.148,wide-.041,.031,.01,0xa9b0b1)
+  if(x>2&&y>5)drape(q,x,y+.405,wide-.045,.845,z+.055,0xacaebd,.193)
+  if(lower)drape(q,x,y,wide,tall,z+.048,0x7b7878,x<0?.129:.075)
   box(q,x,y,z+.158,wide,.049,.051,sash)
   box(q,x,y-tall*.5-.067,z+.068,wide+.202,.057,.221,sash)
  }
@@ -67,7 +75,7 @@
   const end=group(s*2.064,0,-.812,s*pi*.5,sunroom)
   windowLight(end,0,2.941,.046,1.264,1.362,true)
   box(end,0,4.044,0,1.791,.156,.154,sash)
-  box(end,.723*s*-1,2.511,.04,.113,3.182,.138,sash)
+  box(end,-.723*s,2.511,.04,.113,3.182,.138,sash)
  }
  const entry=group(-.04,0,.065,0,sunroom)
  box(entry,0,2.552,0,1.127,2.322,.195,sash)
@@ -91,7 +99,19 @@
  }
  stackCones(p,-165.776,-12.767,.888,5.021,0x476431)
  stackCones(p,-165.146,-13.173,.594,3.322,0x38502e)
- plant(p,-160.737,-11.753,.641,2.333,0x60813b)
+ const shrub=group(-160.674,0,-11.793,0,p)
+ for(let j=-1;j<=1;j++){
+  const tip=[j*.31,1.793,.206*j]
+  beam(shrub,[.039,.444,0],tip,.031,0x735c41)
+  for(let k=0;k<24;k++){
+   const a=2.4*k,w=range(.17,.423)
+   const end=shrub.localToWorld(v(tip[0]+w*Math.sin(a),range(1.236,2.212),w*Math.cos(a)))
+   const origin=shrub.localToWorld(v(tip[0]*.79,end.y-.486,0))
+   pushFrond(origin,end,range(.351,.533),pick([0x3f6129,0x65873d,0x58772b]),range(.78,1.62),2,range(-1.34,1.34))
+  }
+ }
+ onSite(p,-160.674,-11.793,(x,s)=>spray(x,1.735,-s,.587,.587,.46,0x557735))
+ plant(p,-160.709,-11.735,.513,1.634,0x395d27)
  for(let j=0;j<4;j++)plant(p,-159.738+.539*j,-13.172,.517,1.485,0x446035)
  for(let [x1,x2,z] of [[-166.799,-164.23,-12.211],[-160.125,-157.786,-12.835]]){
   const len=x2-x1

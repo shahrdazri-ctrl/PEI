@@ -50,7 +50,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 4.34 km of connected routes on fifteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 4.35 km of connected routes on fifteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -60,7 +60,7 @@ The current build has 4.34 km of connected routes on fifteen streets. These are 
 | Summer Street | 514 m | Pond Street | 249 m |
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
-| Euston Street | 108 m | Hillsborough Street | 168 m |
+| Euston Street | 108 m | Hillsborough Street | 179 m |
 | Fitzroy Street | 165 m | | |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
@@ -73,7 +73,7 @@ Farther east, **City Taxi** frames the dispatch office. Across the street, **The
 
 The photo dates vary. At the Fitzroy stop, the newer views show red and blue siding south of the crossing. Earlier coverage shows different paint. At 225 Euston Street, the newer charcoal siding and white trim seen from Euston take precedence over the earlier pale facade seen from Orlebar. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 429 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 434 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
