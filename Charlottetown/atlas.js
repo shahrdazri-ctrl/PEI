@@ -5,7 +5,7 @@ const routeMap=(()=>{
  const fingers=new Map()
  const mid=bounds.map(([a,b])=>(a+b)*.5),extents=bounds.map(([a,b])=>b-a)
  const grid=parcels.map(({x,z,a,b,ca,sa})=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([u,w])=>makeXY(x+u*a*ca+w*b*sa,z-u*a*sa+w*b*ca)))
- const roads=paths.map(st=>({pts:st.points.map(([x,z])=>makeXY(x,z)),name:st.name,width:st.half*2}))
+ const roads=paths.map(st=>({pts:st.points.map(([x,z])=>makeXY(x,z)),name:st.name,width:st.half*2,oneWay:st.oneWay}))
  const names=presets.map(([name,pid],i)=>pid?[name,...makeXY(...stops[i].slice(0,2)),i]:null).filter(Boolean)
  const map=$('map'),list=$('list'),atlas=$('atlas'),radar=$('radar')
  let pinch=null,zoom=1,hover=-1,zoomBase=1,ox=0,oy=0,midX=mid[0],midY=mid[1],cursor=null,entries=[],prev=[],over=[]
@@ -108,6 +108,17 @@ const routeMap=(()=>{
   for(let k=0;k<2;k++)for(let {pts,width} of roads){
    const px=Math.max(width,4/scale)
    stroke(pts,k===0?'#445755':small?'#aab6ae':'#9eb2a9',k===0?px+3/scale:px)
+  }
+  for(let {pts,oneWay} of roads)if(oneWay&&scale>.835){
+   const first=pts[0],last=pts.at(-1)
+   const dx=last[0]-first[0],dy=last[1]-first[1],len=Math.hypot(dx,dy)
+   const ux=oneWay*dx/len,uy=oneWay*dy/len,size=2.591/scale
+   const n=Math.max(2,Math.floor(len*scale/44))
+   for(let k=0;k<n;k++){
+    const x=first[0]+dx*(k+.5)/n,y=first[1]+dy*(k+.5)/n
+    const at=(u,t)=>[x+(u*ux-t*uy)*size,y+(u*uy+t*ux)*size]
+    stroke([at(-.7,-.81),at(.48,0),at(-.7,.81)],'#3f615b',1.277/scale)
+   }
   }
   if(!small)for(let [x,z] of refs){
    let pt=makeXY(x,z);g.fillStyle='#35574c';g.beginPath();g.arc(...pt,(scale<.52?1:1.37)/scale,0,tau);g.fill()

@@ -45,7 +45,7 @@ function driveAt(){
  pause();select(-1)
  const loc=nearestSegment(x,z)
  const along=Math.cos((heading-loc.angle)*rad)
- const direction=loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1
+ const direction=loc.road.oneWay||(loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1)
  const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06)
  let found=false
  for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
@@ -146,6 +146,9 @@ function updateDriver(dt,accel,lateral,braking){
  }
  $('velocity').textContent=Math.round(Math.abs(b.v)*3.6)
  $('gear').textContent=b.v<-.01?'R':braking?'P':'D'
+ const wrong=approach.road.oneWay&&b.v>1.3&&Math.cos(b.yaw-approach.angle*rad)*approach.road.oneWay<-.72
+ if(wrong&&!b.wrongWay)notifyUser(approach.road.name+' is one way')
+ b.wrongWay=wrong
  b.road=approach.road
  if(Math.abs(before)+Math.abs(b.v)>.001||Math.abs(b.cam-b.yaw)>.0004||Math.abs(b.turn)+Math.abs(b.viewPitch)>.008||Math.abs(b.pitch)+Math.abs(b.roll)>.001||hit||braking)dirty=true
 }

@@ -79,6 +79,28 @@ with sync_playwright() as pw:
         snap("Hood")
         p.keyboard.press('f')
         assert not run("return st.status().driving")
+    if 'oneway' in args.test or 'drive' in args.test:
+        # The two opposite photo headings must start the driver westbound
+        # on Fitzroy. Follow the clear lane across Hillsborough.
+        trials=run("""let result=[]
+        for(const heading of [47,227]){
+         st.lookAt(-552.02,607.79,heading)
+         st.enterCar()
+         const a=st.status()
+         for(let j=0;j<99;j++)st.step(.05,1,0,false)
+         const b=st.status()
+         result.push({heading:a.h+245,travel:Math.hypot(b.x-a.x,b.z-a.z),
+                      driving:b.driving,progress:a.z-b.z,speed:b.speed})
+         st.exitCar()
+        }
+        st.goToName('Curved veranda')
+        return result""")
+        print('Fitzroy one-way starts',trials,flush=True)
+        for trial in trials:
+            assert trial['driving'] and 222 < trial['heading'] % 360 < 231
+            assert trial['travel'] > 35 and trial['progress'] > 32
+            assert trial['speed'] > 5
+        snap('Fitzroy',True)
     if 'atlas' in args.test:
         p.locator('#openMap').click()
         snap('Map')

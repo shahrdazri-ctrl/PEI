@@ -50,7 +50,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 4.12 km of connected routes on fourteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 4.23 km of connected routes on fifteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -60,9 +60,10 @@ The current build has 4.12 km of connected routes on fourteen streets. These are
 | Summer Street | 514 m | Pond Street | 249 m |
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
-| Euston Street | 108 m | Hillsborough Street | 112 m |
+| Euston Street | 108 m | Hillsborough Street | 152 m |
+| Fitzroy Street | 79 m | | |
 
-Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. The current driving route ends at **The Fitzroy stop**. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
+Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
 The project records 449 distinct Google Street View positions and 146 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 

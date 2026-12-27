@@ -59,12 +59,12 @@ export default function turns(routes,vehicleClear,verbose=false){
    }
   }
  }
- const expected=[['q','m'],['q','e'],['q','sm'],['e','u'],['ee','u'],['ee','up'],['u','y'],['y','up'],['u','sm'],['up','sm'],['up','ge'],['up','geE'],['geE','wa'],['wa','geL'],['sm','wa'],['u','ge']]
+ const expected=[['q','m'],['q','e'],['q','sm'],['e','u'],['ee','u'],['ee','up'],['u','y'],['y','up'],['u','sm'],['up','sm'],['up','ge'],['up','geE'],['geE','wa'],['wa','geL'],['sm','wa'],['u','ge'],['uh','eu'],['eu','hs'],['hs','fz']]
  for(let [a,b] of expected){
   if(!result[a+'/'+b]&&!result[b+'/'+a]){
    console.log('Missing intersection',a,b);errors++
   }
  }
- console.log(connections,'crossings,',count,'two-way bends,',checks,'swept-path checks,',errors,'turn issues')
+ console.log(connections,'crossings,',count,'physical bends,',checks,'swept-path checks,',errors,'turn issues')
  return errors
 }
