@@ -55,11 +55,19 @@ export default function turns(routes,vehicleClear,verbose=false){
       errors++
      }
     }
+    if(key==='fz/cu'||key==='cu/fz'){
+     // Four corner clearances, each with one legal direction. Traffic
+     // on Fitzroy travels toward decreasing station numbers.
+     if(routes.fz.oneWay!==-1||routes.cu.oneWay||list.length!==4){
+      console.log('Unexpected carriageway or corner count at Cumberland',list)
+      errors++
+     }
+    }
     if(verbose)console.log('Bends',key,P.map(i=>i.toFixed(2)),list.join(' '))
    }
   }
  }
- const expected=[['q','m'],['q','e'],['q','sm'],['e','u'],['ee','u'],['ee','up'],['u','y'],['y','up'],['u','sm'],['up','sm'],['up','ge'],['up','geE'],['geE','wa'],['wa','geL'],['sm','wa'],['u','ge'],['uh','eu'],['eu','hs'],['hs','fz'],['hs','ok'],['ok','we'],['fz','we']]
+ const expected=[['q','m'],['q','e'],['q','sm'],['e','u'],['ee','u'],['ee','up'],['u','y'],['y','up'],['u','sm'],['up','sm'],['up','ge'],['up','geE'],['geE','wa'],['wa','geL'],['sm','wa'],['u','ge'],['uh','eu'],['eu','hs'],['hs','fz'],['hs','ok'],['ok','we'],['fz','we'],['fz','cu']]
  for(let [a,b] of expected){
   if(!result[a+'/'+b]&&!result[b+'/'+a]){
    console.log('Missing intersection',a,b);errors++

@@ -199,7 +199,15 @@ function navigationRoute(){
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre(eustonCuts),5.654,40)
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(atSquare.slice(0,-1)),...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
- const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1)]),4.406,40)
+ // The side road is already in the Euston frame and runs along +Z.
+ // Change axes here so widths, verges and the four physical turns
+ // continue to use the exact sections that define the surfaces.
+ const east=fitzroyAfter.slice(1).map(([x,l,r])=>[x,l-120.5,r-120.5])
+ const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1),...east]),4.406,40)
+ const arm=centre([...cumberlandNorth,...cumberlandSouth]).map(([z,x,w])=>[x,z,w])
+ const cu=corridor('Cumberland Street',euston,arm,4.596,40)
+ walkLot(euston,302.925,331.178,116.019,130.391)
+ walkLot(euston,303.193,316.224,93.348,157.328)
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts),[155.542,192.009,3.757]],4.39,30)
  ok.oneWay=1
@@ -265,7 +273,7 @@ function navigationRoute(){
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null
