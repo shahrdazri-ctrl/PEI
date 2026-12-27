@@ -29,7 +29,15 @@
    }
   }else{
    ring([[-.084,.97],[.107,.97],[.109,.65]],rubber)
-   ring([[.11,.65],[.112,.012]],0x707275,3)
+   ring([[.11,.65],[.113,.557]],0xb7b9bf,3)
+   ring([[.114,.557],[.115,.016]],0x34353a)
+   for(let i=0;i<5;i++){
+    let a0=i*tau/5
+    grid(1,1,(t,k)=>{
+     const phi=a0+(t-.5)*.414+.186*k,rad=R*interp(.049,.588,k)
+     return [(wheel+.119)*s,R+Math.cos(phi)*rad,a+Math.sin(phi)*rad]
+    },side(s),0x9b9a95,3)
+   }
   }
   axle=0
  }

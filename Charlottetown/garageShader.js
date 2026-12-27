@@ -93,6 +93,7 @@ function carPool(kind,detail){
 }
 const autoVolume=new T.Frustum(),autoSphere=new T.Sphere(v(),3.74)
 function renderCars(eye,overview){
+ const detailDistance=(movingDetail?19:39)*T.MathUtils.clamp(59/camera.fov,1,2.63)
  camera.updateMatrixWorld()
  autoVolume.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
  for(const pool of autoBatches.values())pool.count=0
@@ -104,9 +105,12 @@ function renderCars(eye,overview){
   }
   const pos=autoSphere.center.setFromMatrixPosition(o.matrix)
   let d=(eye.x-pos.x)**2+(eye.z-pos.z)**2
+  // A fixed panorama and its online reference share a camera over the road.
+  // Keep passing cars from occluding that camera while motion is paused.
+  if(o.moving&&o!==pilot&&!overview&&!driving&&d<(!live&&!playing?28.09:2.89))continue
   if(overview&&d>300**2&&o.moving)continue
   if(!overview&&(d>(movingDetail?119:174)**2||(d>7**2&&!autoVolume.intersectsSphere(autoSphere))))continue
-  const pool=carPool(o.kind,!overview&&d<(movingDetail?17:32)**2&&autoVolume.intersectsSphere(autoSphere)),k=pool.count++
+  const pool=carPool(o.kind,!overview&&d<detailDistance**2&&autoVolume.intersectsSphere(autoSphere)),k=pool.count++
   pool.setMatrixAt(k,o.matrix);pool.setColorAt(k,o.color)
   pool.geometry.attributes.roll.setX(k,o.spin)
   pool.geometry.attributes.braking.setX(k,o.brake?1:0)

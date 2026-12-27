@@ -1,13 +1,14 @@
 {
   "name": "charlottetown",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Walk and drive through a Street View study of Charlottetown, PEI",
   "scripts": {
     "build": "node build.js",
     "study": "node build.js --study",
     "geometry": "node build.js --geometry",
-    "test:traffic": "node qa/junctions.js 600",
-    "test": "npm run test:traffic"
+    "test:traffic": "node qa/junctions.js 1800",
+    "test:roads": "node qa/topology.js",
+    "test": "npm run test:roads && npm run test:traffic"
   },
   "keywords": [],
   "author": "",

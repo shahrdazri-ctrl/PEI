@@ -71,9 +71,9 @@ function grillChill(p,x,y,z,width=3.41){
  let south=group(0,0,-13.824,pi,d)
  box(south,0,4.969,.146,30.699,2.32,.336,caramel)
  box(south,0,3.873,.731,30.772,.864,1.727,ink)
- for(let u of [5.691,11.602])arcade(south,u,.116,3.477,3,[],{base:.921,high:3.384,head:1.411,trim:ink})
+ for(let u of [11.602])arcade(south,u,.116,3.477,3,[],{base:.921,high:3.384,head:1.411,trim:ink})
  dairyMark(south,12.148,5.473,.38)
- for(let u of [-7.94,-5.71,1.611])door(south,u,.109,.169,0x524a43)
+ // INCLUDE dqSummer
  // Drive-through, curb, planted islands and directional paint.
  apronLot(p,208.37,255.099,5.554,27.843,0xe0cfbf,'lot',.0194)
  apronLot(p,208.37,215.937,27.69,46.125,0xddc8b1,'lot',.02)

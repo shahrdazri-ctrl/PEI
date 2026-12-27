@@ -23,7 +23,7 @@ for b in meta:
     i=b['offset']; p=b['start']; n=b['n']; k=b['k']
     V[i:i+n]=np.frombuffer(raw,dtype='f',count=n*3,offset=p).reshape(-1,3)
     color[i:i+n]=np.frombuffer(raw,dtype='f',count=n*3,offset=p+24*n+4*k).reshape(-1,3)
-    if b['m'] in ('grass','lot','cement','road','shade','mark','fallen','street','carproxy','yard','lane') or b['lod']>0:
+    if b['m'] in ('grass','lot','washed','chain','cement','road','shade','mark','fallen','street','carproxy','yard','lane') or b['lod']>0:
         continue
     if b['m']=='glass':color[i:i+n]*=.751
     if b['m']=='brick':color[i:i+n]*=[.814,.683,.719]

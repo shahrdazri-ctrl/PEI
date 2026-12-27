@@ -1,5 +1,12 @@
 // Split static surfaces into local batches. Size classes allow the smallest details
 // (grilles, muntins, hardware) to leave the draw list sooner than walls and roofs.
+// Some views of the mall show different tenants. Change only the observed
+// storefront details when selecting a reference from one of those streets.
+let mallView='University Avenue'
+function frontageVersion(f,streetName){
+ f.userData.mallView=streetName
+ return f
+}
 const patches=[],boughs=[],palette=new Map()
 const smoothUv=new Set(['shade','mark','fallen','bark'])
 function classification(o){
@@ -18,15 +25,15 @@ function classification(o){
 function finish(bake=false){
  const batches=new Map()
  root.updateMatrixWorld();lockVehicles()
- const pos=v(),normal=v(),nm=new T.Matrix3(),col=new T.Color()
  let vertexCount=0
  root.traverse(o=>{
-  const {geo:g,m}=o.userData
+  if(o.parent?.userData.mallView)o.userData.mallView=o.parent.userData.mallView
+  const {geo:g,m,mallView}=o.userData
   if(!g)return
   const e=o.matrixWorld.elements,lod=classification(o)
   const unit=lod===2?28:44
-  const key=[Math.floor(e[12]/unit),Math.floor(e[14]/unit),m,lod].join('_')
-  if(!batches.has(key))batches.set(key,{m,lod,points:0,indices:0,items:[]})
+  const key=[Math.floor(e[12]/unit),Math.floor(e[14]/unit),m,lod,mallView||''].join('_')
+  if(!batches.has(key))batches.set(key,{m,lod,mallView,points:0,indices:0,items:[]})
   const b=batches.get(key)
   b.items.push(o)
   b.points+=g.attributes.position.count
@@ -34,34 +41,107 @@ function finish(bake=false){
   vertexCount+=g.attributes.position.count
  })
  const ao=(!bake&&window.__bakeData&&window.__bakeData.length===vertexCount)?window.__bakeData:null
- let offset=0
+ // The light bake records exact world-space bounds for the same vertex
+ // stream. Off-camera cells stay as compact primitives until approached.
+ let offset=0,i=0
+ const bounds=ao&&window.__patchBounds
  for(let [key,b] of batches){
+  const {m,lod,points:n}=b
+  b.key=key
+  b.offset=offset
+  b.ao=ao
+  offset+=n
+  if(bake){compileBlock(b,bake);continue}
+  const cell=bounds?.[i++]
+  if(cell&&cell[0]===key&&cell[1]===n)b.bounds=cell
+  if(m==='carproxy')continue
+  if(!palette.has(m))palette.set(m,surfaceMaterial(m))
+  const limit=lod===3?19:lod===2?43:lod===1?77:m==='bark'?125:m==='grass'?500:290
+  if(b.bounds){
+   let [,,x,y,z,radius]=b.bounds
+   const center=v(x,y,z)
+   patches.push([{userData:{mallView:b.mallView},visible:false},center,radius,limit,b])
+  }else{
+   const mesh=compileBlock(b,false),sphere=mesh.geometry.boundingSphere
+   patches.push([mesh,sphere.center,sphere.radius,limit,null])
+  }
+ }
+ if(!bake){
+  labels.forEach(o=>scene.attach(o))
+  if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',!!ao)
+  if(ao)delete window.__bakeData
+  delete window.__patchBounds
+  // Keep the survey groups for motion coordinates, without letting them
+  // retain every static primitive through parked vehicle parent links.
+  function detach(block){
+   let j=0
+   for(let child of block.children){
+    if(child instanceof DistrictPart)child.parent=null
+    else{
+     block.children[j++]=child
+     if(child.children.length)detach(child)
+    }
+   }
+   block.children.length=j
+  }
+  detach(root)
+ }
+ root.clear()
+}
+function compileBlock(b,bake){
+  const {offset,key,ao}=b
+  const pos=v(),normal=v(),nm=new T.Matrix3(),col=new T.Color()
   const {m,lod,points:n,indices:k}=b
-  const xyz=new Float32Array(n*3),norm=new Float32Array(n*3),uv=new Float32Array(n*2)
+  const xyz=new Float32Array(n*3),norm=new Float32Array(n*3)
   const colors=new Float32Array(n*3),ix=n<65535?new Uint16Array(k):new Uint32Array(k)
+  const fallback=!ao&&!['grass','road','cement','lot','washed'].includes(m)
+  const textured=smoothUv.has(m),omitUV=bake||m==='plain'||m==='tuft'||m==='glass'||m==='paint'||m==='lamp'||m==='displayGlass'||m==='sheet'
+  const uv=omitUV?null:new Float32Array(n*2)
   let p=0,j=0
   for(const o of b.items){
    const {geo:g,c}=o.userData
    const start=p
    nm.getNormalMatrix(o.matrixWorld);col.set(c)
+   const vert=g.attributes.position.array,nor=g.attributes.normal.array
+   const mat=o.matrixWorld.elements,r=nm.elements,fields=g.attributes.fields?.array
    for(let i=0;i<g.attributes.position.count;i++,p++){
-    pos.fromBufferAttribute(g.attributes.position,i).applyMatrix4(o.matrixWorld)
-    normal.fromBufferAttribute(g.attributes.normal,i).applyNormalMatrix(nm)
-    pos.toArray(xyz,p*3);normal.toArray(norm,p*3)
-    let a=ao?.25+.75*ao[offset+p]/255:1
-    if(!ao&&!['grass','road','cement','lot'].includes(m))a=.78+.22*Math.min(1,Math.max(0,pos.y)/1.4)
-    colors[3*p]=col.r*a;colors[3*p+1]=col.g*a;colors[3*p+2]=col.b*a
-    if(g.attributes.fields){for(let k=0;k<3;k++)colors[3*p+k]=g.attributes.fields.array[3*i+k]}
+    let j=3*i,k=3*p,X=vert[j],Y=vert[j+1],Z=vert[j+2]
+    pos.x=xyz[k]=mat[0]*X+mat[4]*Y+mat[8]*Z+mat[12]
+    pos.y=xyz[k+1]=mat[1]*X+mat[5]*Y+mat[9]*Z+mat[13]
+    pos.z=xyz[k+2]=mat[2]*X+mat[6]*Y+mat[10]*Z+mat[14]
+    X=nor[j];Y=nor[j+1];Z=nor[j+2]
+    const nx=r[0]*X+r[3]*Y+r[6]*Z,ny=r[1]*X+r[4]*Y+r[7]*Z,nz=r[2]*X+r[5]*Y+r[8]*Z
+    const inv=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1)
+    normal.x=norm[k]=nx*inv;normal.y=norm[k+1]=ny*inv;normal.z=norm[k+2]=nz*inv
+    if(fields){
+     colors[k]=fields[j];colors[k+1]=fields[j+1];colors[k+2]=fields[j+2]
+    }else{
+     const a=ao?.25+.75*ao[offset+p]/255:fallback?.78+.22*Math.min(1,Math.max(0,pos.y)/1.4):1
+     colors[k]=col.r*a;colors[k+1]=col.g*a;colors[k+2]=col.b*a
+    }
+    if(omitUV)continue
     let u=0,w=0
-    if(smoothUv.has(m)){u=g.attributes.uv.getX(i);w=g.attributes.uv.getY(i)}
+    if(textured){u=g.attributes.uv.getX(i);w=g.attributes.uv.getY(i)}
+    else if(m==='chain'){
+     const axis=Math.abs(normal.z)>.66?pos.x:pos.z
+     u=(axis+pos.y*.835)/.091;w=(axis-pos.y*.835)/.091
+    }
     else if(m==='barkpole'){u=(pos.x+pos.z)*.8;w=pos.y*.49}
+    else if(m==='wood'&&Math.abs(normal.y)<.2&&o.scale.y>o.scale.x*1.4&&o.scale.y>o.scale.z*1.4){u=pos.y/2.31;w=(pos.x+pos.z)/1.676}
+    else if(m==='cedar'){u=(pos.x+pos.z)/2.774;w=pos.y/3.04}
     else if(m==='tin'){u=(pos.x+pos.z)/2.087;w=pos.y/4}
-    else if((m==='brick'||m==='wood')&&Math.abs(normal.y)>.81){u=pos.x/2.245;w=pos.z/2.245}
-    else if(m==='side'||m==='brick'||m==='wood'){
+    else if((m==='brick'||m==='block'||m==='redBlock'||m==='wood')&&Math.abs(normal.y)>.81){u=pos.x/2.245;w=pos.z/2.245}
+    else if(m==='side'||m==='brick'||m==='block'||m==='redBlock'||m==='wood'){
      u=(pos.x+pos.z)/(m==='side'?3:2.2)
      w=pos.y/(m==='side'?2.05:2.2)
     }
-    else if(m==='roof'){
+    else if((m==='cement'||m==='road'||m==='lot'||m==='washed')&&Math.abs(normal.y)<.478){
+     u=(pos.x*normal.z-pos.z*normal.x)/2.71;w=pos.y/2.71
+    }
+    else if(m==='tin'&&Math.abs(normal.y)<.3){
+     u=(pos.x*normal.z-pos.z*normal.x)/2.817;w=pos.y/3.245
+    }
+    else if(m==='roof'||m==='tin'){
      let planar=Math.hypot(normal.x,normal.z)
      if(planar>.04){
       u=(pos.x*normal.z-pos.z*normal.x)/(planar*3.4)
@@ -71,31 +151,23 @@ function finish(bake=false){
     else{let scale=m==='grass'?6:m==='road'||m==='lane'?7:4;u=pos.x/scale;w=pos.z/scale}
     uv[2*p]=u;uv[2*p+1]=w
    }
-   if(g.index)for(let a of g.index.array)ix[j++]=a+start
+   if(g.index){const indices=g.index.array;for(let t=0;t<indices.length;t++)ix[j++]=indices[t]+start}
    else for(let i=0;i<g.attributes.position.count;i++)ix[j++]=i+start
   }
-  if(bake){bake({m,lod,xyz,norm,ix,offset,key,colors});offset+=n;continue}
-  offset+=n
-
-  if(!palette.has(m))palette.set(m,m==='carproxy'?new T.MeshBasicMaterial({depthWrite:false,colorWrite:false}):surfaceMaterial(m))
+  if(bake){bake({m,lod,xyz,norm,ix,offset,key,colors});return}
   const g=new T.BufferGeometry()
-  for(let [key,arr,size] of [['position',xyz,3],['normal',norm,3],['color',colors,3],['uv',uv,2]])g.setAttribute(key,new T.BufferAttribute(arr,size))
+  for(let [key,arr,size] of [['position',xyz,3],['normal',norm,3],['color',colors,3],['uv',uv,2]])if(arr)g.setAttribute(key,new T.BufferAttribute(arr,size))
   g.setIndex(new T.BufferAttribute(ix,1))
-  g.computeBoundingSphere()
+  if(b.bounds)g.boundingSphere=new T.Sphere(v(b.bounds[2],b.bounds[3],b.bounds[4]),b.bounds[5]+.00001)
+  else g.computeBoundingSphere()
   const mesh=new T.Mesh(g,palette.get(m))
   mesh.receiveShadow=m!=='shade'
-  mesh.castShadow=lod===0&&!['grass','road','cement','lot','shade','mark','yard','lane'].includes(m)
+  mesh.castShadow=lod===0&&!['grass','road','cement','lot','washed','chain','displayGlass','shade','mark','yard','lane','paving'].includes(m)
   mesh.matrixAutoUpdate=false
+  mesh.userData.mallView=b.mallView
   mesh.name=key
   scene.add(mesh)
-  patches.push([mesh,g.boundingSphere.center,g.boundingSphere.radius,lod===3?19:lod===2?43:lod===1?77:m==='bark'?125:m==='grass'?500:290])
- }
- if(!bake){
-  labels.forEach(o=>scene.attach(o))
-  if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',!!ao)
-  if(ao)delete window.__bakeData
- }
- root.clear()
+  return mesh
 }
 function localVisibility(eye,overview){
  for(let [center,radius,meshes] of boughs){
@@ -103,12 +175,19 @@ function localVisibility(eye,overview){
   const level=overview?2:d<radius+(movingDetail?7:30)?0:d<radius+(movingDetail?38:78)?1:d<radius+(movingDetail?165:260)?2:3
   for(let k=0;k<3;k++)meshes[k].visible=level===k
  }
- const visibleSignDistance=movingDetail?77:138
- for(let label of labels)label.visible=!overview&&label.position.distanceToSquared(eye)<visibleSignDistance*visibleSignDistance
- for(let [mesh,center,radius,limit] of patches){
+ const zoomWeight=T.MathUtils.clamp(65/camera.fov,1,2.46)
+ const visibleSignDistance=(movingDetail?77:143)*zoomWeight
+ for(let label of labels)label.visible=!overview&&(!label.userData.mallView||label.userData.mallView===mallView)&&label.position.distanceToSquared(eye)<visibleSignDistance*visibleSignDistance
+ for(const cell of patches){
+  let [mesh,center,radius,limit,block]=cell
   let d=(eye.x-center.x)**2+(eye.z-center.z)**2
   if(movingDetail&&limit<=150)limit*=.769
-  mesh.visible=overview?limit>=250:d<(radius+limit)**2
+  let visible=(!mesh.userData.mallView||mesh.userData.mallView===mallView)&&(overview?limit>=250:d<(radius+limit*(limit<125?zoomWeight:1))**2)
+  if(visible&&block){
+   cell[0]=mesh=compileBlock(block,false)
+   cell[4]=null
+  }
+  mesh.visible=visible
  }
 }
 

@@ -59,7 +59,7 @@ function lineOfTravel(...segments){
     let [x,z]=followLane(road,s,side+drift)
     put(x,z,road.speed*.277778,road)
    }
-   const bars=road===routes.q?[-74,-3.2,87.9,160.42].map(x=>250+x):road===routes.u?[-.31,120.768]:[]
+   const bars=road===routes.q?[-74,-3.2,93.091,164.693].map(x=>250+x):road===routes.u?[-200.112,-125.771,-67.31,53.768].map(x=>stationAt(routes.u,university,x,1.31)):[]
    for(let s of bars){
     let d=(s-from)*dir
     if(d>=0&&d<length)crosses.push({s,road,t:start+d})
@@ -183,14 +183,21 @@ function planSpeed(c,actor,dt){
    if(gap<1.16&&c.speed<.17){
      c.wait+=dt
      if(c.wait>1.123){
-       // At the end of Eden, the major street has priority.
+       // Major-road traffic can accelerate again as soon as a pedestrian
+       // clears the preceding crossing. Bound its travel over the full
+       // time to clear this turn, even when it is almost stopped now.
        const after=sectionAt(c.line,stop+16)
-       const coming=traffic.some(b=>{
-        if(!b.present||b===c||b.road!==after.road)return false
-        let dx=after.x-b.x,dz=after.z-b.z
-        const along=dx*b.dx+dz*b.dz
-        return along> -6.891&&along<b.speed*3.729+3.617&&Math.abs(dx*b.dz-dz*b.dx)<2.22
-       })
+       function conflicts(x,z,ux,uz,speed,desired,half,width){
+        const dx=after.x-x,dz=after.z-z,along=dx*ux+dz*uz
+        if(Math.abs(dx*uz-dz*ux)>c.width+width+.412||along<-(half+c.half+2.172))return false
+        const turnTime=4.65,accel=2.311
+        const ramp=Math.max(0,Math.min(turnTime,(desired-speed)/accel))
+        const reach=speed*turnTime+accel*ramp*(turnTime-ramp*.5)
+        return along<=reach+half+c.half+1.733
+       }
+       const coming=traffic.some(b=>b.present&&b!==c&&b.road===after.road&&
+        conflicts(b.x,b.z,b.dx,b.dz,b.speed,b.desired,b.half,b.width))||
+        actor&&conflicts(actor.x,actor.z,Math.sin(actor.angle),-Math.cos(actor.angle),Math.max(0,actor.speed),Math.max(actor.speed,10.82),2.36,1.127)
        if(!coming){c.obedience=stop+.1;c.wait=0}
      }
    }

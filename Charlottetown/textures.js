@@ -4,6 +4,24 @@ function texture(size,draw){
 }
 
 const maps={...photos,
+ paving:texture(1024,(g,n)=>{
+   const s=seed;seed=7974521
+   g.fillStyle='#756b5c';g.fillRect(0,0,n,n)
+   for(let i=-1;i<=20;i++)for(let j=-1;j<=20;j++){
+    let u=i*n/20,v=j*n/20+(i%2)*n/40,w=n/20
+    let tone=range(126,188)
+    g.fillStyle='rgb('+[tone,tone*.814,tone*.756].join(',')+')'
+    g.beginPath()
+    for(let [x,y] of [[.17,.031],[.823,.031],[.823,.152],[.973,.152],[.973,.821],[.823,.821],[.823,.968],[.17,.968],[.17,.821],[.025,.821],[.025,.152],[.17,.152]])g.lineTo(u+w*x,v+w*y)
+    g.closePath();g.fill();g.strokeStyle='rgba(225,209,185,.31)';g.lineWidth=1.66;g.stroke()
+   }
+   let pix=g.getImageData(0,0,n,n)
+   for(let i=0;i<pix.data.length;i+=4){
+    let f=range(-18,16)
+    for(let j=0;j<3;j++)pix.data[i+j]+=f
+   }
+   g.putImageData(pix,0,0);seed=s
+ }),washed:photos.lot,block:photos.brick,redBlock:photos.brick,
  tin:texture(512,(g,n)=>{for(let i=0;i<n;i++){let a=i%32;let t=239+6*(r()-.5)-(a<4?38*Math.cos(a*.383):0)+(a>27?13:0);g.fillStyle='rgb('+t+','+t+','+t+')';g.fillRect(i,0,1,n)}}),
  side:texture(512,(g,n)=>{
  const px=g.createImageData(n,n)

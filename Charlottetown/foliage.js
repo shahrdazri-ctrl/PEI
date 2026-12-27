@@ -64,12 +64,12 @@ function trunk(x,z){
  }
  return {woodPath,place}
 }
-function tree(x,s,height,w,c=pick(greens),n=24){
+function tree(x,s,height,w,c=pick(greens),n=24,girth=1,hang=0){
  const z=-s
  if(w<height*.155)return fir(x,s,w,height,c)
  const old=treeSeed(x,z)
  const {woodPath,place}=trunk(x,z)
- const crown=w*range(.89,1.07),phase=r()*tau,rad=Math.max(.081,Math.min(w*.121,height*.02)*range(.8,1.12))
+ const crown=w*range(.89,1.07),phase=r()*tau,rad=girth*Math.max(.081,Math.min(w*.121,height*.02)*range(.8,1.12))
  const leanX=range(-.108,.109)*w,leanZ=range(-.12,.128)*w
  const point=t=>v(x+(leanX+.048*w*Math.sin(7*t+phase))*t,height*t,z+(leanZ+.041*w*Math.cos(9*t+phase))*t)
  const bend=(p,a,d,y)=>p.clone().add(v(Math.sin(a)*d,y,Math.cos(a)*d))
@@ -86,9 +86,9 @@ function tree(x,s,height,w,c=pick(greens),n=24){
  for(let i=0;i<length;i++){
   const a=i*2.39996+phase+range(-.23,.24)
   const t=(i+.3)/length
-  const p0=point(.225+t*.456+range(-.02,.033))
+  const p0=point(.225+t*.456+range(-.02,.033)-hang*.052*(1-t))
   const reach=crown*range(.57,.87)*Math.sqrt(1-.83*t*t)
-  const h=height*(.462+.423*t+range(-.037,.063))
+  const h=height*(.462+.423*t+range(-.037,.063)-hang*.156*(1-t))
   const dy=h-p0.y
   let p1=bend(p0,a+.14,reach*.273,dy*.391)
   let p2=bend(p0,a+.03,reach*.583,dy*.614)

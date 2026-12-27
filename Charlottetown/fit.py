@@ -1,6 +1,7 @@
 """Fit street-facing edges to the same points picked in consecutive panoramas.
 Every input row is [camera index, compass bearing, left eave x, right eave x, eave y].
 Pixels are measured in a visible 800 by 465 window 10 px from the top left.
+Either horizontal position can be null when that end lies outside the frame.
 The edge labels follow screen order. Elevations are relative to a level street.
 """
 import json, math, sys
@@ -18,7 +19,7 @@ def local(data):
 
 def fit(data,points,jitter=128):
     coords=local(data)
-    index,heading,left,right,y=np.array(points).T
+    index,heading,left,right,y=np.asarray(points,dtype=float).T
     x,z=coords[index.astype(int)].T
     theta=np.deg2rad(heading-245)+data["basis"][2]
     cs=np.cos(theta)
@@ -35,6 +36,10 @@ def fit(data,points,jitter=128):
         u=dx*cs[:,None]+dz*sn[:,None]
         return np.c_[410+F*u/d,242.5+F*(CAM_H-height)/d.mean(axis=1)]
     uv=np.stack([left,right,y],axis=1)
+    observed=np.isfinite(uv)
+    edges=observed[:,:2].ravel()
+    if edges.sum()<3 or not observed[:,2].any():
+        raise ValueError('Need at least three horizontal picks and one height')
     def linear(uv,cam):
         actualx=cam[:,:,0:1]
         actualz=cam[:,:,1:2]
@@ -44,19 +49,20 @@ def fit(data,points,jitter=128):
         design=np.stack([k,k*np.array([.5,-.5])*side,q],axis=-1)
         target=k*actualx+q*actualz
         a=design.reshape((-1,n*2,3))
-        estimate=(np.linalg.pinv(a)@target.reshape((-1,n*2,1))).squeeze(-1)
+        estimate=(np.linalg.pinv(a[:,edges])@target.reshape((-1,n*2,1))[:,edges]).squeeze(-1)
         d=(estimate[:,0,None]-actualx[:,:,0])*sn-(estimate[:,2,None]-actualz[:,:,0])*cs
-        h=CAM_H+np.median((242.5-uv[:,:,2])*d/F,axis=1)
+        h=CAM_H+np.median(((242.5-uv[:,:,2])*d/F)[:,observed[:,2]],axis=1)
         return np.c_[estimate,h]
     cam=coords[index.astype(int)]
     start=linear(uv[None],cam[None])[0]
-    result=least_squares(lambda m:(project(m)-uv).ravel(),start,loss='soft_l1',f_scale=5)
+    result=least_squares(lambda m:(project(m)-uv)[observed],start,loss='soft_l1',f_scale=5)
     # Sensitivity to imperfect camera centres and ambiguous overhangs
     rng=np.random.default_rng(26)
     trials=linear(uv+rng.normal(0,3,(jitter,n,3)),cam+rng.normal(0,.20,(jitter,n,2)))
     offsets=project(result.x)-uv
     return dict(xwhz_key=["centre","width","setback","height"],metres=np.round(result.x,2).tolist(),
-                projectedOffsetsPx=np.round(offsets,1).tolist(),rmsPx=round(float(np.mean(offsets**2)**.5),2),
+                projectedOffsetsPx=np.where(observed,np.round(offsets,1).astype(object),None).tolist(),
+                rmsPx=round(float(np.mean(offsets[observed]**2)**.5),2),
                 sensitivityMetres=np.round(np.std(trials,axis=0),2).tolist(),
                 evaluations=result.nfev,perturbations=jitter)
 def main():

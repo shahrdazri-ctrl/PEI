@@ -6,12 +6,13 @@ function path(s,k=1){let i=1;while(i<track.length-1&&s>track[i][0])i++;let a=tra
 const white=0xf7f5e9,glass=0x405361,wood=0x93765d,iron=0x353839,roof=0x8d9096,stone=0xbab3a7
 const root=new T.Group(),cube=new T.BoxGeometry(),plane=new T.PlaneGeometry(),cyl=new T.CylinderGeometry(1,1,1,9),densities=new Map()
 function group(x,y,z,rot=0,parent=root){let o=new T.Group();o.position.set(x,y,z);o.rotation.y=rot;parent.add(o);return o}
+// INCLUDE districtParts
 function part(parent,geo,x,y,z,w,h,d,c,m='plain'){
- let o=group(x,y,z,0,parent);o.scale.set(w,h,d);o.userData={geo,c,m};return o
+ return new DistrictPart(parent,geo,x,y,z,w,h,d,c,m)
 }
 function box(p,x,y,z,w,h,d,c,m){
  let geo=cube
- if((m==='tin'||m==='side'||m==='brick'||m==='roof'||m==='wood'||(h>=2&&m===undefined))&&Math.max(w*h,h*d,w*d)>4){
+ if((m==='cedar'||m==='tin'||m==='side'||m==='brick'||m==='block'||m==='redBlock'||m==='roof'||m==='wood'||(h>=2&&m===undefined))&&Math.max(w*h,h*d,w*d)>4){
  const nx=Math.max(1,Math.ceil(w/1.1)),ny=Math.max(1,Math.ceil(h/.87)),nz=Math.max(1,Math.ceil(d/1.1))
  const key=nx+','+ny+','+nz
  if(!densities.has(key))densities.set(key,new T.BoxGeometry(1,1,1,nx,ny,nz))

@@ -121,6 +121,21 @@ function dress(spec){
    form(chest,0xb8aa93,.003,1.398,.133,.008,.019,.005,2)
    for(let s of [-1,1])cord(waist,colour(coat,.368),[[.085*s,1.004,.121],[.14*s,1.115,.09]],.006)
  }
+ if(spec.hiVis){
+  // Tape conforms to the jacket. Chest and shoulder sections follow the
+  // same bones as the fabric and extend across the shoulder to the back.
+  for(let y of [1.058,1.169]){
+   let joint=y<1.1?waist:[waist,chest,.54]
+   let w=y<1.1?.198:.207
+   loft(chest,0xe08129,[[y-.041,w,.155,0,.002,joint],[y+.04,w,.155,0,.002,joint]],20)
+   loft(chest,0xe5ece1,[[y-.025,w+.002,.157,0,.002,joint],[y+.026,w+.002,.158,0,.002,joint]],20)
+  }
+  for(let s of [-1,1]){
+   let guides=[[.103,1.153,.121],[.109,1.292,.148],[.126,1.381,.132],[.134,1.466,.065],[.127,1.469,-.057],[.139,1.412,-.11],[.123,1.307,-.152],[.114,1.173,-.124]]
+   for(let u of [-.025,.025])cord(chest,0xe9812b,guides.map(([x,y,z])=>[s*(x+u),y,z]),.016)
+   cord(chest,0xd4dedc,guides.map(([x,y,z])=>[s*x,y,z]),.024)
+  }
+ }
  // INCLUDE apparel
  // INCLUDE portrait
  // INCLUDE strides

@@ -51,21 +51,22 @@ function walls(p,w,d,h,c,base=.24){
  for(let s of [-1,1])for(let z=-.8;z>-d;z-=2)shade(p,s*w*.5,z,2.31,5.6)
  box(p,0,h-.04,.015,w+.15,.18,.13,white)
 }
-function gable(p,w,d,h,rise,c,col=roof,profile){
+function gable(p,w,d,h,rise,c,col=roof,profile,cover='roof'){
  let pts=profile||[[-w/2,0],[0,rise],[w/2,0]]
  for(let z of [0,-d])face(p,(z===0?pts.slice().reverse():pts).map(([x,y])=>[x,h+y,z]),c,'side')
  for(let i=1;i<pts.length;i++){
  let [a,b]=pts[i-1],[u,l]=pts[i],angle=Math.atan2(l-b,u-a),len=Math.hypot(l-b,u-a)
  if(a===u){box(p,a,h+Math.max(b,l)/2,-d/2,.08,Math.max(b,l),d,c,"side");continue;}let o=group((a+u)/2,h+(l+b)/2,-d/2,0,p);o.rotation.z=angle
- box(o,0,.05,0,len+.23,.17,d+.58,col,'roof')
+ box(o,0,.05,0,len+.23,.17,d+.58,col,cover)
+ if(cover==='tin')for(let u=-d*.5-.227;u<=d*.5+.27;u+=.291)box(o,0,.139,u,len+.216,.026,.022,0xb9b29f)
  for(let z of [-1,1])box(o,0,.005,z*(d/2+.29),len+.22,.19,.07,white)
  }
  for(let x of [-1,1])box(p,x*(w/2+.1),h,-d/2,.144,.18,d+.54,white)
 }
-function house(p,w,d,h,rise,c,cross=false,col=roof,base=.24){
+function house(p,w,d,h,rise,c,cross=false,col=roof,base=.24,cover='roof'){
  walls(p,w,d,h,c,base)
- if(cross)gable(group(-w/2,0,-d/2,-pi/2,p),d,w,h,rise,c,col)
- else gable(p,w,d,h,rise,c,col)
+ if(cross)gable(group(-w/2,0,-d/2,-pi/2,p),d,w,h,rise,c,col,null,cover)
+ else gable(p,w,d,h,rise,c,col,null,cover)
 }
 function deck(p,x,w,y,depth,c=wood,rail=true,n=3){
  box(p,x,y-.105,depth/2,w,.2,depth,c)
@@ -99,12 +100,12 @@ function fence(p,x,z,x2,z2,h=1,c=wood){
 // INCLUDE gardenPatio
 // INCLUDE mintHome
 // INCLUDE hankRoof
-for(let [x,s] of [[-29,49],[49,153]]){
+for(let [x,s] of [[-30.613,49],[49,153]]){
  let p=home(s,x,Math.sign(x));house(p,19,11,8,2,pick([0xabc2d4,0xd9cabc,0xdfdcc7]),true)
  for(let i=-8;i<=8;i+=3.2)for(let j=1.6;j<8;j+=2.75)pane(p,i,j,0,1.33,1.37,2)
 }
-function bin(x,s,c=pick([0x3a563b,0x35383d])){
- let p=group(x,0,-s,range(-.3,.3))
+function bin(x,s,c=pick([0x3a563b,0x35383d]),groundY=0,yaw=0){
+ let p=group(x,groundY,-s,yaw+range(-.3,.3))
  box(p,0,.53,0,.54,.94,.58,c);box(p,0,1.01,0,.619,.09,.69,c)
  box(p,0,1.07,-.3,.66,.07,.08,iron);shade(p,0,0,1.4,1.38)
  for(let a of [-1,1])post(p,a*.27,.125,-.24,.119,.087,0x211f21).rotation.z=pi/2
@@ -142,10 +143,10 @@ for(let [x,s,yaw,c,k,taxi=0] of [
    }
  }
 }
-car(-6.817,5.641,-pi*.493,0xf4f3ef,0);car(-6.442,7.595,-1.76,0x5d6888);car(-6.845,18.133,-1.65,0x242529,1)
+car(-6.817,5.365,-pi*.493,0xf4f3ef,0);car(-6.442,7.858,-1.743,0x5d6888);car(-6.845,18.133,-1.65,0x242529,1)
 car(8.847,39.871,pi-.065,0x434341,4)
 car(21.654,64.364,pi*.529,0x364a68)
-car(30.125,65.965,pi*.494,0x933229,2)
+car(28.691,65.965,pi*.494,0x933229,2)
 car(19.029,81.341,-pi*.511,0x303337,1)
 car(16.854,102.437,pi*.491,0x172746)
 function wire(a,b,slack=.6){

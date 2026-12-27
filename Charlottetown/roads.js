@@ -85,9 +85,9 @@ function meterRail(p,x,y,count=3,high=6.5){
  box(p,x-.12,(high+y)*.5,.135,.06,high-y,.065,0x6e7276)
  box(p,x+.116,(y-.55)*.5,.135,.034,y-.55,.041,0x5b5757)
 }
-function permitSign(p,x,z,a=0){
- let q=group(x,0,z,a,p)
- post(q,0,1.31,0,.029,2.63,0x868c8d)
+function permitSign(p,x,z,a=0,existing=false){
+ let q=group(x,existing?-.637:0,z,a,p)
+ if(!existing)post(q,0,1.31,0,.029,2.63,0x868c8d)
  box(q,0,2.34,0,.366,.546,.033,0xb1b4b4)
  sign(q,0,2.34,.021,.35,.53,'#f1f1e5',(g,txt)=>{
   txt('P',.175,.167,.226,.255,'#272828')

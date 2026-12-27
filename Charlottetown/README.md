@@ -26,11 +26,24 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-This is a partial reconstruction of Charlottetown, Prince Edward Island. It covers Maloney Drive from Queen Street to the parking area, about 496 m of Queen Street, about 265 m along Eden Street and the first 135 m along University Avenue by Eden. The interactive map shows the roads you can explore. The city and the full 10 km radius are incomplete. Street ends, gaps in distant scenery and empty terrain are visible at the boundaries.
+The current build has 3.63 km of connected routes on twelve streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
-The project uses observations from 104 distinct Google Street View camera positions on those four streets. No satellite imagery, other building data or other street maps supplied the layout. Camera-positions.csv lists the local coordinates and links to the source panoramas. Google imagery is viewed through the comparison button and is not packaged. The supplied JPEGs are renders of the 3D model. Panorama dates differ, and some locations have inconsistent address labels. Access and the available images can change.
+| Road | Modelled length | Road | Modelled length |
+| --- | ---: | --- | ---: |
+| Maloney Drive | 190 m | Queen Street | 496 m |
+| Eden Street | 413 m | University Avenue | 387 m |
+| Upper Prince Street | 347 m | Young Street | 147 m |
+| Summer Street | 514 m | Pond Street | 249 m |
+| Gerald Street | 338 m | Walthen Drive | 310 m |
+| Hillcrest Avenue | 115 m | Upper Hillsborough Street | 120 m |
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 54 building fronts and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. In this build, gaps in buildings are still visible along Upper Prince and near the southern end of Upper Hillsborough. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
+
+The project records 372 distinct Google Street View positions and 101 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+
+The photo dates vary. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
+
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 293 building fronts and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
@@ -52,10 +65,13 @@ python3 tiepoints.py
 npm run build
 ```
 
+During startup, the viewer prepares nearby geometry first. The lists in assets/cells.json are derived from the same mesh as the lighting. Regenerate both after changing geometry. The lighting bake calls cell_bounds.py automatically.
+
 probes.py samples the modeled scene for approximate local reflections. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
 
 ## Checks
 
+- `npm test` checks the routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
 - With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
 - `node build.js --study` creates qa/test.html with camera and simulation inspection hooks. Use `python3 qa/exercise.py` to check walking, driving, the map, mobile layout and weather.

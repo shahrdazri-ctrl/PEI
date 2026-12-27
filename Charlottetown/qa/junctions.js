@@ -8,8 +8,9 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  'const scene=new T.Scene(),maps={shade:null},weatherUniforms={},shaderClimate=\"\";function label(){} function sign(){} function decal(){}\n'+
  include(content('scene').split('// Geometry begins')[1].split('// INCLUDE motion')[0])+
  include(content('motion'))+'; return {traffic,people,corridors,substep,updateMotion,meets,obstacles,followLane,routes,walkPose}'
-const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T',src)(T)
-const seconds=+process.argv[2]||210,period=.05
+const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T','"use strict";\n'+src)(T)
+const seconds=+process.argv[2]||210,period=+(process.env.TRAFFIC_STEP||.05)
+if(!Number.isFinite(period)||period<=0||period>.1)throw Error("Set TRAFFIC_STEP between zero and .1 second")
 const events=new Map()
 function event(type,details,time){
  if(!events.has(type))events.set(type,{n:0,first:{time,details},last:null})

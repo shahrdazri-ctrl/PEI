@@ -1,0 +1,70 @@
+// Offline pass over actual oriented footprints, including all currently parked
+// vehicles and the drivable centre line. No imagery or network is required.
+import turns from './turns.js'
+import fs from 'node:fs'
+import * as T from 'three'
+const content=name=>fs.readFileSync(name+'.js','utf8')
+const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(content(n)))
+const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
+ 'function label(){} function sign(){} function decal(){}\n'+
+ include(content('scene').split('// Geometry begins')[1].split('// INCLUDE motion')[0])+
+ content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
+ '; return {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
+const {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
+const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
+const flat=f=>f.map(v=>Math.round(v*100)/100)
+const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
+let bad=0
+function penetration(a,b){
+ const dx=b.x-a.x,dz=b.z-a.z,c=Math.abs(a.ca*b.ca+a.sa*b.sa),s=Math.abs(a.ca*b.sa-a.sa*b.ca)
+ function gap(q,p){
+  let u=Math.abs(dx*q.ca-dz*q.sa),v=Math.abs(dx*q.sa+dz*q.ca)
+  return Math.min(q.a+p.a*c+p.b*s-u,q.b+p.a*s+p.b*c-v)
+ }
+ return Math.min(gap(a,b),gap(b,a))
+}
+let inside=0
+function inBay(unit,car){
+ if(!unit.openings?.length||car.kind!==3)return false
+ let dx=car.x-unit.x,dz=car.z-unit.z,x=dx*unit.ca-dz*unit.sa,z=dx*unit.sa+dz*unit.ca
+ let c=Math.abs(car.ca*unit.ca+car.sa*unit.sa),s=Math.abs(car.ca*unit.sa-car.sa*unit.ca)
+ let w=car.a*c+car.b*s,d=car.a*s+car.b*c
+ return z-d> -unit.b&&z+d<unit.b&&unit.openings.some(([l,r,h])=>h>2.2&&x-w>l&&x+w<r)
+}
+for(let [id,a] of all.entries()){
+ for(let i=id+1;i<all.length;i++){
+  let b=all[i]
+  if(a.kind!==3&&b.kind!==3)continue
+  if(Math.abs(b.x-a.x)+Math.abs(b.z-a.z)>2*(a.a+a.b+b.a+b.b))continue
+  let over=penetration(a,b)
+  if(over>.025&&(inBay(a,b)||inBay(b,a))){inside++;continue}
+  if(over>.025){console.log('parked overlap',over.toFixed(2),desc(a),desc(b));bad++}
+ }
+}
+let count=0
+for(let [name,q] of Object.entries(routes)){
+ let blocked=[],last=-10
+ for(let d=2.215;d<q.distance-2.2;d+=.237){
+  let [x,z,yaw]=followLane(q,d)
+  if(vehicleClear(x,z,yaw,false)){count++;continue}
+  if(d-last>1.2){
+   let a={x,z,a:.866,b:2.261,ca:Math.cos(yaw),sa:-Math.sin(yaw)}
+   blocked.push([flat([d,x,z]),all.filter(b=>penetration(a,b)>-.22).map(desc)])
+  }
+  last=d
+ }
+ console.log(q.name,Math.round(q.distance),'m',blocked.length?'blocked sections '+JSON.stringify(blocked):'clear along centre')
+ bad+=blocked.length
+}
+const distances=new Map()
+for(const path of Object.values(routes))distances.set(path.name,(distances.get(path.name)||0)+path.distance)
+console.log('Route metres',Math.round([...distances.values()].reduce((a,b)=>a+b,0)),Object.fromEntries([...distances.entries()].map(([k,v])=>[k,Math.round(v)])))
+bad+=turns(routes,vehicleClear,process.argv.includes('--turns'))
+if(process.argv.includes('--bounds')){
+ const envelopes=parcels.filter(a=>a.a>2.11&&a.b>2.11)
+ for(let [i,a] of envelopes.entries())for(let b of envelopes.slice(i+1)){
+  if(penetration(a,b)>.63)console.log('adjacent footprints',desc(a),desc(b))
+ }
+}
+console.log(count,'drive checks',parking.length,'parked vehicles, including',inside,'inside service bays',parcels.length,'parcel rectangles',bad,'issues')
+if(bad)process.exitCode=1

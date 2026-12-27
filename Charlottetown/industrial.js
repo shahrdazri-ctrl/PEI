@@ -2,7 +2,7 @@
 // so that a view from an angle can see into an open service bay.
 function unit(p,x,z,w,d,h,rise,col,fascia=col,gap=[],mat='tin',direction=z>0?pi:0){
  const front=group(x,0,z,direction,p)
- recordParcel(front,0,-d*.5,w,d)
+ recordParcel(front,0,-d*.5,w,d,true,0,gap)
  for(let s of [-1,1]){
   box(front,s*(w*.5-.081),h*.5,-d*.5,.162,h,d,col,mat)
   box(front,s*(w*.5-.088),.149,-d*.5,.18,.305,d,0x938e88,'cement')

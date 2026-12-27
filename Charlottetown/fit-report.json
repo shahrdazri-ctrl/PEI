@@ -1,4 +1,224 @@
 {
+  "eastSideEden/EdenSide145": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      125.35,
+      16.53,
+      8.92,
+      5.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        -3.0,
+        -3.5
+      ],
+      [
+        -2.4,
+        2.9,
+        2.1
+      ],
+      [
+        -4.6,
+        -0.2,
+        3.2
+      ]
+    ],
+    "rmsPx": 2.86,
+    "sensitivityMetres": [
+      0.19,
+      0.39,
+      0.2,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "eastSideEden/AptWhite57": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      96.93,
+      17.66,
+      -7.45,
+      7.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.3,
+        0.2,
+        12.2
+      ],
+      [
+        -0.1,
+        0.2,
+        -3.8
+      ]
+    ],
+    "rmsPx": 5.65,
+    "sensitivityMetres": [
+      0.19,
+      0.53,
+      0.27,
+      0.19
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "eastSideEden/WhiteBay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      77.67,
+      8.79,
+      8.41,
+      4.28
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.9,
+        -2.8,
+        -1.1
+      ],
+      [
+        -2.8,
+        2.8,
+        1.0
+      ],
+      [
+        0.7,
+        0.2,
+        0.1
+      ]
+    ],
+    "rmsPx": 1.82,
+    "sensitivityMetres": [
+      0.17,
+      0.26,
+      0.26,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eastSideEden/EdenGables": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      76.43,
+      10.82,
+      -7.06,
+      6.21
+    ],
+    "projectedOffsetsPx": [
+      [
+        -20.5,
+        2.3,
+        15.3
+      ],
+      [
+        1.4,
+        -1.4,
+        -3.5
+      ]
+    ],
+    "rmsPx": 10.63,
+    "sensitivityMetres": [
+      0.2,
+      0.4,
+      0.28,
+      0.16
+    ],
+    "evaluations": 10,
+    "perturbations": 128
+  },
+  "eastSideEden/RoseShutters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      64.7,
+      5.3,
+      4.79,
+      3.58
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.2,
+        4.9,
+        -2.0
+      ],
+      [
+        0.8,
+        -0.8,
+        1.0
+      ]
+    ],
+    "rmsPx": 2.43,
+    "sensitivityMetres": [
+      0.25,
+      0.33,
+      0.29,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "eastSideEden/MikeEnd": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      43.24,
+      12.52,
+      6.11,
+      7.01
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -1.3,
+        3.1
+      ],
+      [
+        0.0,
+        0.0,
+        -1.2
+      ]
+    ],
+    "rmsPx": 1.47,
+    "sensitivityMetres": [
+      0.32,
+      0.68,
+      0.3,
+      0.21
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
   "eden/Blue shingle gable": {
     "xwhz_key": [
       "centre",
@@ -769,6 +989,1431 @@
       0.18,
       0.18,
       0.31,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "gerald/Rear garage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      39.46,
+      3.96,
+      -14.0,
+      3.24
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        1.1
+      ],
+      [
+        -0.7,
+        0.7,
+        -1.1
+      ]
+    ],
+    "rmsPx": 0.82,
+    "sensitivityMetres": [
+      0.29,
+      0.22,
+      0.53,
+      0.13
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "gerald/No 5": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      48.23,
+      7.36,
+      -7.28,
+      5.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -3.3,
+        6.6
+      ],
+      [
+        -0.5,
+        0.3,
+        0.4
+      ],
+      [
+        -0.9,
+        -0.0,
+        -8.5
+      ]
+    ],
+    "rmsPx": 3.78,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.21,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/No 7": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      61.39,
+      8.09,
+      -7.55,
+      6.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        -1.1,
+        4.1
+      ],
+      [
+        -0.7,
+        1.0,
+        -3.5
+      ]
+    ],
+    "rmsPx": 2.31,
+    "sensitivityMetres": [
+      0.18,
+      0.31,
+      0.33,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/Pale green porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      59.59,
+      3.27,
+      -5.49,
+      3.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        -0.4,
+        6.7
+      ],
+      [
+        -0.2,
+        0.3,
+        -4.9
+      ]
+    ],
+    "rmsPx": 3.38,
+    "sensitivityMetres": [
+      0.19,
+      0.14,
+      0.26,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/No 5 lower windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      49.67,
+      1.66,
+      -7.19,
+      3.61
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.0,
+        -1.0,
+        7.1
+      ],
+      [
+        -1.3,
+        -0.9,
+        0.5
+      ],
+      [
+        -0.1,
+        1.9,
+        -6.7
+      ]
+    ],
+    "rmsPx": 3.63,
+    "sensitivityMetres": [
+      0.17,
+      0.12,
+      0.22,
+      0.09
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald/Kitchen wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      31.88,
+      12.68,
+      10.09,
+      4.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.8,
+        4.3,
+        1.0
+      ],
+      [
+        4.2,
+        -4.8,
+        -1.0
+      ]
+    ],
+    "rmsPx": 3.56,
+    "sensitivityMetres": [
+      0.17,
+      0.41,
+      0.33,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/Service door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      34.45,
+      1.01,
+      10.18,
+      2.37
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        1.5
+      ],
+      [
+        0.4,
+        -0.4,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.95,
+    "sensitivityMetres": [
+      0.17,
+      0.12,
+      0.34,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "gerald/Cottage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      59.14,
+      7.49,
+      12.09,
+      3.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.8,
+        4.8,
+        6.2
+      ],
+      [
+        0.5,
+        -2.8,
+        -0.4
+      ],
+      [
+        2.6,
+        -1.4,
+        -6.0
+      ]
+    ],
+    "rmsPx": 3.69,
+    "sensitivityMetres": [
+      0.14,
+      0.18,
+      0.27,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/Red roof": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      80.82,
+      13.98,
+      6.59,
+      6.04
+    ],
+    "projectedOffsetsPx": [
+      [
+        -16.6,
+        -1.1,
+        -3.4
+      ],
+      [
+        5.1,
+        -3.2,
+        -8.9
+      ],
+      [
+        -3.9,
+        9.4,
+        32.8
+      ],
+      [
+        -2.7,
+        6.1,
+        20.2
+      ],
+      [
+        5.1,
+        -1.2,
+        25.1
+      ]
+    ],
+    "rmsPx": 13.42,
+    "sensitivityMetres": [
+      0.15,
+      0.2,
+      0.12,
+      0.16
+    ],
+    "evaluations": 12,
+    "perturbations": 128
+  },
+  "gerald/Red roof windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      85.42,
+      1.15,
+      6.84,
+      4.08
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.4,
+        -2.7,
+        2.7
+      ],
+      [
+        -1.9,
+        1.4,
+        0.2
+      ],
+      [
+        -2.3,
+        4.0,
+        -1.8
+      ],
+      [
+        -1.2,
+        -0.8,
+        -5.0
+      ]
+    ],
+    "rmsPx": 2.64,
+    "sensitivityMetres": [
+      0.16,
+      0.09,
+      0.15,
+      0.06
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald/Yellow Gerald": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      100.53,
+      5.63,
+      5.83,
+      4.91
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        -0.5,
+        -3.5
+      ],
+      [
+        -1.1,
+        1.4,
+        17.6
+      ]
+    ],
+    "rmsPx": 7.36,
+    "sensitivityMetres": [
+      0.2,
+      0.22,
+      0.23,
+      0.1
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "gerald/Yellow upper sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      101.27,
+      0.94,
+      5.97,
+      6.17
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -2.0
+      ],
+      [
+        0.4,
+        1.1,
+        4.2
+      ]
+    ],
+    "rmsPx": 1.97,
+    "sensitivityMetres": [
+      0.2,
+      0.11,
+      0.25,
+      0.15
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald/Blue window left": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      98.29,
+      1.61,
+      -4.18,
+      3.36
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.9,
+        -5.1,
+        1.6
+      ],
+      [
+        -4.8,
+        5.0,
+        -10.4
+      ],
+      [
+        6.4,
+        -1.7,
+        8.1
+      ]
+    ],
+    "rmsPx": 5.73,
+    "sensitivityMetres": [
+      0.2,
+      0.07,
+      0.16,
+      0.06
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/Blue window right": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      102.61,
+      1.63,
+      -4.09,
+      3.23
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -1.7
+      ],
+      [
+        -0.8,
+        0.4,
+        6.1
+      ]
+    ],
+    "rmsPx": 2.61,
+    "sensitivityMetres": [
+      0.2,
+      0.14,
+      0.24,
+      0.07
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "gerald/Blue shingles": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      100.97,
+      10.3,
+      -3.84,
+      6.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -3.4,
+        3.5
+      ],
+      [
+        -8.0,
+        -0.1,
+        -7.3
+      ]
+    ],
+    "rmsPx": 4.86,
+    "sensitivityMetres": [
+      0.31,
+      0.31,
+      0.17,
+      0.1
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "gerald/Twin bay east end": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      128.06,
+      9.37,
+      -16.57,
+      7.71
+    ],
+    "projectedOffsetsPx": [
+      [
+        11.7,
+        1.0,
+        2.3
+      ],
+      [
+        -3.3,
+        -9.7,
+        1.6
+      ],
+      [
+        -1.8,
+        4.6,
+        -5.0
+      ]
+    ],
+    "rmsPx": 5.8,
+    "sensitivityMetres": [
+      0.16,
+      0.24,
+      0.41,
+      0.2
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald/First bay face": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      125.61,
+      1.37,
+      -15.64,
+      7.4
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.3,
+        2.0,
+        2.3
+      ],
+      [
+        -3.2,
+        -4.2,
+        1.5
+      ],
+      [
+        -0.0,
+        1.4,
+        -5.0
+      ]
+    ],
+    "rmsPx": 2.94,
+    "sensitivityMetres": [
+      0.16,
+      0.15,
+      0.39,
+      0.19
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald/Second bay face": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      130.55,
+      1.25,
+      -15.48,
+      7.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.9,
+        3.3,
+        4.7
+      ],
+      [
+        -5.7,
+        -8.0,
+        -0.0
+      ],
+      [
+        0.3,
+        1.5,
+        -4.6
+      ]
+    ],
+    "rmsPx": 4.44,
+    "sensitivityMetres": [
+      0.17,
+      0.15,
+      0.38,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "gerald3/Gerald white shakes": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      41.73,
+      5.81,
+      -5.59,
+      4.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        2.3,
+        6.1
+      ],
+      [
+        0.7,
+        -0.4,
+        -3.3
+      ],
+      [
+        -1.5,
+        -1.7,
+        3.5
+      ],
+      [
+        0.5,
+        4.5,
+        -2.7
+      ]
+    ],
+    "rmsPx": 2.9,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.15,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 74": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      52.75,
+      5.81,
+      7.95,
+      4.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        -0.8,
+        -1.7
+      ],
+      [
+        -1.8,
+        2.9,
+        3.0
+      ]
+    ],
+    "rmsPx": 2.03,
+    "sensitivityMetres": [
+      0.22,
+      0.26,
+      0.32,
+      0.13
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 74 porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      52.71,
+      6.2,
+      7.53,
+      3.47
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        1.0,
+        1.0
+      ],
+      [
+        2.2,
+        -6.3,
+        -1.8
+      ]
+    ],
+    "rmsPx": 2.92,
+    "sensitivityMetres": [
+      0.22,
+      0.28,
+      0.3,
+      0.09
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 76": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      61.07,
+      6.72,
+      6.12,
+      5.81
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.2,
+        -0.2,
+        3.9
+      ],
+      [
+        -0.3,
+        0.3,
+        -1.9
+      ]
+    ],
+    "rmsPx": 2.0,
+    "sensitivityMetres": [
+      0.19,
+      0.28,
+      0.25,
+      0.13
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 79": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      65.83,
+      7.91,
+      -8.21,
+      3.35
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.9,
+        1.8,
+        -0.1
+      ],
+      [
+        18.8,
+        -2.2,
+        0.1
+      ]
+    ],
+    "rmsPx": 7.8,
+    "sensitivityMetres": [
+      0.19,
+      0.27,
+      0.29,
+      0.08
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 81": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      81.03,
+      5.28,
+      -5.57,
+      4.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.9,
+        1.1,
+        -3.0
+      ],
+      [
+        2.3,
+        -1.2,
+        2.3
+      ],
+      [
+        6.2,
+        -1.9,
+        4.2
+      ]
+    ],
+    "rmsPx": 3.03,
+    "sensitivityMetres": [
+      0.24,
+      0.14,
+      0.16,
+      0.1
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 82": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      87.16,
+      6.66,
+      5.93,
+      6.51
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        -0.8,
+        -0.7
+      ],
+      [
+        -0.8,
+        0.4,
+        -1.6
+      ],
+      [
+        0.1,
+        -1.8,
+        2.1
+      ]
+    ],
+    "rmsPx": 1.22,
+    "sensitivityMetres": [
+      0.16,
+      0.28,
+      0.22,
+      0.14
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 85 lower": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      93.84,
+      6.29,
+      -8.3,
+      4.04
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.7,
+        -3.0,
+        1.5
+      ],
+      [
+        -5.7,
+        1.3,
+        0.1
+      ],
+      [
+        -2.5,
+        0.1,
+        -0.6
+      ],
+      [
+        2.7,
+        5.8,
+        -2.0
+      ]
+    ],
+    "rmsPx": 3.29,
+    "sensitivityMetres": [
+      0.15,
+      0.16,
+      0.21,
+      0.07
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 85 raised": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      100.38,
+      6.9,
+      -7.65,
+      4.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.9,
+        -2.6,
+        -1.8
+      ],
+      [
+        -3.3,
+        -4.1,
+        -2.2
+      ],
+      [
+        -11.0,
+        3.3,
+        5.6
+      ]
+    ],
+    "rmsPx": 4.87,
+    "sensitivityMetres": [
+      0.23,
+      0.21,
+      0.27,
+      0.1
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "gerald3/Gerald 88": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      105.88,
+      6.15,
+      5.88,
+      4.77
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.4,
+        -4.3,
+        -3.3
+      ],
+      [
+        0.4,
+        -0.3,
+        -3.7
+      ],
+      [
+        -1.1,
+        1.1,
+        18.5
+      ]
+    ],
+    "rmsPx": 6.8,
+    "sensitivityMetres": [
+      0.18,
+      0.16,
+      0.16,
+      0.1
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "geraldEast/Peace symbol": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      14.73,
+      2.24,
+      9.28,
+      5.28
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.6,
+        -3.4,
+        3.3
+      ],
+      [
+        -0.1,
+        3.2,
+        0.8
+      ],
+      [
+        -1.4,
+        0.0,
+        -4.9
+      ]
+    ],
+    "rmsPx": 2.62,
+    "sensitivityMetres": [
+      0.16,
+      0.09,
+      0.21,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "geraldEast/Chimney shoulder": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      16.65,
+      0.69,
+      9.21,
+      3.58
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.7,
+        -0.1,
+        5.3
+      ],
+      [
+        9.4,
+        3.7,
+        -0.6
+      ],
+      [
+        -0.8,
+        -3.5,
+        -3.5
+      ]
+    ],
+    "rmsPx": 4.57,
+    "sensitivityMetres": [
+      0.16,
+      0.08,
+      0.21,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "geraldEast/Green at 35": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      44.51,
+      6.64,
+      -11.45,
+      6.18
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.7,
+        0.9,
+        4.8
+      ],
+      [
+        2.5,
+        -2.8,
+        -3.2
+      ],
+      [
+        -5.9,
+        1.5,
+        -1.0
+      ]
+    ],
+    "rmsPx": 3.09,
+    "sensitivityMetres": [
+      0.16,
+      0.15,
+      0.25,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "geraldEast/Fan window": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      44.69,
+      1.19,
+      -9.33,
+      3.32
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        -0.6,
+        1.7
+      ],
+      [
+        -0.6,
+        0.6,
+        -1.6
+      ]
+    ],
+    "rmsPx": 1.07,
+    "sensitivityMetres": [
+      0.19,
+      0.11,
+      0.33,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "geraldEast/House sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      46.56,
+      1.05,
+      -11.64,
+      6.05
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        -1.1,
+        -0.1
+      ],
+      [
+        -1.0,
+        1.0,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.85,
+    "sensitivityMetres": [
+      0.22,
+      0.14,
+      0.42,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "geraldEast/Window boxes": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      20.27,
+      0.91,
+      -6.72,
+      3.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        -1.0,
+        1.1
+      ],
+      [
+        -1.0,
+        1.0,
+        -1.1
+      ]
+    ],
+    "rmsPx": 1.01,
+    "sensitivityMetres": [
+      0.19,
+      0.09,
+      0.25,
+      0.06
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillcrest/Geneva Villa new wing": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      31.94,
+      28.41,
+      9.41,
+      7.88
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -44.6,
+        7.3
+      ],
+      [
+        null,
+        0.3,
+        -2.3
+      ],
+      [
+        6.3,
+        20.1,
+        -1.0
+      ],
+      [
+        1.9,
+        null,
+        2.4
+      ],
+      [
+        -19.0,
+        null,
+        -3.2
+      ]
+    ],
+    "rmsPx": 16.17,
+    "sensitivityMetres": [
+      0.1,
+      0.28,
+      0.16,
+      0.1
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "hillcrest/Hillcrest balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      58.53,
+      8.99,
+      -9.44,
+      6.49
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.3,
+        -3.4
+      ],
+      [
+        0.8,
+        -0.1,
+        3.9
+      ]
+    ],
+    "rmsPx": 2.13,
+    "sensitivityMetres": [
+      0.18,
+      0.3,
+      0.35,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillcrest/Hillcrest east return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      102.57,
+      8.61,
+      -10.25,
+      6.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        0.6,
+        -0.7
+      ],
+      [
+        0.5,
+        -0.5,
+        0.6
+      ]
+    ],
+    "rmsPx": 0.58,
+    "sensitivityMetres": [
+      0.18,
+      0.36,
+      0.42,
       0.17
     ],
     "evaluations": 3,
@@ -1624,6 +3269,2911 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "plaza/Value doorway": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -173.1,
+      9.29,
+      -118.82,
+      6.09
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.4,
+        5.9,
+        -5.1
+      ],
+      [
+        -4.6,
+        -3.9,
+        -2.1
+      ],
+      [
+        0.2,
+        -2.3,
+        -4.3
+      ],
+      [
+        0.6,
+        -5.8,
+        -1.6
+      ],
+      [
+        2.1,
+        0.7,
+        -0.1
+      ],
+      [
+        7.2,
+        9.5,
+        -1.0
+      ],
+      [
+        -11.3,
+        -1.1,
+        5.7
+      ],
+      [
+        4.3,
+        7.8,
+        1.8
+      ],
+      [
+        -1.1,
+        -7.4,
+        -0.9
+      ]
+    ],
+    "rmsPx": 4.78,
+    "sensitivityMetres": [
+      0.42,
+      0.35,
+      0.44,
+      0.25
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "plaza/Donation centre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -158.85,
+      17.02,
+      -117.25,
+      6.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.4,
+        -1.4,
+        -2.1
+      ],
+      [
+        -1.8,
+        2.6,
+        -3.0
+      ],
+      [
+        1.8,
+        5.2,
+        -4.1
+      ],
+      [
+        5.2,
+        -3.1,
+        -2.2
+      ],
+      [
+        -10.0,
+        -2.0,
+        -0.4
+      ],
+      [
+        3.9,
+        0.7,
+        9.6
+      ]
+    ],
+    "rmsPx": 4.38,
+    "sensitivityMetres": [
+      0.37,
+      0.39,
+      0.47,
+      0.23
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "plaza/Green fascia": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -174.63,
+      48.87,
+      -115.97,
+      5.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.7,
+        0.1,
+        -3.6
+      ],
+      [
+        -2.1,
+        3.7,
+        -0.6
+      ],
+      [
+        -0.5,
+        0.1,
+        -1.8
+      ],
+      [
+        -3.3,
+        0.7,
+        -0.1
+      ],
+      [
+        3.0,
+        -0.1,
+        -1.8
+      ],
+      [
+        -1.0,
+        1.3,
+        1.9
+      ],
+      [
+        0.9,
+        -2.5,
+        7.0
+      ]
+    ],
+    "rmsPx": 2.54,
+    "sensitivityMetres": [
+      0.58,
+      0.89,
+      0.79,
+      0.37
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "plaza/Maple sign": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -223.31,
+      7.97,
+      -122.8,
+      3.94
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        0.5,
+        -0.4
+      ],
+      [
+        -1.1,
+        -1.6,
+        -0.1
+      ],
+      [
+        1.1,
+        0.3,
+        1.3
+      ],
+      [
+        0.3,
+        0.5,
+        -0.2
+      ],
+      [
+        -1.1,
+        -1.4,
+        -0.1
+      ],
+      [
+        -0.4,
+        0.1,
+        -1.5
+      ],
+      [
+        0.8,
+        0.2,
+        1.0
+      ],
+      [
+        0.2,
+        0.8,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.8,
+    "sensitivityMetres": [
+      1.63,
+      0.97,
+      1.16,
+      0.44
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "plaza/Twin green signs": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -247.4,
+      15.4,
+      -122.12,
+      3.79
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.7,
+        0.3,
+        -0.5
+      ],
+      [
+        -1.3,
+        -0.9,
+        -0.1
+      ],
+      [
+        0.6,
+        0.3,
+        0.7
+      ],
+      [
+        -1.0,
+        -0.9,
+        -0.2
+      ],
+      [
+        -1.0,
+        0.4,
+        -0.3
+      ],
+      [
+        0.6,
+        0.3,
+        0.7
+      ],
+      [
+        -0.4,
+        0.3,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.86,
+    "sensitivityMetres": [
+      2.8,
+      1.63,
+      1.5,
+      0.54
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "plaza/Donate here": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -192.03,
+      12.51,
+      -115.54,
+      5.49
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        1.0,
+        -0.7
+      ],
+      [
+        -1.8,
+        -1.8,
+        -0.3
+      ],
+      [
+        1.1,
+        0.5,
+        0.9
+      ]
+    ],
+    "rmsPx": 1.09,
+    "sensitivityMetres": [
+      1.45,
+      1.01,
+      1.34,
+      0.51
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "plaza/Bombay Cuisine": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -207.93,
+      5.13,
+      -122.96,
+      3.35
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.0,
+        0.4
+      ],
+      [
+        -0.0,
+        0.0,
+        -0.8
+      ],
+      [
+        0.1,
+        -0.0,
+        0.4
+      ]
+    ],
+    "rmsPx": 0.34,
+    "sensitivityMetres": [
+      9.66,
+      1.25,
+      11.61,
+      0.6
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "plaza/Store entrance": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -227.02,
+      11.07,
+      -124.72,
+      1.77
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        0.5,
+        0.1
+      ],
+      [
+        -0.8,
+        -0.4,
+        -0.9
+      ],
+      [
+        -0.0,
+        -0.4,
+        0.4
+      ],
+      [
+        0.5,
+        0.2,
+        0.3
+      ]
+    ],
+    "rmsPx": 0.47,
+    "sensitivityMetres": [
+      4.32,
+      1.37,
+      3.72,
+      0.56
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Liquor stop": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -81.68,
+      7.31,
+      53.02,
+      6.86
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.7,
+        -2.0,
+        -4.7
+      ],
+      [
+        -1.1,
+        -0.3,
+        -1.3
+      ],
+      [
+        0.7,
+        1.5,
+        1.3
+      ],
+      [
+        -2.1,
+        0.9,
+        4.3
+      ],
+      [
+        -0.2,
+        -1.2,
+        0.0
+      ]
+    ],
+    "rmsPx": 2.1,
+    "sensitivityMetres": [
+      0.12,
+      0.18,
+      0.19,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Pale timber": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -92.16,
+      13.3,
+      53.01,
+      6.31
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.1,
+        -3.0,
+        -4.6
+      ],
+      [
+        1.3,
+        -1.5,
+        0.4
+      ],
+      [
+        -0.6,
+        3.4,
+        1.4
+      ],
+      [
+        -3.2,
+        3.2,
+        2.4
+      ]
+    ],
+    "rmsPx": 2.57,
+    "sensitivityMetres": [
+      0.13,
+      0.2,
+      0.2,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Brick projection": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -31.9,
+      6.44,
+      82.24,
+      6.13
+    ],
+    "projectedOffsetsPx": [
+      [
+        15.8,
+        -8.9,
+        -2.5
+      ],
+      [
+        -2.5,
+        1.4,
+        -0.7
+      ],
+      [
+        -2.7,
+        3.4,
+        3.4
+      ]
+    ],
+    "rmsPx": 6.45,
+    "sensitivityMetres": [
+      0.23,
+      0.21,
+      0.39,
+      0.17
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "pond/Donation Centre rear wing": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -178.35,
+      45.04,
+      93.67,
+      7.2
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -3.0,
+        0.8
+      ],
+      [
+        -0.7,
+        5.1,
+        -0.1
+      ],
+      [
+        -0.3,
+        3.8,
+        0.2
+      ],
+      [
+        1.5,
+        -7.1,
+        -0.9
+      ]
+    ],
+    "rmsPx": 2.95,
+    "sensitivityMetres": [
+      0.15,
+      0.57,
+      0.31,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Collection canopy": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -160.52,
+      9.42,
+      93.04,
+      4.89
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.3,
+        3.4,
+        -0.2
+      ],
+      [
+        -1.5,
+        3.0,
+        0.3
+      ],
+      [
+        1.8,
+        -1.4,
+        -0.0
+      ],
+      [
+        4.7,
+        -6.6,
+        -0.1
+      ]
+    ],
+    "rmsPx": 3.18,
+    "sensitivityMetres": [
+      0.21,
+      0.23,
+      0.32,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Workshop": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -190.54,
+      7.25,
+      95.16,
+      5.43
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        0.6
+      ],
+      [
+        -0.8,
+        0.7,
+        0.1
+      ],
+      [
+        -0.1,
+        0.6,
+        -0.3
+      ],
+      [
+        1.4,
+        -1.7,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.76,
+    "sensitivityMetres": [
+      0.24,
+      0.22,
+      0.37,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "pond/Cottage Industry windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -142.91,
+      5.94,
+      59.48,
+      3.54
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.6,
+        -2.6,
+        -0.5
+      ],
+      [
+        -2.6,
+        2.6,
+        0.6
+      ]
+    ],
+    "rmsPx": 2.15,
+    "sensitivityMetres": [
+      0.18,
+      0.2,
+      0.28,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/East balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -147.36,
+      2.89,
+      59.85,
+      6.57
+    ],
+    "projectedOffsetsPx": [
+      [
+        6.5,
+        -6.4,
+        -2.3
+      ],
+      [
+        -6.5,
+        6.4,
+        2.4
+      ]
+    ],
+    "rmsPx": 5.44,
+    "sensitivityMetres": [
+      0.21,
+      0.13,
+      0.3,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "pond/Garage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -173.18,
+      4.42,
+      60.63,
+      3.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.2,
+        -0.9
+      ],
+      [
+        0.2,
+        -0.2,
+        1.0
+      ]
+    ],
+    "rmsPx": 0.57,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.33,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "pond/Slate gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -215.54,
+      15.38,
+      41.19,
+      8.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.2,
+        2.4,
+        -1.7
+      ],
+      [
+        -2.2,
+        -4.3,
+        0.8
+      ],
+      [
+        -5.0,
+        -0.3,
+        0.9
+      ],
+      [
+        3.6,
+        1.4,
+        -0.1
+      ]
+    ],
+    "rmsPx": 2.65,
+    "sensitivityMetres": [
+      0.16,
+      0.35,
+      0.46,
+      0.19
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenCourt/Queen blue gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      128.01,
+      8.92,
+      12.46,
+      5.77
+    ],
+    "projectedOffsetsPx": [
+      [
+        -7.7,
+        26.6,
+        8.1
+      ],
+      [
+        1.4,
+        -2.0,
+        -0.4
+      ],
+      [
+        8.1,
+        -11.4,
+        -10.2
+      ]
+    ],
+    "rmsPx": 11.25,
+    "sensitivityMetres": [
+      0.16,
+      0.19,
+      0.22,
+      0.14
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "queenCourt/Queen grey corner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      149.3,
+      5.97,
+      12.54,
+      4.57
+    ],
+    "projectedOffsetsPx": [
+      [
+        -6.4,
+        6.8,
+        2.1
+      ],
+      [
+        7.2,
+        -8.0,
+        -1.9
+      ]
+    ],
+    "rmsPx": 5.94,
+    "sensitivityMetres": [
+      0.18,
+      0.18,
+      0.27,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenCourt/Queen grey return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      143.87,
+      4.89,
+      12.68,
+      4.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        9.1,
+        -9.5,
+        1.9
+      ],
+      [
+        -11.8,
+        13.5,
+        -1.7
+      ]
+    ],
+    "rmsPx": 9.13,
+    "sensitivityMetres": [
+      0.19,
+      0.17,
+      0.27,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/420 Queen": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      50.34,
+      24.37,
+      46.99,
+      7.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        2.6,
+        1.8
+      ],
+      [
+        0.1,
+        0.3,
+        1.5
+      ],
+      [
+        -1.6,
+        -0.6,
+        0.5
+      ],
+      [
+        -3.4,
+        -1.4,
+        0.0
+      ],
+      [
+        -3.4,
+        2.4,
+        -0.5
+      ],
+      [
+        2.1,
+        -2.5,
+        -1.6
+      ],
+      [
+        11.0,
+        -0.8,
+        -2.2
+      ]
+    ],
+    "rmsPx": 2.98,
+    "sensitivityMetres": [
+      0.16,
+      0.3,
+      0.32,
+      0.23
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/420 Queen shops": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      50.21,
+      14.29,
+      46.26,
+      7.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        1.1,
+        2.0
+      ],
+      [
+        0.3,
+        -0.9,
+        1.3
+      ],
+      [
+        -0.4,
+        -1.8,
+        0.9
+      ],
+      [
+        -0.8,
+        -2.4,
+        -0.3
+      ],
+      [
+        1.0,
+        4.4,
+        -0.9
+      ],
+      [
+        -2.5,
+        -0.8,
+        -1.0
+      ],
+      [
+        0.9,
+        1.3,
+        -2.5
+      ]
+    ],
+    "rmsPx": 1.65,
+    "sensitivityMetres": [
+      0.16,
+      0.26,
+      0.31,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/FASTSIGNS pylon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      74.73,
+      4.47,
+      40.19,
+      5.86
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        1.6,
+        1.3
+      ],
+      [
+        -0.4,
+        -1.8,
+        1.2
+      ],
+      [
+        0.5,
+        0.5,
+        -0.7
+      ],
+      [
+        -1.6,
+        -1.8,
+        0.2
+      ],
+      [
+        1.2,
+        1.5,
+        -2.4
+      ]
+    ],
+    "rmsPx": 1.29,
+    "sensitivityMetres": [
+      0.16,
+      0.28,
+      0.43,
+      0.21
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "queenPlaza/West end Pond": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      104.74,
+      19.06,
+      68.99,
+      14.39
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.0,
+        -14.0,
+        2.2
+      ],
+      [
+        7.7,
+        -3.8,
+        -0.8
+      ],
+      [
+        -0.5,
+        4.8,
+        0.3
+      ],
+      [
+        -1.4,
+        1.4,
+        0.2
+      ],
+      [
+        -1.8,
+        2.2,
+        -0.3
+      ],
+      [
+        -3.5,
+        1.3,
+        -1.6
+      ]
+    ],
+    "rmsPx": 4.29,
+    "sensitivityMetres": [
+      0.42,
+      0.47,
+      0.8,
+      0.35
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/Apricot gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      14.89,
+      7.03,
+      -9.93,
+      4.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.2,
+        0.6,
+        1.4
+      ],
+      [
+        -4.3,
+        1.3,
+        1.2
+      ],
+      [
+        0.8,
+        0.3,
+        2.2
+      ],
+      [
+        -0.0,
+        -1.4,
+        -2.3
+      ],
+      [
+        0.8,
+        -0.7,
+        -2.7
+      ]
+    ],
+    "rmsPx": 1.82,
+    "sensitivityMetres": [
+      0.12,
+      0.18,
+      0.29,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/Charcoal bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      25.6,
+      8.87,
+      -9.25,
+      6.16
+    ],
+    "projectedOffsetsPx": [
+      [
+        -7.7,
+        4.9,
+        -1.5
+      ],
+      [
+        -3.9,
+        3.0,
+        -0.3
+      ],
+      [
+        3.0,
+        4.2,
+        2.2
+      ],
+      [
+        4.7,
+        -3.0,
+        1.2
+      ],
+      [
+        -1.3,
+        -9.1,
+        -0.4
+      ],
+      [
+        1.2,
+        0.6,
+        -1.2
+      ]
+    ],
+    "rmsPx": 3.82,
+    "sensitivityMetres": [
+      0.12,
+      0.16,
+      0.21,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "queenPlaza/Double cream": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      40.18,
+      10.27,
+      -10.59,
+      6.81
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.5,
+        7.8,
+        -5.1
+      ],
+      [
+        -2.0,
+        -1.7,
+        2.2
+      ],
+      [
+        5.7,
+        -2.7,
+        1.4
+      ]
+    ],
+    "rmsPx": 4.04,
+    "sensitivityMetres": [
+      0.22,
+      0.27,
+      0.43,
+      0.17
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "queenPlaza/Queen end picket": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      7.67,
+      7.54,
+      -10.84,
+      4.4
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.2,
+        -0.8,
+        1.3
+      ],
+      [
+        9.9,
+        -5.0,
+        0.4
+      ],
+      [
+        4.8,
+        15.7,
+        -0.1
+      ],
+      [
+        -9.7,
+        0.1,
+        -1.4
+      ]
+    ],
+    "rmsPx": 6.44,
+    "sensitivityMetres": [
+      0.16,
+      0.19,
+      0.21,
+      0.13
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "summer/SummerOffice": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      116.37,
+      9.92,
+      -13.69,
+      4.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.5,
+        2.0,
+        -2.6
+      ],
+      [
+        -0.1,
+        -1.0,
+        3.5
+      ],
+      [
+        1.3,
+        -0.8,
+        -0.5
+      ]
+    ],
+    "rmsPx": 1.79,
+    "sensitivityMetres": [
+      0.15,
+      0.24,
+      0.28,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/WhiteDouble": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      95.34,
+      9.12,
+      -12.36,
+      6.09
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.9,
+        1.0,
+        -2.4
+      ],
+      [
+        1.0,
+        -1.1,
+        2.6
+      ]
+    ],
+    "rmsPx": 1.68,
+    "sensitivityMetres": [
+      0.17,
+      0.33,
+      0.4,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/HipPorch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      77.8,
+      7.83,
+      -11.66,
+      6.34
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.5,
+        1.6,
+        -4.0
+      ],
+      [
+        1.6,
+        -1.7,
+        4.2
+      ]
+    ],
+    "rmsPx": 2.71,
+    "sensitivityMetres": [
+      0.18,
+      0.31,
+      0.42,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/BlueDormers": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      100.03,
+      9.47,
+      12.09,
+      4.93
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        -0.2,
+        -2.8
+      ],
+      [
+        1.1,
+        1.4,
+        0.0
+      ],
+      [
+        -0.1,
+        -1.1,
+        2.6
+      ]
+    ],
+    "rmsPx": 1.48,
+    "sensitivityMetres": [
+      0.14,
+      0.22,
+      0.25,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summer/FlatGarage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      109.54,
+      8.6,
+      14.01,
+      4.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        -0.8,
+        -2.0
+      ],
+      [
+        -0.8,
+        0.8,
+        1.9
+      ]
+    ],
+    "rmsPx": 1.28,
+    "sensitivityMetres": [
+      0.24,
+      0.36,
+      0.59,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summer/NavyPorch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      73.49,
+      8.96,
+      12.87,
+      4.19
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.5,
+        1.4,
+        -3.4
+      ],
+      [
+        2.4,
+        -2.0,
+        -0.1
+      ],
+      [
+        -0.7,
+        0.6,
+        3.6
+      ]
+    ],
+    "rmsPx": 2.09,
+    "sensitivityMetres": [
+      0.15,
+      0.22,
+      0.25,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summer/ClippedBlue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      56.56,
+      7.14,
+      13.11,
+      5.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.1,
+        0.1,
+        -1.8
+      ],
+      [
+        1.9,
+        -1.8,
+        5.9
+      ],
+      [
+        -0.2,
+        2.1,
+        -1.8
+      ]
+    ],
+    "rmsPx": 2.44,
+    "sensitivityMetres": [
+      0.13,
+      0.21,
+      0.39,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/DinoSouth": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      24.43,
+      12.27,
+      -16.68,
+      5.51
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        1.2,
+        -0.9
+      ],
+      [
+        1.2,
+        -1.2,
+        0.9
+      ]
+    ],
+    "rmsPx": 1.1,
+    "sensitivityMetres": [
+      0.18,
+      0.46,
+      0.57,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summer/DinoRear": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      34.33,
+      5.01,
+      -24.21,
+      5.68
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        -0.8,
+        -2.3
+      ],
+      [
+        3.6,
+        1.2,
+        0.1
+      ],
+      [
+        -1.9,
+        -0.4,
+        2.1
+      ]
+    ],
+    "rmsPx": 1.81,
+    "sensitivityMetres": [
+      0.21,
+      0.26,
+      0.53,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/NailShop": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      19.44,
+      10.28,
+      7.08,
+      6.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        0.6,
+        -0.7
+      ],
+      [
+        0.1,
+        -0.0,
+        -2.5
+      ],
+      [
+        1.0,
+        0.1,
+        13.1
+      ],
+      [
+        1.1,
+        -1.1,
+        -5.0
+      ]
+    ],
+    "rmsPx": 4.14,
+    "sensitivityMetres": [
+      0.14,
+      0.22,
+      0.16,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "summer/ClippedSlate": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      45.89,
+      7.16,
+      13.57,
+      5.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.3,
+        -2.4,
+        -0.0
+      ],
+      [
+        -2.3,
+        2.3,
+        0.0
+      ]
+    ],
+    "rmsPx": 1.9,
+    "sensitivityMetres": [
+      0.21,
+      0.22,
+      0.32,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summer/PaleGreenEnd": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      124.82,
+      7.72,
+      4.89,
+      6.77
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.7,
+        0.1,
+        -0.1
+      ],
+      [
+        2.6,
+        -0.9,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.19,
+    "sensitivityMetres": [
+      0.89,
+      0.86,
+      0.43,
+      0.36
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "summerWalthen/Slate return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      164.69,
+      6.48,
+      9.3,
+      6.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        -1.6,
+        6.1
+      ],
+      [
+        -1.7,
+        1.6,
+        -5.8
+      ]
+    ],
+    "rmsPx": 3.67,
+    "sensitivityMetres": [
+      0.18,
+      0.22,
+      0.27,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Return high sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      165.57,
+      1.23,
+      9.19,
+      6.32
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.6,
+        1.6,
+        4.9
+      ],
+      [
+        1.6,
+        -1.6,
+        -4.8
+      ]
+    ],
+    "rmsPx": 3.1,
+    "sensitivityMetres": [
+      0.18,
+      0.09,
+      0.26,
+      0.14
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Pair downstairs": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      164.42,
+      1.67,
+      9.22,
+      3.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        1.9
+      ],
+      [
+        -0.7,
+        0.7,
+        -1.9
+      ]
+    ],
+    "rmsPx": 1.22,
+    "sensitivityMetres": [
+      0.19,
+      0.1,
+      0.27,
+      0.07
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Return kitchen": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      169.47,
+      1.17,
+      9.49,
+      3.58
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.1,
+        -1.1,
+        4.4
+      ],
+      [
+        -1.1,
+        1.1,
+        -4.3
+      ]
+    ],
+    "rmsPx": 2.67,
+    "sensitivityMetres": [
+      0.18,
+      0.1,
+      0.28,
+      0.07
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Weathered outbuilding": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      192.16,
+      6.27,
+      7.71,
+      3.4
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.6,
+        -4.6,
+        -1.1
+      ],
+      [
+        -4.6,
+        4.6,
+        1.1
+      ]
+    ],
+    "rmsPx": 3.81,
+    "sensitivityMetres": [
+      0.2,
+      0.24,
+      0.24,
+      0.06
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Summer white side": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      201.26,
+      8.38,
+      -14.91,
+      5.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        -1.2
+      ],
+      [
+        0.4,
+        -0.4,
+        1.1
+      ]
+    ],
+    "rmsPx": 0.73,
+    "sensitivityMetres": [
+      0.21,
+      0.39,
+      0.68,
+      0.19
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWalthen/Summer side projection": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      200.35,
+      4.64,
+      -13.15,
+      3.54
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.8,
+        1.8,
+        -0.4
+      ],
+      [
+        1.7,
+        -1.7,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.44,
+    "sensitivityMetres": [
+      0.19,
+      0.25,
+      0.6,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWalthen/Double white sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      200.19,
+      1.34,
+      -12.51,
+      2.83
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        -1.5
+      ],
+      [
+        0.4,
+        -0.4,
+        1.4
+      ]
+    ],
+    "rmsPx": 0.91,
+    "sensitivityMetres": [
+      0.18,
+      0.18,
+      0.57,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Blue fascia": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -32.79,
+      12.39,
+      -28.11,
+      5.52
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.6,
+        -0.6
+      ],
+      [
+        0.4,
+        -0.6,
+        0.5
+      ],
+      [
+        -0.3,
+        0.0,
+        0.0
+      ]
+    ],
+    "rmsPx": 0.42,
+    "sensitivityMetres": [
+      0.2,
+      0.36,
+      0.65,
+      0.22
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Chalet gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -41.19,
+      10.61,
+      7.45,
+      3.7
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.6,
+        -14.0,
+        16.3
+      ],
+      [
+        1.2,
+        1.8,
+        -10.1
+      ],
+      [
+        -0.2,
+        -1.1,
+        5.1
+      ]
+    ],
+    "rmsPx": 8.2,
+    "sensitivityMetres": [
+      0.15,
+      0.25,
+      0.16,
+      0.11
+    ],
+    "evaluations": 7,
+    "perturbations": 128
+  },
+  "summerWest/Narrow tan": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -83.99,
+      4.85,
+      -10.73,
+      4.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.3,
+        0.9,
+        -10.5
+      ],
+      [
+        -1.9,
+        -3.0,
+        -0.9
+      ],
+      [
+        -0.4,
+        0.3,
+        2.5
+      ],
+      [
+        0.2,
+        1.3,
+        3.7
+      ]
+    ],
+    "rmsPx": 3.55,
+    "sensitivityMetres": [
+      0.14,
+      0.11,
+      0.16,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Mint dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -104.76,
+      9.25,
+      -6.97,
+      4.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -3.6
+      ],
+      [
+        -0.1,
+        0.1,
+        3.4
+      ]
+    ],
+    "rmsPx": 2.01,
+    "sensitivityMetres": [
+      0.18,
+      0.31,
+      0.31,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Green door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -120.91,
+      7.02,
+      -8.27,
+      5.68
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        -0.6,
+        -2.4
+      ],
+      [
+        -0.5,
+        0.5,
+        2.3
+      ]
+    ],
+    "rmsPx": 1.42,
+    "sensitivityMetres": [
+      0.18,
+      0.26,
+      0.35,
+      0.13
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Glazed porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -120.9,
+      6.35,
+      -6.86,
+      4.02
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.6,
+        -2.4,
+        -2.3
+      ],
+      [
+        -2.4,
+        2.3,
+        2.2
+      ]
+    ],
+    "rmsPx": 2.36,
+    "sensitivityMetres": [
+      0.18,
+      0.23,
+      0.31,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Summer east return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -134.61,
+      6.17,
+      10.91,
+      9.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.6,
+        1.5,
+        -1.7
+      ],
+      [
+        1.7,
+        -1.6,
+        1.8
+      ]
+    ],
+    "rmsPx": 1.67,
+    "sensitivityMetres": [
+      0.18,
+      0.24,
+      0.35,
+      0.24
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Summer central gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -142.44,
+      9.12,
+      9.87,
+      9.45
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.1,
+        -4.4
+      ],
+      [
+        0.2,
+        -0.1,
+        4.7
+      ]
+    ],
+    "rmsPx": 2.63,
+    "sensitivityMetres": [
+      0.18,
+      0.31,
+      0.31,
+      0.23
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Summer west return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.71,
+      9.58,
+      10.05,
+      8.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.7,
+        0.5,
+        -3.3
+      ],
+      [
+        0.7,
+        -0.6,
+        3.6
+      ]
+    ],
+    "rmsPx": 2.05,
+    "sensitivityMetres": [
+      0.18,
+      0.33,
+      0.32,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Hamilton west rear": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -180.23,
+      3.56,
+      43.24,
+      13.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        0.2,
+        -0.1
+      ],
+      [
+        -0.4,
+        0.9,
+        0.4
+      ],
+      [
+        -1.7,
+        -1.6,
+        0.6
+      ],
+      [
+        1.6,
+        0.4,
+        -0.8
+      ]
+    ],
+    "rmsPx": 0.94,
+    "sensitivityMetres": [
+      0.2,
+      0.35,
+      0.73,
+      0.3
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Porch and red shutters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -134.96,
+      9.59,
+      -13.41,
+      4.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.9,
+        -1.9,
+        -1.7
+      ],
+      [
+        -1.8,
+        1.8,
+        1.7
+      ]
+    ],
+    "rmsPx": 1.8,
+    "sensitivityMetres": [
+      0.18,
+      0.38,
+      0.55,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/White double": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -150.68,
+      9.4,
+      -13.22,
+      6.78
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.6,
+        -1.5,
+        0.6
+      ],
+      [
+        -1.5,
+        1.4,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.3,
+    "sensitivityMetres": [
+      0.18,
+      0.37,
+      0.52,
+      0.19
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Long step": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -160.98,
+      6.01,
+      -12.61,
+      3.45
+    ],
+    "projectedOffsetsPx": [
+      [
+        -4.2,
+        4.0,
+        -0.2
+      ],
+      [
+        3.9,
+        -3.7,
+        0.2
+      ]
+    ],
+    "rmsPx": 3.21,
+    "sensitivityMetres": [
+      0.34,
+      0.28,
+      0.56,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Portico road edge": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -168.71,
+      3.67,
+      16.42,
+      3.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        -28.7,
+        10.2,
+        6.8
+      ],
+      [
+        2.7,
+        -2.0,
+        0.3
+      ],
+      [
+        0.1,
+        0.2,
+        -1.3
+      ],
+      [
+        3.4,
+        -4.0,
+        -4.2
+      ]
+    ],
+    "rmsPx": 9.28,
+    "sensitivityMetres": [
+      0.14,
+      0.13,
+      0.19,
+      0.09
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "summerWest/Cream gambrel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -184.68,
+      6.13,
+      -10.21,
+      4.06
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        1.2
+      ],
+      [
+        0.1,
+        -0.1,
+        -1.2
+      ]
+    ],
+    "rmsPx": 0.69,
+    "sensitivityMetres": [
+      0.17,
+      0.24,
+      0.39,
+      0.11
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "summerWest/Sun porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -183.54,
+      3.68,
+      -7.84,
+      3.42
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.3,
+        -3.2,
+        0.7
+      ],
+      [
+        -3.1,
+        3.0,
+        -0.7
+      ]
+    ],
+    "rmsPx": 2.6,
+    "sensitivityMetres": [
+      0.17,
+      0.16,
+      0.31,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Tan double": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -196.61,
+      5.87,
+      -8.34,
+      5.98
+    ],
+    "projectedOffsetsPx": [
+      [
+        16.2,
+        -12.0,
+        -1.5
+      ],
+      [
+        -9.8,
+        8.4,
+        1.4
+      ]
+    ],
+    "rmsPx": 9.82,
+    "sensitivityMetres": [
+      0.18,
+      0.21,
+      0.32,
+      0.13
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "summerWest/Last gambrel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -213.87,
+      6.52,
+      -9.22,
+      4.28
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -1.0,
+        6.2
+      ],
+      [
+        -1.0,
+        2.9,
+        -0.3
+      ],
+      [
+        0.8,
+        -1.5,
+        -3.7
+      ]
+    ],
+    "rmsPx": 2.71,
+    "sensitivityMetres": [
+      0.16,
+      0.16,
+      0.21,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Paired garages": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -235.62,
+      16.39,
+      -10.99,
+      6.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.5,
+        2.3
+      ],
+      [
+        -0.4,
+        0.5,
+        -2.5
+      ]
+    ],
+    "rmsPx": 1.41,
+    "sensitivityMetres": [
+      0.17,
+      0.52,
+      0.36,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "summerWest/Blue shop garage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -206.52,
+      3.24,
+      8.69,
+      3.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        1.5,
+        7.8
+      ],
+      [
+        -3.5,
+        1.5,
+        -0.9
+      ],
+      [
+        11.4,
+        -5.2,
+        -7.6
+      ]
+    ],
+    "rmsPx": 5.71,
+    "sensitivityMetres": [
+      0.17,
+      0.11,
+      0.18,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "summerWest/Blue shop entry": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -209.84,
+      1.01,
+      8.74,
+      2.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.9,
+        -3.0,
+        2.1
+      ],
+      [
+        1.6,
+        3.1,
+        1.4
+      ],
+      [
+        -3.7,
+        0.3,
+        -6.4
+      ]
+    ],
+    "rmsPx": 3.03,
+    "sensitivityMetres": [
+      0.17,
+      0.08,
+      0.19,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "university/Dairy Queen East": {
     "xwhz_key": [
       "centre",
@@ -1827,6 +6377,1096 @@
       0.12
     ],
     "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Nails and grocery": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -82.6,
+      11.29,
+      15.98,
+      7.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        2.3,
+        -8.1
+      ],
+      [
+        -2.2,
+        0.4,
+        1.6
+      ],
+      [
+        2.1,
+        -1.9,
+        1.2
+      ]
+    ],
+    "rmsPx": 3.14,
+    "sensitivityMetres": [
+      0.14,
+      0.26,
+      0.26,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Green stairs": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -96.66,
+      6.8,
+      16.13,
+      5.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -0.1
+      ],
+      [
+        -0.1,
+        0.1,
+        0.2
+      ]
+    ],
+    "rmsPx": 0.12,
+    "sensitivityMetres": [
+      0.18,
+      0.27,
+      0.41,
+      0.14
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Harveys": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -100.08,
+      9.09,
+      -29.14,
+      5.91
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.9,
+        -3.3,
+        -3.9
+      ],
+      [
+        0.6,
+        8.0,
+        1.9
+      ],
+      [
+        -0.0,
+        -2.5,
+        0.6
+      ],
+      [
+        -0.3,
+        0.5,
+        1.4
+      ],
+      [
+        -1.3,
+        0.8,
+        0.1
+      ]
+    ],
+    "rmsPx": 2.65,
+    "sensitivityMetres": [
+      0.17,
+      0.26,
+      0.32,
+      0.22
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "university/Shared glass entry": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -93.59,
+      6.78,
+      -30.57,
+      7.03
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.0,
+        -0.6,
+        0.5
+      ],
+      [
+        -1.7,
+        0.6,
+        0.2
+      ],
+      [
+        -0.9,
+        -0.8,
+        -0.2
+      ],
+      [
+        0.7,
+        0.7,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.93,
+    "sensitivityMetres": [
+      0.18,
+      0.32,
+      0.58,
+      0.21
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Swiss Chalet": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -83.18,
+      9.42,
+      -32.31,
+      3.88
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -1.3,
+        -3.9
+      ],
+      [
+        0.8,
+        2.3,
+        0.1
+      ],
+      [
+        1.8,
+        -2.6,
+        1.0
+      ],
+      [
+        -1.8,
+        -0.1,
+        0.9
+      ],
+      [
+        -1.0,
+        1.9,
+        1.8
+      ]
+    ],
+    "rmsPx": 1.74,
+    "sensitivityMetres": [
+      0.15,
+      0.28,
+      0.4,
+      0.24
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Harveys pylon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -77.91,
+      2.37,
+      -10.49,
+      8.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.9,
+        -6.6,
+        4.1
+      ],
+      [
+        -2.0,
+        5.9,
+        -10.0
+      ],
+      [
+        0.7,
+        -2.9,
+        9.7
+      ]
+    ],
+    "rmsPx": 5.87,
+    "sensitivityMetres": [
+      0.18,
+      0.13,
+      0.2,
+      0.19
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "university/Shingle brick": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -120.03,
+      17.89,
+      17.19,
+      5.81
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.8,
+        5.5
+      ],
+      [
+        -1.7,
+        0.4,
+        -2.6
+      ],
+      [
+        1.7,
+        -0.9,
+        -0.7
+      ]
+    ],
+    "rmsPx": 2.24,
+    "sensitivityMetres": [
+      0.14,
+      0.34,
+      0.24,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Papa Joes": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -161.04,
+      14.79,
+      -16.45,
+      3.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.0,
+        5.6,
+        -0.2
+      ],
+      [
+        -0.7,
+        -0.2,
+        -0.2
+      ],
+      [
+        -0.4,
+        -1.3,
+        -0.2
+      ],
+      [
+        1.3,
+        -2.8,
+        1.0
+      ],
+      [
+        2.5,
+        1.6,
+        0.8
+      ],
+      [
+        0.1,
+        -1.3,
+        -1.2
+      ]
+    ],
+    "rmsPx": 1.91,
+    "sensitivityMetres": [
+      0.12,
+      0.19,
+      0.21,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Under repair": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -153.47,
+      6.49,
+      12.61,
+      4.97
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.3,
+        3.0,
+        3.6
+      ],
+      [
+        -0.4,
+        -2.4,
+        1.4
+      ],
+      [
+        -1.4,
+        2.7,
+        -13.2
+      ]
+    ],
+    "rmsPx": 4.9,
+    "sensitivityMetres": [
+      0.16,
+      0.2,
+      0.18,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "university/Three entries": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -180.79,
+      14.75,
+      15.45,
+      7.86
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        -0.8,
+        5.2
+      ],
+      [
+        1.4,
+        1.8,
+        -17.1
+      ],
+      [
+        4.3,
+        -2.8,
+        4.3
+      ]
+    ],
+    "rmsPx": 6.44,
+    "sensitivityMetres": [
+      0.14,
+      0.29,
+      0.2,
+      0.16
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "university/Jacks Pizza": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -207.5,
+      6.73,
+      30.96,
+      7.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.6,
+        1.2,
+        2.5
+      ],
+      [
+        -0.7,
+        1.0,
+        1.0
+      ],
+      [
+        -0.6,
+        0.6,
+        0.6
+      ],
+      [
+        1.3,
+        -0.3,
+        -1.2
+      ],
+      [
+        1.8,
+        -2.8,
+        -3.0
+      ]
+    ],
+    "rmsPx": 1.58,
+    "sensitivityMetres": [
+      0.15,
+      0.19,
+      0.26,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Second shop": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -223.19,
+      8.91,
+      31.43,
+      7.3
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.2,
+        0.1,
+        2.6
+      ],
+      [
+        -0.2,
+        2.0,
+        1.0
+      ],
+      [
+        0.4,
+        0.1,
+        0.7
+      ],
+      [
+        0.5,
+        -0.0,
+        -1.2
+      ],
+      [
+        1.4,
+        -2.4,
+        -3.5
+      ]
+    ],
+    "rmsPx": 1.61,
+    "sensitivityMetres": [
+      0.15,
+      0.19,
+      0.23,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Avenue display": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -206.41,
+      3.52,
+      31.8,
+      4.19
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.8,
+        0.1
+      ],
+      [
+        -0.0,
+        0.7,
+        -0.0
+      ],
+      [
+        -0.4,
+        0.1,
+        -0.1
+      ]
+    ],
+    "rmsPx": 0.42,
+    "sensitivityMetres": [
+      0.16,
+      0.24,
+      0.48,
+      0.18
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Club return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -236.74,
+      6.07,
+      31.8,
+      7.32
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        2.6,
+        0.8
+      ],
+      [
+        -2.9,
+        -1.1,
+        0.5
+      ],
+      [
+        0.8,
+        -3.2,
+        0.6
+      ],
+      [
+        1.4,
+        1.5,
+        -2.2
+      ]
+    ],
+    "rmsPx": 1.77,
+    "sensitivityMetres": [
+      0.22,
+      0.21,
+      0.35,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Club front": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -245.13,
+      11.35,
+      20.56,
+      7.19
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.6,
+        1.5,
+        0.6
+      ],
+      [
+        1.7,
+        -1.6,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.37,
+    "sensitivityMetres": [
+      0.21,
+      0.41,
+      0.45,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Front glass": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -245.56,
+      9.3,
+      22.01,
+      3.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.6,
+        1.5,
+        -0.2
+      ],
+      [
+        1.6,
+        -1.6,
+        0.2
+      ]
+    ],
+    "rmsPx": 1.28,
+    "sensitivityMetres": [
+      0.23,
+      0.36,
+      0.51,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Avenue pylon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -222.77,
+      1.88,
+      15.5,
+      8.16
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.9,
+        -5.8,
+        0.4
+      ],
+      [
+        -6.5,
+        6.4,
+        -0.4
+      ]
+    ],
+    "rmsPx": 5.05,
+    "sensitivityMetres": [
+      0.19,
+      0.11,
+      0.3,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/RBC front": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -228.9,
+      11.67,
+      -13.17,
+      5.34
+    ],
+    "projectedOffsetsPx": [
+      [
+        -4.9,
+        -1.4,
+        -1.1
+      ],
+      [
+        11.1,
+        1.7,
+        1.2
+      ],
+      [
+        2.5,
+        2.1,
+        0.1
+      ],
+      [
+        -4.3,
+        -2.3,
+        -0.1
+      ]
+    ],
+    "rmsPx": 3.97,
+    "sensitivityMetres": [
+      0.16,
+      0.23,
+      0.27,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Bank frame": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -232.63,
+      18.48,
+      -12.45,
+      5.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        9.1,
+        -5.3,
+        1.0
+      ],
+      [
+        1.5,
+        -0.5,
+        -0.1
+      ],
+      [
+        -2.7,
+        -0.9,
+        -0.2
+      ],
+      [
+        -4.1,
+        14.9,
+        -0.7
+      ]
+    ],
+    "rmsPx": 5.5,
+    "sensitivityMetres": [
+      0.14,
+      0.29,
+      0.26,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "university/Bank box": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -217.46,
+      2.23,
+      -6.6,
+      3.42
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        -1.8,
+        -0.1
+      ],
+      [
+        -9.4,
+        8.6,
+        0.1
+      ],
+      [
+        -1.1,
+        1.8,
+        0.0
+      ],
+      [
+        5.7,
+        -7.5,
+        -0.1
+      ]
+    ],
+    "rmsPx": 4.66,
+    "sensitivityMetres": [
+      0.14,
+      0.12,
+      0.18,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Bank sign": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -227.25,
+      5.94,
+      -12.37,
+      5.18
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        -0.4,
+        0.5
+      ],
+      [
+        3.8,
+        -0.2,
+        0.5
+      ],
+      [
+        -1.0,
+        0.3,
+        -0.7
+      ]
+    ],
+    "rmsPx": 1.44,
+    "sensitivityMetres": [
+      0.49,
+      0.39,
+      0.5,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/Glass corner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -227.29,
+      7.45,
+      -12.18,
+      3.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        1.4,
+        1.0
+      ],
+      [
+        -0.9,
+        -2.7,
+        -0.0
+      ],
+      [
+        0.0,
+        0.8,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.22,
+    "sensitivityMetres": [
+      0.5,
+      0.41,
+      0.5,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "university/No Frills": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -223.84,
+      8.39,
+      -123.74,
+      3.11
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        0.1
+      ],
+      [
+        0.3,
+        -0.3,
+        -0.1
+      ]
+    ],
+    "rmsPx": 0.28,
+    "sensitivityMetres": [
+      3.83,
+      2.01,
+      20.79,
+      1.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Restaurant board": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -204.16,
+      4.94,
+      -122.88,
+      2.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        -0.1,
+        -0.2
+      ],
+      [
+        -0.0,
+        0.1,
+        -0.0
+      ]
+    ],
+    "rmsPx": 0.1,
+    "sensitivityMetres": [
+      0.61,
+      1.24,
+      9.84,
+      0.91
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Globemart": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -241.4,
+      5.46,
+      -118.71,
+      2.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.1,
+        -0.1,
+        -0.1
+      ]
+    ],
+    "rmsPx": 0.08,
+    "sensitivityMetres": [
+      6.62,
+      1.78,
+      19.99,
+      1.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "university/Bank pylon": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -217.45,
+      1.38,
+      -6.75,
+      3.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.3,
+        -4.4,
+        0.7
+      ],
+      [
+        -1.1,
+        1.5,
+        -0.3
+      ],
+      [
+        -0.9,
+        0.5,
+        -0.3
+      ]
+    ],
+    "rmsPx": 2.41,
+    "sensitivityMetres": [
+      0.17,
+      0.16,
+      0.45,
+      0.12
+    ],
+    "evaluations": 5,
     "perturbations": 128
   },
   "universityNorth/Capital canopy": {
@@ -2062,36 +7702,3916 @@
       "height"
     ],
     "metres": [
-      27.9,
-      18.2,
-      40.34,
-      4.75
+      27.91,
+      18.01,
+      40.37,
+      4.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        0.0,
+        0.6
+      ],
+      [
+        1.0,
+        -1.5,
+        0.4
+      ],
+      [
+        0.9,
+        -1.0,
+        0.2
+      ],
+      [
+        -2.2,
+        5.5,
+        -0.1
+      ],
+      [
+        0.1,
+        -1.5,
+        -1.1
+      ]
+    ],
+    "rmsPx": 1.7,
+    "sensitivityMetres": [
+      0.17,
+      0.32,
+      0.33,
+      0.2
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/Price Mart building": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      96.92,
+      42.35,
+      43.18,
+      6.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.7,
+        -3.5,
+        0.5
+      ],
+      [
+        1.0,
+        -0.1,
+        0.4
+      ],
+      [
+        -1.4,
+        1.5,
+        0.2
+      ],
+      [
+        -2.1,
+        1.5,
+        -1.1
+      ]
+    ],
+    "rmsPx": 1.67,
+    "sensitivityMetres": [
+      0.22,
+      0.79,
+      0.61,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/Price Mart gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      103.82,
+      20.72,
+      42.49,
+      6.39
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        -0.6,
+        0.9
+      ],
+      [
+        -0.5,
+        -0.0,
+        0.8
+      ],
+      [
+        1.3,
+        -0.7,
+        0.7
+      ],
+      [
+        -0.6,
+        1.5,
+        -0.5
+      ],
+      [
+        -0.6,
+        -0.2,
+        -1.8
+      ]
+    ],
+    "rmsPx": 0.86,
+    "sensitivityMetres": [
+      0.29,
+      0.41,
+      0.48,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/Price Mart gable peak": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      103.78,
+      1.01,
+      42.63,
+      13.86
     ],
     "projectedOffsetsPx": [
       [
         -0.6,
-        0.8,
+        -0.7,
+        1.0
+      ],
+      [
+        0.7,
+        0.6,
+        0.6
+      ],
+      [
+        0.6,
+        0.6,
+        0.1
+      ],
+      [
+        -0.7,
+        -0.5,
+        -1.7
+      ]
+    ],
+    "rmsPx": 0.77,
+    "sensitivityMetres": [
+      0.31,
+      0.32,
+      0.61,
+      0.28
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/Dominos arcade": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      82.55,
+      12.74,
+      43.53,
+      6.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -1.3,
+        0.5
+      ],
+      [
+        1.4,
+        1.4,
+        0.4
+      ],
+      [
+        -0.9,
+        0.3,
         0.2
       ],
       [
-        0.3,
-        -0.6,
+        -0.1,
+        -0.4,
+        -1.1
+      ]
+    ],
+    "rmsPx": 0.83,
+    "sensitivityMetres": [
+      0.2,
+      0.39,
+      0.62,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/Pizza and Donair block": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      96.46,
+      21.86,
+      -15.62,
+      4.71
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.1,
+        1.6
+      ],
+      [
+        -0.4,
+        0.9,
         -0.0
       ],
       [
-        0.3,
+        0.8,
+        -1.0,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.93,
+    "sensitivityMetres": [
+      0.18,
+      0.44,
+      0.43,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "universityNorth/Instant Imprints": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      103.7,
+      6.66,
+      -15.51,
+      4.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        1.1,
+        1.6
+      ],
+      [
+        -0.2,
+        -0.8,
+        -0.0
+      ],
+      [
+        0.8,
+        -0.3,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.95,
+    "sensitivityMetres": [
+      0.26,
+      0.23,
+      0.45,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "universityNorth/Pizza door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      90.95,
+      1.13,
+      -15.44,
+      3.89
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.9,
         -0.1,
+        2.0
+      ],
+      [
+        0.0,
+        -1.2,
+        0.1
+      ],
+      [
+        -0.6,
+        0.7,
+        -0.7
+      ],
+      [
+        -0.3,
+        0.7,
+        -1.4
+      ]
+    ],
+    "rmsPx": 0.91,
+    "sensitivityMetres": [
+      0.14,
+      0.17,
+      0.27,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "universityNorth/West plaza gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      98.74,
+      5.35,
+      -15.16,
+      7.07
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -2.6,
+        3.0
+      ],
+      [
+        1.3,
+        2.7,
+        0.5
+      ],
+      [
+        0.8,
+        0.3,
+        -1.7
+      ],
+      [
+        -1.8,
+        -0.4,
+        -1.7
+      ]
+    ],
+    "rmsPx": 1.7,
+    "sensitivityMetres": [
+      0.18,
+      0.17,
+      0.28,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 Geneva center": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -35.78,
+      18.11,
+      -10.54,
+      6.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.1,
+        1.8,
+        1.7
+      ],
+      [
+        5.9,
+        -2.0,
+        -2.1
+      ],
+      [
+        -1.2,
+        null,
+        0.3
+      ]
+    ],
+    "rmsPx": 2.75,
+    "sensitivityMetres": [
+      0.16,
+      0.35,
+      0.23,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 Geneva south": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -48.96,
+      7.93,
+      -9.17,
+      6.67
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -6.0,
+        -0.6
+      ],
+      [
+        13.8,
+        7.7,
+        -6.5
+      ],
+      [
+        -42.3,
+        null,
+        25.6
+      ]
+    ],
+    "rmsPx": 18.61,
+    "sensitivityMetres": [
+      0.15,
+      0.19,
+      0.2,
+      0.12
+    ],
+    "evaluations": 10,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 Geneva mail": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -60.5,
+      15.09,
+      -7.69,
+      6.73
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -0.1,
+        4.4
+      ],
+      [
+        -0.0,
+        0.1,
+        -5.0
+      ]
+    ],
+    "rmsPx": 2.95,
+    "sensitivityMetres": [
+      0.22,
+      0.48,
+      0.31,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 white cap": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -27.09,
+      8.9,
+      13.15,
+      6.57
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        2.0,
+        6.2
+      ],
+      [
+        -0.1,
+        -1.7,
+        0.4
+      ],
+      [
+        1.1,
+        -0.3,
+        -8.3
+      ]
+    ],
+    "rmsPx": 3.59,
+    "sensitivityMetres": [
+      0.15,
+      0.22,
+      0.26,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 gray green": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -44.28,
+      9.28,
+      13.48,
+      6.36
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.9,
+        null,
+        11.3
+      ],
+      [
+        -3.7,
+        null,
+        -6.1
+      ],
+      [
+        null,
+        -2.7,
+        1.6
+      ],
+      [
+        null,
+        2.6,
+        -2.1
+      ]
+    ],
+    "rmsPx": 5.17,
+    "sensitivityMetres": [
+      0.14,
+      0.43,
+      0.37,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 red bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -59.06,
+      9.19,
+      12.55,
+      6.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.5,
+        2.1,
+        1.3
+      ],
+      [
+        2.4,
+        -0.2,
+        0.6
+      ],
+      [
+        null,
+        -5.6,
+        -3.4
+      ],
+      [
+        null,
+        2.0,
+        0.9
+      ]
+    ],
+    "rmsPx": 2.58,
+    "sensitivityMetres": [
+      0.14,
+      0.19,
+      0.18,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 cream bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -77.98,
+      8.85,
+      11.71,
+      6.99
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.4,
+        null,
+        0.2
+      ],
+      [
+        -11.2,
+        -0.7,
+        -0.5
+      ],
+      [
+        3.3,
+        0.6,
+        0.2
+      ]
+    ],
+    "rmsPx": 4.18,
+    "sensitivityMetres": [
+      0.26,
+      0.32,
+      0.32,
+      0.16
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/114 gable sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -279.26,
+      1.53,
+      -14.29,
+      6.79
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        0.1,
+        2.1
+      ],
+      [
+        -0.6,
+        1.2,
+        -1.9
+      ],
+      [
+        0.4,
+        -1.2,
+        -0.9
+      ],
+      [
+        2.0,
+        -0.8,
+        0.9
+      ]
+    ],
+    "rmsPx": 1.23,
+    "sensitivityMetres": [
+      0.47,
+      0.17,
+      0.52,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Twin bay return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -229.4,
+      8.55,
+      -13.33,
+      6.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        -0.5
+      ],
+      [
+        0.1,
+        -0.1,
+        0.5
+      ]
+    ],
+    "rmsPx": 0.33,
+    "sensitivityMetres": [
+      0.19,
+      0.3,
+      0.45,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Twin bay extension": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -222.42,
+      4.26,
+      -14.49,
+      4.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        -9.1,
+        8.8,
+        -0.3
+      ],
+      [
+        10.0,
+        -9.6,
+        0.3
+      ]
+    ],
+    "rmsPx": 7.67,
+    "sensitivityMetres": [
+      0.34,
+      0.22,
+      0.54,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Twin bay porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -229.59,
+      7.8,
+      -12.05,
+      3.7
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.3,
+        -4.1,
+        3.8
+      ],
+      [
+        -4.4,
+        4.3,
+        -3.9
+      ]
+    ],
+    "rmsPx": 4.13,
+    "sensitivityMetres": [
+      0.19,
+      0.27,
+      0.4,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/114 dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -280.06,
+      8.63,
+      -15.44,
+      5.48
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        1.2,
+        -6.4
+      ],
+      [
+        -4.0,
+        0.5,
+        2.1
+      ],
+      [
+        7.0,
+        -3.3,
+        4.3
+      ]
+    ],
+    "rmsPx": 3.97,
+    "sensitivityMetres": [
+      0.53,
+      0.36,
+      0.74,
+      0.23
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Peace doors": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -264.87,
+      2.11,
+      14.45,
+      3.98
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.1,
+        1.1,
+        -1.0
+      ],
+      [
+        1.1,
+        -1.1,
+        1.0
+      ]
+    ],
+    "rmsPx": 1.09,
+    "sensitivityMetres": [
+      0.17,
+      0.15,
+      0.39,
+      0.11
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Peace centre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -265.03,
+      1.18,
+      14.7,
+      6.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.8,
+        -0.8,
+        0.0
+      ],
+      [
+        -0.8,
+        0.8,
+        -0.0
+      ]
+    ],
+    "rmsPx": 0.66,
+    "sensitivityMetres": [
+      0.17,
+      0.15,
+      0.4,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceGerald/Paired projections": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -234.69,
+      3.47,
+      8.3,
+      6.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.8,
+        -2.2
+      ],
+      [
+        -2.1,
+        1.6,
+        4.0
+      ]
+    ],
+    "rmsPx": 2.19,
+    "sensitivityMetres": [
+      0.18,
+      0.16,
+      0.27,
+      0.15
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EastWhiteGable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      6.01,
+      8.05,
+      13.99,
+      4.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.9,
+        0.7,
+        1.4
+      ],
+      [
+        0.7,
+        -0.5,
+        -1.0
+      ]
+    ],
+    "rmsPx": 0.91,
+    "sensitivityMetres": [
+      0.17,
+      0.43,
+      0.76,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EastGreyGable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      20.9,
+      8.15,
+      13.39,
+      6.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        1.5
+      ],
+      [
+        0.4,
+        -0.4,
+        -1.5
+      ]
+    ],
+    "rmsPx": 0.95,
+    "sensitivityMetres": [
+      0.18,
+      0.33,
+      0.49,
+      0.2
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EastGreyPorch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      18.72,
+      3.54,
+      10.82,
+      4.51
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        1.0
+      ],
+      [
+        0.3,
+        -0.3,
+        -1.0
+      ]
+    ],
+    "rmsPx": 0.63,
+    "sensitivityMetres": [
+      0.22,
+      0.17,
+      0.41,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EastTallWhite": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      36.46,
+      7.65,
+      13.62,
+      5.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.9,
+        -3.8,
+        2.7
+      ],
+      [
+        -3.8,
+        3.6,
+        -2.6
+      ]
+    ],
+    "rmsPx": 3.44,
+    "sensitivityMetres": [
+      0.19,
+      0.32,
+      0.5,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EastAllenCorner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      50.95,
+      6.71,
+      13.1,
+      4.51
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.5,
+        -1.8,
+        3.0
+      ],
+      [
+        -1.3,
+        4.3,
+        -4.3
+      ]
+    ],
+    "rmsPx": 2.98,
+    "sensitivityMetres": [
+      0.18,
+      0.29,
+      0.55,
+      0.15
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/EndYoung": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      10.8,
+      11.76,
+      -14.01,
+      5.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        1.0,
+        -0.4
+      ],
+      [
+        1.0,
+        -1.0,
+        0.4
+      ]
+    ],
+    "rmsPx": 0.85,
+    "sensitivityMetres": [
+      0.19,
+      0.45,
+      0.51,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/BlueDoor": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      23.88,
+      7.27,
+      -5.45,
+      5.4
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.2,
+        -1.1,
+        2.0
+      ],
+      [
+        -0.3,
+        -6.1,
+        0.3
+      ],
+      [
+        -1.6,
+        0.8,
+        -1.1
+      ]
+    ],
+    "rmsPx": 2.87,
+    "sensitivityMetres": [
+      0.17,
+      0.19,
+      0.18,
+      0.1
+    ],
+    "evaluations": 7,
+    "perturbations": 128
+  },
+  "upperPrinceNorth/AllenWhiteWest": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      46.24,
+      8.73,
+      -18.34,
+      5.53
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.2,
+        1.7
+      ],
+      [
+        -0.2,
+        0.2,
+        -1.7
+      ]
+    ],
+    "rmsPx": 1.01,
+    "sensitivityMetres": [
+      0.21,
+      0.38,
+      0.69,
+      0.19
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/RedDoorBungalow": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -10.02,
+      6.74,
+      13.63,
+      4.31
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.1,
+        -9.5,
+        -3.8
+      ],
+      [
+        4.7,
+        0.9,
+        1.2
+      ],
+      [
+        -8.0,
+        2.3,
+        0.9
+      ]
+    ],
+    "rmsPx": 4.7,
+    "sensitivityMetres": [
+      0.16,
+      0.18,
+      0.23,
+      0.11
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/CreamUpper": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -25.22,
+      7.4,
+      11.75,
+      5.7
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.1,
+        2.6,
+        -3.7
+      ],
+      [
+        -0.3,
+        -1.4,
+        -0.2
+      ],
+      [
+        -0.1,
+        1.1,
+        1.3
+      ]
+    ],
+    "rmsPx": 1.81,
+    "sensitivityMetres": [
+      0.16,
+      0.22,
+      0.23,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/WestBalconies": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -15.07,
+      2.81,
+      -6.96,
+      6.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.2,
+        1.9
+      ],
+      [
+        -0.2,
+        0.2,
+        -1.9
+      ]
+    ],
+    "rmsPx": 1.1,
+    "sensitivityMetres": [
+      0.19,
+      0.15,
+      0.33,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/BrownDormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -50.82,
+      10.82,
+      -7.04,
+      3.59
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.8,
+        0.8,
+        -0.1
+      ],
+      [
+        4.0,
+        -3.8,
+        0.2
+      ],
+      [
+        -0.6,
+        2.4,
+        -0.1
+      ]
+    ],
+    "rmsPx": 2.41,
+    "sensitivityMetres": [
+      0.18,
+      0.29,
+      0.28,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/LowGreen": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -61.28,
+      11.2,
+      14.53,
+      3.91
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.6,
+        2.0,
+        0.3
+      ],
+      [
+        3.9,
+        -1.0,
+        1.0
+      ],
+      [
+        -0.1,
+        -1.0,
+        -1.4
+      ]
+    ],
+    "rmsPx": 2.03,
+    "sensitivityMetres": [
+      0.15,
+      0.25,
+      0.25,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/GreenGarage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -69.67,
+      5.4,
+      14.75,
+      3.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.6,
+        2.5,
+        0.8
+      ],
+      [
+        2.7,
+        -2.6,
+        -0.8
+      ]
+    ],
+    "rmsPx": 2.17,
+    "sensitivityMetres": [
+      0.19,
+      0.25,
+      0.5,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/Mansard": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -80.43,
+      18.31,
+      -13.4,
+      5.11
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.5,
+        -1.2
+      ],
+      [
+        -2.4,
+        1.1,
+        0.6
+      ],
+      [
+        0.3,
+        1.1,
+        -0.4
+      ],
+      [
+        1.9,
+        -2.6,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.33,
+    "sensitivityMetres": [
+      0.14,
+      0.29,
+      0.22,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/RedUpperBrick": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -105.39,
+      15.22,
+      -26.9,
+      4.85
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.0,
+        0.2,
+        3.9
+      ],
+      [
+        -0.3,
+        -0.5,
+        0.7
+      ],
+      [
+        -2.9,
+        -1.5,
+        -1.4
+      ],
+      [
+        1.0,
+        1.8,
+        -2.7
+      ]
+    ],
+    "rmsPx": 1.92,
+    "sensitivityMetres": [
+      0.15,
+      0.31,
+      0.38,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperPrinceSouth/UpperBrickEast": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -107.91,
+      18.2,
+      10.47,
+      4.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        0.4,
+        -8.5
+      ],
+      [
+        -0.3,
+        -3.5,
+        4.0
+      ],
+      [
+        -0.1,
+        6.8,
+        5.0
+      ]
+    ],
+    "rmsPx": 4.37,
+    "sensitivityMetres": [
+      0.18,
+      0.38,
+      0.23,
+      0.13
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "walthen/White front gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -14.04,
+      7.36,
+      -10.78,
+      3.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.5,
+        -1.7,
+        2.7
+      ],
+      [
+        -2.6,
+        1.1,
+        -0.3
+      ],
+      [
+        0.1,
+        0.6,
+        -2.2
+      ]
+    ],
+    "rmsPx": 1.8,
+    "sensitivityMetres": [
+      0.15,
+      0.18,
+      0.25,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthen/Recessed entry": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -21.03,
+      6.13,
+      -11.59,
+      3.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        -4.5,
+        3.6,
+        1.1
+      ],
+      [
+        0.3,
+        0.7,
+        0.2
+      ],
+      [
+        4.5,
+        -6.7,
+        -1.5
+      ]
+    ],
+    "rmsPx": 3.37,
+    "sensitivityMetres": [
+      0.16,
+      0.17,
+      0.26,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthen/Oatmeal cottage": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -35.84,
+      10.21,
+      -10.18,
+      3.19
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        -1.9,
+        0.9
+      ],
+      [
+        -1.9,
+        2.1,
+        -1.0
+      ]
+    ],
+    "rmsPx": 1.65,
+    "sensitivityMetres": [
+      0.26,
+      0.33,
+      0.43,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthen/Small landing": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -35.82,
+      2.71,
+      -8.61,
+      3.05
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.2,
+        1.3
+      ],
+      [
+        -0.3,
+        0.3,
+        -1.5
+      ]
+    ],
+    "rmsPx": 0.84,
+    "sensitivityMetres": [
+      0.25,
+      0.15,
+      0.38,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthen/Olive gambrel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -17.66,
+      6.95,
+      14.35,
+      3.31
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        0.6,
+        3.6
+      ],
+      [
+        0.6,
+        -0.6,
+        -3.5
+      ]
+    ],
+    "rmsPx": 2.12,
+    "sensitivityMetres": [
+      0.18,
+      0.26,
+      0.4,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthen/Black balcony": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -17.57,
+      4.57,
+      12.53,
+      3.52
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        -0.6,
+        2.1
+      ],
+      [
+        -0.6,
+        0.6,
+        -2.1
+      ]
+    ],
+    "rmsPx": 1.31,
+    "sensitivityMetres": [
+      0.18,
+      0.18,
+      0.34,
+      0.09
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthen/Two panes": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -18.39,
+      2.42,
+      12.53,
+      3.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        3.1
+      ],
+      [
+        -0.1,
+        0.1,
+        -3.1
+      ]
+    ],
+    "rmsPx": 1.78,
+    "sensitivityMetres": [
+      0.18,
+      0.14,
+      0.34,
+      0.09
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthen/Kitchen side": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -12.51,
+      1.59,
+      16.63,
+      6.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.1,
+        -1.4,
+        0.1
+      ],
+      [
+        -0.6,
+        -1.9,
+        1.1
+      ],
+      [
+        -2.1,
+        4.0,
+        -1.3
+      ]
+    ],
+    "rmsPx": 2.09,
+    "sensitivityMetres": [
+      0.14,
+      0.14,
+      0.25,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/White bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      13.52,
+      1.93,
+      16.67,
+      2.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.0,
+        -2.0,
+        0.5
+      ],
+      [
+        -2.1,
+        2.1,
+        -0.5
+      ]
+    ],
+    "rmsPx": 1.71,
+    "sensitivityMetres": [
+      0.24,
+      0.17,
+      0.38,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Blush gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      24.38,
+      3.39,
+      -9.8,
+      3.68
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        3.6
+      ],
+      [
+        0.1,
+        -0.1,
+        -3.6
+      ]
+    ],
+    "rmsPx": 2.08,
+    "sensitivityMetres": [
+      0.2,
+      0.16,
+      0.3,
+      0.11
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Blush front": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      28.55,
+      4.73,
+      -10.28,
+      5.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.1,
+        5.2,
+        2.2
+      ],
+      [
+        4.9,
+        -5.0,
+        -2.2
+      ]
+    ],
+    "rmsPx": 4.3,
+    "sensitivityMetres": [
+      0.23,
+      0.19,
+      0.34,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Blush dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      28.58,
+      2.02,
+      -10.66,
+      6.15
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        4.3
+      ],
+      [
+        0.3,
+        -0.3,
+        -4.2
+      ]
+    ],
+    "rmsPx": 2.48,
+    "sensitivityMetres": [
+      0.23,
+      0.16,
+      0.35,
+      0.14
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Large white pair": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      13.52,
+      1.86,
+      16.74,
+      2.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        -0.3,
+        -0.5
+      ],
+      [
+        -0.3,
+        0.3,
+        0.5
+      ]
+    ],
+    "rmsPx": 0.4,
+    "sensitivityMetres": [
+      0.24,
+      0.17,
+      0.38,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Black west window": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      13.52,
+      0.97,
+      16.61,
+      5.32
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.4,
+        -2.2,
+        0.9
+      ],
+      [
+        -1.1,
+        1.1,
+        -0.7
+      ]
+    ],
+    "rmsPx": 1.53,
+    "sensitivityMetres": [
+      0.24,
+      0.22,
+      0.42,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Garage doors": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      45.62,
+      2.67,
+      -16.93,
+      2.54
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        1.3,
+        -0.4
+      ],
+      [
+        2.5,
+        -0.9,
+        -0.3
+      ],
+      [
+        -0.7,
+        -0.2,
+        0.5
+      ]
+    ],
+    "rmsPx": 1.13,
+    "sensitivityMetres": [
+      0.18,
+      0.17,
+      0.47,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Walthen dark slate": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      55.63,
+      11.0,
+      -10.87,
+      5.93
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.8,
+        -0.3
+      ],
+      [
+        0.1,
+        -0.1,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.41,
+    "sensitivityMetres": [
+      0.68,
+      0.55,
+      0.64,
+      0.24
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Walthen dove grey": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      44.81,
+      7.89,
+      15.22,
+      5.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.2,
+        -3.2,
+        -2.6
+      ],
+      [
+        -5.5,
+        15.2,
+        -1.0
+      ],
+      [
+        1.1,
+        -10.1,
+        8.5
+      ]
+    ],
+    "rmsPx": 7.18,
+    "sensitivityMetres": [
+      0.25,
+      0.25,
+      0.39,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "walthenNorth/Black shutters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      63.1,
+      7.31,
+      14.75,
+      5.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        -1.2,
+        -3.3
+      ],
+      [
+        -2.9,
+        2.8,
+        0.7
+      ],
+      [
+        2.0,
+        -2.1,
+        2.5
+      ]
+    ],
+    "rmsPx": 2.21,
+    "sensitivityMetres": [
+      0.17,
+      0.21,
+      0.35,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/White sunroom": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      65.27,
+      2.82,
+      13.24,
+      3.71
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        0.8,
+        -0.6
+      ],
+      [
+        -0.8,
+        -3.2,
+        -3.0
+      ],
+      [
+        -0.9,
+        0.9,
+        2.9
+      ]
+    ],
+    "rmsPx": 1.88,
+    "sensitivityMetres": [
+      0.2,
+      0.12,
+      0.32,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Blue bungalow": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      78.85,
+      8.86,
+      14.41,
+      3.15
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        -0.9,
+        -3.1
+      ],
+      [
+        -3.1,
+        3.2,
+        5.5
+      ],
+      [
+        4.9,
+        -1.5,
+        -1.2
+      ]
+    ],
+    "rmsPx": 3.15,
+    "sensitivityMetres": [
+      0.18,
+      0.2,
+      0.25,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Blue casement": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      75.66,
+      1.81,
+      14.53,
+      2.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.9,
+        2.5,
+        -5.7
+      ],
+      [
+        -0.3,
+        0.3,
+        9.3
+      ],
+      [
+        -0.7,
+        -2.4,
+        -0.5
+      ]
+    ],
+    "rmsPx": 3.85,
+    "sensitivityMetres": [
+      0.16,
+      0.12,
+      0.24,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Green shutters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      104.97,
+      10.7,
+      -10.66,
+      3.52
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.3,
+        -3.9,
+        -3.0
+      ],
+      [
+        -4.3,
+        2.6,
+        -1.0
+      ],
+      [
+        -0.4,
+        0.8,
+        5.2
+      ]
+    ],
+    "rmsPx": 3.43,
+    "sensitivityMetres": [
+      0.16,
+      0.19,
+      0.25,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Open carport": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      97.11,
+      4.91,
+      -11.64,
+      3.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        13.6,
+        -4.5,
+        -5.4
+      ],
+      [
+        -0.8,
+        -1.6,
+        0.7
+      ],
+      [
+        -6.0,
+        19.4,
+        3.8
+      ]
+    ],
+    "rmsPx": 8.59,
+    "sensitivityMetres": [
+      0.19,
+      0.14,
+      0.28,
+      0.13
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "walthenNorth/Triple sunporch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      95.93,
+      5.33,
+      14.79,
+      6.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        2.1,
+        -2.1
+      ],
+      [
+        -1.4,
+        -0.1,
+        0.1
+      ],
+      [
+        3.2,
+        -2.1,
+        1.9
+      ]
+    ],
+    "rmsPx": 1.86,
+    "sensitivityMetres": [
+      0.14,
+      0.14,
+      0.26,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Squared bay W": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      94.02,
+      3.21,
+      12.62,
+      3.45
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.2,
+        -3.4,
+        -3.8
+      ],
+      [
+        -1.6,
+        4.7,
+        0.3
+      ],
+      [
+        -0.5,
+        -0.6,
+        3.2
+      ]
+    ],
+    "rmsPx": 2.72,
+    "sensitivityMetres": [
+      0.15,
+      0.11,
+      0.22,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenNorth/Sunlit flats on Summer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.67,
+      14.61,
+      15.69,
+      7.43
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.6,
+        -1.6,
+        -1.5
+      ],
+      [
+        -1.6,
+        1.7,
+        1.5
+      ]
+    ],
+    "rmsPx": 1.59,
+    "sensitivityMetres": [
+      0.21,
+      0.5,
+      0.46,
+      0.19
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/White corner front": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      141.27,
+      8.4,
+      -13.88,
+      5.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -0.1
+      ],
+      [
+        -0.1,
+        0.1,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.07,
+    "sensitivityMetres": [
+      0.22,
+      0.33,
+      0.55,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Green front pair": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      139.24,
+      1.88,
+      -13.95,
+      5.39
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.4,
+        -1.5,
+        -1.1
+      ],
+      [
+        -1.4,
+        1.4,
+        1.1
+      ]
+    ],
+    "rmsPx": 1.33,
+    "sensitivityMetres": [
+      0.19,
+      0.2,
+      0.54,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenNorth/Small bungalow on Summer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      109.2,
+      8.72,
+      15.57,
+      3.86
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.4,
+        -1.4,
+        -2.9
+      ],
+      [
+        -1.4,
+        1.4,
+        2.9
+      ]
+    ],
+    "rmsPx": 2.04,
+    "sensitivityMetres": [
+      0.17,
+      0.29,
+      0.4,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen yard sale": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -67.2,
+      8.25,
+      16.33,
+      7.61
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        -2.3,
+        0.6
+      ],
+      [
+        -0.5,
+        0.6,
+        -0.3
+      ]
+    ],
+    "rmsPx": 1.1,
+    "sensitivityMetres": [
+      0.22,
+      0.32,
+      0.4,
+      0.2
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen veranda": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -67.2,
+      8.81,
+      15.96,
+      4.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.2,
+        -7.1,
+        1.1
+      ],
+      [
+        -1.0,
+        1.1,
+        -0.6
+      ]
+    ],
+    "rmsPx": 3.12,
+    "sensitivityMetres": [
+      0.22,
+      0.33,
+      0.39,
+      0.17
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen south bungalow": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -68.1,
+      7.97,
+      -10.77,
+      3.42
+    ],
+    "projectedOffsetsPx": [
+      [
+        6.0,
+        -1.8,
+        2.2
+      ],
+      [
+        -1.1,
+        1.3,
+        -1.6
+      ]
+    ],
+    "rmsPx": 2.86,
+    "sensitivityMetres": [
+      0.24,
+      0.25,
+      0.31,
+      0.14
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "walthenSouth/Grey cottage at Walthen": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -50.94,
+      9.97,
+      -10.08,
+      3.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        -13.0,
+        -1.5,
+        9.9
+      ],
+      [
+        2.0,
+        1.5,
+        -0.4
+      ],
+      [
+        -1.6,
+        -4.6,
+        -7.1
+      ]
+    ],
+    "rmsPx": 6.24,
+    "sensitivityMetres": [
+      0.18,
+      0.25,
+      0.22,
+      0.11
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen south gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -73.3,
+      4.56,
+      -8.61,
+      3.06
+    ],
+    "projectedOffsetsPx": [
+      [
+        -4.4,
+        -29.2,
+        9.8
+      ],
+      [
+        7.7,
+        -0.1,
+        3.2
+      ],
+      [
+        -4.5,
+        1.2,
+        -10.0
+      ]
+    ],
+    "rmsPx": 11.37,
+    "sensitivityMetres": [
+      0.19,
+      0.17,
+      0.18,
+      0.13
+    ],
+    "evaluations": 9,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen south hip": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -80.46,
+      10.78,
+      15.89,
+      7.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.4,
+        -17.9,
+        -0.4
+      ],
+      [
+        -4.1,
+        1.8,
+        0.3
+      ]
+    ],
+    "rmsPx": 7.6,
+    "sensitivityMetres": [
+      0.2,
+      0.27,
+      0.32,
+      0.16
+    ],
+    "evaluations": 8,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen stairwell": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -96.82,
+      13.92,
+      -17.14,
+      3.39
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        5.9
+      ],
+      [
+        0.1,
+        -0.1,
+        -6.0
+      ]
+    ],
+    "rmsPx": 3.44,
+    "sensitivityMetres": [
+      0.19,
+      0.38,
+      0.45,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "walthenSouth/Tan flats behind lot": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -120.63,
+      14.12,
+      -25.97,
+      7.18
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.6,
+        -1.2,
+        3.8
+      ],
+      [
+        0.3,
+        -0.5,
+        2.1
+      ],
+      [
+        -1.5,
+        1.1,
+        -0.8
+      ],
+      [
+        -0.8,
+        null,
+        -3.7
+      ]
+    ],
+    "rmsPx": 1.96,
+    "sensitivityMetres": [
+      0.24,
+      0.53,
+      0.87,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen courtyard South": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -139.88,
+      13.6,
+      23.43,
+      7.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        -0.0,
+        0.4
+      ],
+      [
+        -0.0,
+        null,
         -0.2
       ]
     ],
-    "rmsPx": 0.42,
+    "rmsPx": 0.2,
     "sensitivityMetres": [
-      0.27,
-      0.56,
-      0.94,
+      0.69,
+      0.88,
+      1.06,
+      0.28
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "walthenSouth/Walthen courtyard back": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -126.17,
+      15.39,
+      31.93,
+      7.87
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.6,
+        -4.7,
+        1.3
+      ],
+      [
+        -6.6,
+        2.6,
+        -1.2
+      ]
+    ],
+    "rmsPx": 4.02,
+    "sensitivityMetres": [
+      0.22,
+      0.76,
+      1.55,
+      0.35
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "walthenSouth/Golden doors Walthen": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -143.65,
+      15.11,
+      -13.6,
+      7.23
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        15.2,
+        0.1
+      ],
+      [
+        null,
+        -18.8,
+        11.6
+      ],
+      [
+        35.0,
+        -7.4,
+        2.1
+      ],
+      [
+        null,
+        2.8,
+        -10.2
+      ],
+      [
+        69.2,
+        2.0,
+        -11.0
+      ],
+      [
+        -2.3,
+        null,
+        32.7
+      ]
+    ],
+    "rmsPx": 24.05,
+    "sensitivityMetres": [
+      0.12,
+      0.21,
+      0.19,
+      0.21
+    ],
+    "evaluations": 16,
+    "perturbations": 128
+  },
+  "young/Dominos lightbox": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      47.26,
+      6.26,
+      -15.19,
+      5.97
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        -3.0,
+        2.3
+      ],
+      [
+        2.2,
+        0.7,
+        1.1
+      ],
+      [
+        3.1,
+        2.7,
+        0.1
+      ],
+      [
+        -4.8,
+        -0.5,
+        -4.0
+      ]
+    ],
+    "rmsPx": 2.56,
+    "sensitivityMetres": [
+      0.14,
+      0.13,
+      0.19,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/Dominos rear door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      59.35,
+      1.06,
+      -15.13,
+      3.71
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -0.4,
+        0.9
+      ],
+      [
+        1.1,
+        -0.1,
+        0.9
+      ],
+      [
+        -0.9,
+        0.5,
+        -1.8
+      ]
+    ],
+    "rmsPx": 0.91,
+    "sensitivityMetres": [
+      0.19,
+      0.14,
+      0.32,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/Dominos crest": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      58.58,
+      0.38,
+      -14.81,
+      13.75
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -0.5,
+        3.8
+      ],
+      [
+        0.9,
+        0.8,
+        1.6
+      ],
+      [
+        -0.5,
+        -0.3,
+        -9.4
+      ]
+    ],
+    "rmsPx": 3.46,
+    "sensitivityMetres": [
+      0.18,
+      0.13,
+      0.31,
       0.25
     ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Dominos side eave": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      58.32,
+      29.49,
+      -15.21,
+      5.89
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.7,
+        -4.3,
+        2.5
+      ],
+      [
+        -3.5,
+        4.1,
+        -2.4
+      ]
+    ],
+    "rmsPx": 3.5,
+    "sensitivityMetres": [
+      0.19,
+      1.01,
+      0.52,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/Enterprise north wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      45.9,
+      12.32,
+      23.79,
+      4.62
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.1,
+        1.1,
+        0.6
+      ],
+      [
+        -0.4,
+        0.5,
+        -0.3
+      ],
+      [
+        1.6,
+        -1.6,
+        -0.3
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.18,
+      0.33,
+      0.54,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/White gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      61.62,
+      5.71,
+      8.92,
+      4.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        -3.9,
+        0.9,
+        2.5
+      ],
+      [
+        4.4,
+        1.7,
+        -0.3
+      ],
+      [
+        -0.1,
+        -2.9,
+        -2.3
+      ]
+    ],
+    "rmsPx": 2.55,
+    "sensitivityMetres": [
+      0.16,
+      0.13,
+      0.21,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/White gable upper windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      61.61,
+      2.74,
+      9.17,
+      4.9
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.0,
+        -0.7,
+        2.1
+      ],
+      [
+        4.2,
+        2.7,
+        -0.6
+      ],
+      [
+        -1.2,
+        -1.8,
+        -1.5
+      ]
+    ],
+    "rmsPx": 2.13,
+    "sensitivityMetres": [
+      0.16,
+      0.1,
+      0.21,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/White bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      60.28,
+      3.27,
+      7.58,
+      2.88
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.1,
+        1.1,
+        0.2
+      ],
+      [
+        1.2,
+        -1.2,
+        -0.2
+      ]
+    ],
+    "rmsPx": 0.94,
+    "sensitivityMetres": [
+      0.19,
+      0.15,
+      0.3,
+      0.07
+    ],
     "evaluations": 3,
+    "perturbations": 128
+  },
+  "young/Stone duplex": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      76.13,
+      8.12,
+      10.94,
+      5.85
+    ],
+    "projectedOffsetsPx": [
+      [
+        -8.1,
+        2.6,
+        1.4
+      ],
+      [
+        5.6,
+        0.2,
+        1.4
+      ],
+      [
+        0.5,
+        -2.8,
+        -3.2
+      ]
+    ],
+    "rmsPx": 3.75,
+    "sensitivityMetres": [
+      0.15,
+      0.17,
+      0.25,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/Duplex porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      75.97,
+      9.77,
+      9.47,
+      2.78
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.6,
+        -9.9,
+        3.4
+      ],
+      [
+        -0.4,
+        13.8,
+        -0.6
+      ],
+      [
+        -2.0,
+        -0.2,
+        -2.5
+      ]
+    ],
+    "rmsPx": 5.96,
+    "sensitivityMetres": [
+      0.16,
+      0.19,
+      0.23,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Young 17": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      91.57,
+      10.04,
+      -7.66,
+      6.21
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.3,
+        -1.9,
+        4.9
+      ],
+      [
+        -1.2,
+        -1.5,
+        -2.7
+      ],
+      [
+        -1.1,
+        4.2,
+        0.3
+      ]
+    ],
+    "rmsPx": 2.57,
+    "sensitivityMetres": [
+      0.17,
+      0.22,
+      0.19,
+      0.11
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Rear of parking": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      104.28,
+      9.6,
+      -19.68,
+      6.62
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        0.5
+      ],
+      [
+        0.3,
+        -0.3,
+        -0.5
+      ]
+    ],
+    "rmsPx": 0.39,
+    "sensitivityMetres": [
+      0.25,
+      0.43,
+      0.74,
+      0.22
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "young/Young 21": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      120.86,
+      10.5,
+      -4.82,
+      6.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.1,
+        4.8,
+        27.9
+      ],
+      [
+        2.7,
+        0.0,
+        -6.2
+      ],
+      [
+        1.7,
+        -3.8,
+        1.2
+      ]
+    ],
+    "rmsPx": 9.84,
+    "sensitivityMetres": [
+      0.15,
+      0.26,
+      0.17,
+      0.14
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Young 21 extension": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      129.95,
+      7.61,
+      -5.01,
+      5.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.3,
+        5.7,
+        6.5
+      ],
+      [
+        -3.4,
+        2.3,
+        2.6
+      ],
+      [
+        2.5,
+        -1.3,
+        -4.2
+      ]
+    ],
+    "rmsPx": 3.73,
+    "sensitivityMetres": [
+      0.17,
+      0.22,
+      0.19,
+      0.11
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "young/Young 21 meters": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      132.74,
+      1.36,
+      -5.28,
+      2.05
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.9,
+        -2.1,
+        2.7
+      ],
+      [
+        -0.6,
+        0.6,
+        -1.4
+      ]
+    ],
+    "rmsPx": 1.71,
+    "sensitivityMetres": [
+      0.22,
+      0.12,
+      0.31,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Charcoal field": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      98.44,
+      4.82,
+      7.97,
+      7.22
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        -0.6,
+        -11.4
+      ],
+      [
+        1.2,
+        -1.9,
+        1.4
+      ],
+      [
+        -1.5,
+        1.2,
+        8.8
+      ],
+      [
+        0.7,
+        1.9,
+        -8.7
+      ]
+    ],
+    "rmsPx": 5.0,
+    "sensitivityMetres": [
+      0.13,
+      0.13,
+      0.17,
+      0.11
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "young/Stone field": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      108.76,
+      7.27,
+      8.47,
+      6.32
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.7,
+        2.0,
+        1.8
+      ],
+      [
+        4.6,
+        -5.1,
+        2.4
+      ],
+      [
+        -3.8,
+        3.6,
+        -4.9
+      ]
+    ],
+    "rmsPx": 3.57,
+    "sensitivityMetres": [
+      0.14,
+      0.2,
+      0.24,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/Lime field": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      117.04,
+      3.15,
+      7.81,
+      6.4
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -1.2,
+        -3.5
+      ],
+      [
+        0.4,
+        -0.4,
+        2.7
+      ],
+      [
+        -0.8,
+        0.7,
+        -6.0
+      ],
+      [
+        0.6,
+        0.2,
+        4.5
+      ]
+    ],
+    "rmsPx": 2.59,
+    "sensitivityMetres": [
+      0.13,
+      0.1,
+      0.18,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "young/East corner white": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      134.95,
+      8.87,
+      7.98,
+      7.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        1.1,
+        19.6
+      ],
+      [
+        0.2,
+        -0.2,
+        -3.3
+      ]
+    ],
+    "rmsPx": 8.13,
+    "sensitivityMetres": [
+      0.31,
+      0.48,
+      0.36,
+      0.25
+    ],
+    "evaluations": 6,
+    "perturbations": 128
+  },
+  "young/Corner small windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      134.67,
+      0.58,
+      7.98,
+      6.79
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.1,
+        -1.3,
+        1.9
+      ],
+      [
+        -0.6,
+        0.5,
+        -1.0
+      ]
+    ],
+    "rmsPx": 1.39,
+    "sensitivityMetres": [
+      0.3,
+      0.13,
+      0.39,
+      0.22
+    ],
+    "evaluations": 5,
     "perturbations": 128
   }
 }

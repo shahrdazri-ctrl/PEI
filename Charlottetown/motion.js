@@ -7,6 +7,9 @@ let lastMotion=0,physicsClock=0
 // INCLUDE tailor
 // INCLUDE gait
 // INCLUDE footpaths
+// INCLUDE roofCrew
+// INCLUDE benchGuest
+// INCLUDE storeGuests
 // INCLUDE motorways
 function substep(dt,actor){
  for(let p of people)walkStep(p,dt,actor)
@@ -19,6 +22,7 @@ function updateMotion(time,empty=false){
  const actor=empty||!driving?null:{x,z,angle:driverState.yaw,speed:driverState.v}
  for(let i=0;i<n;i++)substep(Math.max(0,elapsed/n),actor)
  physicsClock=time
+ updateGuests(time)
  for(let w of people){
    let {rig,speed,phase,stride,scale,progress,yaw}=w
    rig.mesh.position.set(w.x,w.h,w.z)

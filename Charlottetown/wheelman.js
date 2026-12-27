@@ -17,7 +17,7 @@ function walkHeight(){
  let surface=nearestSegment(x,z,null,true)
  if(x>driveMargin(-z,1)&&z< -111.7&&z>=-138.773)return yardHeight(x,-z)
  if(surface.error<.16)return 0
- return .094
+ return Math.max(.094,localBank(x,z))
 }
 function revertVehicle(){
  pilot.hidden=true;hero.visible=false
@@ -46,7 +46,7 @@ function driveAt(){
  const loc=nearestSegment(x,z)
  const along=Math.cos((heading-loc.angle)*rad)
  const direction=loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1
- const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:1.06)
+ const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06)
  let found=false
  for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
@@ -95,7 +95,7 @@ function updateDriver(dt,accel,lateral,braking){
  const b=driverState
  const sub=dt>0?Math.ceil(dt/.015):1,t=dt/sub
  let approach=nearestSegment(x,z,null,true)
- let top=approach.road===routes.m?6.13:approach.road===routes.e?11.9:17.164
+ let top=approach.road===routes.ee?6.412:approach.road===routes.m?6.13:approach.road===routes.y||approach.road===routes.sm?7.82:approach.road===routes.e?11.9:17.164
  const before=b.v
  let hit=false
  for(let j=0;j<sub;j++){
@@ -110,9 +110,9 @@ function updateDriver(dt,accel,lateral,braking){
   b.v=Math.sign(b.v)*Math.max(0,Math.abs(b.v)-drag*t)
   b.v=clamp(b.v,-5.42,Math.max(top,Math.abs(before)-dt*4.72))
   let steering=lateral*(.61/(1+.0132*b.v*b.v))
-  if(approach.road===routes.m&&Math.abs(lateral)<.08&&b.v>.25){
-   const here=nearestSegment(x,z,routes.m),s=Math.sign(Math.cos(b.yaw-here.angle*rad))
-   const [mx,mz]=followLane(routes.m,here.s+s*5.36,s*.213)
+  if((approach.road===routes.m||approach.road===routes.ee)&&Math.abs(lateral)<.08&&b.v>.25){
+   const here=nearestSegment(x,z,approach.road),s=Math.sign(Math.cos(b.yaw-here.angle*rad))
+   const [mx,mz]=followLane(approach.road,here.s+s*5.36,s*.213)
    let diff=Math.atan2(mx-x,z-mz)-b.yaw
    steering=clamp(.99*Math.sin(diff),-.293,.293)
   }

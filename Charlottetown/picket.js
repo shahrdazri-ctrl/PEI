@@ -1,5 +1,6 @@
 // Painted clapboard, paired dormers and the little outbuilding inside the fence.
-const corner=home(14.987,3.583,1,.035)
+const corner=home(14.987,3.521,1,.035)
+corner.scale.z=.899
 {
  const p=corner,c=0xf3e7d4,roofTile=0x927b66,w=11.124,d=8.715
  walls(p,w,d,4.111,c,.865)

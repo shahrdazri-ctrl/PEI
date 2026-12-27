@@ -19,7 +19,13 @@ function notifyUser(message,duration=3450){
  $('hint').textContent=message;$('hint').hidden=false
  hintTimer=setTimeout(()=>$('hint').hidden=true,duration)
 }
-function select(i){selected=i}
+function matchPlaza(street){
+ if(street==='Pond Street'||street==='University Avenue')mallView=street
+}
+function select(i){
+ selected=i
+ if(i>=0&&presets[i][1])matchPlaza(lookup.get(presets[i][1])[3])
+}
 function jump(i){
  unseat()
  pause()
@@ -166,14 +172,14 @@ jump(2);requestAnimationFrame(frame)
 if(typeof __STUDY__!=='undefined'&&__STUDY__){
  window.__study={
   detail:()=>({software:!!soft,reduced:!!movingDetail,ratio:renderer.getPixelRatio(),stillRatio}),
-  status:()=>({x,z,h:heading,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
+  status:()=>({x,z,mallView,h:heading,fov,selected,driving,speed:driverState.v,meshes:renderer.info.memory.geometries,maps:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}),
   repaint:()=>dirty=true,
   traffic:()=>traffic.map(c=>[c.x,c.z,c.yaw,c.speed,c.present,c.passes]),
   walkers:()=>people.map(p=>[p.x,p.z,p.yaw,p.speed,p.progress,p.wait,p.crossings]),
   advance:(dt)=>{runTime+=dt;updateMotion(runTime);dirty=true},
   goToName:title=>{let index=presets.findIndex(k=>k[0]===title);if(index<0)throw Error(title);jump(index)},
   jump,
-  lookAt:(X,Z,compass,P=0,F=82.62,H=2.55)=>{unseat();pause();bird=false;select(-1);x=X;z=Z;heading=compass-245;pitch=P;fov=F;dirty=true;window.__study.h=H},
+  lookAt:(X,Z,compass,P=0,F=82.62,H=2.55)=>{unseat();pause();bird=false;select(-1);x=X;z=Z;matchPlaza(near()[3]);heading=compass-245;pitch=P;fov=F;dirty=true;window.__study.h=H},
   place:i=>presets[i],count:presets.length,records:refs.length,
   parcelCount:()=>parcels.length,inspectRoads:()=>paths.map(route=>({name:route.name,distance:route.distance})),
   inspectView:(t)=>{tour=t;animateTour();dirty=true},

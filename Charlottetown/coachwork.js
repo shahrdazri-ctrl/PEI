@@ -2,7 +2,8 @@
 // paint, glass, chrome, lenses and dark rubber within a single draw.
 function modelCar(kind,detail=true){
  const [L,B,R,W,S,H,back,bow,rear,hood]=designs[kind]
- const truck=kind===2,van=kind>=4,boxy=truck||van,sedan=kind===0,cargo=kind===5
+ const cabrio=kind===9,canvas=0xb8ab94,jeep=kind===6,fastback=kind===7,ute=kind===8
+ const truck=kind===2,van=kind===4||kind===5,boxy=truck||van||jeep||ute,sedan=kind===0,cargo=kind===5
  const D=L*.5,half=W*.5,edge=R+.057
  const rim=0xacafb3,graphite=0x1d2125,rubber=0x202022,black=0x101317,pale=0xf8fcff,red=0xb11921
  const position=[],normal=[],color=[],material=[],index=[]
@@ -65,9 +66,9 @@ function modelCar(kind,detail=true){
  function ellipse(x,y,z,w,h,d,c,m=0,n=8,rings=4){
   grid(n,rings,(a,b)=>[x+w*Math.cos(a*tau)*Math.sin(pi*b),y+h*Math.cos(pi*b),z+d*Math.sin(a*tau)*Math.sin(pi*b)],(a,b)=>[Math.cos(a*tau)*Math.sin(pi*b),Math.cos(pi*b),Math.sin(a*tau)*Math.sin(pi*b)],c,m)
  }
- const rail=q=>S-.031*q/D-(truck?.012:.137)*smooth((q-bow)/(D-bow))-.034*smooth((-q-D+.44)/.44)
- const X=q=>B-.017*(q/D)**2-(boxy?.11:.17)*smooth((Math.abs(q)-D+.36)/.36)
- const corner=x=>(boxy?.049:.098)*x*x
+ const rail=q=>S-.031*q/D-(truck||jeep||ute?.012:.137)*smooth((q-bow)/(D-bow))-.034*smooth((-q-D+.44)/.44)
+ const X=q=>B-.017*(q/D)**2-(cabrio?.221:boxy?.11:.17)*smooth((Math.abs(q)-D+.36)/.36)
+ const corner=x=>(cabrio?.172:boxy?.049:.098)*x*x
  const base=R*(boxy?.67:.553)
  const arch=q=>{
   const d=Math.abs(Math.abs(q)-half)
@@ -76,7 +77,7 @@ function modelCar(kind,detail=true){
  const extent=(q,y)=>{
   let factor=Math.max(0,Math.min(1,(y-base)/(rail(q)-base)))
   let flare=Math.max(0,1-Math.abs(Math.abs(q)-half)*1.66)
-  return X(q)-.040+.048*Math.sin(pi*factor*.89)+flare*.032-.032*smooth((factor-.87)/.13)
+  return X(q)-.040+.048*Math.sin(pi*factor*.89)+flare*(cabrio?.059:.032)-.032*smooth((factor-.87)/.13)
  }
  let qs=[-D,-D+.09,-D+.221]
  for(let a of [-half,half]){
@@ -117,7 +118,7 @@ function modelCar(kind,detail=true){
    let q1=-half+edge+.028,q2=half-edge-.028
    tube([[s*B,base+.125,q1],[s*(B+.007),base+.148,.05],[s*B,base+.109,q2]],.012,kind===1?rim:0xbfc1c5,kind===1?3:1)
    // Door cuts follow the fender, beltline and rocker.
-   for(let [q0,qEnd] of [[Math.max(back+.089,-1.461),q1+.082],[(bow+back)*.47+.087,(bow+back)*.45+.071],[bow-.08,q2-.021]]){
+   for(let [q0,qEnd] of cabrio?[[-.681,q1+.116],[bow-.186,q2-.086]]:[[Math.max(back+.089,-1.461),q1+.082],[(bow+back)*.47+.087,(bow+back)*.45+.071],[bow-.08,q2-.021]]){
     const cut=[]
     for(let j=0;j<=12;j++){
      let t=j/12,q=interp(q0,qEnd,smooth(t*1.27))
@@ -126,7 +127,7 @@ function modelCar(kind,detail=true){
     }
     tube(cut,.0077,0x292c30,0,4)
    }
-   for(let q of [Math.max(back+.423,-1.09),(bow+back)*.45+.287]){
+   for(let q of cabrio?[-.477]:[Math.max(back+.423,-1.09),(bow+back)*.45+.287]){
     let h=rail(q)-.167
     ellipse(s*(extent(q,h)+.004),h,q,.019,.048,.12,0x34383a)
     ellipse(s*(extent(q,h)+.024),h+.01,q,.029,.026,.099,0xe9eaea,3)
@@ -150,7 +151,7 @@ function modelCar(kind,detail=true){
   }
   const nose=s===1
   let g=boxy?.63:.449,h=truck?.459:van?.326:kind===1?.279:.193
-  if(nose){
+  if(nose&&!fastback&&!jeep&&!ute){
    grid(9,2,(u,t)=>{let f=2*u-1
     return [f*(g-.06+.063*t),y-h-.072+t*h-.024*f*f,s*(D+.027+corner(1)-corner(f*g/B))]
    },front(s),0x15181a)
@@ -161,7 +162,34 @@ function modelCar(kind,detail=true){
    }
    if(detail)ellipse(0,y-h*.43-.066,D+corner(1)+.057,.068,.046,.027,0xcdd4da,3)
   }
-  const regY=nose?base+.212:y-.288
+  if(nose&&jeep){
+   slab(0,.866,D+.062,1.485,.56,.043,white,1)
+   slab(0,.465,D+.118,1.903,.233,.211,0x2a2c2d)
+   for(let j=-3;j<=3;j++){
+    const pos=j*.128
+    ellipse(pos,.875,D+.084,.048,.217,.023,black,0,8,5)
+    slab(pos,.871,D+.097,.07,.286,.019,0x1b1d1e)
+    if(detail)for(let k=-2;k<=2;k++)slab(pos,.879+k*.052,D+.111,.058,.008,.011,0x393938)
+   }
+   for(let s of [-1,1]){
+    ellipse(.607*s,.951,D+.096,.122,.122,.046,0x363633,0,12,6)
+    ellipse(.607*s,.951,D+.109,.096,.096,.064,0xbfbdba,4,16,10)
+    ellipse(.592*s,.472,D+.225,.081,.077,.039,0x868687,3)
+    for(let a of [-half,half]){
+     const fender=[]
+     for(let j=0;j<=14;j++)fender.push([s*(B+.027),R+(.119+R)*Math.sin(pi*j/14),a+(.095+R)*Math.cos(pi*j/14)])
+     tube(fender,.068,0x303034,0,6)
+    }
+   }
+  }
+  if(nose&&ute){
+   slab(0,.835,D+.061,1.461,.422,.042,0x302f32)
+   for(let j=-2;j<=2;j++)slab(0,.83+j*.077,D+.091,1.239,.019,.037,0x606168,3)
+   slab(0,1.096,D+.063,1.583,.034,.068,0xaba9a9,4)
+   for(let j=-2;j<=2;j++)slab(.125*j,1.03,D+.109,.047,.057,.018,0xcfcdc5,3)
+  }
+  const regY=nose?base+.212:jeep?.456:y-.288
+  if(nose&&jeep)slab(0,regY,D+.231,.347,.153,.024,0xecebdd)
   slab(0,regY,s*(D+corner(1)+.059),.369,.175,.043,black)
   slab(0,regY,s*(D+corner(1)+.083),.337,.151,.027,0xd6dad7)
   if(detail){
@@ -173,7 +201,19 @@ function modelCar(kind,detail=true){
   }
   for(let k of [-1,1]){
    // Clear headlight lenses curve back along each wing.
-   let a=truck?.521:nose?.431:.413,dy=truck?.255:nose?.119:.146
+   if(cabrio){
+    let at=s*(D+.111)
+    ellipse(k*.554,y-.144,at,.137,.129,.069,graphite,0,14,7)
+    ellipse(k*.554,y-.144,at+s*.023,.123,.114,.068,nose?0xc4d4e3:0xb52215,4,14,7)
+    ellipse(k*.551,y-.138,at+s*.069,.071,.055,.032,nose?0xe4ecec:0xf7a592,nose?3:4)
+    if(!nose)slab(k*.441,.366,-D-.183,.094,.028,.025,0x90201b,4)
+    continue
+   }
+   if(jeep){
+    if(!nose)slab(k*.716,.862,-D-.032,.198,.303,.079,red,4)
+    continue
+   }
+   let a=truck?.521:fastback?.484:ute?.596:nose?.431:.413,dy=truck?.255:fastback?.084:ute?.136:nose?.119:.146
    let lens=(u,t,off=0)=>{
     let f=Math.min(1,u*1.57),z=Math.max(0,(u-.56)/.44)
     let x=interp(a,B-.07,f),y2=y-.064-(1-t)*dy*(.87+.13*Math.sin(u*pi))+.049*u
@@ -200,9 +240,26 @@ function modelCar(kind,detail=true){
     for(let i of [-1,1])slab(.635*i,base+.139,-D-.021,.233,.044,.041,red,4)
    }
   }
-  if(detail){
+  if(detail&&!jeep){
     // INCLUDE trim
   }else slab(0,base+.029,q+s*.018,1.51*B,.113,.087,graphite)
+ }
+ if(jeep){
+  for(let s of [-1,1]){
+   slab(s*.959,.261,.039,.198,.078,1.816,0x353432)
+   for(let a of [-.697,.22])for(let h of [.551,1.07])slab((B+.006)*s,h,a,.046,.064,.137,0x514f50)
+   slab(.804*s,1.748,-.756,.074,.391,2.907,0x282a2d)
+   slab(.659*s,1.962,-.776,.074,.055,2.694,0x232324)
+  }
+  grid(detail?26:14,6,(u,t)=>{
+   const rr=R*(.727+.271*Math.cos(t*tau))
+   return [rr*Math.cos(u*tau),1.019+rr*Math.sin(u*tau),-D-.154-.134*Math.sin(t*tau)]
+  },(u,t)=>[Math.cos(u*tau)*Math.cos(t*tau),Math.sin(u*tau)*Math.cos(t*tau),-Math.sin(t*tau)],rubber,0)
+  ellipse(0,1.018,-D-.192,.291,.291,.104,0x474644,3)
+ }
+ if(fastback){
+  slab(0,.928,-D-.102,1.502,.036,.043,red,4)
+  slab(0,1.064,-D-.016,1.611,.048,.163,black)
  }
  // INCLUDE glazingCar
  // INCLUDE rollingStock

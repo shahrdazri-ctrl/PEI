@@ -6,7 +6,7 @@ function onSite(p,x,z,callback){
 function plant(p,x,z,w,h,c){
  onSite(p,x,z,(u,s)=>h>=3?tree(u,s,h,w,c):bush(u,s,w,h,c))
 }
-function container(p,x,z,c=0x343939){onSite(p,x,z,(u,s)=>bin(u,s,c))}
+function container(p,x,z,c=0x343939){const u=p.localToWorld(v(x,0,z));bin(u.x,-u.z,c,u.y)}
 function porchRoof(p,x,y,w,d,h,c=roof){
  const half=w*.5, inset=Math.min(.48*w,d*.91),back=-.18
  const l=[x-half,y,d],r=[x+half,y,d],a=[x-half+inset,y+h,back],b=[x+half-inset,y+h,back]
@@ -68,14 +68,15 @@ function stackCones(p,x,z,w,h,c=0x38522c){
 }
 function signPost(p,x,z,a,streetName,other='QUEEN'){
  const base=group(x,0,z,a,p)
- post(base,0,1.509,0,.038,3.018,0x949890)
+ post(base,0,1.274,0,.038,2.548,0x949890)
  for(let k=0;k<2;k++){
  let q=group(0,2.69+k*.269,0,k*pi/2,base),long=(k?streetName:other)
+ if(!long)continue
  box(q,0,0,0,1.45,.258,.044,0x285647)
  for(let f of [0,pi])sign(q,0,0,.026*Math.cos(f),1.42,.24,'#266551',(g,txt)=>{
- txt('RUE',.16,.137,.096,.214,'#cfdbd0')
+ txt(long==='WALTHEN'?'CH':'RUE',.16,.137,.096,.214,'#cfdbd0')
  txt(long,.728,.132,.176,.85)
- txt(long==='UNIVERSITY'?'AVE':'ST',1.29,.137,.108,.182,'#dbe4dd')
+ txt(['UNIVERSITY','HILLCREST','GAY'].includes(long)?'AVE':long==='WALTHEN'?'DR':long==='ELM'?'LN':'ST',1.29,.137,.108,.182,'#dbe4dd')
  },f)
  }
 }
@@ -91,7 +92,7 @@ function serviceLine(p,start,end,sag=.4,width=.014,col=0x262727){
  for(let j=0;j<9;j++)beam(p,at(j/9),at((j+1)/9),width,col)
 }
 function utility(p,x,z,h=10.33,lamp=false,transformer=false){
- post(p,x,h*.5,z,.141,h,0x8b795f)
+ post(p,x,h*.5,z,.139,h,0x9b8a71,'barkpole')
  for(let y of [h-.46,h-.59,h-1.93,h-3.88])post(p,x,y,z,.151,.041,0x575855)
  if(transformer){
  let d=z<0?-1:1
@@ -131,9 +132,35 @@ function pavedPath(p,coords,w=.74,c=0xe4ddce,m='road',y=.031){
  ribbon(p,a,b,u,d,w,c,m,y+.0001*j)
  }
 }
-function frontage(p,x,z,w,d,h,rise,col,cross=false,mat=roof,base=.23){
+function frontage(p,x,z,w,d,h,rise,col,cross=false,mat=roof,base=.23,cover='roof'){
  const q=group(x,0,z,z>0?pi:0,p)
- house(q,w,d,h,rise,col,cross,mat,base)
+ house(q,w,d,h,rise,col,cross,mat,base,cover)
  return q
 }
 
+
+// Community mailboxes, with the fronts along local +Z.
+function communityPost(p,x,z,yaw,count=3){
+ const mail=group(x,0,z,yaw,p)
+ for(let j=-(count-1)*.5;j<=(count-1)*.5;j++){
+  let q=group(j*.921,0,0,0,mail)
+  box(q,0,.041,0,.793,.077,.928,0xd1c5b3,'cement')
+  post(q,0,.269,0,.123,.466,0x999a96)
+  box(q,0,1.006,0,.884,1.214,.537,0xa7a69d)
+  box(q,0,1.606,0,.92,.031,.567,0x6f7478)
+  sign(q,0,1.539,.274,.868,.127,'#b53b39',(g,t)=>{
+   t('CANADA',.187,.062,.083,.366,'#f2ece9')
+   t('POST',.517,.061,.084,.22)
+   g.fillStyle='#36467c';g.fillRect(.643,.004,.219,.118)
+   t('POSTES',.752,.061,.047,.197)
+  })
+  for(let i of [-1,1])for(let k=0;k<7;k++){
+   box(q,i*.207,.511+.149*k,.288,.402,.134,.044,0xc9c4b9)
+   box(q,i*.209,.543+.149*k,.318,.125,.031,.025,k===3?0x423d54:0x9f978b)
+   box(q,i*.209,.476+.149*k,.315,.032,.032,.011,iron)
+  }
+  sign(q,.448,1.003,-.004,.505,1.031,'#b0aca2',(g,t)=>{
+   g.fillStyle='#ba3e37';g.beginPath();g.arc(.243,.585,.192,0,tau);g.fill();t('➤',.246,.576,.277,.343)
+  },pi*.5)
+ }
+}

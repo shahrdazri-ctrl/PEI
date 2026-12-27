@@ -2,14 +2,15 @@
 function arcade(p,x,z,w,count,doors=[],options={}){
  const {base=.137,high=3.15,head=2.296,trim=0xbdc3c3,wall=0x25312e,transom=0x72838a,tint=0x192426,push=false}=options
  const f=group(x,base,z,0,p),h=high-base
- box(f,0,h/2,.047,w,h,.095,wall)
+ if(!options.seeThrough)box(f,0,h/2,.047,w,h,.095,wall)
  let cell=w/count
  for(let i=0;i<=count;i++){
   let u=i*cell-w/2
   box(f,u,h*.5,.146,.066,h,.115,trim)
   if(i===count)break
   let center=u+cell/2,door=doors.includes(i)
-  box(f,center,head*.5,.102,cell-.06,head-.052,.023,tint,'glass')
+  if(options.seeThrough)part(f,plane,center,head*.5,.106,cell-.06,head-.052,1,tint,'displayGlass')
+  else box(f,center,head*.5,.102,cell-.06,head-.052,.023,tint,'glass')
   if(h>head+.08){
    box(f,center,(h+head)*.5,.113,cell-.065,h-head-.057,.038,transom,'glass')
    if(!door)box(f,center,head-.02,.147,cell,.061,.132,trim)

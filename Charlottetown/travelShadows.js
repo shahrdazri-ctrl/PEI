@@ -61,7 +61,8 @@ function updatePads(eye,bird){
    const q=c.q,pad=q.userData.shadow
    if(!pad)continue
    let z=q.position.z,x=q.position.x
-   pad.visible=!bird&&!c.hidden&&((eye.x-x)**2+(eye.z-z)**2<84**2)
+   let d=(eye.x-x)**2+(eye.z-z)**2
+   pad.visible=!bird&&!c.hidden&&d<84**2&&(c===pilot||driving||d>=(!live&&!playing?28.09:2.89))
    if(pad.visible){
     pad.position.set(x,.071,z)
     pad.rotation.order='YXZ'

@@ -19,7 +19,7 @@ args=parser.parse_args()
 rng=np.random.default_rng(2612)
 clock=time.monotonic()
 def report(*a):print(round(time.monotonic()-clock,1),'s',*a,flush=True)
-mat0={'grass','road','lot','cement','shade','fallen','mark','lawn','street','yard','lane','tuft'}
+mat0={'grass','road','lot','washed','chain','displayGlass','cement','shade','fallen','mark','lawn','street','yard','lane','tuft','paving'}
 meta=json.loads((args.cache/'mesh.json').read_text())
 raw=np.memmap(args.cache/'mesh.bin',mode='r',dtype='u1')
 N=sum(o['n'] for o in meta)
@@ -95,6 +95,8 @@ if args.only!='ground':
         dots[j:j+len(index)]=u.reshape(-1,count).mean(axis=1)
     light[eligible]=albedo(dots[reverse.reshape(-1)])
     light.tofile(root/'assets'/'ao.bin')
+    from cell_bounds import export_bounds
+    export_bounds(meta,xyz[:N])
     report('wall AO values',np.percentile(light[eligible],[2,25,50,75,98]))
 if args.only!='walls':
     ppm=args.ppm

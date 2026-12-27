@@ -46,6 +46,16 @@ function walkPose(rig,step,speed,stride,seconds,phase,look=0){
  }
 }
 function characterLOD(eye,bird){
+ for(let rig of storeGuests){
+  let mesh=rig.mesh,d=eye.distanceTo(mesh.position)
+  mesh.visible=!bird&&d<97
+  if(mesh.visible)mesh.geometry.setDrawRange(0,rig.levels[d>28?0:d>11?1:2])
+ }
+ for(let rig of roofers){
+  let mesh=rig.mesh,d=eye.distanceTo(mesh.getWorldPosition(v(0,0,0)))
+  mesh.parent.visible=!bird&&d<119
+  mesh.geometry.setDrawRange(0,rig.levels[d>23?0:d>11?1:2])
+ }
  for(const w of people){
    const mesh=w.rig.mesh
    let d=mesh.position.distanceTo(eye)

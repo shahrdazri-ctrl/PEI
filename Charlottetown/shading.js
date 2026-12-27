@@ -5,7 +5,7 @@ const groundAO=loader.load(occlusion,()=>{pending--;dirty=true},undefined,()=>{p
 groundAO.flipY=false
 groundAO.anisotropy=4
 const aoRect=new T.Vector4(...occlusionBounds)
-const receiveContact=new Set(['grass','road','cement','lot','street','lawn','mark','yard','lane','tuft'])
+const receiveContact=new Set(['grass','road','cement','lot','washed','street','lawn','mark','yard','lane','tuft','paving'])
 const insertVarying=shader=>{
  shader.vertexShader='varying vec3 worldP;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n worldP=(modelMatrix*vec4(transformed,1.)).xyz;')
  shader.fragmentShader='varying vec3 worldP;\n'+shader.fragmentShader
@@ -14,21 +14,36 @@ function surfaceMaterial(m){
  const sh=m==='shade'
  if(sh)return new T.MeshBasicMaterial({map:maps.shade,transparent:true,depthWrite:false,opacity:window.__bakeData ? .34 : 1})
  const mat=new T.MeshLambertMaterial({vertexColors:true,map:maps[m]||null,side:T.DoubleSide})
- const paved=m==='road'||m==='lot'||m==='cement'||m==='street'||m==='lane'
+ const paved=m==='paving'||m==='road'||m==='lot'||m==='washed'||m==='cement'||m==='street'||m==='lane'
  const grass=m==='grass'||m==='lawn'
- const shine=m==='paint'||m==='glass'
+ const shine=m==='paint'||m==='glass'||m==='displayGlass'
+ if(m==='displayGlass'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.354;mat.side=T.FrontSide}
  const shadow=receiveContact.has(m)
+ if(m==='chain'){mat.transparent=true;mat.depthWrite=false;mat.forceSinglePass=true}
+ if(m==='balcony'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.181;mat.side=T.FrontSide}
  if(m==='drape'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.741}
  mat.onBeforeCompile=shader=>{
   if(paved||shine||m==='sheet')brighten(shader)
   if(m==='lamp'){shader.uniforms.skyDay=weatherUniforms.skyDay;shader.fragmentShader='uniform float skyDay;\n'+shader.fragmentShader}
-  if(shadow||shine||m==='sheet'||m==='side'||m==='plain'||m==='brick')insertVarying(shader)
+  if(shadow||shine||m==='sheet'||m==='cedar'||m==='side'||m==='plain'||m==='block'||m==='redBlock'||m==='brick')insertVarying(shader)
   let effects=''
   if(paved)effects+=`
     vec2 p=vMapUv;
     vec3 base=texture2D(map,mat2(.24,-.18,.18,.24)*p+.2).rgb;
     diffuseColor.rgb *= clamp(.73+1.08*base,vec3(.73),vec3(1.14));
   `
+  if(m==='washed')effects+='diffuseColor.rgb=diffuseColor.rgb*1.519+vec3(.053,.049,.046);'
+  if(m==='chain')effects+=`
+   vec2 edges=abs(fract(vChainUV)-.5);
+   float edge=min(edges.x,edges.y);
+   float aa=clamp(max(fwidth(vChainUV.x),fwidth(vChainUV.y)),.01,1.);
+   float a=mix(1.-smoothstep(.012,.043+aa*.21,edge),.139,smoothstep(.4,1.,aa));
+   diffuseColor.a*=a;
+  `
+  if(m==='chain'){
+   shader.vertexShader='varying vec2 vChainUV;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n vChainUV=uv;')
+   shader.fragmentShader='varying vec2 vChainUV;\n'+shader.fragmentShader
+  }
   if(m==='lane')effects+=laneMaterial(shader)
   if(m==='barkpole')effects+='diffuseColor.rgb*=vec3(3.28,4.93,5.88);'
   if(m==='cement')effects+='diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.63,.59,.55))*vec3(1.94,1.97,2.04);'
@@ -55,23 +70,45 @@ function surfaceMaterial(m){
     `
   }
   if(m==="bark")effects+=`diffuseColor.rgb *= vec3(1.51,2.16,2.99);`
+  if(m==='block'||m==='redBlock')effects+=`
+   float blockLight=dot(texture2D(map,vMapUv).rgb,vec3(.38,.4,.22));
+   // Three applies the vertex tint and baked occlusion in color_fragment.
+   float mortar=smoothstep(.136,.32,blockLight);
+   diffuseColor.rgb=vec3(clamp(.462+2.93*blockLight,.478,1.35))+mortar*vec3(-.087,.151,.237);
+  `
+  if(m==='roof')effects+='diffuseColor.rgb=diffuseColor.rgb*1.973+vec3(.044,.045,.052);'
   if(m==='brick')effects+=`
     diffuseColor.rgb*=vec3(1.96,2.18,2.12);
   `
-  if(m==='side'||m==='brick'||m==='plain'){
+  if(m==='cedar'||m==='side'||m==='brick'||m==='plain'){
    effects+=`
     float contact=smoothstep(.01,.63,worldP.y);
     diffuseColor.rgb*=mix(vec3(.76,.73,.69),vec3(1.),contact);
    `
   }
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+effects)
+  // Geometric relief from the real-world texel scale. Differentiate the filtered
+  // luminance so roughness fades into the distance as the mip level changes.
+  if(['redBlock','block','brick','roof','side','cedar','wood','tin','road','washed','lot','cement','lane'].includes(m)){
+   const depth=({cedar:.016,side:.018,wood:.011,tin:.021,road:.043,washed:.047,lot:.059,cement:.007,lane:.036,roof:.055})[m]||.066
+   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`
+    #include <normal_fragment_maps>
+    vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);
+    vec3 row1=cross(dy,normal),row2=cross(normal,dx);
+    float jac=dot(dx,row1);
+    float roughSample=dot(texture2D(map,vMapUv).rgb,vec3(.261,.635,.104));
+    vec2 delta=vec2(dFdx(roughSample),dFdy(roughSample));
+    vec3 grad=(row1*delta.x+row2*delta.y)*(sign(jac)*${depth}/max(1.e-9,abs(jac)));
+    normal=normalize(normal-grad/(1.+length(grad)*1.414));
+   `)
+  }
   if(shine)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     vec3 normalW=inverseTransformDirection(normal,viewMatrix);
     vec3 dir=reflect(normalize(worldP-cameraPosition),normalW);
     float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
     vec3 reflection=surrounding(worldP,dir,normalW.xz*3.75,189.);
     float panel=sin(worldP.x*9.421+worldP.z*11.1);
-    float gloss=clamp(f*.52+${m==='glass'?.249:.13},0.,.734);
+    float gloss=clamp(f*.52+${m==='glass'?.205:m==='displayGlass'?.467:.13},0.,.734);
     outgoingLight=mix(outgoingLight,reflection,gloss);
     ${m==='glass'?`
     float lightVar=cos(worldP.x*.521+worldP.z*.435)+sin(floor((worldP.y+.027)/3.331)*6.708)*.26;
@@ -109,6 +146,11 @@ function surfaceMaterial(m){
       outgoingLight+=vec3(1.,.921,.809)*wetGlint*.075*(1.-overcast)*illumination;
     }
     #include <opaque_fragment>`)
+  shader.fragmentShader=shader.fragmentShader.replace('#include <tonemapping_fragment>',`
+   vec3 peak=max(gl_FragColor.rgb-vec3(.712),vec3(0.));
+   gl_FragColor.rgb=gl_FragColor.rgb-peak+.288*(1.-exp(-peak*3.4722));
+   #include <tonemapping_fragment>
+  `)
  }
  mat.customProgramCacheKey=()=>'town-'+m
  return mat

@@ -2,11 +2,6 @@
 {
 const west=(x,z)=>group(x,0,-z,0,street), east=(x,z)=>group(x,0,z,pi,street)
 const flora=(x,z,w,h,c)=>{let p=street.localToWorld(v(x,0,z));if(h<3)bush(p.x,-p.z,w,h,c);else tree(p.x,-p.z,h,w,c)}
-function cheek(p,a,w,d,h,windows){
- let f=group(a*w/2,0,-d/2,a*pi/2,p)
- for(let [x,y,b,t] of windows)pane(f,x,y,0,b,t)
- return f
-}
 function vent(p,x,y){
  box(p,x,y,.073,.53,.42,.127,white)
  for(let j=-3;j<=3;j++)box(p,x,y+.05*j,.145,.439,.033,.033,iron)
@@ -253,7 +248,7 @@ patch(street,-228.3,-1.04,4.02,3.01,0x8d847e,'lot',.054)
  let room=group(2.47,0,2.61,0,rail)
  walls(room,5.91,2.67,3.18,0x709596)
  for(let x of [-2.2,-1.11,0,1.11,2.2])pane(room,x,1.95,0,.91,1.66)
- balcony(rail,2.53,5.83)
+ timberBalcony(rail,2.53,5.83)
  for(let i=0;i<18;i++){
  let h=.18+i*.18,x=-5.13+i*.276
  box(rail,x,h,1.35,.3,.125,1.11,wood)

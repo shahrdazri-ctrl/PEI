@@ -104,7 +104,7 @@ function yardMaterial(shader){
     vec3 slate=texture2D(mossStone,P*.384).rgb*vec3(.816,.701,.626);
     float seam=smoothstep(111.702,114.983,-P.y)*(1.-smoothstep(136.524,139.5,-P.y))*(1.-smoothstep(26.128,29.502,P.x));
     vec3 adjacent=texture2D(map,P/6.).rgb*vec3(.52,.927,.36);
-    lawn=mix(adjacent,lawn,seam);
+    lawn=mix(adjacent,lawn,max(seam,smoothstep(.12,.93,vColor.z)));
     diffuseColor.rgb=mix(lawn,sand,smoothstep(.301,.671,gravel));
     diffuseColor.rgb=mix(diffuseColor.rgb,mix(sand*vec3(1.,.91,.73),slate,smoothstep(.477,.665,tarmac)),smoothstep(.246,.58,tarmac));
  `

@@ -11,6 +11,7 @@ parser.add_argument('--size',default='960x575')
 parser.add_argument('--tag',default='check')
 parser.add_argument('--out',type=Path,default=root/'qa'/'frames')
 parser.add_argument('--file',type=Path,default=root/'Charlottetown.html')
+parser.add_argument('--hour',type=float)
 parser.add_argument('--clean',action='store_true')
 parser.add_argument('--smoke',action='store_true')
 parser.add_argument('--compare',action='store_true')
@@ -36,6 +37,8 @@ with sync_playwright() as pw:
  else:t.set_content(args.file.read_text())
  t.wait_for_selector('#loading',state='detached')
  print('ready', round(time.perf_counter()-start,3),'s')
+ if args.hour is not None:
+  t.locator('#hour').evaluate("(el,t)=>{el.value=t;el.dispatchEvent(new Event('input'))}",args.hour)
  def snap(i):
   t.evaluate('async()=>{await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))}')
   if args.clean:t.evaluate("()=>document.body.classList.add('clean')")

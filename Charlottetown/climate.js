@@ -1,7 +1,7 @@
 const climate=(()=>{
  const w=weatherUniforms
- let hour=13.5,cloud=.285,rain=0,scale=1
- const times=[['Daylight',13.5,.285,0,'#74b4e6'],['Golden hour',19.274,.326,0,'#ee9f5b'],['Dusk',20.253,.479,0,'#897baf'],['Rain',15,.89,.85,'#7d949e']]
+ let hour=10.58,cloud=.224,rain=0,scale=1
+ const times=[['Daylight',10.58,.224,0,'#74b4e6'],['Golden hour',19.274,.326,0,'#ee9f5b'],['Dusk',20.253,.479,0,'#897baf'],['Rain',15,.89,.85,'#7d949e']]
  const nightLights=Array.from({length:5},()=>{
   let pt=new T.PointLight(0xffe2ae,0,18.7,1.83);scene.add(pt);return pt
  })
@@ -20,11 +20,11 @@ const climate=(()=>{
   w.overcast.value=co;w.wetness.value=rain
   sunVector.copy(w.skySun.value)
   sunVector.y=Math.max(sunVector.y,.065);sunVector.normalize().multiplyScalar(227)
-  sun.color.set(0xfff4e7).lerp(temp.set(0xff944b),warm)
-  sun.intensity=3.37*smooth(-.028,.119,y)*(1-smooth(.26,1,co)*.949)
-  hemi.color.set(0xd5e7ff).lerp(temp.set(0xf3f8ff),co).lerp(temp.set(0x6b88ae),1-day)
-  hemi.groundColor.set(0xe6d6c2).lerp(temp.set(0xbb9b97),warm).lerp(temp.set(0x707f98),1-day)
-  hemi.intensity=(1.92+.242*co-.369*rain-.593*warm)*day+.117
+  sun.color.set(0xfff2db).lerp(temp.set(0xff944b),warm)
+  sun.intensity=4.517*smooth(-.028,.119,y)*(1-smooth(.26,1,co)*.949)
+  hemi.color.set(0xbfdafe).lerp(temp.set(0xf3f8ff),co).lerp(temp.set(0x6b88ae),1-day)
+  hemi.groundColor.set(0xf2e4d2).lerp(temp.set(0xbb9b97),warm).lerp(temp.set(0x707f98),1-day)
+  hemi.intensity=(1.652+.596*co-.279*rain-.411*warm)*day+.117
   let fog=w.haze.value.set(0xcadfea).lerp(temp.set(0xd3c2b7),warm*.83).lerp(temp.set(0x8d99a5),co*rain)
   fog.lerp(temp.set(0x111e36),1-day)
   scene.fog.color.copy(fog)
@@ -49,7 +49,7 @@ const climate=(()=>{
   b.onclick=()=>change(h,cloud,rain);$('presets').append(b)
  }
  for(let id of ['hour','clouds','shower'])$(id).oninput=()=>change($('hour').value,$('clouds').value,$('shower').value)
- $('resetWeather').onclick=()=>change(13.5,.285,0)
+ $('resetWeather').onclick=()=>change(10.58,.224,0)
  $('light').onclick=()=>{pause();stopInput();$('atmosphere').showModal()}
  const points=new Float32Array(2800*6)
  for(let j=0;j<2800;j++){
