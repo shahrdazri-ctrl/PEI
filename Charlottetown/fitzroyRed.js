@@ -1,3 +1,5 @@
+// Street View source: Red gables at 178 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=m2pSOii-TCzMnsNtAqWMFA&heading=144&pitch=12&fov=91.88
 // Corner office on Fitzroy. The two gables are offset along the ridge.
 // The arches over the paired sashes are shallow segments, not half circles.
 function segmentLight(p,x,y,z,w,h,edge,tone=0x465057,trim=.076,panes=3){

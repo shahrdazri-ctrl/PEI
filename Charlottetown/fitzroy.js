@@ -1,3 +1,5 @@
+// Street View source: The Fitzroy stop (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=PaDgJeMH_4heUAT612koyQ&heading=137&pitch=2&fov=100
 // Same axes as Euston. The side streets are almost perpendicular at
 // Fitzroy. Keep the measured 1.5 m shift of the lane across the stop.
 const fitzroy=group(0,0,120.5,0,euston)

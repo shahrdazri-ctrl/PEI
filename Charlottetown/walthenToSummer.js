@@ -1,3 +1,5 @@
+// Street View source: Walthen at Gay (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=U12tJp9UlgEuQsqgaf54LA&heading=245&pitch=5&fov=86.08
 // Northbound past the low school speed sign, to the four-way stop.
 {
  const p=walthen,save=seed

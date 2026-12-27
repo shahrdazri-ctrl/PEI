@@ -1,3 +1,5 @@
+// Street View source: Walthen south hip (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=31EKz2QiE5RYKtRF0-bnJw&heading=108&pitch=0&fov=100
 // Hillcrest corner. The enclosed sunroom projects beyond the eaves;
 // a black window frame wraps to both returns above a white lattice.
 {

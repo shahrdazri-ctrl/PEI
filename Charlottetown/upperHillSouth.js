@@ -1,3 +1,5 @@
+// Street View source: Mint dormers (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DDl7ocsyfCI7srxxg_A4lw&heading=264&pitch=6&fov=100
 // Continuation below the red shutters. Re-use the last cross-section
 // so the old and new paving meet along a common edge.
 {

@@ -1,3 +1,5 @@
+// Street View source: Summer at University (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=HnGAbQCmyFdcW9e5FEdcXQ&heading=65&pitch=0&fov=86.08
 // The Summer Street approach west of University is wider than the
 // residential half and has a long resurfaced strip on the north lane.
 {

@@ -1,3 +1,5 @@
+// Street View source: Upper Prince and Young (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=cEuZMZ6hU0sek_4ENdZE_Q&heading=65&pitch=-2&fov=87.27
 // Road coordinates run north to Allen Street. Repeated sightings on the
 // asphalt place the centre between the two tracks recorded on the two dates.
 const upperPrince=group(283.12,0,401.31,-.01)

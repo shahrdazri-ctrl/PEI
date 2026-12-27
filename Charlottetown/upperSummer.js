@@ -1,3 +1,5 @@
+// Street View source: The dormer at Eden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=m3cX-h_uFgtvgW7MHui4vQ&heading=245&pitch=2&fov=90.75
 // 148. Wear and a pair of green wheel tracks break up the driveway.
 {
  const sage=0x96a89d,top=0x85867d,trim=0xe8ece3

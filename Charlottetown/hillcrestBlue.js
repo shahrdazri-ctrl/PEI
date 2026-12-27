@@ -1,3 +1,5 @@
+// Street View source: White picket fence (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=JxgsQgkYOJAuHVP2cghDcg&heading=65&pitch=0&fov=100
 // Two directions of observation. The front of the navy house is on Upper
 // Hillsborough. The three canted bay windows and meters are along Hillcrest.
 {

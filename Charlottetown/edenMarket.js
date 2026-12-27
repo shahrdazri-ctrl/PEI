@@ -1,3 +1,5 @@
+// Street View source: The lane at University (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ACEpcdbYLsKyQcLYFHdAiw&heading=64&pitch=0&fov=94.13
 // Connected service courts and parking. On the south side the brick block
 // turns into unpainted parking and grass, with the blue skip set close to Eden.
 {

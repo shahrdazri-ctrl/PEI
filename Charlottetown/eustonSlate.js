@@ -1,3 +1,5 @@
+// Street View source: Euston • slate blue (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=aWh1F2ykP7HmHXi02ydjIg&heading=317&pitch=0&fov=100
 // The peak sits to the left of centre. The cap over the narrow lights
 // on the right changes pitch where it meets the principal slope.
 {

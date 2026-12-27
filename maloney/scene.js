@@ -1,3 +1,5 @@
+// Street View source: No. 26 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=100
 import * as T from 'three'
 const $=id=>document.getElementById(id), pi=Math.PI, tau=pi*2, v=(...p)=>new T.Vector3(...p)
 let seed=2612

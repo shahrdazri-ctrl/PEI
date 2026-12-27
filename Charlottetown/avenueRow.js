@@ -1,3 +1,5 @@
+// Street View source: Three entries (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Fjhc4yqUyps1P7ciztTHwg&heading=103&pitch=0&fov=100
 // The three boarded entrances are staggered from the six upper sash
 // centres. The north shoulder of Gerald rises into the garden on this side.
 {

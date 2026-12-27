@@ -1,3 +1,5 @@
+// Street View source: Price Mart (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=6aSI4ei0sFxaZvll5CLkdQ&heading=67&pitch=2&fov=81.23
 function dominoPanel(p,x,y,z,w,h,bg='#373a39',ink='#f6f3e7'){
  box(p,x,y,z,w+.071,h+.066,.143,0x494a45)
  sign(p,x,y,z+.079,w,h,bg,(g,t)=>{

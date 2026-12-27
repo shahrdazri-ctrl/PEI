@@ -1,3 +1,5 @@
+// Street View source: Island Petroleum tanker (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=qyn4qoS5uuc3aoBGa-eWHA&heading=170&pitch=-1&fov=100
 // Local axes run across the cab and out through the grille. The Google
 // car and this tanker passed each other. The comparison scene represents
 // the side view with the truck drawn up at the west edge of the street.

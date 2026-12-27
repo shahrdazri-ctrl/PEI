@@ -1,3 +1,5 @@
+// Street View source: Club front (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=8w72hhVbmJ_xgOgUEf-Rww&heading=65&pitch=0&fov=100
 {
  const side=group(41.437,-.403,10.659,0,a),origin=group(-4.712,0,0,-pi/2,side)
  box(side,.954,2.547,-5.329,11.216,6.598,10.671,0x717d7e,'side')

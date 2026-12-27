@@ -1,3 +1,5 @@
+// Street View source: 84 Walthen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=31EKz2QiE5RYKtRF0-bnJw&heading=65&pitch=3&fov=99.54
 // No. 84. This is the summer panorama with the two bicycles on the
 // lawn. The oblique view from farther north shows the dormer return,
 // the chimney and the steps beyond the end post more clearly.

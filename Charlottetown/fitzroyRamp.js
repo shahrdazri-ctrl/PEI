@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • light grey gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=B27dn2ez4eCCI0be7azrew&heading=137&pitch=0&fov=100
 // 190 and 192 share a wall. Keep the changes of level at the two
 // entrances and the splice between vertical and horizontal siding.
 function crossSash(p,x,y,z,w,h,frame,glassColour=0x3c454e){

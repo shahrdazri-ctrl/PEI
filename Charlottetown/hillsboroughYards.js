@@ -1,3 +1,5 @@
+// Street View source: Mansard at Hillsborough (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=WC4MysojP6DqlY1pM5Tccg&heading=45&pitch=9&fov=100
 // The main tree divides low to the ground. Its largest limb reaches over
 // the cedar dormers while the shorter pair reach across the split facade.
 {

@@ -1,3 +1,5 @@
+// Street View source: Walthen crossing (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dgT_i6smYppk4lsjxJsGw&heading=245&pitch=3&fov=90.75
 // At Walthen the two ends of Gerald are offset by nearly thirty metres.
 // The pavement has a pair of close crosswalks, one running between the two
 // sides of Gerald and a zebra crossing over the wider north/south road.

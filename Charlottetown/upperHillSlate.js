@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • small blue (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=leT5eIG87B4yMqVAUgK5Og&heading=245&pitch=0&fov=100
 // The first blue gable has a shallow two-window strip, black shutters
 // and a small, unroofed wood stoop. The green house beyond has a deep
 // enclosed porch and photovoltaic panels on both slopes.

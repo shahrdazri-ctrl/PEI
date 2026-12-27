@@ -50,6 +50,7 @@ if (legacy / 'scene.js').is_file():
         args = check(row, pid)
         assert [int(args[k][0]) for k in ['heading', 'pitch', 'fov']] == [h, p, 100]
         assert row['Model view'] == f'#sv={pid},{h},{p},82.62'
+    assert (legacy/'scene.js').read_text().splitlines()[1] == '// ' + buttons[2]['Street View link']
     print('Verified the original four Maloney Drive street-level views')
 
 places = read('places.json')
@@ -143,6 +144,7 @@ for row in observations:
     horizontal = math.degrees(2 * math.atan2(400, f))
     assert abs(float(args['fov'][0]) - max(10, min(100, horizontal))) <= .00501
     if file != 'view-angles.json':
+        assert row['Model files'], f'Link {name} to its source in model-sources.json'
         totals[file, name] -= 1
         exported.add((pid, heading, pitch, round(zoom, 5)))
 assert len(extra) == len(set(extra))
@@ -160,6 +162,12 @@ for href in links:
         assert (root/href.split('#')[0]).is_file(), href
 for model in models:
     assert f'[{model}]({model})' in page
+    label, address = (root/model).read_text(encoding='utf-8').splitlines()[:2]
+    assert label.startswith('// Street View source: ') and address.startswith('// https://')
+    candidates = [row for row in observations if model in row['Model files'].split(', ')]
+    assert any(address == '// ' + row['Street View link'] and
+               label == '// Street View source: ' + ' '.join(row['Subject'].split()) + ' (see Street-View.csv)'
+               for row in candidates), f'Wrong primary view in {model}'
 subprocess.run(['node', root/'qa/references.js'], input=json.dumps(browser_cases), text=True, check=True)
 print(len(original), 'different saved settings covered across', len(recorded), 'cameras')
 print(dict(classes))

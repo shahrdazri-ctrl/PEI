@@ -1,3 +1,5 @@
+// Street View source: 43 Pond Street (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=KT8NR2aRgg2o-wFNNwjdBQ&heading=335&pitch=5&fov=87.27
 // Pond runs between two parking areas. Its northern edge tracks three
 // rows of storefronts. The grass strip on the south stops at the shared
 // entrance. The centreline bends gently between the two observed axes.

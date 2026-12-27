@@ -1,3 +1,5 @@
+// Street View source: Hamilton Gray (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lFNF5IpUO2we4FdLlDik3A&heading=296&pitch=15&fov=100
  {
   const sat=t=>T.MathUtils.clamp(t,0,1),lin=(a,b,x)=>a+(b-a)*sat(x)
   const bank=(x,z)=>{

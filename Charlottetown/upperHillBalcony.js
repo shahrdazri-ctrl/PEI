@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • red trim balcony (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=6B1H-3yqFjO8fx1GPBBQgg&heading=65&pitch=0&fov=100
 // The next pair sit much further back from the street. The upper porch
 // on the first stands in front of a narrow gable; the three-light windows
 // are boarded around in oxblood.

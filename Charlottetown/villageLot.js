@@ -1,3 +1,5 @@
+// Street View source: Value Village (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ZavQwMY59_ZnJZGC5kikkA&heading=209&pitch=2&fov=65.49
 // Parking in front of the store. Rows run east-west, with a full
 // access lane separating the two facing lines nearest Pond.
 {

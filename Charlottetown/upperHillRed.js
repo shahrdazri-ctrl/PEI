@@ -1,3 +1,5 @@
+// Street View source: Red cottage (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dpHLGHN1QYAgJAsWg81xg&heading=247&pitch=5&fov=100
 // No. 23. The long shed dormer has its own rows of shorter shingles.
 // Scallops run along the shallow entry canopies on both neighbouring houses.
 function scallopPorch(q,x,h,w,d,tone,edge,roofing){

@@ -1,3 +1,5 @@
+// Street View source: The corner shops (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=rIy56-eFSakpT0GoYIoI_A&heading=65&pitch=5&fov=84.89
 // On the corner one small building shows a cedar side to Summer Street and
 // two differently fitted shopfronts, sharing a small rail, to University.
 {

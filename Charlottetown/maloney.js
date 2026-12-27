@@ -1,3 +1,5 @@
+// Street View source: Maloney Drive (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QxUi7M_jCX0Fj5H96_uQfg&heading=245&pitch=-2&fov=94.13
 // Smaller terrain cells keep triangles crossing the eye plane well conditioned.
 // The offset keeps the panorama at the origin clear of a shared grid corner.
 for(let i=-6;i<=5;i++)for(let j=-5;j<=6;j++){

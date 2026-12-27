@@ -1,3 +1,5 @@
+// Street View source: Cedar fence (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=zIi3pro_Mha41rATD9CMQQ&heading=191&pitch=1&fov=98.48
 // Route past the red hatch to the white house and stop, with each of the
 // three bungalows measured separately from the adjacent stations.
 {

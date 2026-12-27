@@ -1,3 +1,5 @@
+// Street View source: Gerald 76 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=2bzVPrtBAPFrWKIZPcbE1g&heading=116&pitch=0&fov=100
 // The silver-roofed house at 76, with green window boxes. The shorter
 // section is shingled and the gate is a fine square lattice, not boards.
 {

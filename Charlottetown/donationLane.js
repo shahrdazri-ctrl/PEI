@@ -1,3 +1,5 @@
+// Street View source: Donation Centre (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=tO25uPvv0BZ_CQND82bxWg&heading=182&pitch=3&fov=96.32
 {
  const plaza=summerW
  // A long taper beside Pond, with three staked saplings and a bin enclosure

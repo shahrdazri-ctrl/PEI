@@ -1,3 +1,5 @@
+// Street View source: Dairy Queen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QQ5d7200szsvC-WR26Ytdw&heading=244&pitch=1&fov=78.73
 let marker=group(252.592,0,30.406,-.023,p)
 post(marker,0,2.878,0,.176,5.779,0x3b3e42)
 for(let i of [0,pi]){

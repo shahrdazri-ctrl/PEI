@@ -1,3 +1,5 @@
+// Street View source: Swiss Chalet patio (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=kLK-rmxorsL5rIZeAtZcTQ&heading=206&pitch=4&fov=100
 {
  // The restaurant patio side visible through the parking lot belongs to
  // the building on Eden. Complete the back of that same shell.

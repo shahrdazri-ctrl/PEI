@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • salmon gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=40C89ekBKru8ibqlkItaVQ&heading=317&pitch=0&fov=100
 // At 207 and 209, the two storeys of porch glazing are different lengths.
 // The main ridge is farther west than the smaller gable. Keep the missing
 // siding beneath the east window and the space under the floor visible.

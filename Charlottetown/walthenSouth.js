@@ -1,3 +1,5 @@
+// Street View source: Walthen yard sale (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=31EKz2QiE5RYKtRF0-bnJw&heading=31&pitch=0&fov=79.98
 // Between the school sign at the second leg of Gerald and Hillcrest.
 // A row of angled stalls and then a lot behind the utility pole.
 {

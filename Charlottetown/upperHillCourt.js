@@ -1,3 +1,5 @@
+// Street View source: Parking courtyard (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S1qKXOE6Nyx3H63_PPkF_A&heading=214&pitch=6&fov=90.75
 // Two lanes, seen through the deep gaps around the white pickets and
 // the dark-green asphalt in front of the pickup.
 {

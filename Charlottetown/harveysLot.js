@@ -1,3 +1,5 @@
+// Street View source: Harvey’s & Swiss Chalet (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7TYDNAXyprFH7_2fyJuFMQ&heading=245&pitch=1&fov=66.87
 // Looking west across University. Concrete lamp feet follow the lines
 // between parking bays. The green strip curves back at both driveway cuts.
 {

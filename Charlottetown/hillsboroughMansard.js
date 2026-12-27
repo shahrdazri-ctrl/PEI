@@ -1,3 +1,5 @@
+// Street View source: Mansard at Hillsborough (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=WC4MysojP6DqlY1pM5Tccg&heading=45&pitch=9&fov=100
 // 240 Hillsborough. The colour break cuts through the porch and runs up
 // the front cornice. The north and south pitched sides have different
 // openings and the roof folds to a shallow flat top between dormers.

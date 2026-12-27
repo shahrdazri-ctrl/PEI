@@ -1,3 +1,5 @@
+// Street View source: Gerald east of Walthen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=BKVvhwyq3l-8IQ67uyzYUg&heading=65&pitch=-1&fov=97.41
 // A low wire fence and utility cabinet below the first maple.
 {
  const q=walthen

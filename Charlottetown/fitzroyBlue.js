@@ -1,3 +1,5 @@
+// Street View source: Twin dormer lights (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=GOP_PC7ggKNX4a7tmhfF2Q&heading=47&pitch=10&fov=86.08
 // Broad low roof with an inset dormer and a timber porch on Hillsborough.
 // The other elevation faces Fitzroy and has an exterior masonry stack.
 function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){

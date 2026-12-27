@@ -1,3 +1,5 @@
+// Street View source: Hillcrest at Orlebar (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7LXg5bJI1dxG7w_7uq8prg&heading=65&pitch=0&fov=100
 // The cottage with a shallow centre entry sits forward of the chimney and
 // pair of upper windows. Two small trees mask most of its left elevation.
 {

@@ -1,3 +1,5 @@
+// Street View source: White porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=XQ_RKHphvoDggYgPt3mPBQ&heading=335&pitch=0&fov=100
 // From the white porch past the lane beside the car wash. No inferred side streets
 // are constructed here. The lane is extended in its own survey frame.
 {

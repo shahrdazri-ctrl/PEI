@@ -1,3 +1,5 @@
+// Street View source: Dark shingled house (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=2ZjCMGicLt4i3l_Yfx7VZQ&heading=335&pitch=0&fov=100
 // The rear driveway and four detached houses between Queen and the blue residence.
 // Roof hardware is separate from the boards and eaves, so seams cast a real shadow.
 function longRoof(p,w,d,h,rise,col,top,pts=null,rib=.418){

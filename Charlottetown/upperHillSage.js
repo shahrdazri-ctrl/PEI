@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • sage with pumpkins (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DDl7ocsyfCI7srxxg_A4lw&heading=245&pitch=0&fov=100
 // Pale green house with a slightly recessed side on the left. Both
 // entries open on a shared platform with stairs at the short end.
 {

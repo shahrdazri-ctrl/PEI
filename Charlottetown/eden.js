@@ -1,3 +1,5 @@
+// Street View source: Eden Street (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=flBKWPXtNIsltK8DaDAaCA&heading=65&pitch=0&fov=96.32
 // North along Queen to Eden St. Massing based on the multi-view fits in survey/north.json.
 {
 const maple=0x485e2d

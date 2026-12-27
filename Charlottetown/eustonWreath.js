@@ -1,3 +1,5 @@
+// Street View source: Wreath at 225 Euston (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=js_Q8rxrx5Pl6bVr8397hg&heading=311&pitch=19&fov=100
 // Street View at the Orlebar corner shows a later charcoal renovation
 // than the pale facade seen from the adjoining lane. The narrow entrance
 // faces Euston. Its white corner panel wraps around the return window.

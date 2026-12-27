@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • daffodil bungalow (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=f3uQcrkuEcmZzlblDNauSQ&heading=245&pitch=0&fov=100
 // The raised yellow bungalow and its car shelter. The grass falls away
 // from the low basement windows to the last two steps near the sidewalk.
 {

@@ -1,3 +1,5 @@
+// Street View source: The white porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=YO4Oq0zLqc-LIOgDHeAI2w&heading=331&pitch=1&fov=86.08
 // The paired blue doors and the timber porch on the north side.
 // The west wall has the high quarter window and chimney, the east face
 // is visible across the brick office's lawn from the next station.

@@ -1,3 +1,5 @@
+// Street View source: The Fitzroy stop (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=PaDgJeMH_4heUAT612koyQ&heading=137&pitch=2&fov=100
 // Signs, the shared-lane bicycle marking, and the difference between
 // curbside parking on Fitzroy and the paired rows on Hillsborough.
 {

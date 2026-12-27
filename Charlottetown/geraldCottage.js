@@ -1,3 +1,5 @@
+// Street View source: Cottage garden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=-4LOxkqGucitVv2LV7_-EA&heading=155&pitch=-2&fov=86.08
 // Raised white cottage. The grade and paving meet a two-step cut in the
 // concrete wall. A second flight goes up to the dark storm door.
 {

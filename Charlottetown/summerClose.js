@@ -1,3 +1,5 @@
+// Street View source: Paired garages (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Xl73NeL2cfsofoNPu_HOMQ&heading=335&pitch=0&fov=100
  {
   // Paired garages facing Summer. The west gable also faces the Queen
   // crossing, opposite the blue gambrel and a large tree.

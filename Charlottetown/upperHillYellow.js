@@ -1,3 +1,5 @@
+// Street View source: Yellow bay window (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ePjkYHdbTBHFDI7zwX7wGQ&heading=276&pitch=3&fov=99.54
 // Narrow yellow gable, splayed bay and glazed side porch. The external
 // stair on the north elevation rises away from the street.
 {

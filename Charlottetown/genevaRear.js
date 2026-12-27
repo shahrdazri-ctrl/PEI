@@ -1,3 +1,5 @@
+// Street View source: Geneva rear court (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Lo4WLtkxCVf1Nyu6McAGdA&heading=245&pitch=0&fov=100
 // West side. The north wing on Walthen already reaches its rear wall
 // at z = -12.542. The jogs of the south elevations are conspicuous from
 // the parking court, as are the outdoor fan units and the two-level ramp.

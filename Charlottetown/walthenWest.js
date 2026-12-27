@@ -1,3 +1,5 @@
+// Street View source: White front gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=nRS927tYy2JSxa3F7Gi_MA&heading=245&pitch=0&fov=100
 // Corner bungalow. The right half projects closer to the sidewalk.
 // Matching pairs of horizontal sliders, with vertical shutter blades.
 {

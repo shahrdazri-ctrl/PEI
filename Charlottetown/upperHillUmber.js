@@ -1,3 +1,5 @@
+// Street View source: Scalloped gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QLgxvPZ8wqJh7Fh3cHA1TQ&heading=226&pitch=9&fov=100
 // Warm grey shake front, pencil trim and scalloped rake boards. The
 // stairs drop to the left behind the rail.
 {

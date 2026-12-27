@@ -1,3 +1,5 @@
+// Street View source: 26 Maloney Drive (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01
 // Terrain and landscaping at the driveway.
 function softstep(a,b,t){let x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
 function stripYard(p,u,v0,n,m,getPoint){

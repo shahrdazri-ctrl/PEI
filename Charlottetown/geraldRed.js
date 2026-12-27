@@ -1,3 +1,5 @@
+// Street View source: Red metal roof (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7rtMf91vadOhuLeSC4lXqw&heading=107&pitch=4&fov=89.6
 // The house looking west along Gerald has a stepped ridge. The narrow
 // gable is visible from the shared drive to the east of the house.
 {

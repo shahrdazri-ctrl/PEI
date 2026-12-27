@@ -1,3 +1,5 @@
+// Street View source: Gerald east of Walthen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=BKVvhwyq3l-8IQ67uyzYUg&heading=65&pitch=-1&fov=97.41
 // Gerald continues east on the other side of Walthen, one driveway south.
 // Local X runs eastward. Both sidewalks continue around the corner.
 const geraldLane=group(2.537,0,473.64,-pi/2+.0097)

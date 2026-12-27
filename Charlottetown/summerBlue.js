@@ -1,3 +1,5 @@
+// Street View source: Slate return (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=8K-Nj3i3Ilw7dqy6-dIKWw&heading=155&pitch=0&fov=100
 // Blue house at Upper Prince. The street-facing gable windows are on
 // Summer, but the green doors and broad steps face the other direction.
 {

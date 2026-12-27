@@ -1,3 +1,5 @@
+// Street View source: Papa Joe’s (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UgOyBq9H-yhYToSeprptbw&heading=245&pitch=0&fov=68.24
 {
  const coal=0x282c2a,green=0x293532,line=0xdfb349
  const board=group(-141.748,0,-9.523,pi*.5,p)

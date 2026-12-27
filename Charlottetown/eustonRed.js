@@ -1,3 +1,5 @@
+// Street View source: Euston • red overhang (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=gepxU9kPzNbpQpQLM5mfgw&heading=137&pitch=0&fov=100
 // Across from the end of the grey row, behind the maple at the drive.
 // The two entrances sit at the outer corners under a shared gable.
 {

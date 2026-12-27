@@ -1,3 +1,5 @@
+// Street View source: Twin black doors (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=CvmjTYVSEtkPcriR9Y7g7g&heading=35&pitch=7&fov=99.54
 // Two black doors, two mailboxes and a log bench below the steep gable.
 // The side facing the long driveway has another low entrance and window.
 {

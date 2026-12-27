@@ -1,3 +1,5 @@
+// Street View source: Blue sunporch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=SUVns7ElgfYwniHzeggOlw&heading=26&pitch=4&fov=82.46
 // Blue paired house. The screened porch on the west and the smaller
 // entry on the east have separate roofs and raised lime timber stairs.
 {

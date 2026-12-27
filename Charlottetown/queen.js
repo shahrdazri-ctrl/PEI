@@ -1,3 +1,5 @@
+// Street View source: Pharmacy (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=0KWVJFC3v4XsnK9wgbZQvw&heading=70&pitch=0&fov=68.24
 // East side, looking across Queen from Maloney. The shop X axis points south.
 const plaza=group(2.13,0,44.8,pi+.014)
 const evergreen=0x174b40,metal=0x262b2e, concrete=0xcac4b6,cream=0xefe1cb

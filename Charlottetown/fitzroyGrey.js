@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • grey fourplex (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Er0tpWBgXwnqLdFV87N7JQ&heading=137&pitch=0&fov=100
 // Two rows of divided sash windows and a split-level stair between
 // them. The side panels, inner panels and centre use three siding widths.
 {

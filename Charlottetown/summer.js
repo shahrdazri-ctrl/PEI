@@ -1,3 +1,5 @@
+// Street View source: Summer Street (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=hgufBTdFny9-cLRXTCDIkA&heading=246&pitch=0&fov=93.01
 // Summer Street, University to Upper Prince. Local +X faces east. Along
 // the north edge a single run of sidewalk drops to multiple parking aprons.
 const summer=group(153.122,0,252.036,-1.565)

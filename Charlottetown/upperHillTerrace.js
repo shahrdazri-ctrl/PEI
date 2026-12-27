@@ -1,3 +1,5 @@
+// Street View source: Three adjoining porches (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=leT5eIG87B4yMqVAUgK5Og&heading=265&pitch=6&fov=100
 // A common hipped roof over a row of three. Each house has its own bay,
 // skylight dormer, stairs and brick walk. The end porches return around
 // the sides so they read correctly when travelling south along the street.

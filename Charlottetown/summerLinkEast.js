@@ -1,3 +1,5 @@
+// Street View source: Upper Prince crossing (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DRi6fuGYUah1JXARZNEKWQ&heading=69&pitch=-2&fov=91.88
 // The narrow unmarked continuation between Upper Prince and Walthen.
 // +X follows the photos eastward. The centreline sits about two metres
 // south of the wider block to the west, shifting slightly at the junction.

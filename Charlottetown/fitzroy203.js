@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • recessed balconies (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=1Wsdi1RD7yyL23joS7Iyyg&heading=317&pitch=0&fov=100
 // 203 Fitzroy. The west office entrance, balcony wall and east lobby
 // canopy have three distinct setbacks. Each loggia has a door in its return.
 {

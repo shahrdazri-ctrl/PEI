@@ -1,3 +1,5 @@
+// Street View source: Blue bay and bicycle (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=l8AksfF3Hhj1LE9GwyPrSA&heading=317&pitch=7&fov=100
 // The blue shingled house has two separate doors and a canted bay running
 // through the cornice. The two external escape stairs face different lanes.
 {

@@ -1,3 +1,5 @@
+// Street View source: Golden doors Walthen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=3EtYZOmRZ3z74ykUqsNrbw&heading=201&pitch=0&fov=100
 // The southern 30 km/h school-zone stencil is worn through in the wheel
 // tracks. Sign and parallel guy wire stand in the verge beyond the walk.
 {

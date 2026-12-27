@@ -1,3 +1,5 @@
+// Street View source: 43 Pond Street (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=KT8NR2aRgg2o-wFNNwjdBQ&heading=335&pitch=5&fov=87.27
 // The long axis of the premises is skewed by 2.4 degrees relative
 // to Summer. Use a separate transform so the paint follows the doors.
 {

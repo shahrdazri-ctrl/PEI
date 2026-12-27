@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • taxi (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=aL2fu4qqy1p2h6EBMjz-iQ&heading=317&pitch=0&fov=100
 // 205 Fitzroy. The sign, car, steps, cylinders and their raised checkerboard
 // bases are separate objects. The forecourt connects to the side lane on the east.
 {

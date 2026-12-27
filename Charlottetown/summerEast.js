@@ -1,3 +1,5 @@
+// Street View source: PaleGreenEnd (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ef614Yz-tFFwgs68eCt6uA&heading=110&pitch=0&fov=100
 // At the south-east corner this house presents its short end to Summer.
 // The side fence runs to the clipped hedge. The upper light is a fanlight.
 {

@@ -1,3 +1,5 @@
+// Street View source: Gerald Street corner (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Fjhc4yqUyps1P7ciztTHwg&heading=103&pitch=4&fov=93.01
 // Gerald Street between University Avenue and Upper Prince Street.
 // Distinct widths measured at the two ends and the narrow corner mid-block.
 const gerald=group(28.398,0,253.29,-1.532)

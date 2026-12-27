@@ -1,3 +1,5 @@
+// Street View source: Red veranda (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=tUC_c8QrvdJ8NQWhP0Xsag&heading=218&pitch=8&fov=97.41
 // The porch wraps to the left of the front gable. Spun timber columns,
 // pierced brackets and dark green sashes sit above the sloping lawn.
 {

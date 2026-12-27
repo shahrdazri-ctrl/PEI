@@ -1,3 +1,5 @@
+// Street View source: Summer west (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Xl73NeL2cfsofoNPu_HOMQ&heading=334&pitch=5&fov=100
  {
   // The westward line narrows in front of the community mailboxes.
   const ties=[[-255.79,-3.704,3.628],[-248.231,-4.061,2.967],[-241,-4.034,2.342],[-231.568,-4.118,2.247],[-217.579,-3.939,2.86],[-202.916,-3.884,3.518],[-187.701,-3.834,3.871],[-169.46,-3.971,4.055],[-156.871,-4.237,4.084]]

@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • side garden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ePjkYHdbTBHFDI7zwX7wGQ&heading=65&pitch=0&fov=100
 // Narrow blue gabled front and white hipped bay on the east. The long
 // side facing the parking court has a small stair-step at the eaves.
 {

@@ -1,3 +1,5 @@
+// Street View source: Porch and red shutters (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=4NA_-L8mQKpoiOVubhhZjg&heading=335&pitch=0&fov=100
 // Houses on the north verge, in order from the glazed porch to Queen.
 // The red roof is largely concealed from the second station on this block.
 {

@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • flag brick (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=zaDdgFBM8aDXwBurSj05zg&heading=245&pitch=0&fov=100
 // The west pair south of the community mailboxes. In each view the
 // upper floor overhangs the base, but only the tan house has brick and a
 // hood at the entrance. The second house has raised vertical red boards.

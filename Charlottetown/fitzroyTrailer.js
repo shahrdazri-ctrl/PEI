@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • white box trailer (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=40C89ekBKru8ibqlkItaVQ&heading=137&pitch=0&fov=73.29
 // The open yard beside the two small houses has an empty boat trailer
 // and a detached freight body. Seen head-on they almost line up.
 {

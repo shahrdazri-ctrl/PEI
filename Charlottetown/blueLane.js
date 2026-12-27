@@ -1,3 +1,5 @@
+// Street View source: Queen blue gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lgF838f8Mlw4eiS6FPN83A&heading=65&pitch=0&fov=100
   {
    // The same dark blue siding turns twice around this block. Match the
    // service gable and the brick courtyard back to their Pond elevations.

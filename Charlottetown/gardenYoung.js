@@ -1,3 +1,5 @@
+// Street View source: Stone duplex (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DkK9GyxQmi2oYqsGeM_dkg&heading=155&pitch=0&fov=100
 // Stepped planter and circular borders at the shutters. Group petal clusters
 // into one fine-detail mesh so they can drop out beyond the curb.
 {

@@ -1,3 +1,5 @@
+// Street View source: Rooftop solar panels (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=dVjvpTNgsi2D2eUOGtJb6Q&heading=284&pitch=10&fov=94.13
 {
  const q=group(-150.624,0,-5.305,0,p),w=6.897,d=13.045,h=5.641,rise=3.496
  box(q,0,.308,-d*.5,w,.56,d,0xb9b5a9,'cement')

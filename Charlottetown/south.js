@@ -1,3 +1,5 @@
+// Street View source: Queen Street south (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=y6fGYFhboT9SqVlJ7r7dcQ&heading=158&pitch=0&fov=91.88
 // Approaching the next intersection to the south. Older and newer captures differ in light and lane position.
 patch(street,-82.71,-24,8.92,39,0xf3efe6,'road',.023)
 for(let x of [-88.2,-77.12])patch(street,x,-12,.133,13,white,'plain',.039)

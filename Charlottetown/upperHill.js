@@ -1,3 +1,5 @@
+// Street View source: Upper Hillsborough (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=frVgSUHoC3JI8guBXpcKIQ&heading=155&pitch=-2&fov=86.08
 // Upper Hillsborough, travelling away from the T on Hillcrest. The
 // north-south axis is shared with both other views of Geneva Villa.
 // INCLUDE fountainGrass

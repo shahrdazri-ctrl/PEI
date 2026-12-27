@@ -1,3 +1,5 @@
+// Street View source: Roof repairs (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=zg4SFkJONGAzSchj5lvy7A&heading=103&pitch=4&fov=83.68
 // University at the north side of Gerald. A narrow shop is being re-roofed
 // in this pass. The origin here and in roofCrew.js is the face of the shop.
 {

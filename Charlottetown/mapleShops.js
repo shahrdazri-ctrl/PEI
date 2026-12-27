@@ -1,3 +1,5 @@
+// Street View source: Dollar Store (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ZwYML1hkbEILkoQ93dJy2Q&heading=197&pitch=0&fov=43.77
 // The lower roof is set back beyond the Donation Centre. Model the shop
 // windows individually, including the opaque posters flanking the entry.
 {

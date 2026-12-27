@@ -1,3 +1,5 @@
+// Street View source: Dairy Queen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QQ5d7200szsvC-WR26Ytdw&heading=244&pitch=1&fov=78.73
 function dairyMark(p,x,y,z,w=2.548){
  let g=group(x,y,z,0,p)
  for(let k of [-1,1]){

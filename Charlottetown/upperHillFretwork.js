@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • blue with fretwork (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=s2Q7SlNTQbQNghN9-JAvdg&heading=65&pitch=0&fov=100
 // Blue Victorian, offset two-storey three-sided bay and the little
 // bracketed wood screen at the peak. A tree obscures the first approach.
 {

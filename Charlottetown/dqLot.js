@@ -1,3 +1,5 @@
+// Street View source: Dairy Queen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QQ5d7200szsvC-WR26Ytdw&heading=244&pitch=1&fov=78.73
 {
  const stone=0xb7a292, paint=0xeae2ce
  apronLot(p,-65.716,-41.321,-57.991,-8.521,0xb9ab9e,'washed',.0211)

@@ -1,3 +1,5 @@
+// Street View source: Harvey’s & Swiss Chalet (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7TYDNAXyprFH7_2fyJuFMQ&heading=245&pitch=1&fov=66.87
 // A single shared restaurant. The three parts of the facade have independent
 // setbacks. The stone gable steps back almost three metres from the brick end.
 {

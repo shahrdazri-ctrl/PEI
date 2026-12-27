@@ -1,3 +1,5 @@
+// Street View source: Paired projections (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=96PICOozgGXJlOr8ZHKjgQ&heading=65&pitch=0&fov=100
 // Weathered paired bays behind the corner pole, viewed from both streets.
 {
  const paint=0xdccfb3,grey=0xd6c9af,trim=0x8e7654,rail=0x726653

@@ -1,3 +1,5 @@
+// Street View source: Gerald 79 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=2XZYtnKF19ELqUJHWnji7w&heading=335&pitch=0&fov=100
 // Paired entrances and carport at 79. The south-facing stair descends
 // toward the carport rather than straight into the sidewalk.
 {

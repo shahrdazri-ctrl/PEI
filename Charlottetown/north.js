@@ -1,3 +1,5 @@
+// Street View source: Navy bungalow (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lgF838f8Mlw4eiS6FPN83A&heading=240&pitch=0&fov=100
 // The east courtyard is built in blueLane.js, shared by three streets.
 // West side, garage and chain fence
 let green=group(106.4,0,-27,-pi/2,street);house(green,12.41,9.71,3.31,2.18,0x639484,true)

@@ -1,3 +1,5 @@
+// Street View source: Hipped roof and dormer (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UMFbaBR3uwgeRO2B4jhLoA&heading=54&pitch=10&fov=79.98
 // Last frontage before Fitzroy. The roof carries two stacks and a shallow
 // gabled dormer. A continuous shadow board and small blocks run under it.
 {

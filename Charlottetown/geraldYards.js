@@ -1,3 +1,5 @@
+// Street View source: Rear garage (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=RU6gZc_ofzesZm5eeVzxcQ&heading=335&pitch=0&fov=100
 {
  // Pear-shaped gravel stretch behind the peeling cedar three-entry house.
  const surface=(x,z)=>{

@@ -1,3 +1,5 @@
+// Street View source: Gambrel porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dgT_i6smYppk4lsjxJsGw&heading=65&pitch=7&fov=78.73
 // Banded olive gambrel opposite the school crossing. The dark balcony
 // screen is behind the thin wooden balusters and above the enclosed porch.
 {

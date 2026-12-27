@@ -1,3 +1,5 @@
+// Street View source: Summer at University (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=HnGAbQCmyFdcW9e5FEdcXQ&heading=65&pitch=0&fov=86.08
 // West of Dairy Queen the camera centres closely follow a straight run,
 // 1.5 m off centre. In this frame +X still points east and +Z south.
 const summerW=group(-71.213,0,0,-pi*.5,university)

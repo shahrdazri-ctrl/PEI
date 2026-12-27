@@ -1,3 +1,5 @@
+// Street View source: Brick lodge (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=1zcoIyIDqTp8Htu3o3nNQw&heading=71&pitch=11&fov=83.68
 // Four shallow pilasters divide the brick front into three bays. The
 // entrance and its triangular cap sit directly under the divided oculus.
 {

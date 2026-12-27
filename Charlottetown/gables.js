@@ -1,3 +1,5 @@
+// Street View source: Gabled houses (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=IG1Jc8uw6v51JH_oeOzlRQ&heading=161&pitch=-1&fov=99.54
 // Street View, Queen Street at 402, 397 and 391. All dimensions estimated.
 {
 const west=(x,z)=>group(x,0,-z,0,street), east=(x,z)=>group(x,0,z,pi,street)

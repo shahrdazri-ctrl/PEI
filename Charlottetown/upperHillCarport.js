@@ -1,3 +1,5 @@
+// Street View source: Blue bungalow and carport (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=A5ztpJw7zkHgdzLBx2WwtA&heading=41&pitch=1&fov=100
 // One off-centre ridge runs over the front windows and the open carport.
 // The right-hand slope is much longer than its opposite number.
 {

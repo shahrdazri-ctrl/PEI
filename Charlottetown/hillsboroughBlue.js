@@ -1,3 +1,5 @@
+// Street View source: Blue dormer at 221 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=CvmjTYVSEtkPcriR9Y7g7g&heading=244&pitch=6&fov=98.48
 // The low wall facing the street belongs to a longer building. Both
 // entrances and the bank of meters are on the parking side under a broken
 // roof pitch. This profile uses offsets along the length of that wall.

@@ -1,3 +1,5 @@
+// Street View source: Mint residence (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lU8nTH6m94EJmGo1GQTfwQ&heading=335&pitch=0&fov=100
 // The pale green house and deck. Yellow steel mower, black tube rails,
 // retracted awning, folded umbrella, screen door and striped furniture.
 const mint=home(108.786,14.836,1,.034)

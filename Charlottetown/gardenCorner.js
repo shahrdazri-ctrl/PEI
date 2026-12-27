@@ -1,3 +1,5 @@
+// Street View source: Blue shingle gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=flBKWPXtNIsltK8DaDAaCA&heading=155&pitch=0&fov=100
 {
  const save=seed
  seed=251186

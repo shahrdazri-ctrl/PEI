@@ -1,3 +1,5 @@
+// Street View source: White bay and side steps (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=EDbO4tMOMD0QKJCBVRmfTw&heading=317&pitch=10&fov=88.44
 // The same two-storey projecting form occurs on both sides of the
 // crossing, with different widths, frame profiles and floor heights.
 function facetedWindows(p,x,w,mid,d,base,top,body,edge,build){

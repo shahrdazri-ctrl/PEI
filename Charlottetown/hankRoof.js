@@ -1,3 +1,5 @@
+// Street View source: Timber house (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=gBK0BEUxLNmcpeeZ_CJH7A&heading=302&pitch=0&fov=100
 // Pale timber building visible between the blue house and the end apartments.
 {
  const c=0xeaddbf

@@ -1,3 +1,5 @@
+// Street View source: Gambrel porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dgT_i6smYppk4lsjxJsGw&heading=65&pitch=7&fov=78.73
 // The light green house beside the white pickup. The two pairs of lower
 // sashes line up below the second-storey windows, with blinds on the east.
 {

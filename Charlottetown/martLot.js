@@ -1,3 +1,5 @@
+// Street View source: Price Mart (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=6aSI4ei0sFxaZvll5CLkdQ&heading=67&pitch=2&fov=81.23
 {
  const ochre=0xe0ba78
  apronLot(p,66.75,118.485,17.055,43.663,0xf9e6d1,'washed',.023)

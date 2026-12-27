@@ -1,3 +1,5 @@
+// Street View source: Cedar row (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S1qKXOE6Nyx3H63_PPkF_A&heading=14&pitch=6&fov=96.32
 // Three doors, a continuous deck and two little dormers. Board-and-batten
 // changes to horizontal siding along the return at the far end.
 {

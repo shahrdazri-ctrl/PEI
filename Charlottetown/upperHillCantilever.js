@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • projecting box (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=A5ztpJw7zkHgdzLBx2WwtA&heading=65&pitch=0&fov=100
 // Charcoal projecting upper storey beside the bungalow. Vertical seams
 // divide the field of horizontal boards. A white garden wall turns toward
 // the walk in front of the recessed entrance.

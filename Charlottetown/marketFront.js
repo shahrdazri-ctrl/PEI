@@ -1,3 +1,5 @@
+// Street View source: No Frills (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=d86cofjCbSD0DsQTB_qBww&heading=235&pitch=0&fov=33.25
 // Direct views looking through the drive from University show dark
 // fascia and a different store over the same sill and entrance.
 {

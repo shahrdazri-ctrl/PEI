@@ -1,3 +1,5 @@
+// Street View source: Gerald corner (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=bBNV6Hw-sRc927KXLIYbCQ&heading=245&pitch=5&fov=95.23
 // Changes in the pavement are apparent between the Upper Prince views
 // south of Gerald and the resurfaced block to Summer.
 {

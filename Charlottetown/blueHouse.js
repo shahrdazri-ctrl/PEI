@@ -1,3 +1,5 @@
+// Street View source: 26 Maloney Drive (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01
 // The façade, ridge, porch, bin and service drop are tied to the
 // multiple views in measurements/blue.json. True dimensions remain estimates.
 const blue=0xbfd8ed, porch=0x8d8175

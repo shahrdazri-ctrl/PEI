@@ -1,3 +1,5 @@
+// Street View source: 26 Maloney Drive (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01
 // Round, dense crowns for the low-hanging garden maples. Short sprays at
 // the outside preserve the silhouette, with more shade towards the core.
 function mapleCrown(x,s,width,height,low,def=0){

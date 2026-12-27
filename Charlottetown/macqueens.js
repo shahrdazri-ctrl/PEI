@@ -1,3 +1,5 @@
+// Street View source: MacQueen’s (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QIJ8BfUeqqwOTdhEV20e6w&heading=29&pitch=0&fov=94.57
    {
     const darkBlue=0x506c7a,frame=0xe8e6dd
     const main=group(-215.133,0,41.212,-.015,p)

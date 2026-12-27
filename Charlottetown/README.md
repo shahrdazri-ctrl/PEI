@@ -79,7 +79,7 @@ The front steps, lawn slope, side stairs, hedges, paths and surrounding building
 
 ## Street View references
 
-Start with the [clickable model index](Model-references.md). Select a street and find the JavaScript file you plan to edit. Click the subject for its first Street View angle, or a number for a different angle. The first column takes you straight to the code.
+Open a location-specific JavaScript file to find a direct Google Street View URL in its first two lines. For a different angle, start with the [clickable model index](Model-references.md). Select a street and find the JavaScript file you plan to edit. Click the subject for its first Street View angle, or a number for a different angle. The first column takes you straight to the code.
 
 Paste a **Street View link** or **Model view** from the CSV into **Places** and press Enter to see the corresponding 3D view. The viewer reads the link locally. Use the **Street View** button to compare with the online photo. A camera ID alone uses a named direction where available.
 
@@ -96,8 +96,8 @@ Search [Street-View.csv](Street-View.csv) by the name shown in Places, a façade
 
 1. Register the camera in [cameras.json](cameras.json). In [view-angles.json](view-angles.json) append each distinct `[heading, pitch, zoom]` under its panorama ID. Use the angles seen in the comparison viewer. Retain the original ID and use headings from 0 up to 360 degrees, excluding 360.
 2. Save measurements in `survey/` or `measurements/`, or save a named comparison in [places.json](places.json). If a façade observation was converted from a tilted or magnified image to a level projection, store its source `[pitch, zoom]` in [survey-frames.json](survey-frames.json) under the fit report key and the one-based observation number. For example, the third and fourth door observations in `fitzroyEast/Fitzroy • weathered cottage door` use the same panorama and heading at two zoom levels.
-3. Associate each new location-specific scene file in [model-sources.json](model-sources.json) with its place name or `surveyName/subject` key. For another comparison angle, add a unique review label, panorama ID, heading, pitch and zoom. Copy the ID from the survey’s station list. A street can contain multiple surveys with different index origins. The entire camera setting must exist in `view-angles.json`. Reserve the shared list for reusable code.
-4. Run `npm run references` and `npm run test:references` with Node and Python 3. Commit the observation files, both CSVs and the Markdown index alongside the model. The checks verify the source links, camera settings and viewer inputs locally. Google can change or retire panoramas.
+3. Associate each new location-specific scene file in [model-sources.json](model-sources.json) with its place name or `surveyName/subject` key. For another comparison angle, add a unique review label, panorama ID, heading, pitch and zoom. Copy the ID from the survey’s station list. A street can contain multiple surveys with different index origins. The entire camera setting must exist in `view-angles.json`. Reserve the shared list for reusable code. Put the most useful subject first. The file header links to the first known camera setting in that order, falling back to a level measurement frame only where necessary.
+4. Run `npm run references` and `npm run test:references` with Node and Python 3. Commit the observation files, both CSVs and the Markdown index alongside the model. The generator maintains the two source lines at the top of each location file. The checks verify the source links, camera settings and viewer inputs locally. Google can change or retire panoramas.
 
 ## Rebuild
 

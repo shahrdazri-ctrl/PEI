@@ -1,3 +1,5 @@
+// Street View source: Young Street (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=YolRRJlB5ImdW6OoO2nNEQ&heading=65&pitch=-1&fov=95.23
 // Sighted from University to Upper Prince. This narrow street changes from
 // a two-curb retail entrance to shared asphalt and a single walk on the south.
 const young=group(283.12,0,253.817,-pi*.5)

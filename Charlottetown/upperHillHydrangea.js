@@ -1,3 +1,5 @@
+// Street View source: Hydrangeas (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=_P4tn8-E3vzqTAc5dyVUMQ&heading=202&pitch=11&fov=100
 // Opposite the white corner store the long wall recedes at a shallow
 // angle from Upper Hillsborough. The porch, bay and back gable follow
 // the other street's axis, including the dormer over the picketed yard.

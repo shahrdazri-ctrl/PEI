@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • marine shingles (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=sGC3PAb0Hk_fqX7Hk_Q8KQ&heading=65&pitch=0&fov=100
 // Navy semi-detached house with a centre cross-gable, separate sills
 // and a pair of plated house-number plaques.
 {

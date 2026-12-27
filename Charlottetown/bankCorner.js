@@ -1,3 +1,5 @@
+// Street View source: Royal Bank (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=r6YJKukm4jLmseT88spRdg&heading=234&pitch=0&fov=68.86
 // Royal Bank, across from the west end of the 330 lot. The corner is
 // glass on two sides with two different depths of masonry behind it.
 {

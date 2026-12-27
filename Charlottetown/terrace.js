@@ -1,3 +1,5 @@
+// Street View source: Ochre terrace (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=2ZjCMGicLt4i3l_Yfx7VZQ&heading=155&pitch=0&fov=100
 // Both groups have four front doors, but different panel widths and offsets.
 {
  for(let kind=0;kind<2;kind++){

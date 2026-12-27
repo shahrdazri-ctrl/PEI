@@ -1,3 +1,5 @@
+// Street View source: Hipped roof and cream porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=w2dzW5XH8DJ0ciGrWjytvg&heading=31&pitch=6&fov=86.08
 // A shallow porch and a hipped roof with one open casement. The two
 // driveways leave only a narrow strip of paving at the foot of the steps.
 {

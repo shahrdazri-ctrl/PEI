@@ -1,3 +1,5 @@
+// Street View source: Yellow Gerald (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ORERuFKQow34tTs8bVLo6g&heading=155&pitch=0&fov=100
 // Ochre house with bracketed eaves, two window boxes and a small
 // window-mounted air conditioner. The landing opens to the side.
 {

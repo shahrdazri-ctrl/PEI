@@ -1,3 +1,5 @@
+// Street View source: Sports marquee (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=xumbLxtDw9Oy-kj-hCcpiA&heading=251&pitch=0&fov=86.08
 // Street View of the long face shows three fabric peaks and arched vinyl windows.
 {
  let peaks=group(23.62,0,-9.257,0,p),cloth=0xf8f4ed

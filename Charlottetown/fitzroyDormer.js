@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • red shutter dormer (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=3jTjlNe33Udc-9xZCuKo1Q&heading=139&pitch=8&fov=79.18
 // The small white house at 204 Fitzroy sits behind a tree. Its dormer is
 // directly above the door. Red shutters also flank the two ground-floor sashes.
 {

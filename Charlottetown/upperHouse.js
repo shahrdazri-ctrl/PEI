@@ -1,3 +1,5 @@
+// Street View source: Upper Prince corner (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=FdFZqw-DcuOBsEypWXo_0A&heading=65&pitch=0&fov=98.48
 // Two unlike white end buildings. The extra bay on the north side has
 // a lower roof and individual meters. The south steps rise away from the road.
 {

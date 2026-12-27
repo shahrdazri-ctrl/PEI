@@ -1,3 +1,5 @@
+// Street View source: Gerald front porches (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=2bzVPrtBAPFrWKIZPcbE1g&heading=154&pitch=8&fov=100
 // 74 Gerald. The roof of the inset veranda runs around a shallow
 // chamfered bay. Hang the planters from the fascia, above the railing.
 {

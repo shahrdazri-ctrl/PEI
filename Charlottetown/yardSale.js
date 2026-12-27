@@ -1,3 +1,5 @@
+// Street View source: Walthen yard sale (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=31EKz2QiE5RYKtRF0-bnJw&heading=31&pitch=0&fov=79.98
 // Tables by the bronze car, smaller items on a tarpaulin, two bicycles
 // in the grass and a stake with balloons next to the path.
 {

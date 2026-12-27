@@ -1,3 +1,5 @@
+// Street View source: Jack’s Pizza (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=r6YJKukm4jLmseT88spRdg&heading=65&pitch=4&fov=65.49
 // The parking surface rises away from the crossing. All the vehicles,
  // their contact patches and the parking stripes follow the same plane.
 {

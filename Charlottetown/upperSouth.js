@@ -1,3 +1,5 @@
+// Street View source: Kirkwood Mews (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=6aSI4ei0sFxaZvll5CLkdQ&heading=272&pitch=4&fov=86.08
 // Upper Prince south from Young.
 {
  const salt=0xf2f0e6,dark=0x434951,cedar=0x53606b

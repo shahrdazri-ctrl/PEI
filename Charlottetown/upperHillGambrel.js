@@ -1,3 +1,5 @@
+// Street View source: Gambrel and enclosed porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=-F_rdGgy3Ls36NonCXs2fg&heading=60&pitch=6&fov=100
 // Double-hung windows with upper muntins on the white gambrel.
 {
  const a=group(-112.654,0,9.656,pi,p)

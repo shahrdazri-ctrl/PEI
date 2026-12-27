@@ -1,3 +1,5 @@
+// Street View source: Capital Convenience (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=52YGScKALb28rb45aJzHvA&heading=74&pitch=5&fov=100
 // The low, stepped shopfront at the head of Eden, with a side stair to the attic.
 {
  const cap=frontage(p,5.83,14.332,11.316,9.691,5.602,2.484,0xc4c6be,true,0x777a7f,.454)

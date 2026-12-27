@@ -1,3 +1,5 @@
+// Street View source: Poplars beside the terrace (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lU8nTH6m94EJmGo1GQTfwQ&heading=167&pitch=0&fov=100
 // Narrow poplars and sunflower bed at the end of the cream terrace
 for(let i=0;i<4;i++){
  const x=-3.957-i*3.389,s=109.316-i*.684,h=15.636-i*.754

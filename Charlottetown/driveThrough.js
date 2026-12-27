@@ -1,3 +1,5 @@
+// Street View source: Swiss Chalet patio (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=kLK-rmxorsL5rIZeAtZcTQ&heading=206&pitch=4&fov=100
 {
  // The end gable of the long bin compound also defines the width of
  // the drive-through. The lane flows south, parallel to University.

@@ -1,3 +1,5 @@
+// Street View source: White gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DapF8S-I_WeglbE29m2SvA&heading=155&pitch=0&fov=100
 // Small white gable with a dark green roof, a square bay, and an adjoining duplex.
 {
  const whiteBay=frontage(p,61.647,8.944,5.692,12.492,3.994,2.946,0xe8e7de,false,0x798271,.38)

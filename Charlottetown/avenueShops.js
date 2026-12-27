@@ -1,3 +1,5 @@
+// Street View source: The Homes (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7TYDNAXyprFH7_2fyJuFMQ&heading=65&pitch=5&fov=86.08
 // University, looking east. Heights include the rise from the concrete walk.
 // A timber shop with a retained steep gable enclosed by two shed dormers.
 {

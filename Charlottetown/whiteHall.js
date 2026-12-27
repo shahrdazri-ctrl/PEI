@@ -1,3 +1,5 @@
+// Street View source: Gabled hall (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=155&pitch=0&fov=100
 // Offset front gable and fenced waste court on the west side of Maloney.
 const hall=home(127.819,-13.651,-1,-.021)
 {

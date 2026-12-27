@@ -1,3 +1,5 @@
+// Street View source: Auto Electric (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=MxondxdXVrXjIRRw3RGi6g&heading=151&pitch=-1&fov=100
 {
  const blue=0x485f87, dark=0x283650
  const left=unit(p,138.92,13.98,15.16,21.45,5.1,.596,blue,dark,[[3.1,6.21,3.61]])

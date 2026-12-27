@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
-from model_index import index_models
+from model_index import annotated_model, index_models
 
 ROOT = Path(__file__).resolve().parent
 FRAME_W, FRAME_H, FOCAL = 800, 465, 264.63
@@ -110,7 +110,7 @@ def registers(root):
                     views.append([label, link(pid, heading, pitch, zoom), source, number, station,
                                   seen[pid][2], heading, pitch, zoom, pid])
     require(not pending, f'Missing observation for frame overrides {sorted(pending)}')
-    page = index_models(root, seen, views, link)
+    page, leads = index_models(root, seen, views, link)
     for row in views[1:]:
         if row[2] == 'model-sources.json':
             require((row[9], row[6], row[7], row[8]) in poses,
@@ -177,6 +177,13 @@ def registers(root):
                             i + 1, j, seen[pid][2], heading, pitch, .4, pid,
                             f'#sv={pid},{heading},{pitch},82.62'])
         exports[legacy / 'Street-View.csv'] = table(choices)
+        home = next(v for v in choices[1:] if v[0] == 'No. 26')
+        exports[legacy / 'scene.js'] = annotated_model(legacy / 'scene.js', home)
+    for path, candidates in leads.items():
+        # Follow the order chosen for the model. Prefer a known camera
+        # setting to a level measurement frame with uncertain zoom.
+        view = next((r for r in candidates if r[-1] != 'Measurement frame'), candidates[0])
+        exports[path] = annotated_model(path, view)
     return exports
 
 
@@ -186,11 +193,11 @@ def main():
     options = parser.parse_args()
     stale = []
     for path, content in registers(ROOT).items():
-        if options.check:
-            if not path.is_file() or path.read_bytes() != content:
+        if not path.is_file() or path.read_bytes() != content:
+            if options.check:
                 stale.append(path.parent.name + '/' + path.name)
-        else:
-            path.write_bytes(content)
+            else:
+                path.write_bytes(content)
         if path.suffix == '.csv':
             print(path.parent.name + '/' + path.name, content.count(b'\n') - 1, 'references')
     if stale:

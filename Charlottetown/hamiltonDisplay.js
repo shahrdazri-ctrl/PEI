@@ -1,3 +1,5 @@
+// Street View source: Hamilton west rear (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9GBtMop5yah1LcmTvTol5A&heading=155&pitch=0&fov=100
  {
   // Summer Street exposes the rear across the open car park. Unlike the
   // south face, this wall has pale cladding between the stacked balconies.

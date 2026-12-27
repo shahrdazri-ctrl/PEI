@@ -1,3 +1,5 @@
+// Street View source: Clipped gables (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=5p93csbw8GNPGyARkyrXgQ&heading=177&pitch=0&fov=95.23
 // The navy cape. Its single wide dormer has two *pairs* of windows under
 // standing seam metal. The roof flattens as it crosses the glazed porch.
 {

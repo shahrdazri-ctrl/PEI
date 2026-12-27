@@ -1,3 +1,5 @@
+// Street View source: Mike’s Market (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=k-_PHgDqZHSne68o6kQt5w&heading=65&pitch=1&fov=69.59
 {
  const black=0x28292b,grey=0xc2c4bc
  const m=unit(p,-20.6,38.53,24.244,12.22,7.666,0,black,0x242d37)

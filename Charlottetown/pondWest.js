@@ -1,3 +1,5 @@
+// Street View source: Loading lane (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=wj0XOYumWz0npnn3gLZ3hg&heading=155&pitch=0&fov=98.48
 {
  // Queen approach. The Pond sightline swings north by several metres
  // between the drive-through and the last pair of young maples.

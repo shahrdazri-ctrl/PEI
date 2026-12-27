@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • weathered cottage door (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=40C89ekBKru8ibqlkItaVQ&heading=163&pitch=2&fov=45.38
 // The paired cottages east of 192 are almost completely covered by the
 // maples. The window, door, meter and hedge give better depth cues than the
 // roof. The hidden parts of the yellow cottage are approximate.

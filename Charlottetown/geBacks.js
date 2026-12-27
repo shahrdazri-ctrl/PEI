@@ -1,3 +1,5 @@
+// Street View source: Fenced gardens (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=m9GiUm6IgwmLGWjej4i2oQ&heading=155&pitch=3&fov=93.01
 // Seen looking southwest from the white pickets by Walthen. The upper
 // platforms step out from the shingled gable in two separate flights.
 {

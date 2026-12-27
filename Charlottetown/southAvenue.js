@@ -1,3 +1,5 @@
+// Street View source: Gerald Street corner (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Fjhc4yqUyps1P7ciztTHwg&heading=103&pitch=4&fov=93.01
 // There is a gentle change of heading past Pond. The change also appears
 // in the camera track. Hold both sidewalks in the same rotated frame.
 {

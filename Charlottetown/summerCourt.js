@@ -1,3 +1,5 @@
+// Street View source: Summer flats (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=0EKe2IQisRT2lneO9kmDBQ&heading=104&pitch=4&fov=79.98
  {
   const soft=(x,z)=>{
    let ramp=T.MathUtils.smoothstep(z,4.154,9.497)

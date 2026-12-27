@@ -1,3 +1,5 @@
+// Street View source: MacQueen’s (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=QIJ8BfUeqqwOTdhEV20e6w&heading=29&pitch=0&fov=94.57
     {
      const silver=0xadada9,ruby=0x953325
      function axle(q,x,z){

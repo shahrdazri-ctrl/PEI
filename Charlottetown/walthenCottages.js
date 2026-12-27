@@ -1,3 +1,5 @@
+// Street View source: Walthen south bungalow (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=tbHFHC-R2MxCDxk91CcWQA&heading=155&pitch=0&fov=100
 // The grey bungalow beside the speed sign. The off-centre enclosed
 // entrance has its own little gable and a different stair stringer.
 {

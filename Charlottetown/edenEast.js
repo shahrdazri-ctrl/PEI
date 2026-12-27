@@ -1,3 +1,5 @@
+// Street View source: Grey gambrel (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=mgOg18UbZGG84nV_JC4seA&heading=155&pitch=0&fov=100
 // Eden Street between Queen and the commercial lots. See survey/eden.json.
 {
  const p=eden,save=seed

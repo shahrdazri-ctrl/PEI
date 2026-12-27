@@ -1,3 +1,5 @@
+// Street View source: White picket fence (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=JxgsQgkYOJAuHVP2cghDcg&heading=65&pitch=0&fov=100
 // Hip garage at the end of the picket fence, on a shared asphalt apron.
 // Room for the low strip of grass between the bins and the tyre tracks.
 {

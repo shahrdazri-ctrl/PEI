@@ -1,3 +1,5 @@
+// Street View source: White gable at No. 74 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=qyn4qoS5uuc3aoBGa-eWHA&heading=65&pitch=9&fov=100
 // Nos. 74 and 72. The two neighbouring white façades have different
 // roof pitches and proportions. The passage between them has a fence,
 // one black asphalt drive and one gravel drive.

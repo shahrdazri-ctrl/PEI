@@ -1,3 +1,5 @@
+// Street View source: Euston corner shop (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=PR3rMjU8m2hq_ja104io5g&heading=335&pitch=7&fov=100
 // The changing angle of the two streets leaves a wedge behind 211 Euston.
 // This storefront shares a roof with the north-facing siding and side entrance.
 {

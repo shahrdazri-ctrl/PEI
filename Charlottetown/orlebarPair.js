@@ -1,3 +1,5 @@
+// Street View source: Orlebar • blue cross gable (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Y85Y2TjPz2nfZDKKmcd33w&heading=245&pitch=0&fov=100
 // Gambrel at the end of the lane. Compare the rear eave from Upper
 // Hillsborough with the shingle siding and matching shutters on Orlebar.
 {

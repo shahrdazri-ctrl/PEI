@@ -1,3 +1,5 @@
+// Street View source: Walthen stairwell (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=nsL8KE2659SiOJxY9bHcfA&heading=245&pitch=0&fov=100
 // The white walk-up sits back behind a gravel lot. A low front wing
 // masks most of the projecting second storey when viewed from the north.
 {

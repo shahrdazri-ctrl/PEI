@@ -1,3 +1,5 @@
+// Street View source: Hillsborough • garage pair (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=GOP_PC7ggKNX4a7tmhfF2Q&heading=227&pitch=0&fov=100
 // The uphill drives at the south end of Hillsborough. Both sectional
 // garage doors sit ahead of the upper floor. The shared porch is recessed.
 {

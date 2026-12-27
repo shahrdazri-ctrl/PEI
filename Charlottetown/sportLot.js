@@ -1,3 +1,5 @@
+// Street View source: Midtown directory sign (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Riq20_s9GpCBG1Xu2g-V0A&heading=335&pitch=0&fov=100
 // The freestanding directory was fitted independently from the storefront.
 const monument=group(251.26,0,-10.175,0,p)
 for(let s of [-1,1]){

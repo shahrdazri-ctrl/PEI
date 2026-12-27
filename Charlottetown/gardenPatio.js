@@ -1,3 +1,5 @@
+// Street View source: Garden with lattice (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=aU3Jhmgam2GrKcF9yMDGSg&heading=335&pitch=0&fov=100
 // Paired ventilated gazebos with scalloped edges and drawn-back fabric.
 function fabricCanopy(p,x,z,c){
  const q=group(x,0,z,0,p),W=1.508,F=0x423934,H=3.14

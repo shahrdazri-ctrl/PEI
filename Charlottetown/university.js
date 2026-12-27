@@ -1,3 +1,5 @@
+// Street View source: University Avenue (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=k-_PHgDqZHSne68o6kQt5w&heading=336&pitch=-1&fov=93.01
 // Avenue axis fitted to Street View stations. The capture vehicle is in the
 // outer northbound lane. Its path is NOT the centre stripe.
 function crosswalk(p,x,z1,z2,n=11,markers=true){

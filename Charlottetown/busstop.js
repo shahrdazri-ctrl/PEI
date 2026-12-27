@@ -1,3 +1,5 @@
+// Street View source: Bus shelter (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=vLAM2C5jtsK1wEbtMaxcXQ&heading=245&pitch=0&fov=100
 // West-side stop. Open front with hinged display case and mullioned roof.
 {
  let f=group(-56.354,0,-7.493,0,p),metal=0x293535

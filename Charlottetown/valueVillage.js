@@ -1,3 +1,5 @@
+// Street View source: Value Village (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ZavQwMY59_ZnJZGC5kikkA&heading=209&pitch=2&fov=65.49
 // Pond Street. The roof's metal triangle is an open frame, visible
 // against the sky in the views through the parking rows.
 function donationPanel(p,x,y,z,w,h,kind=0){

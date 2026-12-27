@@ -1,3 +1,5 @@
+// Street View source: White peak at the crossing (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=l8AksfF3Hhj1LE9GwyPrSA&heading=131&pitch=10&fov=91.88
 // Deep burgundy clapboard at the striped crossing. The white triangle
 // above the front windows dies into the longer roof over the side entry.
 {

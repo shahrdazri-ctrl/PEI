@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • black sash (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dpHLGHN1QYAgJAsWg81xg&heading=65&pitch=0&fov=100
 // White gable with the black-framed bays. Side entries are visible from
 // the approach and from the asphalt court opposite the mailboxes.
 {

@@ -1,3 +1,5 @@
+// Street View source: Sunlit flats on Summer (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7veiD6YfyDihEuydOHIZVg&heading=65&pitch=0&fov=100
 // Upper Walthen. A projecting porch on the west and an apartment with
 // window triplets, a for-rent sign and a sheltered grouping of letterboxes.
 {

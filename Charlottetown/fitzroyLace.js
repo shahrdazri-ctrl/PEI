@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • pearl upper wall (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=3jTjlNe33Udc-9xZCuKo1Q&heading=139&pitch=8&fov=79.18
 // No 206. The wide, glazed porch stands proud of the green-trimmed gable.
 // The upper sash pairs are not centred over the door and the porch roof
 // returns a short distance down each side.

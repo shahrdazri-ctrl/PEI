@@ -1,3 +1,5 @@
+// Street View source: Buen Amigo (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=69Yo7MdHymxPmAVvNPgXvw&heading=335&pitch=1&fov=44.87
 // The corner is a projecting canopy in a grid of charcoal panels.
 // The two heavy pilasters frame separate entrances with a wrap-around
 // band of glazing set back underneath.

@@ -1,3 +1,5 @@
+// Street View source: Young Street apartments (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=vZqBSnaDggqavGzpxAKIqA&heading=77&pitch=1&fov=100
 // Individual bays of the long building. Survey centres x98.44, x108.76
 // and x117.04 fix the wall breaks. Balconies are recessed on both floors.
 {

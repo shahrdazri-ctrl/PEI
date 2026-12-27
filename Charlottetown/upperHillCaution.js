@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • blue with fretwork (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=s2Q7SlNTQbQNghN9-JAvdg&heading=65&pitch=0&fov=100
 // Yellow diamond by the maple and the drainage cut next to the drive.
 {
  const r=group(-219.267,0,11.653,2.859,p)

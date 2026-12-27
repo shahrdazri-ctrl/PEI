@@ -1,3 +1,5 @@
+// Street View source: Green fire escape (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DDl7ocsyfCI7srxxg_A4lw&heading=61&pitch=14&fov=100
 // The green mansard at the maple. A timber escape crosses one bay and
 // lands at the dormers. Its lower flight stops above the side passage.
 {

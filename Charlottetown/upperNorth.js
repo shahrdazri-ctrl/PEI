@@ -1,3 +1,5 @@
+// Street View source: Upper Prince north (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=U5-OpehOIxwTqwtWhdI0Zw&heading=89&pitch=-1&fov=93.01
 // Four east-side houses with different porch and roof sections.
 {
  const ironwork=0x444548,cream=0xf5f2e5,ash=0xb7b7af

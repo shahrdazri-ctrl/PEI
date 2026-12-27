@@ -1,3 +1,5 @@
+// Street View source: Pond garden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ivDH_gYYyrv-45NDYt8oQw&heading=335&pitch=-2&fov=91.88
    {
     // Paving fans out from the gate by the vines. The lane to the east
     // narrows at the planted island and widens onto Pond.

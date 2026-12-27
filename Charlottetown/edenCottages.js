@@ -1,3 +1,5 @@
+// Street View source: Gabled porches (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=F3NsmI6BHjlfWGdgsVeexQ&heading=340&pitch=2&fov=100
 // The dark row at 53 is not aligned to a single plane. An inset west door,
 // a second projecting gable and white trim on the porch distinguish the units.
 {

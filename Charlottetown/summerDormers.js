@@ -1,3 +1,5 @@
+// Street View source: Raised garden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=V3xumdwWweMrIRQGHSJc9Q&heading=154&pitch=3&fov=95.23
 // This stretch rises back from the curb. At the blue house the walk is
 // terraced. At the double garage it becomes two differently worn tracks.
 {

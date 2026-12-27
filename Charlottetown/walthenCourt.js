@@ -1,3 +1,5 @@
+// Street View source: Geneva Villa (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=3EtYZOmRZ3z74ykUqsNrbw&heading=65&pitch=1&fov=95.23
 // Geneva Villa. The new wing is visible broadside from Hillcrest. Older
 // views from Walthen have an earlier house on this plot. The shallow
 // foundation windows, paired heat pumps and equipment lines are picked

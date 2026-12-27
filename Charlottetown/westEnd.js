@@ -1,3 +1,5 @@
+// Street View source: End porches (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=AAwnRgG3gqUp5pDnhYPvZA&heading=334&pitch=0&fov=100
 // The four porches 28 through 34, with paired stairs on the outside.
 {
  const w=27.343,d=9.067,hh=7.27,c=0xb3aaa8

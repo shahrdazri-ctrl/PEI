@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • white cap (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=VyH9jr2HZl54X9SddFrwAg&heading=65&pitch=0&fov=100
 {
  apronLot(p,-37.952,-31.807,5.652,24.627,0x948175,'road')
  park(p,-33.179,10.628,.034,0x20355e,3)

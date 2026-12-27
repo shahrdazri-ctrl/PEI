@@ -1,3 +1,5 @@
+// Street View source: Charcoal dormer and maple (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=tUC_c8QrvdJ8NQWhP0Xsag&heading=53&pitch=9&fov=100
 // Six upper windows under a single steep roof, with a slightly projecting
 // dormer and skylights. The two entries have different handrails and landings.
 {

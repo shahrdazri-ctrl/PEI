@@ -1,3 +1,5 @@
+// Street View source: Walthen courtyard South (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=3EtYZOmRZ3z74ykUqsNrbw&heading=65&pitch=0&fov=100
 // South wing of the courtyard, behind a pair of weeping beeches and
 // a purple pop-up canopy. The rounded two-storey bay is panelled between
 // each sash and returns to a long, columned gallery.

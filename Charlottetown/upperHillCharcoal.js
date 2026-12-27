@@ -1,3 +1,5 @@
+// Street View source: Charcoal bay window (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=YZeGJTXfwQBk_FWlfFhwXA&heading=94&pitch=6&fov=100
 // Drive, maples and side lane between the green mansard and dark gable.
 {
  const gray=0x54575f,cap=0x353740,fascia=0xe0ddd4

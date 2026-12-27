@@ -1,3 +1,5 @@
+// Street View source: Green twin gables (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=rHwp7XwJvp014D59oX9iZQ&heading=150&pitch=8&fov=100
 // The paired green gables face Euston. The end gable, deck, thicket
 // and gravel parking court are also visible from Hillsborough.
 {

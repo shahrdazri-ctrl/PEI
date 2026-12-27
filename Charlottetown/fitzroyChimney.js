@@ -1,3 +1,5 @@
+// Street View source: Fitzroy • brick chimney blue (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Er0tpWBgXwnqLdFV87N7JQ&heading=327&pitch=9&fov=100
 // The chimney dominates the shallow street gable at 193. The separate
 // entrance, dormer, flower border and raised walk face the parked car.
 {

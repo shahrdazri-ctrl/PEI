@@ -1,3 +1,5 @@
+// Street View source: Harveys pylon (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=KIS6MQeMqxD1B9_VXjlgng&heading=245&pitch=0&fov=100
 {
  // Double-faced pylons. Shape and colours come from the side-on
  // view from Summer and the diagonal view approaching from Eden.

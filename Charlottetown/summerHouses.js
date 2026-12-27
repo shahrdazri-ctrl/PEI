@@ -1,3 +1,5 @@
+// Street View source: Mint dormer (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=D4fMqAKYd3Y_7lkqSuDgwQ&heading=335&pitch=5&fov=98.48
 // The first house on this side is a long narrow bungalow, set well
 // back to make room for two parking accesses.
 {

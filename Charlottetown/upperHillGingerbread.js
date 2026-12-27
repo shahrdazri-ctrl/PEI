@@ -1,3 +1,5 @@
+// Street View source: Carved wood trim (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=loJWXHmUMTqxu1k7jGX70Q&heading=55&pitch=6&fov=78.73
 // Blue-grey Victorian behind the trees. The side return has two bands
 // of glass. The whole gable above the paired sash is vertically boarded.
 {

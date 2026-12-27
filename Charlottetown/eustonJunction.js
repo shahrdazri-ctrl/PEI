@@ -1,3 +1,5 @@
+// Street View source: Euston corner shop (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=PR3rMjU8m2hq_ja104io5g&heading=335&pitch=7&fov=100
 // Four arms at 209 and 211 Euston, in metres. Upper Hillsborough meets
 // the painted line at an angle. Its continuation has a wider cross-section,
 // with short yellow parking bars on both sides of a second centre line.

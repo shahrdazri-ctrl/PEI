@@ -1,3 +1,5 @@
+// Street View source: Hamilton Gray (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lFNF5IpUO2we4FdLlDik3A&heading=296&pitch=15&fov=100
 // 33 Pond. Frame the main wall in its own axes. The strip of cream siding
 // continues around both ends while the three dark recesses break the parapet.
 function casements(p,x,y,z,w,h,n=2,trim=0x282a2c,open=-1){

@@ -1,3 +1,5 @@
+// Street View source: Two red chairs (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=q-ZYdmNOT36J0cOwJyMYPQ&heading=335&pitch=5&fov=86.08
 // Across from the side garden, the white end house has an almost centred
 // entrance. Two three-over-three sash pairs sit under a narrow shingle skirt.
 {

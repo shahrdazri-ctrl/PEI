@@ -1,3 +1,5 @@
+// Street View source: Hillcrest balcony (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=1CPkSyfGumPSnBpyi9QuLQ&heading=335&pitch=0&fov=100
 // Full-width veranda looking directly up Upper Hillsborough. Porch posts,
 // wire balusters and a white swing all project well forward of the wall.
 {

@@ -1,3 +1,5 @@
+// Street View source: Euston row (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=w8JM5PSRkmvUJwJ4-nTkOw&heading=339&pitch=11&fov=100
 // The front railings, meters, roofs and back porches belong to one building.
 // x is the distance along Euston. The backs are also visible between the
 // leaning pickets and the projecting bay of Upper Hillsborough.

@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • recessed entrance (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=uDUIPvJV7c3tf-4EgNS5kg&heading=85&pitch=13&fov=100
 // Three different planes meet over the recessed stair. The front porch
 // projects beyond both the long north gable and the upper shed dormer.
 {

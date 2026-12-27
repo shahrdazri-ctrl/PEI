@@ -1,3 +1,5 @@
+// Street View source: Oval window above the bay (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UMFbaBR3uwgeRO2B4jhLoA&heading=227&pitch=19&fov=91.88
 // Sloped drive, gate and ironwork above the corner of Fitzroy. Use the
 // same height field for the paving, garden, steps and walk camera.
 {

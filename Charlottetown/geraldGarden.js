@@ -1,3 +1,5 @@
+// Street View source: Twin bays (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=G0MShgo3E7IdGos55_MpNQ&heading=335&pitch=6&fov=84.89
 // The open lawns are different sizes. A white post and rail fence wraps
 // the broad southern garden around Upper Prince. On the north is a small
 // silver box trailer, the campaign boards and the old trestle barriers.

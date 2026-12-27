@@ -1,3 +1,5 @@
+// Street View source: Garden with lattice (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=aU3Jhmgam2GrKcF9yMDGSg&heading=335&pitch=0&fov=100
 // Garden detail is generated in clumps. Ground, leaves, flowering stems and
 // arching grasses share the same irregular border. The fine blades cull early.
 {

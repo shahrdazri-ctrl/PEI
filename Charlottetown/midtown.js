@@ -1,3 +1,5 @@
+// Street View source: Midtown Plaza (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ouQlLmuFNy1OcvXfk6oqKg&heading=308&pitch=0&fov=79.98
 // 39 Eden Street. Frontage on the long side of the car park.
 {
  const p=eden,save=seed,red=0xd23443,slate=0x3e3e40,milk=0xf6f5ee

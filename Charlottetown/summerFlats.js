@@ -1,3 +1,5 @@
+// Street View source: Summer flats (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=0EKe2IQisRT2lneO9kmDBQ&heading=104&pitch=4&fov=79.98
 // Shuttered flats on the south side of Summer. The long front is broken
 // by a projecting gable and a pair of gabled canopies. Timber decks return
 // around the three short side bays, above beds on the sloping lawn.

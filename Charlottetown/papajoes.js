@@ -1,3 +1,5 @@
+// Street View source: Papa Joe’s (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UgOyBq9H-yhYToSeprptbw&heading=245&pitch=0&fov=68.24
 // The charcoal front on University turns into a long grey wall on Pond.
 // A narrow brick volume interrupts the eave line. The last seven metres
 // have a flat roof with mechanical equipment and two high service doors.

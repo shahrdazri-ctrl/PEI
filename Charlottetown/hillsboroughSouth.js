@@ -1,3 +1,5 @@
+// Street View source: Black truck and motorcycle (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=w2dzW5XH8DJ0ciGrWjytvg&heading=280&pitch=-8&fov=58.4
 // Looking down the single yellow line from the numbered doorways. The
 // pickup with a cap is parked just before the Fitzroy stop and direction sign.
 {

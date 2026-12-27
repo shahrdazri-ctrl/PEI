@@ -1,3 +1,5 @@
+// Street View source: White shutters (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=w4oYKfRbjb3Pcbr80Z2YdQ&heading=335&pitch=6&fov=91.88
 // Two façades and the gravel drive between them. Shutter, sill, screen
 // and landing depths are distinct so the side views read consistently.
 {

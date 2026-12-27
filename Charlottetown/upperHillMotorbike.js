@@ -1,3 +1,5 @@
+// Street View source: Burgundy motorcycle (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ePjkYHdbTBHFDI7zwX7wGQ&heading=64&pitch=-8.5&fov=36.97
 // Burgundy cruiser between two parking bollards, with a picnic table behind.
 {
  cruiser(p,-174.728,15.839,pi-.042,0x8a1623)

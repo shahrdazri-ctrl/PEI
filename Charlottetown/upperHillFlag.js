@@ -1,3 +1,5 @@
+// Street View source: Turquoise door and flag (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=VpLiV70JKKPU8dCcDS1k0Q&heading=52&pitch=6&fov=100
 // Dark cedar duplex with the blue door, standing seams and narrow balcony.
 // The attic lights and the side landing are clearest from the south.
 {

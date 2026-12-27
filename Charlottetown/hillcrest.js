@@ -1,3 +1,5 @@
+// Street View source: Hillcrest at Orlebar (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=7LXg5bJI1dxG7w_7uq8prg&heading=65&pitch=0&fov=100
 // Four views along the north sidewalk and ten stations spanning the two
 // T junctions. Narrow dark resurfacing stops beside the second utility pole.
 const hillcrest=group(-60.919,0,474.276,-pi/2+.0097)

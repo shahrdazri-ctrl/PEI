@@ -1,3 +1,5 @@
+// Street View source: Island Petroleum tanker (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=qyn4qoS5uuc3aoBGa-eWHA&heading=170&pitch=-1&fov=100
 // Sloping long hood, two-piece windscreen, ribbed radiator and
 // individual arches over the front wheels.
 {

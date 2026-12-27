@@ -1,3 +1,5 @@
+// Street View source: Twin porch gables (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=s2Q7SlNTQbQNghN9-JAvdg&heading=268&pitch=6&fov=100
 // Twin gables above the old clapboard duplex. The two doors and their
 // transoms face one another across a recessed porch behind the end bays.
 {

@@ -1,3 +1,5 @@
+// Street View source: Summer west (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Xl73NeL2cfsofoNPu_HOMQ&heading=334&pitch=5&fov=100
 {
  const cream=0xe2c6a3,red=0xb44e41,dark=0x594f47
  let q=group(-184.689,0,-10.23,-.007,p)

@@ -1,3 +1,5 @@
+// Street View source: Red bay windows (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=HLZBzni7lsxDszgFez44nw&heading=65&pitch=2&fov=87.27
 // The red and ivory houses have the same bay rhythm but different trim,
 // porch depths, privacy screens, side doors and upper balconies.
 for(let red of [true,false]){

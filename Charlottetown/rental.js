@@ -1,3 +1,5 @@
+// Street View source: Enterprise (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=B_uVdva_Wp9aR0jDqvIdww&heading=65&pitch=1&fov=78.73
 // Rental lot and the low nail salon. The front overhang projects over an
 // unlit strip of windows. The free-standing sign faces traffic on both sides.
 function rentalBoard(p,x,y,z,w,h,brand=0){

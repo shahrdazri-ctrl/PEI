@@ -1,3 +1,5 @@
+// Street View source: Peace symbol (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=yhJEGmL-GlFElSoSap0r8Q&heading=155&pitch=0&fov=100
 // Three close-spaced storeys and the circular motif on the wall towards
 // Gerald. A second, darker trim colour picks out individual casings.
 {

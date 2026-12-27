@@ -1,3 +1,5 @@
+// Street View source: Dutch roof (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Op0EG51WY4Ai_ILY6Qgndg&heading=211&pitch=4&fov=81.23
 // Blue Dutch roof seen on the approach from Gay Avenue. Narrow shed
 // dormer set into the gambrel, with boxed-in eaves merging at the sides.
 {

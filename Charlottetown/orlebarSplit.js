@@ -1,3 +1,5 @@
+// Street View source: Gerald at Orlebar (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Ay9kVEVD5lR7MmlPZiSo0Q&heading=211&pitch=3&fov=100
 // The two shallow steps in the white wall before Orlebar. The high ribbon
 // of windows sits over a dark brick foundation and wide basement sashes.
 {

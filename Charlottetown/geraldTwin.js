@@ -1,3 +1,5 @@
+// Street View source: Twin bays (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=G0MShgo3E7IdGos55_MpNQ&heading=335&pitch=6&fov=84.89
 // Corner house with two equally spaced projecting bays on Gerald and a
 // gabled entrance porch facing Upper Prince. Coordinates are measured on
 // both streets and the wings share a single roof frame.

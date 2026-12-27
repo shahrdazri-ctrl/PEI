@@ -1,3 +1,5 @@
+// Street View source: Gerald white shakes (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=BKVvhwyq3l-8IQ67uyzYUg&heading=21&pitch=0&fov=100
 // White side-gabled wing, two dormers and small side landing (#71 block).
 // Older imagery from the corner shows this same house in yellow.
 {

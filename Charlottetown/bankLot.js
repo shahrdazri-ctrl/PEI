@@ -1,3 +1,5 @@
+// Street View source: Royal Bank (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=r6YJKukm4jLmseT88spRdg&heading=234&pitch=0&fov=68.86
 {
  // Raised brick walk and the two bordered beds. The rope continues
  // between timber posts along the entrance drive.

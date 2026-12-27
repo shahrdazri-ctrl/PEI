@@ -1,3 +1,5 @@
+// Street View source: Instant Imprints (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=prfNl4HBguJs1NJCdBz9pA&heading=245&pitch=0&fov=100
 // Brick courtyard north of the vacant gravel lot. At the street the gables
 // line up with the two doors, not the centre of the roof.
 {

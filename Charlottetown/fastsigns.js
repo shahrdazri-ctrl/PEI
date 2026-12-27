@@ -1,3 +1,5 @@
+// Street View source: 420 Queen (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=hK0_aUoS3scJpO7M6Nns3g&heading=65&pitch=1&fov=72.26
 {
  const signs=group(50.216,0,47.037,pi+.004)
  const trim=0xe0c2a1

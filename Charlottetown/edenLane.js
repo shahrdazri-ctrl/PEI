@@ -1,3 +1,5 @@
+// Street View source: East end of Eden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=zaYMXoU2eXlEe1O5ZHOtyg&heading=65&pitch=0&fov=96.32
 // The narrow eastern portion of Eden. The camera line through the lane
 // changes by almost half a lane width relative to the western section.
 const edenLane=group(220.35,0,253.39,-1.565)

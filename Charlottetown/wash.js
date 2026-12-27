@@ -1,3 +1,5 @@
+// Street View source: Laundry and car wash (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=BrqcGV4PwvEP2Rq6u-yWMA&heading=337&pitch=1&fov=99.54
 {
  let roofRed=0xde6648
  let wash=unit(p,117.04,-10.8,9.15,23.55,2.6,2.07,0xe2e4df,roofRed,[[-1.03,-.19,2.1]])

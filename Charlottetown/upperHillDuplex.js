@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • blue duplex (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=ePjkYHdbTBHFDI7zwX7wGQ&heading=245&pitch=0&fov=100
 // Blue house, twin entrance and a rear return. Portable basketball
 // standard and a small utility trailer at the back of the gravel court.
 {

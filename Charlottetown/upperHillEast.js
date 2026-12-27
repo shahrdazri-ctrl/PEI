@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • white cap (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=VyH9jr2HZl54X9SddFrwAg&heading=65&pitch=0&fov=100
 // The four houses south of the blue corner, and the two bay fronts.
 {
  // Neighbouring foursquares, each with a different enclosed porch.

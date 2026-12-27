@@ -1,3 +1,5 @@
+// Street View source: Pink door at 186 (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=Er0tpWBgXwnqLdFV87N7JQ&heading=149&pitch=8&fov=82.46
 // Deep blue clapboards, a pink glazed door and an offset enclosed porch.
 // The sill widths and the asymmetrical thirds come from the closer view.
 {

@@ -1,3 +1,5 @@
+// Street View source: Star porch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=F-n_ptq7ehgK3yt-EceJPw&heading=221&pitch=8&fov=100
 // Narrow clapboard house with forest-green trim. A white rail, two
 // chairs and a dark star sit beneath the shallow front veranda.
 {

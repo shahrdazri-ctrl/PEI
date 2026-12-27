@@ -1,3 +1,5 @@
+// Street View source: Dairy Queen East (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=pdyMVlJCBNWROK0sOCc8gg&heading=245&pitch=0&fov=100
 // The Summer face has a second entrance in blue and a low band of
 // red tile. Lettering and dessert posters are drawn locally on canvas.
 {

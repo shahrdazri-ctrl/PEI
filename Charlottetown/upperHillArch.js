@@ -1,3 +1,5 @@
+// Street View source: Porch arch (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=VpLiV70JKKPU8dCcDS1k0Q&heading=256&pitch=6&fov=100
 // White clipped gable and projecting entry. The arch is cut into the
 // brackets below a shallow hipped cap, with a handrail down each side.
 {

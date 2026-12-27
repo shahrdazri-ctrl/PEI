@@ -1,3 +1,5 @@
+// Street View source: Picket fence (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=X4s7eI5aScpMNBLI-batwA&heading=342&pitch=0&fov=100
 // Painted clapboard, paired dormers and the little outbuilding inside the fence.
 const corner=home(14.987,3.521,1,.035)
 corner.scale.z=.899

@@ -1,3 +1,5 @@
+// Street View source: Gerald corner (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=bBNV6Hw-sRc927KXLIYbCQ&heading=245&pitch=5&fov=95.23
 // East of Upper Prince, the lane narrows again. A single sidewalk passes
 // the rail fence and bends outward to the stop line on Walthen Drive.
 const geraldEast=group(32.404,0,400.23,-pi/2-.004)

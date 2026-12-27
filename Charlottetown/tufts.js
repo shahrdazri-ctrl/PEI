@@ -1,3 +1,5 @@
+// Street View source: 26 Maloney Drive (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01
 // Sets of fine blades, small runner leaves and gravel. The position buffer is
 // relative to the patch centre so the culler can drop them beyond walking range.
 {

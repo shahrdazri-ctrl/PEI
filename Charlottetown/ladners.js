@@ -1,3 +1,5 @@
+// Street View source: Ladner’s Source for Sports (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=lzrey_7JAYa8UBclx_YAcg&heading=334&pitch=3&fov=95.23
 // Eden Street face of the sports store. The window graphics are drawn in code.
 function sourceLettering(p,x,y,z,w,h,colour='#213042'){
  sign(p,x,y,z,w,h,colour,(g,t)=>{

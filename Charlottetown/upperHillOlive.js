@@ -1,3 +1,5 @@
+// Street View source: Upper Hill • olive shingles (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=9dpHLGHN1QYAgJAsWg81xg&heading=245&pitch=0&fov=100
 // Olive shingles with a large centre dormer, yellow panel door and
 // canopied entrance. The roof's front face steps around the dormer.
 {

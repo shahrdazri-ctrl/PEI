@@ -1,3 +1,5 @@
+// Street View source: Oval window above the bay (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=UMFbaBR3uwgeRO2B4jhLoA&heading=227&pitch=19&fov=91.88
 // The dark house above the line of spearhead railings. Front, driveway
 // and the Fitzroy elevation have different bays and intersecting gables.
 {

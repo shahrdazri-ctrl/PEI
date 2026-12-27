@@ -1,3 +1,5 @@
+// Street View source: Mint dormers (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=DDl7ocsyfCI7srxxg_A4lw&heading=264&pitch=6&fov=100
 // The four little dormers are set back from a hipped eave. The last
 // extension steps down on the south side, beside the green duplex.
 {

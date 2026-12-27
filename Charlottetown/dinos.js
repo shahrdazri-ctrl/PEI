@@ -1,3 +1,5 @@
+// Street View source: Dino’s Pizza (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=vLAM2C5jtsK1wEbtMaxcXQ&heading=72&pitch=0&fov=88.44
 function pizzaBadge(p,x,y,z,diameter=1.689){
  let q=group(x,y,z,0,p)
  part(q,new T.CylinderGeometry(diameter*.514,diameter*.514,.177,36),0,0,.066,1,1,1,0xf5f0ea).rotation.x=pi*.5

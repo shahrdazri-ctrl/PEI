@@ -1,3 +1,5 @@
+// Street View source: Gaudet’s Auto Body (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=CBR7XZ2Lxm2X5oxtz1o4Hg&heading=153&pitch=0&fov=96.32
 {
  // Gaudet's. Gable seen from both 4 and 6 Eden. Keep the right service bay open.
  const garage=group(69.72,0,11.69,pi,p)

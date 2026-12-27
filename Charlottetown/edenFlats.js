@@ -1,3 +1,5 @@
+// Street View source: East end of Eden (see Street-View.csv)
+// https://www.google.com/maps/@?api=1&map_action=pano&pano=zaYMXoU2eXlEe1O5ZHOtyg&heading=65&pitch=0&fov=96.32
 // Looking toward Upper Prince from the side of 57. The old plank enclosure,
 // rose bushes, and bins screen a driveway running behind the brown dormer.
 {
