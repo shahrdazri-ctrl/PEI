@@ -137,6 +137,7 @@ function lowDormer(p,x,y,z,w,h,d,rise,siding,top,build){
  for(let [x,z,w,h] of [[10.872,131.487,1.379,2.816],[14.945,131.14,1.328,2.742],[18.577,131.212,1.27,2.682],[21.547,130.968,1.228,2.641]]){
   onSite(p,x,z,(u,s)=>{
    const old=treeSeed(u,-s)
+   bush(u,s,w*.897,h*.882,0x2f4026)
    sprays.push([u,h*.526,-s,w*.953,h*.48,w*.983,0x30412e])
    shade(root,u,-s,w*2.94,w*2.89)
    for(let j=0;j<121;j++){
