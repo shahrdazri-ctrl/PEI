@@ -19,7 +19,7 @@ Open the local address printed by Vite. The development server loads JavaScript 
 | `npm run preview` | Local server for a production build |
 | `npm run offline` | Portable `Charlottetown.html` export for use without a server |
 | `npm run release` | Both the web app and the portable export |
-| `npm test` | Road, traffic and pedestrian checks |
+| `npm test` | Vehicle geometry, road, traffic and pedestrian checks |
 
 ## Explore
 
@@ -40,6 +40,7 @@ The first view faces the light-blue house identified as No. 26, near the parking
 | Leave the car | F |
 | Zoom | Plus and minus |
 | Open the map or search for a destination | M |
+| Explore the map | Drag to pan. Pinch, scroll or use the map buttons to zoom. Click a street to walk there |
 | Toggle overhead view | B. Click a modeled street to land there |
 | Return to the light-blue house | H |
 | Toggle traffic and pedestrians | T. Driving and tours keep traffic running |

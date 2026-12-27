@@ -185,6 +185,7 @@ if(typeof __STUDY__!=='undefined'&&__STUDY__){
   parcelCount:()=>parcels.length,inspectRoads:()=>paths.map(route=>({name:route.name,distance:route.distance})),
   inspectView:(t)=>{tour=t;animateTour();dirty=true},
   checkMove:move,enterCar:driveAt,step:updateDriver,exitCar:()=>unseat(true),nearest:near,
+  inspectMap:routeMap.state,
   inspectWeather:()=>climate.read(),visible:()=>patches.filter(a=>a[0].visible).length
  }
 }

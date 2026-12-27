@@ -2,21 +2,77 @@ const routeMap=(()=>{
  const makeXY=(x,z)=>[-x*.422618+z*.906308,-x*.906308-z*.422618]
  const geo=paths.flatMap(road=>road.points.map(([x,z])=>makeXY(x,z)))
  const bounds=[0,1].map(i=>[Math.min(...geo.map(a=>a[i])),Math.max(...geo.map(a=>a[i]))])
- const north=makeXY(x||0,z||0)
+ const fingers=new Map()
  const mid=bounds.map(([a,b])=>(a+b)*.5),extents=bounds.map(([a,b])=>b-a)
  const grid=parcels.map(({x,z,a,b,ca,sa})=>[[-1,-1],[-1,1],[1,1],[1,-1]].map(([u,w])=>makeXY(x+u*a*ca+w*b*sa,z-u*a*sa+w*b*ca)))
  const roads=paths.map(st=>({pts:st.points.map(([x,z])=>makeXY(x,z)),name:st.name,width:st.half*2}))
  const names=presets.map(([name,pid],i)=>pid?[name,...makeXY(...stops[i].slice(0,2)),i]:null).filter(Boolean)
  const map=$('map'),list=$('list'),atlas=$('atlas'),radar=$('radar')
- let zoom=1,hover=-1,zoomBase=1,ox=0,oy=0,midX=mid[0],midY=mid[1],cursor=null,entries=[],prev=[],over=[]
+ let pinch=null,zoom=1,hover=-1,zoomBase=1,ox=0,oy=0,midX=mid[0],midY=mid[1],cursor=null,entries=[],prev=[],over=[]
+ // The same street can have several surveyed pieces. Place its name once
+ // along a visible stretch, leaving space for turns, markers and controls.
+ const roadLabels=roads.map(({pts,name,width})=>{
+  const [x,y]=pts[0],[a,b]=pts.at(-1),dx=a-x,dy=b-y
+  let angle=Math.atan2(dy,dx)
+  if(Math.abs(angle)>pi/2)angle+=pi
+  return {x,y,dx,dy,angle,name,width,length:Math.hypot(dx,dy)}
+ }).sort((a,b)=>Number(b.name==='Maloney Drive')-Number(a.name==='Maloney Drive')||b.length-a.length)
+ function lettering(g,cx,cy,scale,w,h,points){
+  const busy=[],drawn=new Set()
+  function box(x,y,a,b,theta=0){
+   const c=Math.cos(theta),s=Math.sin(theta)
+   return {x,y,a,b,c,s,hw:Math.abs(a*c)+Math.abs(b*s),hh:Math.abs(a*s)+Math.abs(b*c)}
+  }
+  function touches(u,v){
+   const dx=u.x-v.x,dy=u.y-v.y
+   if(Math.abs(dx)>u.hw+v.hw||Math.abs(dy)>u.hh+v.hh)return false
+   const c=Math.abs(u.c*v.c+u.s*v.s),s=Math.abs(u.c*v.s-u.s*v.c)
+   return Math.abs(dx*u.c+dy*u.s)<u.a+v.a*c+v.b*s&&Math.abs(dx*u.s-dy*u.c)<u.b+v.b*c+v.a*s&&
+    Math.abs(dx*v.c+dy*v.s)<v.a+u.a*c+u.b*s&&Math.abs(dx*v.s-dy*v.c)<v.b+u.b*c+u.a*s
+  }
+  busy.push(box(27,45,29,49),box(w-27,30,29,32),box(w-31,h-52,32,53),box(111,h-18,119,19))
+  const small=w<499||h<394,short=small||scale<.59
+  const font=small?11.5:scale>.81?14:12.5
+  g.font='600 '+font+'px Arial';g.textAlign='center';g.textBaseline='middle'
+  g.fillStyle='#f2f6ec';g.lineWidth=3.6;g.lineJoin='round';g.strokeStyle='#172927'
+  for(const p of points)busy.push(box(p.u,p.v,p.r*.83,p.r*.83))
+  for(const road of roadLabels){
+   const {x,y,dx,dy,width,angle,name}=road
+   if(drawn.has(name))continue
+   const label=short?name.replace(/^Upper /,'U. ').replace(/ Street$/,' St').replace(/ Avenue$/,' Ave').replace(/ Drive$/,' Dr'):name
+   const a=g.measureText(label).width*.5+3,b=.49*font+1.4
+   const length=scale*road.length,span=width*scale
+   if(length<a*1.08)continue
+   const ox=cx+x*scale,oy=cy+y*scale
+   const centre=clamp(((w*.5-ox)*dx+(h*.5-oy)*dy)/(scale*road.length**2),.11,.89)
+   const inset=Math.min(.296,a*.521/length)
+   const step=Math.max(.027,Math.min(.09,6/length))
+   const mid=length>w*.72||length>h*.72?clamp(centre,inset,1-inset):.5
+   place: for(let k=0;k<37;k++){
+    const t=mid+Math.ceil(k/2)*step*(k%2?1:-1)
+    if(t<inset||t>1-inset)continue
+    for(const offset of [-1,1,-1.29,1.29]){
+     const yOffset=offset*(Math.max(2,span*.5)+font*.86+1.8)
+     const u=ox+t*dx*scale-yOffset*Math.sin(angle),v=oy+t*dy*scale+yOffset*Math.cos(angle)
+     const test=box(u,v,a,b,angle)
+     if(u-test.hw<4||u+test.hw>w-4||v-test.hh<6||v+test.hh>h-6||busy.some(k=>touches(k,test)))continue
+     g.save();g.translate(u,v);g.rotate(angle)
+     g.strokeText(label,0,0);g.fillText(label,0,0)
+     g.restore()
+     busy.push(test);drawn.add(name)
+     break place
+    }
+   }
+  }
+ }
  function redraw(small=false){
   const panel=small?radar:atlas,rect=panel.getBoundingClientRect(),{width:w,height:h}=rect
   if(w<1||h<1)return
   const dpr=Math.min(2,devicePixelRatio)
   const [hereX,hereY]=makeXY(x,z)
-  const fit=Math.min((w-85)/(extents[0]+65),(h-73)/(extents[1]+68))
+  const fit=Math.min((w-(w<500?73:67))/(extents[0]+32),(h-66)/(extents[1]+40))
   const scale=small?w/(driving?141:104):fit*zoom
-  const cx=w*.5-scale*(small?hereX:midX),cy=h*.5-scale*(small?hereY:midY)
+  const cx=w*.5-scale*(small?hereX:midX)-(small?0:w<500?17:10),cy=h*.5-scale*(small?hereY:midY)
   if(small&&Math.abs(prev[0]-cx)<.15&&Math.abs(prev[1]-cy)<.15&&Math.abs(prev[2]-heading)<.6&&w===prev[3])return
   if(small)prev=[cx,cy,heading,w]
   if(!small){zoomBase=scale;ox=cx;oy=cy;over=[]}
@@ -54,34 +110,38 @@ const routeMap=(()=>{
    stroke(pts,k===0?'#445755':small?'#aab6ae':'#9eb2a9',k===0?px+3/scale:px)
   }
   if(!small)for(let [x,z] of refs){
-   let pt=makeXY(x,z);g.fillStyle='#35574c';g.beginPath();g.arc(...pt,1.44/scale,0,tau);g.fill()
+   let pt=makeXY(x,z);g.fillStyle='#35574c';g.beginPath();g.arc(...pt,(scale<.52?1:1.37)/scale,0,tau);g.fill()
   }
   g.restore()
   if(!small){
-   for(let {pts,name,width} of roads){
-    let [x1,y1]=pts[0],[x2,y2]=pts[pts.length-1],a=Math.atan2(y2-y1,x2-x1)
-    if(Math.abs(a)>pi/2)a+=pi
-    const u=(x1+x2)/2*scale+cx,v=(y1+y2)/2*scale+cy
-    g.save();g.translate(u,v);g.rotate(a)
-    let size=Math.min(14,Math.max(11,Math.hypot(x2-x1,y2-y1)*scale/name.length*1.35))
-    g.font='600 '+size+'px Arial';g.textAlign='center';g.textBaseline='middle'
-    g.fillStyle='#f8fbf3'
-    g.lineWidth=3;g.strokeStyle='#172927'
-    let offset=-13-width*scale*.5
-    g.strokeText(name,0,offset);g.fillText(name,0,offset)
-    g.restore()
+   const current=hover<0?selected:hover
+   const radius=clamp(scale*3.41+1.27,2.48,4.37)
+   const candidates=names.map(([,X,Y,i])=>({u:cx+scale*X,v:cy+scale*Y,i,r:i===current?5.45:radius}))
+   const points=[]
+   if(!bird)points.push({u:cx+hereX*scale,v:cy+hereY*scale,r:12})
+   for(const p of candidates){
+    const {i,u,v}=p
+    if(u<0||v<0||u>w||v>h)continue
+    // Keep even coincident stops selectable in the list and on zoom.
+    over.push(p)
+    if(i!==current&&points.some(q=>(q.u-u)**2+(q.v-v)**2<(q.r+radius+1.8)**2))continue
+    points.push(p)
    }
-   for(let [name,X,Y,i] of names){
-    let u=cx+scale*X,v=cy+scale*Y,active=hover===i||selected===i&&hover<0
-    g.beginPath();g.arc(u,v,active?6.7:4.22,0,tau)
-    g.fillStyle=active?'#fff':'#e3f58f';g.fill()
-    g.strokeStyle='#15221e';g.lineWidth=1.66;g.stroke()
-    over.push({i,u,v})
+   lettering(g,cx,cy,scale,w,h,points)
+   for(const {i,u,v,r} of points){
+    if(i===undefined)continue
+    const active=i===current
+    g.beginPath();g.arc(u,v,r,0,tau)
+    g.fillStyle=active?'#fff':'#dced8d';g.fill()
+    g.strokeStyle='#122623';g.lineWidth=active?2.5:1.17;g.stroke()
+   }
+   const unit=scale>3.7?10:scale>.95?25:50
+   if(scale>.6){
+    g.fillStyle='#172927c7';g.beginPath();g.roundRect(9,9,Math.max(42,scale*unit+21),86,11);g.fill()
    }
    g.fillStyle='#b6c7c3';g.textAlign='center';g.font='bold 12px Arial'
    g.fillText('N',28,25)
    stroke([[28,33],[33,51],[28,49],[23,51]],'#e3f58f',0,true)
-   let unit=scale>.95?25:50
    stroke([[19,66],[19,70],[19+unit*scale,70],[19+unit*scale,66]],'#c2cfca',1.4)
    g.textAlign='left';g.font='11px Arial';g.fillText(unit+' m',19,86)
   }
@@ -127,15 +187,25 @@ const routeMap=(()=>{
   if(!entries.length){let line=document.createElement('p');line.textContent='No matching places.';list.append(line)}
  }
  function open(){
-  pause();keys={};hover=-1;zoom=1;midX=mid[0];midY=mid[1]
+  pause();keys={};hover=-1;zoom=1;cursor=pinch=null;fingers.clear();midX=mid[0];midY=mid[1]
   $('find').value='';placeList();map.showModal();redraw()
   list.querySelector('.active')?.scrollIntoView({block:'center'})
   if(!matchMedia('(pointer:coarse)').matches)$('find').focus()
  }
- function adjust(d){
-  let next=clamp(zoom*d,1,7)
-  if(next===1){midX=mid[0];midY=mid[1]}
-  zoom=next;redraw()
+ function adjust(d,focus=null){
+  const next=zoom*d<1.000001?1:Math.min(10,zoom*d)
+  if(next===1){
+   midX=mid[0];midY=mid[1]
+  }else if(focus){
+   const [u,v]=focus
+   midX+=((u-ox)/zoomBase-midX)*(1-zoom/next)
+   midY+=((v-oy)/zoomBase-midY)*(1-zoom/next)
+  }
+  zoom=next;hover=-1;redraw()
+ }
+ function pinchState(){
+  const [[u,v],[a,b]]=fingers.values()
+  return {distance:Math.max(1,Math.hypot(a-u,b-v)),x:(u+a)/2,y:(v+b)/2}
  }
  function point(e){
   let r=atlas.getBoundingClientRect(),u=e.clientX-r.left,v=e.clientY-r.top,idx=-1,best=13
@@ -145,22 +215,43 @@ const routeMap=(()=>{
   }
   return [u,v,idx]
  }
- atlas.onwheel=e=>{e.preventDefault();adjust(e.deltaY<0?1.2:.83)}
+ atlas.onwheel=e=>{e.preventDefault();adjust(Math.exp(clamp(-e.deltaY*.003,-.4,.4)),point(e))}
  atlas.onpointerdown=e=>{
-  let [x,y]=point(e);cursor={x,y,mx:midX,my:midY};atlas.setPointerCapture(e.pointerId)
+  const [x,y]=point(e)
+  fingers.set(e.pointerId,[x,y]);atlas.setPointerCapture(e.pointerId)
+  if(fingers.size>1){pinch=pinchState();cursor=null}
+  else cursor={x,y,mx:midX,my:midY}
  }
  atlas.onpointermove=e=>{
-  let [u,v,index]=point(e)
-  if(cursor){
+  const [u,v,index]=point(e)
+  if(fingers.has(e.pointerId))fingers.set(e.pointerId,[u,v])
+  if(pinch){
+   if(fingers.size<2)return
+   const next=pinchState()
+   midX+=(pinch.x-next.x)/zoomBase;midY+=(pinch.y-next.y)/zoomBase
+   adjust(next.distance/pinch.distance,[next.x,next.y])
+   pinch=next
+  }else if(cursor){
+   if(!cursor.moved&&Math.hypot(cursor.x-u,cursor.y-v)<6)return
+   cursor.moved=true
    midX=cursor.mx+(cursor.x-u)/zoomBase;midY=cursor.my+(cursor.y-v)/zoomBase
    hover=-1;redraw()
   }else if(hover!==index){
    hover=index;redraw();entries.forEach(b=>b.classList.toggle('hover',+b.dataset.s===hover))
   }
  }
+ function lift(e){
+  fingers.delete(e.pointerId)
+  if(pinch){
+   if(fingers.size===0)pinch=null
+   else if(fingers.size>=2)pinch=pinchState()
+   return true
+  }
+  return false
+ }
  atlas.onpointerup=e=>{
-  if(!cursor)return
-  const [u,v,index]=point(e),moved=Math.hypot(u-cursor.x,v-cursor.y)>7
+  if(lift(e)||!cursor)return
+  const [u,v,index]=point(e),moved=cursor.moved||Math.hypot(u-cursor.x,v-cursor.y)>7
   cursor=null
   if(moved)return
   if(index!==-1)return go(index)
@@ -171,12 +262,16 @@ const routeMap=(()=>{
   map.close();unseat();pause();select(-1);bird=false
   x=seg.x;z=seg.z;heading=seg.angle;pitch=-1;fov=69;dirty=true
  }
- atlas.onpointercancel=()=>{cursor=null}
+ atlas.onpointerleave=()=>{
+  if(cursor||pinch||hover<0)return
+  hover=-1;redraw();entries.forEach(b=>b.classList.remove('hover'))
+ }
+ atlas.onpointercancel=e=>{lift(e);cursor=null}
  $('find').oninput=placeList
  $('find').onkeydown=e=>{if(e.key==='Enter'&&entries.length)entries[0].click()}
  $('mapMore').onclick=()=>adjust(1.38);$('mapLess').onclick=()=>adjust(1/1.38)
  $('openMap').onclick=$('identity').onclick=$('mini').onclick=open
  $('pointCount').textContent=refs.length
  addEventListener('resize',()=>{if(map.open)redraw()})
- return {open,redraw}
+ return {open,redraw,state:()=>({zoom,midX,midY,scale:zoomBase,ox,oy,hover})}
 })()

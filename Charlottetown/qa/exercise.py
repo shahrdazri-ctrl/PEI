@@ -91,6 +91,25 @@ with sync_playwright() as pw:
         p.set_viewport_size({'width':390,'height':844})
         p.keyboard.press('m')
         snap("MapMobile")
+        atlas=p.locator('#atlas')
+        p.locator('#mapMore').hover()
+        def atlas_state():
+            return run('return st.inspectMap()')
+        overview=atlas_state()
+        initial=atlas.evaluate('c=>c.toDataURL()')
+        p.locator('#mapMore').click()
+        assert atlas_state()['scale']>overview['scale'] and atlas.evaluate('c=>c.toDataURL()')!=initial
+        p.locator('#mapLess').click()
+        restored=atlas_state()
+        assert all(abs(restored[n]-overview[n])<.001 for n in ['scale','midX','midY','ox','oy']),[restored,overview]
+        box=atlas.bounding_box()
+        mx,my=box['x']+.52*box['width'],box['y']+.46*box['height']
+        p.mouse.move(mx,my)
+        p.mouse.down()
+        p.mouse.move(mx+45,my+68,steps=3)
+        p.mouse.up()
+        assert p.locator('#map').is_visible() and abs(atlas_state()['ox']-overview['ox']-45)<1.1
+        assert run('return st.status().selected')==19
         p.locator('#find').fill('Midtown')
         p.locator('#list button').first.click()
         assert run("return st.status().selected")==14
