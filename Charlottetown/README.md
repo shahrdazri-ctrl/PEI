@@ -100,6 +100,7 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 - With the development server running, `python3 qa/three.py` verifies the scene, renderer, camera and draw calls and captures wide and portrait overhead views. Use `--url` if Vite selected a port other than 5173.
 - With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
 - `node build.js --study` creates qa/test.html with camera and simulation inspection hooks. Use `python3 qa/exercise.py` to check walking, driving, the map, mobile layout and weather.
+- To profile the initial WebGL frame, run `node build.js --study --profile` followed by `python3 qa/startup.py --snap --visit "Wreath at 225 Euston" --visit 2`. The test serves only the export over loopback. It records stage timings, draw counts and the return to Maloney Drive in qa/frames/startup.json. Compare on the same browser, graphics adapter and display size.
 - `python3 qa/package.py` recreates the source archive in the parent directory.
 
 ## Credits
