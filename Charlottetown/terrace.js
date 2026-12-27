@@ -65,17 +65,31 @@
  patch(root,-4.173,-71.427,14.473,5.651,0xc7bcb5,'lane',.034)
  patch(root,-4.726,-102.873,14.317,6.215,0xb1a89d,'lane',.023)
  for(let k=0;k<3;k++)box(root,-11.292,.172,-100.513-k*1.967,.185,.316,1.811,0x978c7c)
- patch(root,-6.333,-11.033,8.087,18.893,0xd5cabf,'lane',.021)
- for(let j=0;j<6;j++)patch(root,-7.11,-3.288-j*2.869,6.187,.051,0xe2d481,'lot',.027)
  // Blue three-storey apartment block set behind entrance parking.
  const p=home(27.889,-18.277,-1,-.052)
- house(p,25.334,12.11,9.277,.533,0xb2c5d8,true,0x70727a)
+ house(p,25.334,15.027,9.277,1.596,0x9bbbd3,true,0x70727a)
  for(let level=0;level<3;level++)for(let x of [-5.183,1.127,7.061]){
    for(let t of [-.613,.613])pane(p,x+t,1.576+level*2.886,.034,.72,1.496,1)
    for(let i of [-2.23,1.888])box(p,i+x,2.591+level*2.923,.089,.256,.131,.102,iron)
  }
- const left=group(-12.664,0,-6.1,-pi/2,p)
- for(let y of [1.576,4.462,7.349])for(let u of [-2.462,2.572])pane(left,u,y,0,1.602,1.472,2)
+ const left=group(-12.674,0,-7.513,-pi/2,p)
+ // Queen Street side. The light stair tower intersects both gables.
+ for(let y of [1.576,4.462,7.349])for(let u of [1.113,5.741])pane(left,u,y,0,1.602,1.472,2)
+ {
+  const save=seed
+  const tower=group(-2.526,0,.737,0,left)
+  box(tower,0,4.623,-.526,4.97,9.25,1.066,0xe2e1d9,'side')
+  for(let a of [-1,1])box(tower,a*2.492,4.663,-.354,.113,9.307,.831,white)
+  gable(tower,4.97,2.064,9.254,1.68,0xe2e1d9,0x626b71,[[-2.485,0],[2.485,1.68],[2.485,0]])
+  box(tower,1.396,5.211,.091,.424,.22,.128,iron)
+  for(let y of [4.55,7.268])pane(left,-6.183,y,.018,1.424,1.398,2)
+  door(left,-5.956,.144,.087)
+  for(let x of [-6.852,-5.098])post(left,x,.192,.593,.071,.433,stone)
+  drain(left,-.131,9.26)
+  const laneSide=group(0,0,-15.031,pi,p)
+  for(let y of [1.606,4.482,7.346])for(let x of [-9.41,-3.142,3.03,9.52])pane(laneSide,x,y,.019,1.473,1.492,2)
+  seed=save
+ }
  for(let x of [-11.646,-8.466]){
   post(p,x,1.031,1.013,.036,2.062,white)
   box(p,x,2.018,1.042,.081,.048,2.141,white)
@@ -84,9 +98,18 @@
  fence(p,-10.147,3.256,2.339,3.256,.924,0x77634c)
  // Red building across the strip of grass by the poplars
  let red=home(90.728,-23.287,-1,-.036)
- house(red,18.337,34.715,8.167,2.436,0xac4939,false,0x67554e)
+ // The driveway rises behind the blue apartment. The planted bank
+ // and paths up to this foundation are in queenApartmentLane.js.
+ red.position.y=2.181
+ box(red,0,-1.088,-17.353,18.334,2.192,34.712,0x98948c,'cement')
+ house(red,18.337,34.715,8.167,4.805,0x953835,false,0x42564a)
  for(let a of [-1,1]){
    let end=group(9.162*a,0,-17.35,pi*.5*a,red)
+   if(a===-1){
+    // INCLUDE queenApartmentEntry
+    for(let j=0;j<84;j++)r()
+    continue
+   }
    for(let j=0;j<7;j++){
     for(let y of [1.554,4.307,6.998])pane(end,-14.25+j*4.788,y,.039,1.654,1.218,2)
     if(j===3){door(end,.117,.182,.103);porchRoof(end,0,2.64,3.723,2.096,.49)}

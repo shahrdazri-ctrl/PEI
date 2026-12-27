@@ -102,7 +102,9 @@ function fence(p,x,z,x2,z2,h=1,c=wood){
 // INCLUDE gardenPatio
 // INCLUDE mintHome
 // INCLUDE hankRoof
-for(let [x,s] of [[-30.613,49],[49,153]]){
+// The apartment wing seen from Queen is in queenApartmentLane.js.
+for(let j=0;j<73;j++)r()
+for(let [x,s] of [[49,153]]){
  let p=home(s,x,Math.sign(x));house(p,19,11,8,2,pick([0xabc2d4,0xd9cabc,0xdfdcc7]),true)
  for(let i=-8;i<=8;i+=3.2)for(let j=1.6;j<8;j+=2.75)pane(p,i,j,0,1.33,1.37,2)
 }
@@ -146,7 +148,7 @@ for(let [x,s,yaw,c,k,subject,taxi=0] of [
    }
  }
 }
-car(-6.817,5.365,-pi*.493,0xf4f3ef,0);car(-6.442,7.858,-1.743,0x5d6888);car(-6.845,18.133,-1.65,0x242529,1)
+// INCLUDE maloneyEntrance
 car(8.847,39.871,pi-.065,0x434341,4).userData.vehicle.subject='Dark driveway minivan headlamp'
 car(21.654,64.364,pi*.529,0x364a68).userData.vehicle.subject='Gambrel parked blue trunk'
 car(28.691,65.965,pi*.494,0x933229,2).userData.vehicle.subject='Garage pickup tailgate'
@@ -156,7 +158,7 @@ function wire(a,b,slack=.6){
  for(let k=0;k<13;k++){let at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-slack*Math.sin(t*pi),a[2]+(b[2]-a[2])*t];beam(root,at(k/13),at((k+1)/13),.019,iron)}
 }
 let last
-for(let [x,s] of [[-4,1],[-.091,65.92],[-.218,108.14],[8.513,135.093]]){
+for(let [x,s] of [[-4.41,-2.876],[-.091,65.92],[-.218,108.14],[8.513,135.093]]){
  post(root,x,4.656,-s,.134,9.312,0x86755e,'barkpole')
  for(let y of [7.62,7.961,8.104,8.741])post(root,x,y,-s,.146,.052,iron)
  if(last)for(let i=0;i<3;i++)wire([last[0],8.974-i*.685,-last[1]],[x,8.974-i*.685,-s],.64+i*.078)
@@ -172,9 +174,14 @@ wire([8.513,8.846,-135.093],[26.77,9.34,-145.467],.511)
 wire([8.513,7.652,-135.093],[14.97,5.306,-146.985],.351)
 
 // INCLUDE foliage
-for(let [x,s,height,w,c] of [[31.81,118.28,12.93,6.42,0x303d18],[6.02,38.551,13.479,4.67],[12.291,28.416,10.716,4.267],[-14,10,11,4],[-2.613,66.178,10.862,4.072],[-5.443,64.288,9.692,3.617],[27.219,82.141,10.856,4.998,0xa14e27],[23.91,69.582,11.932,4.17,0x8e3922],[-10.731,154,12,5,0x914322],[-17.443,165,12,6],[39,121,11,5.74,0x743420]])tree(x,s,height,w,c)
+for(let [x,s,height,w,c] of [[31.81,118.28,12.93,6.42,0x303d18],[6.02,38.551,13.479,4.67],[12.291,28.416,10.716,4.267],[-32.506,.563,11.537,3.507],[-2.613,66.178,10.862,4.072],[-5.443,64.288,9.692,3.617],[27.219,82.141,10.856,4.998,0xa14e27],[23.91,69.582,11.932,4.17,0x8e3922],[-10.731,154,12,5,0x914322],[-17.443,165,12,6],[39,121,11,5.74,0x743420]])tree(x,s,height,w,c)
 // INCLUDE avenuePlanting
-for(let j=0;j<50;j++)tree(j%2?range(36,54):range(-51,-35),range(46,185),range(8,17),range(4,7),pick(greens),9)
+// Reserve the apartment driveway and the red building. The distant
+// canopy is interrupted here by the row of cars visible from Queen.
+for(let j=0;j<50;j++){
+ const x=j%2?range(36,54):range(-51,-35),s=range(46,185),h=range(8,17),w=range(4,7),c=pick(greens)
+ if(x>0||s>108.2)tree(x,s,h,w,c,9)
+}
 for(let i=0;i<14;i++)tree(-11+2*i,182+r()*5,range(9,15),4)
 for(let i=0;i<12;i++)tree(-11.561-i*.437,143.162+3*i,range(3.6,8.2),2.541,pick(greens),9)
 for(let a of [[10.936,132.91,2.38,3.02,0x445a25],[30,111,2,2],[11.94,131.02,1.39,2.22],[13.63,134.15,1.04,2.68]])bush(...a)

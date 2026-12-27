@@ -75,6 +75,9 @@ const edgeShader=`
  vec3 turf=texture2D(turfMap,metre*.302).rgb*vec3(.58,.89,.35);
  rim*=1.-smoothstep(106.,114.,along);
  rim*=smoothstep(4.,8.,along);
+ // The access lanes use the same asphalt as the centre of Maloney.
+ // Fade out the grass at the road edge before the parking bays.
+ rim*=1.-smoothstep(.032,.173,dist);
  vec3 ragged=mix(ochre,turf,smoothstep(-.056,.057,dist+fray*.923));
  diffuseColor.rgb=mix(diffuseColor.rgb,ragged,.761*rim);
 `

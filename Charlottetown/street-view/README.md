@@ -7,25 +7,25 @@ A camera can look towards another street. For all angles of a building, includin
 | Camera street | Views | Camera positions |
 | --- | ---: | ---: |
 | [Allen Street](allen-street.csv) | 1 | 2 |
-| [Eden Street](eden-street.csv) | 136 | 38 |
-| [Elm Lane](elm-lane.csv) | 1 | 10 |
+| [Eden Street](eden-street.csv) | 141 | 38 |
+| [Elm Lane](elm-lane.csv) | 2 | 10 |
 | [Euston Street](euston-street.csv) | 140 | 17 |
-| [Fitzroy Street](fitzroy-street.csv) | 334 | 23 |
+| [Fitzroy Street](fitzroy-street.csv) | 338 | 23 |
 | [Gay Avenue](gay-avenue.csv) | 1 | 9 |
-| [Gerald Street](gerald-street.csv) | 153 | 30 |
-| [Hillcrest Avenue](hillcrest-avenue.csv) | 41 | 10 |
-| [Hillsborough Street](hillsborough-street.csv) | 392 | 19 |
-| [Maloney Drive](maloney-drive.csv) | 452 | 18 |
+| [Gerald Street](gerald-street.csv) | 157 | 30 |
+| [Hillcrest Avenue](hillcrest-avenue.csv) | 42 | 10 |
+| [Hillsborough Street](hillsborough-street.csv) | 394 | 19 |
+| [Maloney Drive](maloney-drive.csv) | 464 | 18 |
 | [Ole King Square](ole-king-square.csv) | 656 | 15 |
 | [Orlebar Street](orlebar-street.csv) | 9 | 17 |
-| [Pond Street](pond-street.csv) | 156 | 23 |
-| [Queen Street](queen-street.csv) | 141 | 48 |
-| [Summer Street](summer-street.csv) | 173 | 52 |
-| [University Avenue](university-avenue.csv) | 260 | 39 |
-| [Upper Hillsborough Street](upper-hillsborough-street.csv) | 195 | 37 |
-| [Upper Prince Street](upper-prince-street.csv) | 120 | 31 |
-| [Walthen Drive](walthen-drive.csv) | 170 | 25 |
+| [Pond Street](pond-street.csv) | 159 | 23 |
+| [Queen Street](queen-street.csv) | 167 | 48 |
+| [Summer Street](summer-street.csv) | 180 | 52 |
+| [University Avenue](university-avenue.csv) | 263 | 39 |
+| [Upper Hillsborough Street](upper-hillsborough-street.csv) | 200 | 37 |
+| [Upper Prince Street](upper-prince-street.csv) | 123 | 31 |
+| [Walthen Drive](walthen-drive.csv) | 171 | 25 |
 | [Weymouth Street](weymouth-street.csv) | 645 | 12 |
-| [Young Street](young-street.csv) | 69 | 13 |
+| [Young Street](young-street.csv) | 72 | 13 |
 
-[All 4,245 views in one CSV](../Street-View.csv) · [All 488 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 4,325 views in one CSV](../Street-View.csv) · [All 488 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)

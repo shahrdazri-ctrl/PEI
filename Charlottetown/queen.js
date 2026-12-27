@@ -78,13 +78,13 @@ patch(street,9,24.88,110,32.72,0xfff7f2,'lot',.013)
 for(let [a,b] of [[-274,-89],[-43,-5],[1,74.971],[95.2,154.88],[171.991,280]])patch(street,(a+b)/2,0,b-a,.104,0xffcc54,'plain',.042)
 for(let a of [-1,1]){
  for(let x=-267;x<282;x+=1.55){
- let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||(a===1&&(Math.abs(x-158.971)<4.778||Math.abs(x-225)<4.6))||(a===-1&&Math.abs(x-168)<4.1)?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-85.378)<6.497:Math.abs(x)<3.5||Math.abs(x-80)<6||Math.abs(x+27)<5
+ let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||(a===1&&(Math.abs(x-158.971)<4.778||Math.abs(x-225)<4.6))||(a===-1&&Math.abs(x-168)<4.1)?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-85.378)<6.497:Math.abs(x)<3.5||Math.abs(x-80)<6||Math.abs(x+38.47)<3.64
  if(gap)continue
  box(street,x,.065,5.33*a,1.539,.147,.22,0xbfb8ac,'cement')
  box(street,x,.05,a===1?(x<-83||x>150?6.15:7.63):-6.15,1.532,.109,1.52,0xded8cb,'cement')
  }
 }
-for(let x of [-74,-3.2,93.091,164.693]){
+for(let x of [-74,93.091,164.693]){
  for(let i=-5;i<=5;i++)patch(street,x,i*.943,2.22,.48,0xf3ede0,'plain',.056)
  for(let a of [-1,1]){
  box(street,x,.069,6.13*a,1.8,.141,1.68,concrete)
@@ -99,8 +99,8 @@ for(let x of [-74,-3.2,93.091,164.693]){
  })
  }
 }
-for(let x of [19,-46,-27]){
- let side=x===-27?-1:1
+for(let x of [19,-46]){
+ let side=1
  patch(street,x,side*10,9.83,10,0xe1d8ca,'road',.026)
 }
 patch(street,80.4,-22.813,9.463,35.921,0xe5ddd7,'road',.024)
@@ -204,36 +204,34 @@ for(let i=46;i<74;i+=2.33)box(street,i,.62,-7.73,.11,1.24,.11,wood)
 for(let y of [.42,.78,1.12])box(street,59.94,y,-7.73,27.94,.086,.1,0xa99475)
 for(let i=48;i<75;i+=2.5)bush(i-1.23,17+i*.089,2.22,range(1.93,4.37))
 for(let i=0;i<6;i++)tree(51+i*4.11,24+i*.39,range(8,13),3.88)
-for(let x of [-58,-34,-12,11.2,31.88,46.72,72.63,91.2]){
- post(street,x,5.33,-7.39,.154,10.66,0x958162)
- if(x===-58)continue
- let prev=({'-34':-58,'-12':-34,'11.2':-12,'31.88':11.2,'46.72':31.88,'72.63':46.72,'91.2':72.63})[x]
+for(let x of [-50.776,-3.91,11.2,31.88,46.72,72.63,91.2]){
+ if(x!==-3.91)post(street,x,5.33,-7.39,.154,10.66,0x958162)
+ if(x===-50.776)continue
+ let prev=({'-3.91':-50.776,'11.2':-3.91,'31.88':11.2,'46.72':31.88,'72.63':46.72,'91.2':72.63})[x]
  for(let j=0;j<7;j++){
  let y=6+j*.37+(j===6?2:0)
  for(let k=0;k<15;k++){
- const at=t=>[prev+(x-prev)*t,y-(j%3*.17+.26)*Math.sin(t*pi),-7.33]
+ const at=t=>[prev+(x-prev)*t,y-(j%3*.17+.26)*Math.sin(t*pi),-7.33+(x===-3.91?t:prev===-3.91?1-t:0)*.767]
  beam(street,at(k/15),at((k+1)/15),j<2?.038:.016,0x272627)
  }
  }
 }
 for(let i of [-1,1]){post(street,54.42,1.56,6,.047,3.12,stone)
 sign(street,54.42,2.33,6,.66,.92,'#fdfdfb',(g,t)=>{t('MAXIMUM',.33,.17,.116,.58,'#18181a');t('40',.33,.564,.564,.62,'#18181a')},i*pi/2)}
-let stop=group(-3.16,0,1.57,pi)
-post(stop,1.13,1.73,0,.051,3.46,stone)
-for(let [rad,z,c] of [[.431,0,white],[.403,.024,0xbc2a21]])part(stop,new T.CylinderGeometry(rad,rad,.041,8,1,false,pi/8),1.13,2.12,z,1,1,1,c).rotation.x=pi/2
-decal(stop,1.13,2.12,.064,.659,.296,'STOP','#bf281f')
-decal(stop,1.13,2.78,0,1.22,.225,'MALONEY  DR','#226350')
-decal(stop,1.13,3.06,0,1.22,.225,'QUEEN  ST','#226350','#fff',pi/2)
+// INCLUDE maloneyCorner
 // northern boundary
 let gray=group(-60,0,15,pi,street);house(gray,13,13,6.44,2.6,0x4b5055,true)
 for(let x of [-5,-3,1,4])for(let y of [1.85,4.86])pane(gray,x,y,0,1.05,1.49)
-for(let x of [-39,-31,-22,-18])lotCar(x,-17,pick(paints),1)
-patch(street,-24,-18,23,19,0xcdc9ba,'lot',.016)
-for(let x of [-56]){
- let p=group(x,0,-17,0,street);house(p,9.8,12,3.54,2.75,cream)
- door(p,-2.47,.65,0);pane(p,1,1.97,0,2.1,1.31,2)
-}
-for(let [x,s] of [[-57,6],[-36,3],[-18,7],[8,2],[17,11],[21,29],[57,26]])tree(x,s,range(6,10),range(2.6,4))
+// INCLUDE queenApartmentYard
+// Keep the neighbouring block’s planting sequence stable.
+for(let j=0;j<4;j++)r()
+// INCLUDE queenApartmentLane
+for(let j=0;j<4;j++)r()
+for(let [x,s] of [[-70.383,4.91],[-54.152,11.776]])tree(x,s,range(6,10),range(2.6,4))
+tree(-44.441,-.665,8.681,3.158,0x55462a,27,1.19)
+mapleCrown(-44.441,-.665,2.858,7.817,3.126,[0x64491b,0x3a321c,0x594221,0x544b19,0x503918])
+for(let j=0;j<3;j++)r()
+for(let [x,s] of [[8,2],[17,11],[21,29],[57,26]])tree(x,s,range(6,10),range(2.6,4))
 bush(17.5,3,1.3,2.77)
 for(let x of [-56,-69,-76])tree(x,-47,12,4)
 

@@ -1,2 +1,3 @@
 Subject,Street View link,Source file,View number,Station index,Street,Heading,Pitch,Zoom,Street View panorama ID,Model files,Model view,View type
+Elm Lane · camera 2,https://www.google.com/maps/@?api=1&map_action=pano&pano=rPLTzjgx-IPIiG_1djuNZQ&heading=131&pitch=-2&fov=30.74,view-angles.json,1,2,Elm Lane,131,-2,2.859,rPLTzjgx-IPIiG_1djuNZQ,,"#sv=rPLTzjgx-IPIiG_1djuNZQ,131,-2,18.16214",Additional angle
 Elm Lane · camera 4,https://www.google.com/maps/@?api=1&map_action=pano&pano=btcd73jEh8Z00P1dMSSKkA&heading=65&pitch=0&fov=100,view-angles.json,1,4,Elm Lane,65,0,0.4,btcd73jEh8Z00P1dMSSKkA,,"#sv=btcd73jEh8Z00P1dMSSKkA,65,0,82.62",Additional angle

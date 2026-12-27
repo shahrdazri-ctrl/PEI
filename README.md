@@ -18,7 +18,7 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 
 ## Explore Charlottetown
 
-The current source connects 4.74 km across 17 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 213 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
+The current source connects 4.74 km across 17 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 218 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
@@ -32,7 +32,7 @@ The current source connects 4.74 km across 17 streets. Start at the light-blue h
 
 From street level, **Shift-click a building or parked car** or press and hold it to open the Street View references for that part of the model. Press **I** to inspect the centre of the screen. **GitHub ↗** opens the matching JavaScript file. The viewer prioritizes the angles facing the selected surface, so the same house can show different photos first when seen from the next street.
 
-For a parked car, the first link in the [vehicle list](Charlottetown/Parked-vehicles.csv) comes from the location file. The optional second angle is selected by projection. A car may be hidden or part of a repeated parking layout. Moving traffic is simulated.
+For a parked car, the first link in the [vehicle list](Charlottetown/Parked-vehicles.csv) comes from the location file. For the two Maloney Drive taxis, the links go straight to the roof measurements. A column flags sightlines through model buildings, including open service bays. The optional second angle comes from a different camera. A car may be hidden or part of a repeated parking layout. Moving traffic is simulated.
 
 In the viewer, choose **Places → Sources**. Search by filename, subject or camera ID. Select a result to see the model, or **Photo ↗** to open the source on Google Maps. For example, try `blueHouse.js` or **Gutter west**.
 
