@@ -215,7 +215,7 @@ function navigationRoute(){
  walkLot(euston,178.831,184.734,132.51,146.113)
  walkLot(euston,184.51,194.36,128.531,133.57)
  walkLot(euston,194.363,197.112,129.571,152.838)
- walkLot(euston,197.111,219.048,129.236,135.695)
+ walkLot(euston,197.111,229.737,129.236,135.695)
  walkLot(euston,215.201,218.931,134.776,152.834)
  walkLot(euston,212.481,218.982,151.151,167.474)
  walkLot(euston,143.994,149.526,185.967,214.879)
