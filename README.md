@@ -28,7 +28,7 @@ The current source connects 4.32 km across 15 streets. Start at the light-blue h
 
 ## Find a Street View reference
 
-[Browse by JavaScript file](Charlottetown/Model-references.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive cameras](maloney/Camera-positions.csv)
+[Browse by JavaScript file](Charlottetown/Model-references.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
 
 Select a street in the index, or search the CSV for a filename, landmark or measurement label. Filter by panorama ID to see every saved angle from one position. The **View type** column distinguishes original camera settings, level measurement frames and later comparisons. For example, open [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01). You can also paste a CSV link or **Model view** into **Places** in the current JavaScript project to jump to that view in 3D. [See how to update the references](Charlottetown/README.md#street-view-references).
 

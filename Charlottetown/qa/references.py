@@ -35,6 +35,23 @@ assert len(cameras) == len(set(expected)) == len(expected)
 for row, pid in zip(cameras, expected):
     check(row, pid)
 
+legacy = root.parent / 'maloney'
+if (legacy / 'scene.js').is_file():
+    stations = rows('../maloney/Camera-positions.csv')
+    buttons = rows('../maloney/Street-View.csv')
+    assert len(stations) == 18 and len(buttons) == 4
+    # Compare with the original #compare button's settings. The fifth
+    # item shows a camera above the model, without a matching photograph.
+    for row, (title, i, h, p) in zip(buttons, [
+            ('Queen St', 0, 245, 0), ('Midway', 7, 245, 0),
+            ('No. 26', 12, 315, -1), ('Far end', 14, 241, 0)]):
+        assert row['Subject'] == title and int(row['Station index']) == i
+        pid = stations[i]['Street View panorama ID']
+        args = check(row, pid)
+        assert [int(args[k][0]) for k in ['heading', 'pitch', 'fov']] == [h, p, 100]
+        assert row['Model view'] == f'#sv={pid},{h},{p},82.62'
+    print('Verified the original four Maloney Drive street-level views')
+
 places = read('places.json')
 streets = read('cameras.json')
 recorded = read('view-angles.json')

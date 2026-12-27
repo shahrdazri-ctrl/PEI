@@ -1,0 +1,5 @@
+Subject,Street View link,Source file,View number,Station index,Street,Heading,Pitch,Zoom,Street View panorama ID,Model view
+Queen St,https://www.google.com/maps/@?api=1&map_action=pano&pano=QxUi7M_jCX0Fj5H96_uQfg&heading=245&pitch=0&fov=100,scene.js,1,0,Maloney Drive,245,0,0.4,QxUi7M_jCX0Fj5H96_uQfg,"#sv=QxUi7M_jCX0Fj5H96_uQfg,245,0,82.62"
+Midway,https://www.google.com/maps/@?api=1&map_action=pano&pano=IsJmlaIRo80CDjrLneQ6dQ&heading=245&pitch=0&fov=100,scene.js,2,7,Maloney Drive,245,0,0.4,IsJmlaIRo80CDjrLneQ6dQ,"#sv=IsJmlaIRo80CDjrLneQ6dQ,245,0,82.62"
+No. 26,https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=100,scene.js,3,12,Maloney Drive,315,-1,0.4,S6IwPFGIbs2PrCUTnpzXqw,"#sv=S6IwPFGIbs2PrCUTnpzXqw,315,-1,82.62"
+Far end,https://www.google.com/maps/@?api=1&map_action=pano&pano=gBK0BEUxLNmcpeeZ_CJH7A&heading=241&pitch=0&fov=100,scene.js,4,14,Maloney Drive,241,0,0.4,gBK0BEUxLNmcpeeZ_CJH7A,"#sv=gBK0BEUxLNmcpeeZ_CJH7A,241,0,82.62"

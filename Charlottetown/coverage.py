@@ -2,6 +2,7 @@
 Run with --check to catch a missing or stale URL before publishing.
 """
 import argparse
+from ast import literal_eval
 import csv
 from io import StringIO
 import json
@@ -149,13 +150,33 @@ def registers(root):
     # The original standalone walkthrough stores its 18 IDs in the order of travel.
     legacy = root.parent / 'maloney'
     if (legacy / 'scene.js').exists():
-        ids = re.search(r"const ids='([^']+)'", (legacy / 'scene.js').read_text()).group(1).split()
+        script = (legacy / 'scene.js').read_text(encoding='utf-8')
+        ids = re.search(r"const ids='([^']+)'", script).group(1).split()
         original = [CAMERAS]
         for pid in ids:
             require(pid in seen, f'Missing legacy reference {pid}')
             x, z, street = seen[pid]
             original.append([street, x, z, pid, link(pid)])
         exports[legacy / 'Camera-positions.csv'] = table(original)
+        # Reproduce jump() and the nearest station chosen by the original
+        # comparison button. "Above" is a model-only aerial camera.
+        track = literal_eval(re.search(r'const track=(\[.*\])', script).group(1))
+        stops = literal_eval(re.search(r'const stops=(\[.*\])', script).group(1))
+        bird = int(re.search(r'bird=i===(\d+)', script).group(1))
+        html = (legacy / 'template.html').read_text(encoding='utf-8')
+        labels = dict(re.findall(r'<button data-s="(\d+)".*?</svg>([^<]+)</button>', html))
+        require(len(labels) == len(stops) and len(ids) <= len(track), 'Check legacy camera labels')
+        choices = [OBSERVATIONS + ['Model view']]
+        for i, (s, offset, pitch) in enumerate(stops):
+            if i == bird:
+                continue
+            j = min(range(len(ids)), key=lambda j: abs(s - track[j][0]))
+            pid = ids[j]
+            heading = (245 + offset) % 360
+            choices.append([labels[str(i)], link(pid, heading, pitch), 'scene.js',
+                            i + 1, j, seen[pid][2], heading, pitch, .4, pid,
+                            f'#sv={pid},{heading},{pitch},82.62'])
+        exports[legacy / 'Street-View.csv'] = table(choices)
     return exports
 
 
@@ -167,7 +188,7 @@ def main():
     for path, content in registers(ROOT).items():
         if options.check:
             if not path.is_file() or path.read_bytes() != content:
-                stale.append(path.name)
+                stale.append(path.parent.name + '/' + path.name)
         else:
             path.write_bytes(content)
         if path.suffix == '.csv':
