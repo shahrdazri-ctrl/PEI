@@ -106,6 +106,7 @@ function navigationRoute(){
  walkLot(eden,144.17,212.47,.26,10.441)
  walkLot(eden,245.75,257.11,-17.022,36.519)
  walkLot(street,-43.22,62.21,4,31.73)
+ walkLot(street,201.64,207.65,5.28,24.363)
  walkLot(university,-51.85,.54,4.6,35.91)
  walkLot(university,-253.136,141.327,-11.119,12.279)
  walkLot(university,-254.762,-199.351,10.338,32.114)

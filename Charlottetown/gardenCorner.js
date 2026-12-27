@@ -12,14 +12,7 @@
  }
  pane(blueGable,0,6.46,0,.424,.54)
  meterRail(blueGable,0,1.89,3,6.29)
- let gray=group(3.726,0,-4.56,pi/2,blueGable)
- for(let i of [-1,1])pane(gray,i*2.41,2.14,0,1.75,1.44,2)
- door(gray,-.17,.65,0)
- deck(gray,-.17,3.36,.65,1.27,0x897c67,true,4)
- pavedPath(eden,[[12.18,13.26],[6.69,13.26]],.54)
- box(gray,-1.08,1.79,.14,.38,.29,.24,0x783933)
- let stoneGeo=new T.DodecahedronGeometry(1,0)
- part(street,stoneGeo,208.99,.045,8.85,.75,.52,.61,0x807467)
+ // INCLUDE queen440
  chimney(gray,-.49,7.01,-4.5,1.08)
  let rear=group(-3.731,0,-4.56,-pi/2,blueGable)
  for(let x of [-2.13,.06,2.28])pane(rear,x,4.03,0,1.19,.52,2)

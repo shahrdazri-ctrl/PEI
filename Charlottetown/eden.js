@@ -26,31 +26,16 @@ car(188.5,21.32,-.11,0x7b8185,1,street)
 container(street,191.18,-13.66);container(street,191.81,-13.38)
 plant(street,197.29,-13.91,1.54,1.94)
 plant(street,201.91,-13.88,1.66,1.76)
-let court=frontage(street,193.42,12.66,5.87,11.84,6.75,1.25,0xf5f3e8,false,0x737579)
-box(court,0,1.8,.057,5.91,3.31,.14,0xa86654,'brick')
-box(court,-1.45,3.35,.43,2.98,6.58,1.04,0xad6750,'brick')
-gable(group(-1.45,0,.98,0,court),3.05,2.99,6.68,.86,0xa86048,0x6c7071)
-for(let i of [-1,1]){
- let z=i<0?1.059:.13
- for(let y of [2.03,5.21])pane(court,i*1.47,y,z,.9,1.43,1,white,true)
- let ext=group(i*3.67,0,-1.35,0,court)
- house(ext,2.98,10.55,6.29,1.13,0xe8e7de,true)
- for(let y of [1.87,4.99])pane(ext,.37*i,y,.016,.85,1.23)
- let side=group(i*1.498,0,-5.41,i*pi/2,ext)
- for(let u of [-2.67,.97])pane(side,u,2.45,0,1.17,.52,2)
- door(ext,-.66*i,.51,0)
- deck(ext,0,2.16,.48,2.18,stone,false,3)
- porchRoof(ext,0,3.48,3.38,2.58,.57)
- for(let k of [-.94,.94])box(ext,k,1.93,2.18,.111,2.89,.111,white)
- pavedPath(street,[[193.42-i*3.67,11.09],[193.42-i*4.73,6.84]],1.08,0xaaa89d)
- for(let j=0;j<7;j++)plant(street,193.42+i*.43*j,11.22,.39,range(.34,.84))
-}
+// INCLUDE queenTwin
+// The windows and planting formerly consumed this portion of the
+// random sequence. Keep the later Queen façades reproducible.
+for(let j=0;j<60;j++)r()
 apron(street,184.34,6.81,34.41,3.94)
-apron(street,204.81,6.89,27.33,3.83,0xe4d0ad)
 pavedPath(street,[[181.64,7.09],[179.83,12.94],[179.83,20]],1.42)
-car(204.74,-22.84,pi,0x26252a,1,street)
-fence(street,201.43,9.1,201.43,32.62,1.23,0x8d8067)
-for(let k of [203.06,202.39])container(street,k,10.6)
+// INCLUDE queenTracks
+// INCLUDE queenTrailer
+// Preserve the former board and bin colour sequence further along Eden.
+for(let j=0;j<150;j++)r()
 
 // The two houses facing Queen on this corner also have detailed elevations on Eden.
 // INCLUDE gardenCorner
@@ -115,12 +100,13 @@ for(let x of [163.1,174.67,182.79,187.05,193.05,199.89,205.15,210.22,217.92,223.
  plant(street,x,z,range(3.95,5.36),range(13.9,17.2),pick([maple,0x414e24,0x394b23,0x405333]))
  for(let i=0;i<6;i++)plant(street,x+.59*Math.cos(i*1.04),z+.55*Math.sin(i*1.04),.54,range(.43,.88),pick([0x718334,0x436228,0x809039]))
 }
-grove(street,[[202.1,8.86,9.76,3.37],[215,-28,12,4],[231,-31,13,5],[249,-15.4,14,4.9],[254,9.8,11.4,4],[248,27,10.4,3.17],[256,24,11.63,5.11],[196,36,10.3,4.6],[238,-46,12.1,4.2]])
+r() // The maple in queenTracks now stands at the edge of the sidewalk.
+grove(street,[[215,-28,12,4],[231,-31,13,5],[249,-15.4,14,4.9],[254,9.8,11.4,4],[248,27,10.4,3.17],[256,24,11.63,5.11],[196,36,10.3,4.6],[238,-46,12.1,4.2]])
 hydrant(street,202.68,-7.9)
 powerRun(street,[[182.23,-7.31,10.81,null],[195.53,-7.31],[231.96,-7.31],[257.23,-7.31,10.81,false,true],[279.41,-7.31,10.81,true]])
-powerRun(street,[[182.23,7.31,10.81,null],[216.27,7.31,10.81,true],[230.53,7.76],[256.14,7.31,10.81,false,true]])
+powerRun(street,[[182.23,7.31,10.81,null],[230.53,7.76],[256.14,7.31,10.81,false,true]])
 serviceLine(street,[195.53,8.35,-7.31],[181.98,7.05,7.31])
-serviceLine(street,[216.27,7.47,7.31],[231.96,6.53,-7.31])
+serviceLine(street,[230.53,7.47,7.76],[231.96,6.53,-7.31])
 for(let x of [212.54,216.41,230.16]){
  let z=x===216.41?1.14:-.83
  patch(street,x,z,1.1,1.18,0xaba9a7,'lot',.054)

@@ -169,7 +169,18 @@ for(let [x,s] of [[-4.41,-2.876],[-.091,65.92],[-.218,108.14],[8.513,135.093]]){
  last=[x,s]
 }
 wire([-.218,7.611,-108.14],[18.34,5.229,-123.48],.568)
-wire([8.513,8.846,-135.093],[26.77,9.34,-145.467],.511)
+// The high cable is coiled on the far post. The cross-street views
+// show clear sky between its end and the roof over the timber stairs.
+{
+ const end=group(8.513,0,-135.093,.435)
+ for(let s of [-1,1]){
+  const coil=a=>[-.153+.207*Math.cos(a)+.17*Math.sin(a),8.683+.402*Math.sin(a),s*.046+.065*Math.cos(a)]
+  for(let j=0;j<18;j++)beam(end,coil(tau*j/18),coil(tau*(j+1)/18),.015,iron)
+ }
+ beam(end,[0,7.631,0],[.371,.034,-2.039],.014,iron)
+ beam(end,[.247,2.549,-1.36],[.371,.034,-2.039],.026,0xe3b34e)
+ box(end,0,1.103,.131,.066,.186,.023,0xe0dfd7)
+}
 wire([8.513,7.652,-135.093],[14.97,5.306,-146.985],.351)
 
 // INCLUDE foliage
