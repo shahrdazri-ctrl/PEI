@@ -1,9 +1,9 @@
-// Last frontage before Fitzroy. The hip carries two stacks and a shallow
+// Last frontage before Fitzroy. The roof carries two stacks and a shallow
 // gabled dormer. A continuous shadow board and small blocks run under it.
 {
  const p=hillsborough,q=group(-102.73,0,14.13,pi,p),save=seed
  seed=10517223
- const w=13.56,d=13.533,h=7.046
+ const w=13.56,d=11.187,h=7.046
  const clap=0xe4e3db,frame=0x494b4c,smoke=0x242a2d,slate=0x454347
  walls(q,w,d,h,clap,.382)
  // Two oblique views show the broad upper deck, with only a small
@@ -12,7 +12,12 @@
  const hi=[[-5.635,11.194,-2.654],[5.693,11.194,-2.654],[5.693,11.194,-d+2.524],[-5.635,11.194,-d+2.524]]
  for(let i=0;i<4;i++){
   const j=(i+1)%4
-  face(q,[lo[i],lo[j],hi[j],hi[i]],0x5b5a5b,'roof')
+  if(i===1){
+   // Close the hip against the asymmetrical gable without a strip of
+   // shingles below the attic windows viewed from the other street.
+   const ridge=[7.121,11.329,-4.621],bend=[7.121,8.503,-8.124]
+   for(let tri of [[lo[i],ridge,hi[i]],[ridge,hi[j],hi[i]],[ridge,bend,hi[j]],[bend,lo[j],hi[j]]])face(q,tri,0x5b5a5b,'roof')
+  }else face(q,[lo[i],lo[j],hi[j],hi[i]],0x5b5a5b,'roof')
   beam(q,lo[i],hi[i],.042,0x676460)
  }
  face(q,hi,slate,'roof')
@@ -21,10 +26,11 @@
   box(a,0,-.194,0,w+.161,.338,.392,0x383a3b)
   box(a,0,-.027,.158,w+.426,.129,.189,0xc1c1bf)
   for(let j=-13;j<=13;j++)box(a,j*.496,-.244,.187,.078,.271,.272,frame)
+  if(side>0)continue
   const b=group(side*(w*.5+.139),h,-d*.5,side*pi/2,q)
   box(b,0,-.194,0,d+.472,.338,.346,0x383a3b)
   box(b,0,-.034,.148,d+.669,.129,.165,0xb8b7b4)
-  for(let j=-13;j<=13;j++)box(b,j*.496,-.244,.168,.078,.268,.291,frame)
+  for(let j=-11;j<=11;j++)box(b,j*.496,-.244,.168,.078,.268,.291,frame)
  }
  chimneypot(q,-3.993,11.982,-4.092,.432,3.691,0x945443)
  chimneypot(q,1.914,12.244,-4.219,.572,3.617,0x724937)
@@ -98,11 +104,10 @@
  container(p,-106.578,9.574,0x383f32)
  const end=group(w*.5,0,0,pi*.5,q)
  drain(end,.137,6.835)
- powerMeter(end,7.632,1.678,4.169)
+ box(end,3.012,3.696,.045,1.123,.719,.074,frame)
+ pane(end,3.012,3.696,.101,.837,.481,1,0xbfc1bd)
  box(end,4.137,.249,.052,1.373,.356,.169,0x2a2c2b)
  for(let i=0;i<5;i++)box(end,3.654+i*.246,.213,.144,.021,.339,.029,0x656154)
- for(let x of [5.539,6.108])box(end,x,.329,.088,.471,.598,.292,0xa5a3a1)
- container(end,7.98,1.36,0x30312b)
  onSite(p,-112.674,10.493,(u,s)=>tree(u,s,16.382,5.166,0x596023,36,1.147,.381))
  seed=save
 }
