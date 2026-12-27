@@ -87,7 +87,18 @@ function cornerFittings(p){
    })
   }
  }
- return {metal,stop,arrow,blade}
+ function threeWay(pole,y){
+  const plate=group(0,y,.05,.033,pole)
+  box(plate,0,0,0,.365,.323,.018,0x85877f)
+  sign(plate,0,0,.012,.356,.317,'#eeeee6',(g,t)=>{
+   g.strokeStyle='#993235';g.lineWidth=.007
+   g.beginPath();g.roundRect(.008,.008,.339,.3,.025);g.stroke()
+   t('3',.178,.062,.072,.086,'#a32f31')
+   t('WAY',.178,.153,.098,.282,'#a32f31')
+   t('STOP',.178,.251,.093,.276,'#a32f31')
+  })
+ }
+ return {metal,stop,arrow,blade,threeWay}
 }
 {
  const save=seed

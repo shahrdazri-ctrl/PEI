@@ -67,5 +67,9 @@ const cumberlandSouth=[
  // INCLUDE cumberlandMail
  // INCLUDE cumberlandSouthFence
  // INCLUDE cumberlandSouthSign
+ // INCLUDE cumberlandNorthWalk
+ // INCLUDE cumberlandNorthPost
+ // INCLUDE cumberlandNorthBed
+ // INCLUDE cumberlandNorthBins
  seed=save
 }
