@@ -61,5 +61,42 @@
  patch(p,58.427,140.001,3.55,22.427,0x676362,'road',.038)
  for(let x of [57.05,57.752])container(p,x,139.522,0x264977)
  for(let z of [131.423,135.154,141.99])pavedPath(p,[[56.78,z],[57.24,z+.312],[57.847,z+.276],[58.139,z+.517],[58.631,z+.618],[59.194,z+.437]],.023,0x343331,'plain',.047)
+ // The paired windows on the back are wider than the ones on either
+ // side. The white surround continues down both sides of the glass door.
+ const back=group(48.417,0,137.055+d,0,p)
+ box(back,0,2.365,.023,15.615,4.392,.095,0x96948e,'side')
+ box(back,0,4.557,.378,16.526,.156,.379,porcelain)
+ for(let k of [-1,1]){
+  drain(back,k*7.737,h)
+  for(let u of [2.887,6.306])for(let y of [.985,3.561]){
+   const a=group(k*u,y,.105,0,back)
+   box(a,0,0,.063,2.014,1.322,.123,porcelain)
+   for(let j of [-1,1])for(let s of [-1,1]){
+    box(a,j*.459,s*.293,.137,.855,.525,.053,0x414445,'glass')
+    if(y<2)box(a,j*.459,s*.293+.214,.166,.857,.042,.026,0x737574)
+   }
+   box(a,0,-.677,.124,2.067,.075,.176,porcelain)
+  }
+ }
+ box(back,0,3.978,.116,1.991,.795,.134,porcelain)
+ for(let k of [-1,0,1])box(back,k*.608,3.989,.197,.48,.594,.052,0x44484c,'glass')
+ box(back,0,1.923,.133,1.943,2.356,.209,porcelain)
+ box(back,0,1.922,.262,1.593,2.146,.109,0x232524)
+ box(back,.062,1.892,.33,1.136,2.106,.058,0xe8e7e0)
+ for(let k of [-1,1]){
+  box(back,.065,1.887+.481*k,.369,.837,.884,.062,0x303536,'glass')
+  box(back,k*.915,1.952,.303,.143,2.303,.187,porcelain)
+ }
+ box(back,-.505,1.957,.447,.381,.089,.136,0xb8a990)
+ box(back,-.254,2.126,.41,.228,.102,.051,white)
+ lightFixture(back,-1.444,2.336,.221)
+ steps(back,0,.409,.835,2.062,4,.264,0x4d4743)
+ box(back,0,.421,.219,2.064,.841,.448,0x908c81,'cement')
+ trailBike(back,-1.359,1.413,1.312,0x903e44,.162,-.108)
+ const shed=group(40.596,0,157.132,0,p)
+ house(shed,2.48,2.962,2.422,.791,0xdedfd9,false,0x706d62,.221)
+ box(shed,0,1.338,.079,1.202,1.938,.097,0x934b48,'wood')
+ box(shed,0,1.222,.144,.851,1.434,.054,0xeae7e0)
+ post(shed,.313,1.403,.199,.047,.061,iron).rotation.x=pi*.5
  seed=save
 }

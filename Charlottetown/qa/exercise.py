@@ -101,6 +101,27 @@ with sync_playwright() as pw:
             assert trial['travel'] > 35 and trial['progress'] > 32
             assert trial['speed'] > 5
         snap('Fitzroy',True)
+        # The west entrance to Ole King Square goes the other way. Check
+        # both directions from the station outside the cream corner house.
+        trials=run("""let result=[]
+        for(const heading of [47,227]){
+         st.lookAt(-621.81,627.15,heading)
+         st.enterCar()
+         const a=st.status()
+         for(let j=0;j<68;j++)st.step(.05,1,0,false)
+         const b=st.status()
+         result.push({heading:a.h+245,travel:Math.hypot(b.x-a.x,b.z-a.z),
+                      driving:b.driving,progress:b.z-a.z,speed:b.speed})
+         st.exitCar()
+        }
+        st.goToName('Swan Chapel')
+        return result""")
+        print('Square one-way starts',trials,flush=True)
+        for trial in trials:
+            assert trial['driving'] and 43 < trial['heading'] % 360 < 51
+            assert trial['travel'] > 14 and trial['progress'] > 13
+            assert trial['speed'] > 5
+        snap('Chapel',True)
     if 'references' in args.test:
         with (project/'Street-View.csv').open(encoding='utf-8', newline='') as source:
             rows=list(csv.DictReader(source))

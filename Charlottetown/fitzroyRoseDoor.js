@@ -5,7 +5,7 @@
 {
  const p=euston,q=group(32.72,0,136.34,pi,p),save=seed
  seed=3378011
- const w=7.61,d=10.507,h=6.832,blue=0x304966,top=0x3c3d46,black=0x252632,pink=0xaf5e83
+ const w=7.61,d=8.214,h=6.832,blue=0x304966,top=0x3c3d46,black=0x252632,pink=0xaf5e83
  walls(q,w,d,h,blue,.511)
  hip(q,w+.299,d+.301,h,2.456,top)
  for(let i=0;i<4;i++){
@@ -88,5 +88,50 @@
  patch(lane,0,7.251,3.182,14.501,0x686869,'road',.041)
  patch(lane,0,-1.977,3.18,3.955,0x726e6d,'road',.039)
  park(p,38.012,132.449,.025,0x1e232b,1)
+ // The opposite side can be seen from the chapel entrance. The middle
+ // sash has a tall lower light and stops below its two neighbours.
+ const rear=group(32.72,0,136.34+d,0,p)
+ function backLight(q,x,y,z,width,height,open=false){
+  box(q,x,y,z+.067,width+.154,height+.178,.132,white)
+  box(q,x,y,z+.131,width,height,.04,0x393a3b)
+  for(let s of [-1,1]){
+   box(q,x,y+s*height*.237,z+.153,width-.061,height*.469,.022,s<0?0x3f494d:0x55575c,'glass')
+   if(!open)box(q,x,y+s*height*.239,z+.171,width-.106,height*.462,.013,s<0?0x81817d:0x64655f)
+  }
+  box(q,x,y,z+.183,width+.041,.054,.042,open?0x1f2427:0x82817d).rotation.z=open?.263:0
+  box(q,x,y-height*.5-.084,z+.102,width+.202,.075,.227,0xeeeae1)
+ }
+ for(let x of [-1.467,2.022])backLight(rear,x,5.493,.017,.789,1.624)
+ backLight(rear,-.186,4.983,.017,.656,2.193,true)
+ for(let s of [-1,1])backLight(rear,1.552+s*.469,2.269,.031,.831,1.751,true)
+ drain(rear,3.441,h)
+ beam(rear,[2.558,3.203,.17],[3.452,3.203,.169],.046,white)
+ beam(rear,[2.558,3.203,.17],[2.558,2.718,.18],.049,white)
+ chimneypot(rear,-.279,9.803,-1.837,.399,2.236,0xb67750)
+ const landing=group(-1.999,0,4.481,0,rear)
+ walls(landing,3.593,4.494,3.087,blue,.514)
+ hip(landing,3.753,4.44,3.077,1.023,top)
+ box(landing,.023,1.692,.077,2.952,2.622,.115,0x212933)
+ for(let u of [-1.46,-.017,1.375])box(landing,u,1.703,.139,.119,2.807,.137,white)
+ for(let u of [-.754,.632]){
+  pane(landing,u,1.94,.149,.968,1.761)
+  box(landing,u,1.917,.276,.947,.067,.049,white)
+ }
+ // Blue storage wing. Its ridgeline runs towards the red end door.
+ const storeRoom=group(29.678,0,157.042,0,p)
+ house(storeRoom,6.003,2.143,2.552,.952,0x71939f,true,0x5c5d61,.442)
+ const endDoor=group(3.013,0,-1.047,pi*.5,storeRoom)
+ for(let k of [-1,1]){
+  box(endDoor,k*.441,1.192,.051,.867,2.122,.088,0x924947,'wood')
+  box(endDoor,k*.906,1.199,.121,.104,2.328,.128,white)
+ }
+ box(endDoor,0,2.351,.102,1.921,.115,.161,white)
+ for(let y of [.412,1.874])box(storeRoom,0,y,.086,6.041,.074,.042,0x87373d)
+ box(storeRoom,0,.239,.044,6.022,.409,.091,0xdee8e6,'cement')
+ box(storeRoom,.943,1.773,.114,.755,.662,.064,0xe7e8df)
+ for(let u of [.648,1.243])post(storeRoom,u,2.031,.15,.014,.012,iron).rotation.x=pi*.5
+ gardenPickets(p,32.762,157.111,39.402,157.094,1.923,0x909891,.212)
+ onSite(p,37.828,151.749,(u,s)=>tree(u,s,7.286,2.941,0x8e8b35,30,1.38,.237))
+ plant(p,36.994,152.942,1.223,2.829,0x536329)
  seed=save
 }

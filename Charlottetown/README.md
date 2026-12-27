@@ -19,7 +19,7 @@ Open the local address printed by Vite. The development server loads JavaScript 
 | `npm run preview` | Local server for a production build |
 | `npm run offline` | Portable `Charlottetown.html` export for use without a server |
 | `npm run release` | Both the web app and the portable export |
-| `npm test` | Vehicle geometry, road, traffic and pedestrian checks |
+| `npm test` | Street View links, vehicle geometry, road, traffic and pedestrian checks |
 
 ## Explore
 
@@ -65,13 +65,13 @@ The current build has 4.45 km of connected routes on sixteen streets. These are 
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 465 distinct Google Street View positions and 163 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 465 distinct Google Street View positions and 173 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 On Fitzroy Street, **White bay and side steps** looks into the gravel drive. **Pink door at 186** faces the opposite side of the street. Compare **Red gables at 178** with **Hillsborough porch ramp** for two angles on the arched windows, porch and ramp.
 
 Farther east, **City Taxi** frames the dispatch office. Across the street, **The two trailers** looks into the lot beside the cottages. Compare **Red shutters at 204** and **Green trim at 206** for views of the neighbouring dormer and enclosed porch. Select **Birch and twin garages** on Hillsborough to look up the sloping driveways.
 
-Beyond 173–175 Hillsborough, the one-way entrance to **Ole King Square** runs east past No. 3. The [house, yard, corner signs and park path](Model-references.md#ole-king-square) each have their own photo links. The path through the lawn is open on foot. Look across the parking area to see **MacLean Funeral Home**. The west portico at Swan Chapel is lower and narrower than the east one.
+Beyond 173–175 Hillsborough, the one-way entrance to **Ole King Square** runs east past No. 3. The [house, yard, corner signs and park path](Model-references.md#ole-king-square) each have their own photo links. The path through the lawn is open on foot. Look across the parking area to see **MacLean Funeral Home**. Search **Swan Chapel** for a frontal view of the two porticos. The west one is lower and narrower than the east one. Select **Flower beds and red doors** to compare the iron rails and the flag.
 
 On the west side of Hillsborough, a mature tree partly hides the upper wall of the yellow house opposite the square. Its roof height is an estimate based on the visible verge, chimney and sash windows. [Compare the unobstructed views of the two doors](Model-references.md#hillsborough-street).
 

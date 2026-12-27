@@ -71,10 +71,18 @@
   sheet.scale.set(1,1,1)
   sheet.geometry=cloth
  }
+ // The pavement continues in front of all three planters.
+ for(let [a,b] of [[45.393,48.19],[50.794,59.305],[61.962,65.622]]){
+  const n=Math.ceil((b-a)/1.45)
+  for(let j=0;j<n;j++){
+   const x=a+(b-a)*(j+.5)/n
+   box(p,x,.067,186.339,(b-a)/n-.009,.122,1.219,0xd1c0af,'cement')
+  }
+ }
  const board=group(45.946,0,185.809,.123,p)
  post(board,0,1.38,0,.031,2.667,silver)
- box(board,0,2.135,0,.362,1.013,.03,0x99a199)
- sign(board,0,2.134,.023,.349,1,'#f0efea',(g,t)=>{
+ box(board,0,2.135,.046,.362,1.013,.03,0x99a199)
+ sign(board,0,2.134,.065,.349,1,'#f0efea',(g,t)=>{
   for(let j of [0,1]){
    const y=.146+j*.51
    g.lineWidth=.019;g.strokeStyle=j?'#b33131':'#126856'
@@ -87,8 +95,8 @@
  })
  const post2=group(65.443,0,185.611,.094,p)
  post(post2,0,1.282,0,.028,2.532,silver)
- box(post2,0,2.31,0,.361,.482,.03,silver)
- sign(post2,0,2.31,.021,.342,.456,'#f2f2ee',(g,t)=>{
+ box(post2,0,2.31,.038,.361,.482,.03,silver)
+ sign(post2,0,2.31,.059,.342,.456,'#f2f2ee',(g,t)=>{
   t('P',.172,.141,.165,.249,'#272a29')
   g.beginPath();g.arc(.169,.143,.12,0,tau);g.strokeStyle='#186445';g.lineWidth=.019;g.stroke()
   t('←',.17,.365,.116,.309,'#262626')

@@ -7,6 +7,14 @@
  const p=euston,save=seed
  seed=96515
  const top=(x,z)=>.061+.698*softstep(26.117,45.93,x)*(1-softstep(177.931,186.809,z))
+ for(let j=0;j<6;j++){
+  const x=39.418+j*3.386,u=x+3.386
+  face(p,[[x,.069,149.736],[u,.069,149.736],[u,top(u,157.139),157.139],[x,top(x,157.139),157.139]],0xa29d94,'road')
+ }
+ for(let x of [45.73,50.081,54.431]){
+  const y=top(x,157.139)
+  face(p,[[x,y,157.139],[x+4.353,y,157.139],[x+4.353,y,161.893],[x,y,161.893]],0xa19c95,'road')
+ }
  const sections=[25.371,26.702,28.579,31.641,35.693,39.844,42.435,45.736]
  for(let j=1;j<sections.length;j++){
   const a=sections[j-1],b=sections[j]
@@ -33,14 +41,13 @@
   park(q,0,0,a,c,k)
  }
  park(group(0,.053,0,0,p),67.143,181.464,.056,0xe2e1db,1)
- // The two plain retaining fences visible at the rear and side.
- fence(p,26.688,155.095,31.389,155.861,1.863,0xa28b69)
- fence(p,31.389,155.861,36.787,155.868,1.992,0x877967)
+ // The side fence separates this yard from the three parked cars.
+ fence(p,25.939,157.121,26.718,157.103,1.963,0x7d6e59)
  fence(p,26.649,165.746,26.691,169.569,1.924,0x8d816e)
- const post1=group(27.336,0,166.691,0,p)
+ const post1=group(26.917,0,166.861,0,p)
  post(post1,0,2.492,0,.054,4.902,0x92918a)
  box(post1,0,4.934,.181,.49,.241,.389,0x454748).rotation.x=-.34
  box(post1,0,4.823,.261,.396,.061,.293,0xe1dcbb,'lamp').rotation.x=-.34
- luminaire(p,27.336,4.65,166.988)
+ luminaire(p,26.917,4.65,167.158)
  seed=save
 }
