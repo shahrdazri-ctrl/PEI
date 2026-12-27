@@ -87,6 +87,8 @@ nav button:not(.icon){font-size:10px;min-width:52px;flex-direction:column}
 #sourceToggle[aria-pressed=true]:before{content:'←';font-size:17px}
 .sourceSummary{display:flex;justify-content:space-between;align-items:center;min-height:28px;padding:0 8px 5px;color:#5c695f;font-size:12px;font-weight:600}
 .sourceSummary span{font-weight:400}
+.sourceCode{display:flex;align-items:center;gap:3px;flex-shrink:0;min-height:32px;padding:0 6px;color:#245c47;border-radius:7px;text-underline-offset:3px}
+.sourceCode:hover,.sourceCode:focus-visible{background:#e0ecbd}
 .sourceEntry{display:flex;align-items:stretch;gap:2px;margin:1px 0}
 #list .sourceChoice{flex:1;min-width:0;height:auto;min-height:59px;padding:10px;align-items:stretch;flex-direction:column;gap:4px;overflow:hidden}
 #list .sourceChoice:before,#list .sourceMore:before{display:none}
@@ -94,7 +96,7 @@ nav button:not(.icon){font-size:10px;min-width:52px;flex-direction:column}
 .sourceMeta{font-size:12px;color:#526259;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .frameNote{font-size:11px;color:#87480d}
 .sourcePhoto{display:flex;align-items:center;justify-content:center;gap:3px;min-width:62px;border-radius:10px;text-decoration:none;color:#245c47;font-size:12px;font-weight:600}
-.sourcePhoto svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.sourceCode svg,.sourcePhoto svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .sourcePhoto:hover,.sourcePhoto:focus-visible{background:#e0ecbd;text-decoration:underline}
 #list .sourceMore{justify-content:center;background:#e4e8de;margin-top:6px}
 .sourceEmpty{color:#526259;margin:20px 8px;line-height:1.5}

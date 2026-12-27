@@ -97,9 +97,16 @@ function compileBlock(b,bake){
   const fallback=!ao&&!['grass','road','cement','lot','washed'].includes(m)
   const textured=smoothUv.has(m),omitUV=bake||m==='plain'||m==='tuft'||m==='glass'||m==='paint'||m==='lamp'||m==='displayGlass'||m==='sheet'
   const uv=omitUV?null:new Float32Array(n*2)
+  // Three returns an index into the triangle stream when raycasting. A
+  // range per change of file keeps that information without extra draws,
+  // per-vertex attributes or a copy of the original scene hierarchy.
+  const sourceRuns=[]
   let p=0,j=0
   for(const o of b.items){
-   const {geo:g,c}=o.userData
+   const {geo:g,c,modelFile:file}=o.userData
+   if(!bake&&(!sourceRuns.length||sourceRuns.at(-1).file!==file)){
+    sourceRuns.push({first:j/3,file:file||null})
+   }
    const start=p
    nm.getNormalMatrix(o.matrixWorld);col.set(c)
    const vert=g.attributes.position.array,nor=g.attributes.normal.array
@@ -165,6 +172,8 @@ function compileBlock(b,bake){
   mesh.castShadow=castsSun(m,lod)
   mesh.matrixAutoUpdate=false
   mesh.userData.mallView=b.mallView
+  mesh.userData.sourceRuns=sourceRuns
+  mesh.userData.surface=m
   mesh.name=key
   scene.add(mesh)
   return mesh

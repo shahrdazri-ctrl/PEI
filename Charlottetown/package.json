@@ -1,6 +1,6 @@
 {
   "name": "charlottetown",
-  "version": "3.7.0",
+  "version": "3.7.1",
   "description": "A Three.js street reconstruction of Charlottetown, Prince Edward Island",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,7 @@
     "test:roads": "node qa/topology.js",
     "test:vehicles": "node qa/fleet.js",
     "references": "python3 coverage.py",
-    "test:references": "python3 coverage.py --check && python3 qa/references.py",
+    "test:references": "python3 coverage.py --check && python3 qa/references.py && node qa/inspect.js",
     "test": "npm run test:references && npm run test:vehicles && npm run test:roads && npm run test:traffic"
   },
   "keywords": [],

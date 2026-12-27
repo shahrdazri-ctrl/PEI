@@ -17,7 +17,7 @@ function sign(p,x,y,z,w,h,bg,draw,angle=0){
  draw(g,txt)
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
  const mesh=new T.Mesh(plane,new T.MeshBasicMaterial({map,side:T.DoubleSide,alphaTest:bg==='rgba(0,0,0,0)'?.443:0}))
- mesh.position.set(x,y,z);mesh.scale.set(w,h,1);mesh.rotation.y=angle;p.add(mesh);labels.push(mesh);return mesh
+ mesh.position.set(x,y,z);mesh.scale.set(w,h,1);mesh.rotation.y=angle;p.add(mesh);mesh.userData.modelFile=modelFile;labels.push(mesh);return mesh
 }
 function decal(p,x,y,z,w,h,words,bg='#1c3530',col='#fff',a=0){
  return sign(p,x,y,z,w,h,bg,(g,txt)=>txt(words,w/2,h*.52,h*.68,w*.91,col),a)

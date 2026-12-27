@@ -2,6 +2,11 @@
 // a local draw batch. Keeping a renderer object and listeners for each picket,
 // pipe and shingle costs much more than the transformations themselves.
 // Actual scene nodes, lights, labels and moving objects remain Three objects.
+// Preserve the source of a static fragment until it joins a draw batch.
+let modelFile=null
+const locationStack=[]
+function beginLocation(file){locationStack.push(modelFile);modelFile=file}
+function endLocation(){modelFile=locationStack.pop()}
 const partTransform=new T.Matrix4(),partRotation=new T.Quaternion(),partIdentity=new T.Quaternion()
 class DistrictPart{
  constructor(parent,geo,x,y,z,w,h,d,c,m){
@@ -11,7 +16,7 @@ class DistrictPart{
   this._angles=null
   this._axis=null
   this.matrixWorld=null
-  this.userData={geo,c,m}
+  this.userData={geo,c,m,modelFile}
   parent.children.push(this)
  }
  get rotation(){return this._angles??=new T.Euler()}

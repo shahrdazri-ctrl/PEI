@@ -122,6 +122,50 @@ with sync_playwright() as pw:
             assert trial['travel'] > 14 and trial['progress'] > 13
             assert trial['speed'] > 5
         snap('Chapel',True)
+    if 'inspect' in args.test:
+        with (project/'Street-View.csv').open(encoding='utf-8', newline='') as source:
+            angles=list(csv.DictReader(source))
+        def inspect_file(action, name, street):
+            p.evaluate('async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
+            before=run('return st.status()')
+            if action=='press':
+                p.keyboard.press('i')
+            elif action=='shift':
+                p.keyboard.down('Shift')
+                p.mouse.click(w//2,h//2)
+                p.keyboard.up('Shift')
+            else:
+                p.mouse.move(w//2,h//2)
+                p.mouse.down()
+                p.wait_for_timeout(590)
+                p.mouse.up()
+            p.wait_for_selector('#map[open]',timeout=10000)
+            file=p.locator('#find').input_value()
+            label=p.locator('.sourceChoice').first.inner_text()
+            url=p.locator('.sourcePhoto').first.get_attribute('href')
+            print('Inspected',action,file,label,url,flush=True)
+            assert file==name, (file,name)
+            assert p.locator('.sourceCode').get_attribute('href').endswith('/Charlottetown/'+name)
+            assert any(r['Street View link']==url and r['Street']==street for r in angles)
+            if action=='press':snap('Inspect')
+            if action=='shift':snap('Rear')
+            p.keyboard.press('Escape')
+            assert not p.locator('#map').is_visible()
+            after=run('return st.status()')
+            assert all(after[field]==before[field] for field in ['x','z','h','pitch','fov'])
+        run("st.goToName('Pink door at 186')")
+        inspect_file('press','fitzroyRoseDoor.js','Fitzroy Street')
+        run('st.lookAt(-618.85,636.87,317,4,29.47)')
+        inspect_file('shift','fitzroyRoseDoor.js','Ole King Square')
+        run('st.jump(2)')
+        p.mouse.click(w//2,h//2)
+        assert not p.locator('#map').is_visible()
+        inspect_file('hold','blueHouse.js','Maloney Drive')
+        run('st.lookAt(-618.85,636.87,317,81,29.47)')
+        p.evaluate('async()=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}')
+        p.keyboard.press('i')
+        assert not p.locator('#map').is_visible()
+        assert p.locator('#hint').is_visible()
     if 'references' in args.test:
         with (project/'Street-View.csv').open(encoding='utf-8', newline='') as source:
             rows=list(csv.DictReader(source))

@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id), pi=Math.PI, tau=pi*2, v=(...p)=>new T.V
 let seed=2612
 const r=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296), range=(a,b)=>a+r()*(b-a),pick=a=>a[Math.floor(r()*a.length)]
 // Graphics only
+import { inspectSurface, rankFrames } from './src/inspect.js'
 import { readReference } from './src/references.js'
 import { indexSources, matchingSources, showSources } from './src/sourceDirectory.js'
 import observationData from './assets/observations.json'

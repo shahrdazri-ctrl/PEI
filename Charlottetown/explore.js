@@ -104,7 +104,7 @@ function updateChrome(){
  $('bird').classList.toggle('active',bird)
  $('play').classList.toggle('active',playing)
  document.body.classList.toggle('bird',bird)
- let hint=driving?'W / S speed <i></i> A / D steer <i></i> V camera <i></i> Space brake':playing?'Street tour <i></i> Drag to take over':bird?'Select a street on the ground to return':'Drag to look <i></i> WASD to walk <i></i> Shift to run'
+ let hint=driving?'W / S speed <i></i> A / D steer <i></i> V camera <i></i> Space brake':playing?'Street tour <i></i> Drag to take over':bird?'Select a street on the ground to return':'Drag to look <i></i> WASD to walk <i></i> Shift to run <i></i> I for sources'
  if($('hints').dataset.mode!==hint){$('hints').innerHTML=hint;$('hints').dataset.mode=hint}
  if(!bird&&!mainUI.classList.contains('clean'))routeMap.redraw(true)
 }

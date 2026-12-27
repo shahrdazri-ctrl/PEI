@@ -3,9 +3,8 @@
 import turns from './turns.js'
 import fs from 'node:fs'
 import * as T from 'three'
-import {geometrySection} from '../sourceFiles.js'
+import {geometrySection, include} from '../sourceFiles.js'
 const content=name=>fs.readFileSync(name+'.js','utf8')
-const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(content(n)))
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  'function label(){} function sign(){} function decal(){}\n'+
  include(geometrySection(content('scene')))+
@@ -16,6 +15,20 @@ const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.k
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
 let bad=0
+// The inspection shortcut and the Street View register must agree about
+// every model file which supplies triangles to the static scene.
+const named=new Set(JSON.parse(fs.readFileSync('assets/observations.json')).groups.flatMap(row=>row[2]?row[2].split(', '):[]))
+const actual=new Set()
+root.traverse(o=>{if(o.userData.modelFile)actual.add(o.userData.modelFile)})
+for(const file of actual)if(!named.has(file)){
+ console.error('No source views for '+file)
+ bad++
+}
+for(const file of named)if(!actual.has(file)){
+ console.error('No tagged geometry for '+file)
+ bad++
+}
+console.log(actual.size,'indexed locations supply static geometry')
 function penetration(a,b){
  const dx=b.x-a.x,dz=b.z-a.z,c=Math.abs(a.ca*b.ca+a.sa*b.sa),s=Math.abs(a.ca*b.sa-a.sa*b.ca)
  function gap(q,p){

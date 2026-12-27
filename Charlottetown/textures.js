@@ -37,6 +37,6 @@ const maps={...photos,
  shade:texture(128,(g,n)=>{const a=g.createRadialGradient(64,64,0,64,64,64);a.addColorStop(0,'#191812b0');a.addColorStop(.55,'#19181260');a.addColorStop(1,'#19181200');g.fillStyle=a;g.fillRect(0,0,n,n)})}
 function label(p,x,y,z,w,h,str,bg,fg){
  const map=texture(256,(g,n)=>{g.fillStyle=bg;g.fillRect(0,0,n,n);g.fillStyle=fg;g.font='bold 150px Arial';g.textAlign='center';g.fillText(str,128,182,235)})
- const mesh=new T.Mesh(plane,new T.MeshBasicMaterial({map}));mesh.position.set(x,y,z);mesh.scale.set(w,h,1);p.add(mesh);labels.push(mesh);return mesh
+ const mesh=new T.Mesh(plane,new T.MeshBasicMaterial({map}));mesh.position.set(x,y,z);mesh.scale.set(w,h,1);p.add(mesh);mesh.userData.modelFile=modelFile;labels.push(mesh);return mesh
 }
 const labels=[]

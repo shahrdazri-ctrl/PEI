@@ -40,6 +40,7 @@ The first view faces the light-blue house identified as No. 26, near the parking
 | Leave the car | F |
 | Zoom | Plus and minus |
 | Open the map or search for a destination | M |
+| Look up the source of a building or sign | Shift-click it, press and hold it, or aim at it and press I |
 | Explore the map | Drag to pan. Pinch, scroll or use the map buttons to zoom. Click a street to walk there |
 | Toggle overhead view | B. Click a modeled street to land there |
 | Return to the light-blue house | H |
@@ -82,6 +83,10 @@ One scene unit represents a metre. Positive X runs approximately northwest and n
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
 ## Street View references
+
+From street level, **Shift-click a building**, hold a finger still on it for half a second or press **I** to inspect the centre of the screen. The viewer identifies the JavaScript file that supplied the selected surface and shows its Street View references. Select **GitHub ↗** to open that file on GitHub, **Photo ↗** for a panorama or a subject name to see the matching camera in 3D. Close the list without choosing a camera to keep your original viewpoint.
+
+For example, search for **Pink door at 186**, then press **I**. The street-facing windows and the rear wall visible from Ole King Square share one file. The order of its photos depends on which side you inspect. The viewer estimates how well each camera frames your selection. A file may cover multiple features, and trees or parked vehicles can hide part of a wall. The source links remain the same when the order changes. Use the directory for items such as foliage or moving objects that the picker skips.
 
 Open a location-specific JavaScript file to find a direct Google Street View URL in its first two lines. For a different angle, start with the [clickable model index](Model-references.md). Select a street and find the JavaScript file you plan to edit. Click the subject for its first Street View angle, or a number for a different angle. The first column takes you straight to the code.
 

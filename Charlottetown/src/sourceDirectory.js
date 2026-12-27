@@ -12,7 +12,7 @@ export function indexSources(data, lookup) {
       '&heading=' + heading + '&pitch=' + pitch + '&fov=' + hfov
     const key = '#sv=' + [id, heading, pitch, vfov].join(',')
     const searchable = fold([title, files, source, street, kind, heading + '°'].join(' '))
-    return {title, street, files, source, kind, number, heading, id, x, z, key,
+    return {title, street, files, source, kind, number, heading, pitch, vfov: Number(vfov), id, x, z, key,
       url, searchable, order, count: totals.get(group)}
   })
 }
@@ -46,14 +46,35 @@ function element(tag, className, text) {
   return node
 }
 
+function externalArrow() {
+  const svg = 'http://www.w3.org/2000/svg'
+  const arrow = document.createElementNS(svg, 'svg')
+  const path = document.createElementNS(svg, 'path')
+  arrow.setAttribute('viewBox', '0 0 16 16')
+  arrow.setAttribute('aria-hidden', 'true')
+  path.setAttribute('d', 'M3 13 13 3M4 3h9v9')
+  arrow.append(path)
+  return arrow
+}
+
 // Each angle has two independent destinations. A selection in the directory
 // never loads the online photograph unless the user chooses its Maps link.
 export function showSources(list, matches, actions) {
-  const {select, highlight, active} = actions
+  const {select, highlight, active, file, sorted} = actions
   const summary = element('div', 'sourceSummary', matches.length.toLocaleString('en-CA') +
     (matches.length === 1 ? ' view' : ' views'))
   summary.setAttribute('role', 'status')
-  if (matches.length) summary.append(element('span', '', 'Select a view to open it in 3D'))
+  if (file && matches.length) {
+    const code = element('a', 'sourceCode', 'GitHub')
+    code.append(externalArrow())
+    code.href = 'https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/' + encodeURIComponent(file)
+    code.target = '_blank'
+    code.rel = 'noopener noreferrer'
+    code.title = 'Open ' + file + ' on GitHub'
+    code.setAttribute('aria-label', code.title)
+    if (sorted) summary.append(element('span', '', 'Closest first'))
+    summary.append(code)
+  } else if (matches.length) summary.append(element('span', '', 'Select a view to open it in 3D'))
   list.append(summary)
   if (!matches.length) {
     list.append(element('p', 'sourceEmpty', 'Try a street, feature, file name or panorama ID.'))
@@ -88,14 +109,7 @@ export function showSources(list, matches, actions) {
       photo.rel = 'noopener noreferrer'
       photo.title = 'Open Google Street View in a new tab'
       photo.setAttribute('aria-label', row.title + ' · ' + row.heading + '° · ' + photo.title)
-      const svg = 'http://www.w3.org/2000/svg'
-      const arrow = document.createElementNS(svg, 'svg')
-      const path = document.createElementNS(svg, 'path')
-      arrow.setAttribute('viewBox', '0 0 16 16')
-      arrow.setAttribute('aria-hidden', 'true')
-      path.setAttribute('d', 'M3 13 13 3M4 3h9v9')
-      arrow.append(path)
-      photo.append(arrow)
+      photo.append(externalArrow())
       entry.append(button, photo)
       entry.onpointerenter = () => highlight(row)
       entry.addEventListener('focusin', () => highlight(row))

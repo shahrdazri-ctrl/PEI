@@ -21,6 +21,12 @@ export function include(source, seen = new Set(), onFile = () => {}) {
     seen.add(name)
     const file = join(rootDir, name + '.js')
     onFile(file)
-    return include(readFileSync(file, 'utf8'), seen, onFile)
+    const text = readFileSync(file, 'utf8')
+    const body = include(text, seen, onFile)
+    // Only the location files indexed by coverage.py carry this header.
+    // Keep their lexical scope intact. A nested location temporarily owns
+    // its surfaces, then gives control back to the outer street.
+    if (!text.startsWith('// Street View source:')) return body
+    return '\n;beginLocation(' + JSON.stringify(name + '.js') + ')\n' + body + '\n;endLocation()\n'
   })
 }

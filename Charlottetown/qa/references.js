@@ -19,6 +19,8 @@ for (const [i,[url,local,id,h,p,fov,title,files,source,kind,number,street]] of c
   const row = catalog[i]
   assert.deepEqual([row.url,row.key,row.title,row.files,row.source,row.kind,row.number,row.street],
     [url,local,title,files,source,kind,number,street])
+  assert.deepEqual([row.heading,row.pitch],[h,p])
+  assert.ok(Math.abs(row.vfov-fov)<.0001)
   assert.ok(row.order >= 1 && row.order <= row.count)
   for (const value of [url,local]) {
     const camera = parse(value)

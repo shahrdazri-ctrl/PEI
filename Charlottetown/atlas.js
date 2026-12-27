@@ -9,7 +9,7 @@ const routeMap=(()=>{
  const names=presets.map(([name,pid],i)=>pid?[name,...makeXY(...stops[i].slice(0,2)),i]:null).filter(Boolean)
  const map=$('map'),list=$('list'),atlas=$('atlas'),radar=$('radar')
  const field=$('find'),switcher=$('sourceToggle'),placeHint=field.placeholder
- let sourceMode=false,sourceRows,currentSource=null,highlightedSource=null
+ let sourceMode=false,sourceRows,currentSource=null,highlightedSource=null,inspection=null
  let pinch=null,zoom=1,hover=-1,zoomBase=1,ox=0,oy=0,midX=mid[0],midY=mid[1],cursor=null,entries=[],prev=[],over=[]
  // The same street can have several surveyed pieces. Place its name once
  // along a visible stretch, leaving space for turns, markers and controls.
@@ -204,7 +204,10 @@ const routeMap=(()=>{
  function sourceList(value){
   sourceRows??=indexSources(observationData,lookup)
   const matches=matchingSources(sourceRows,value,bird?null:near()[2])
-  showSources(list,matches,{active:currentSource,highlight,select:row=>{
+  const requested=value.match(/(?:^|\/)([\w-]+\.js)(?:#L\d+.*)?$/i)?.[1]
+  const file=requested&&matches[0]?.files.split(', ').find(f=>f.toLowerCase()===requested.toLowerCase())
+  const sorted=file&&inspection?.file===file
+  showSources(list,sorted?rankFrames(matches,inspection):matches,{file,sorted,active:currentSource,highlight,select:row=>{
    const ref=readReference(row.key,lookup,presets)
    if(ref){
     currentSource=row;map.close();visitReference(ref)
@@ -214,7 +217,7 @@ const routeMap=(()=>{
  switcher.onclick=()=>{
   const keep=!sourceMode
   if(!keep)field.value=''
-  currentSource=null
+  currentSource=inspection=null
   useSources(!sourceMode);placeList();field.focus()
  }
  map.addEventListener('close',()=>{highlightedSource=null})
@@ -252,8 +255,19 @@ const routeMap=(()=>{
   if(!entries.length){let line=document.createElement('p');line.textContent=/^https:|^#sv=/.test(search)?'No matching Street View camera. Paste a link from the project CSV.':'No matching places.';list.append(line)}
  }
  function open(){
+  openDirectory(null)
+ }
+ function inspect(pointer){
+  if(bird){notifyUser('Return to street level to inspect a building.');return}
+  const hit=inspectSurface(camera,pointer,patches,labels)
+  if(!hit){notifyUser('Select a wall, window or other street detail.');return}
+  currentSource=null
+  openDirectory(hit)
+ }
+ function openDirectory(hit){
   pause();keys={};hover=-1;zoom=1;cursor=pinch=null;fingers.clear();midX=mid[0];midY=mid[1]
-  if(!currentSource){field.value='';useSources(false)}
+  if(hit){inspection=hit;field.value=hit.file;useSources(true)}
+  else if(!currentSource){inspection=null;field.value='';useSources(false)}
   placeList();map.showModal();redraw()
   list.querySelector('.active')?.scrollIntoView({block:'center'})
   if(!matchMedia('(pointer:coarse)').matches)$('find').focus()
@@ -333,8 +347,11 @@ const routeMap=(()=>{
   hover=-1;redraw();entries.forEach(b=>b.classList.remove('hover'))
  }
  atlas.onpointercancel=e=>{lift(e);cursor=null}
- field.oninput=()=>{currentSource=null;placeList()}
+ field.oninput=()=>{currentSource=inspection=null;placeList()}
  $('find').onkeydown=e=>{
+  if(inspection&&e.key==='Escape'&&!e.isComposing){
+   e.preventDefault();e.stopPropagation();map.close();return
+  }
   const first=sourceMode?list.querySelector('.sourceChoice'):entries[0]
   if(e.key==='Enter'&&first&&!e.isComposing){
    // Closing the dialog returns focus to Places before the key's default action.
@@ -345,5 +362,5 @@ const routeMap=(()=>{
  $('openMap').onclick=$('identity').onclick=$('mini').onclick=open
  $('pointCount').textContent=refs.length
  addEventListener('resize',()=>{if(map.open)redraw()})
- return {open,redraw,state:()=>({zoom,midX,midY,scale:zoomBase,ox,oy,hover})}
+ return {open,inspect,redraw,state:()=>({zoom,midX,midY,scale:zoomBase,ox,oy,hover})}
 })()

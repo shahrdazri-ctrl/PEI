@@ -69,10 +69,11 @@ function overviewTap(e){
  x=seg.x;z=seg.z;heading=seg.angle;pitch=-1;fov=65
  bird=false;enableBob=false;select(-1);dirty=true
 }
-let dragStart=[0,0],moved=false
+let dragStart=[0,0],moved=false,pickStart=null
 canvas.onpointerdown=e=>{
  if(bird){overviewTap(e);return}
  pause()
+ pickStart=ptr.size||e.button!==0?null:{id:e.pointerId,time:e.timeStamp,shift:e.shiftKey}
  ptr.set(e.pointerId,[e.clientX,e.clientY]);dragStart=[e.clientX,e.clientY];moved=false
  canvas.setPointerCapture(e.pointerId)
 }
@@ -93,8 +94,15 @@ canvas.onpointermove=e=>{
  dirty=true
 }
 canvas.onpointerup=e=>{
- if(mainUI.classList.contains('clean')&&!moved)takePhoto()
+ const press=pickStart
+ pickStart=null
+ const single=!moved&&ptr.size===1&&press?.id===e.pointerId&&Math.hypot(e.clientX-dragStart[0],e.clientY-dragStart[1])<=4
  ptr.delete(e.pointerId)
+ if(mainUI.classList.contains('clean')){if(!moved)takePhoto();return}
+ if(single&&(press.shift||e.timeStamp-press.time>=520)){
+  const rect=canvas.getBoundingClientRect()
+  routeMap.inspect({x:(e.clientX-rect.left)*2/rect.width-1,y:1-(e.clientY-rect.top)*2/rect.height})
+ }
 }
 canvas.onlostpointercapture=canvas.onpointercancel=e=>ptr.delete(e.pointerId)
 canvas.onwheel=e=>{
@@ -123,12 +131,18 @@ onkeydown=e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||dialogs.some(d=>d.open))return
  let key=e.key.toLowerCase()
  if(!$('viewer').hidden){if(key==='escape')$('back').click();return}
- if(e.repeat&&'mfphcbvt'.includes(key))return
+ if(e.repeat&&'mfphcbvti'.includes(key))return
  if(key==='escape'&&mainUI.classList.contains('clean'))takePhoto()
  if(key==='p')takePhoto()
  if(key==='c')driveAt()
  if(key==='f')goWalk()
  if(key==='h')jump(2)
+ if(key==='i'){
+  e.preventDefault()
+  if(mainUI.classList.contains('clean'))takePhoto()
+  routeMap.inspect({x:0,y:0})
+  return
+ }
  if(key==='m'){e.preventDefault();routeMap.open();return}
  if(key==='b')jump(bird?2:4)
  if(key==='v')swapView()
