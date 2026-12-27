@@ -6248,5 +6248,881 @@
       -0.022,
       126.539
     ]
+  },
+  "fitzroyJunctionPole/Brown guy sleeve foot": {
+    "position": [
+      -476.644,
+      -870.247,
+      -0.592
+    ],
+    "rmsPowerPx": 4.64,
+    "offsetsPx": [
+      [
+        -0.11,
+        9.71
+      ],
+      [
+        -5.31,
+        9.92
+      ],
+      [
+        -1.51,
+        1.11
+      ],
+      [
+        -4.25,
+        4.23
+      ],
+      [
+        0.0,
+        -1.02
+      ],
+      [
+        0.63,
+        -0.89
+      ],
+      [
+        0.86,
+        -3.85
+      ],
+      [
+        3.42,
+        -2.52
+      ],
+      [
+        0.7,
+        4.12
+      ],
+      [
+        6.57,
+        -8.63
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      299.464,
+      0.659,
+      130.82
+    ]
+  },
+  "fitzroyJunctionPole/Yellow guy sleeve foot": {
+    "position": [
+      -476.902,
+      -869.717,
+      -0.77
+    ],
+    "rmsPowerPx": 2.32,
+    "offsetsPx": [
+      [
+        -0.46,
+        0.11
+      ],
+      [
+        4.56,
+        -0.49
+      ],
+      [
+        -1.77,
+        -1.43
+      ],
+      [
+        -5.16,
+        -0.09
+      ],
+      [
+        0.55,
+        2.52
+      ],
+      [
+        0.3,
+        0.6
+      ],
+      [
+        -0.24,
+        0.97
+      ],
+      [
+        -3.29,
+        2.77
+      ],
+      [
+        -1.16,
+        1.0
+      ],
+      [
+        1.71,
+        -4.72
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.881,
+      0.475,
+      130.899
+    ]
+  },
+  "fitzroyJunctionPole/Top of blue band on pole": {
+    "position": [
+      -475.895,
+      -873.396,
+      0.307
+    ],
+    "rmsPowerPx": 2.52,
+    "offsetsPx": [
+      [
+        -0.22,
+        -2.47
+      ],
+      [
+        -1.77,
+        2.04
+      ],
+      [
+        2.0,
+        -2.98
+      ],
+      [
+        0.09,
+        0.18
+      ],
+      [
+        -2.56,
+        0.93
+      ],
+      [
+        -1.97,
+        1.97
+      ],
+      [
+        1.81,
+        2.34
+      ],
+      [
+        -4.58,
+        -4.64
+      ],
+      [
+        4.31,
+        -1.82
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      302.69,
+      1.594,
+      131.092
+    ]
+  },
+  "fitzroyJunctionPole/Brown guy sleeve top": {
+    "position": [
+      -476.398,
+      -871.364,
+      1.265
+    ],
+    "rmsPowerPx": 3.62,
+    "offsetsPx": [
+      [
+        -6.24,
+        1.35
+      ],
+      [
+        0.76,
+        0.87
+      ],
+      [
+        0.81,
+        8.77
+      ],
+      [
+        0.74,
+        7.58
+      ],
+      [
+        0.9,
+        -2.07
+      ],
+      [
+        -1.23,
+        2.45
+      ],
+      [
+        -0.63,
+        -2.94
+      ],
+      [
+        2.6,
+        -2.04
+      ]
+    ],
+    "evaluations": 7,
+    "fitzroy": [
+      300.603,
+      2.529,
+      130.935
+    ]
+  },
+  "fitzroyJunctionPole/Yellow guy sleeve top": {
+    "position": [
+      -476.667,
+      -870.638,
+      0.691
+    ],
+    "rmsPowerPx": 3.07,
+    "offsetsPx": [
+      [
+        -2.38,
+        -0.27
+      ],
+      [
+        -6.39,
+        0.68
+      ],
+      [
+        1.84,
+        6.87
+      ],
+      [
+        -2.19,
+        1.16
+      ],
+      [
+        -0.81,
+        5.35
+      ],
+      [
+        0.5,
+        -1.97
+      ],
+      [
+        1.36,
+        -3.17
+      ],
+      [
+        -0.75,
+        2.05
+      ],
+      [
+        2.29,
+        -3.33
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      299.829,
+      1.946,
+      130.964
+    ]
+  },
+  "fitzroyJunctionPole/Pole label above blue band": {
+    "position": [
+      -475.819,
+      -873.499,
+      1.286
+    ],
+    "rmsPowerPx": 0.81,
+    "offsetsPx": [
+      [
+        1.39,
+        -0.42
+      ],
+      [
+        -0.67,
+        -0.46
+      ],
+      [
+        -0.01,
+        1.07
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      302.812,
+      2.575,
+      131.053
+    ]
+  },
+  "fitzroyJunctionPole/No-parking plate on corner pole": {
+    "position": [
+      -475.891,
+      -873.702,
+      1.197
+    ],
+    "rmsPowerPx": 2.78,
+    "offsetsPx": [
+      [
+        -7.16,
+        1.0
+      ],
+      [
+        1.1,
+        -2.69
+      ],
+      [
+        -1.08,
+        -1.11
+      ],
+      [
+        2.51,
+        -0.27
+      ],
+      [
+        -2.3,
+        1.62
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      302.982,
+      2.487,
+      131.184
+    ]
+  },
+  "fitzroyJunctionPole/Corner pole crown": {
+    "position": [
+      -475.882,
+      -874.02,
+      10.81
+    ],
+    "rmsPowerPx": 3.23,
+    "offsetsPx": [
+      [
+        0.89,
+        5.58
+      ],
+      [
+        1.89,
+        10.03
+      ],
+      [
+        -1.4,
+        3.22
+      ],
+      [
+        1.6,
+        -0.45
+      ],
+      [
+        -0.45,
+        -2.34
+      ],
+      [
+        1.76,
+        0.14
+      ],
+      [
+        -1.58,
+        -1.15
+      ],
+      [
+        1.14,
+        -1.33
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      303.286,
+      12.1,
+      131.275
+    ]
+  },
+  "fitzroyJunctionPole/South feed support": {
+    "position": [
+      -474.264,
+      -873.354,
+      10.525
+    ],
+    "rmsPowerPx": 2.65,
+    "offsetsPx": [
+      [
+        1.02,
+        -0.38
+      ],
+      [
+        -0.2,
+        -0.58
+      ],
+      [
+        3.38,
+        -2.79
+      ],
+      [
+        -0.41,
+        0.57
+      ],
+      [
+        2.89,
+        -1.46
+      ],
+      [
+        1.49,
+        0.95
+      ],
+      [
+        -0.35,
+        -2.73
+      ],
+      [
+        1.87,
+        8.16
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.16,
+      11.816,
+      129.529
+    ]
+  },
+  "fitzroyJunctionPole/Corner lamp shade": {
+    "position": [
+      -472.562,
+      -873.834,
+      7.856
+    ],
+    "rmsPowerPx": 3.26,
+    "offsetsPx": [
+      [
+        0.98,
+        -0.41
+      ],
+      [
+        0.16,
+        -0.1
+      ],
+      [
+        2.32,
+        1.11
+      ],
+      [
+        -1.08,
+        2.0
+      ],
+      [
+        3.75,
+        0.45
+      ],
+      [
+        3.52,
+        0.58
+      ],
+      [
+        -10.68,
+        -3.92
+      ],
+      [
+        0.26,
+        0.58
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      304.148,
+      9.146,
+      128.063
+    ]
+  },
+  "fitzroyJunctionPole/Cross arm at corner": {
+    "position": [
+      -475.789,
+      -873.895,
+      8.604
+    ],
+    "rmsPowerPx": 3.54,
+    "offsetsPx": [
+      [
+        3.65,
+        -1.65
+      ],
+      [
+        0.87,
+        -0.43
+      ],
+      [
+        2.87,
+        4.88
+      ],
+      [
+        -0.29,
+        -1.7
+      ],
+      [
+        6.22,
+        -1.32
+      ],
+      [
+        3.85,
+        7.66
+      ],
+      [
+        1.3,
+        -5.43
+      ],
+      [
+        0.21,
+        1.89
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.197,
+      9.894,
+      131.147
+    ]
+  },
+  "fitzroyJunctionPole/Lower cross arm east tip": {
+    "position": [
+      -475.256,
+      -875.052,
+      8.655
+    ],
+    "rmsPowerPx": 1.92,
+    "offsetsPx": [
+      [
+        -1.23,
+        0.47
+      ],
+      [
+        2.1,
+        1.65
+      ],
+      [
+        -3.42,
+        -2.37
+      ],
+      [
+        -1.6,
+        -1.69
+      ],
+      [
+        3.97,
+        1.0
+      ],
+      [
+        -1.2,
+        0.73
+      ],
+      [
+        -0.91,
+        0.5
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      304.462,
+      9.946,
+      131.003
+    ]
+  },
+  "fitzroyJunctionPole/Lower cross arm west tip": {
+    "position": [
+      -476.177,
+      -872.777,
+      8.528
+    ],
+    "rmsPowerPx": 1.2,
+    "offsetsPx": [
+      [
+        0.43,
+        -1.34
+      ],
+      [
+        1.84,
+        0.55
+      ],
+      [
+        0.91,
+        1.86
+      ],
+      [
+        -2.36,
+        -0.3
+      ],
+      [
+        0.95,
+        -0.79
+      ],
+      [
+        0.99,
+        0.45
+      ],
+      [
+        1.72,
+        0.75
+      ],
+      [
+        1.09,
+        -0.37
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      302.014,
+      9.808,
+      131.167
+    ]
+  },
+  "fitzroyJunctionPole/Upper paired beams east tip": {
+    "position": [
+      -475.443,
+      -874.888,
+      9.481
+    ],
+    "rmsPowerPx": 1.04,
+    "offsetsPx": [
+      [
+        1.07,
+        -0.64
+      ],
+      [
+        1.35,
+        0.77
+      ],
+      [
+        1.37,
+        -0.48
+      ],
+      [
+        -2.11,
+        0.32
+      ],
+      [
+        0.52,
+        -0.07
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      304.248,
+      10.772,
+      131.129
+    ]
+  },
+  "fitzroyJunctionPole/Upper paired beams west tip": {
+    "position": [
+      -476.038,
+      -872.996,
+      9.454
+    ],
+    "rmsPowerPx": 1.56,
+    "offsetsPx": [
+      [
+        0.8,
+        0.74
+      ],
+      [
+        2.02,
+        -0.74
+      ],
+      [
+        2.84,
+        0.7
+      ],
+      [
+        -2.73,
+        -1.27
+      ],
+      [
+        0.71,
+        0.5
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      302.265,
+      10.737,
+      131.103
+    ]
+  },
+  "fitzroyJunctionPole/Lamp brace at the pole": {
+    "position": [
+      -475.747,
+      -873.907,
+      6.5
+    ],
+    "rmsPowerPx": 2.07,
+    "offsetsPx": [
+      [
+        0.8,
+        -1.71
+      ],
+      [
+        2.73,
+        3.55
+      ],
+      [
+        0.81,
+        0.26
+      ],
+      [
+        -2.49,
+        -2.84
+      ],
+      [
+        1.93,
+        0.77
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.221,
+      7.791,
+      131.111
+    ]
+  },
+  "fitzroyJunctionPole/Side connection on top rail": {
+    "position": [
+      -474.98,
+      -873.683,
+      10.635
+    ],
+    "rmsPowerPx": 3.25,
+    "offsetsPx": [
+      [
+        1.98,
+        0.25
+      ],
+      [
+        2.54,
+        -1.38
+      ],
+      [
+        7.34,
+        -2.15
+      ],
+      [
+        -2.59,
+        -0.89
+      ],
+      [
+        2.1,
+        4.76
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.249,
+      11.926,
+      130.312
+    ]
+  },
+  "fitzroyJunctionPole/Top brass tag on the pole": {
+    "position": [
+      -475.881,
+      -873.793,
+      1.609
+    ],
+    "rmsPowerPx": 0.6,
+    "offsetsPx": [
+      [
+        -0.01,
+        -0.73
+      ],
+      [
+        0.04,
+        0.94
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      303.071,
+      2.9,
+      131.203
+    ]
+  },
+  "fitzroyJunctionPole/Long brass asset tag": {
+    "position": [
+      -475.875,
+      -873.736,
+      1.48
+    ],
+    "rmsPowerPx": 0.58,
+    "offsetsPx": [
+      [
+        -0.01,
+        -0.72
+      ],
+      [
+        0.02,
+        0.92
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      303.019,
+      2.77,
+      131.179
+    ]
+  },
+  "fitzroyJunctionPole/Small white B plate": {
+    "position": [
+      -476.078,
+      -873.639,
+      1.347
+    ],
+    "rmsPowerPx": 1.71,
+    "offsetsPx": [
+      [
+        0.0,
+        -2.06
+      ],
+      [
+        0.02,
+        2.73
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      302.864,
+      2.636,
+      131.341
+    ]
+  },
+  "fitzroyJunctionPole/Upper tip of parking restriction sign": {
+    "position": [
+      -475.907,
+      -873.745,
+      1.337
+    ],
+    "rmsPowerPx": 0.67,
+    "offsetsPx": [
+      [
+        0.0,
+        -0.82
+      ],
+      [
+        0.01,
+        1.05
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      303.017,
+      2.627,
+      131.212
+    ]
+  },
+  "fitzroyJunctionPole/Lower tip of parking restriction sign": {
+    "position": [
+      -475.906,
+      -873.744,
+      1.048
+    ],
+    "rmsPowerPx": 0.5,
+    "offsetsPx": [
+      [
+        0.01,
+        -0.61
+      ],
+      [
+        -0.02,
+        0.78
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      303.017,
+      2.339,
+      131.212
+    ]
   }
 }

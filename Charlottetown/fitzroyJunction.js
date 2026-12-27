@@ -63,5 +63,6 @@ const cumberlandSouth=[
  stripe(304.626,134.237,306.144,134.213,.086,straw)
  stripe(306.144,133.987,306.145,134.448,.095,straw)
  // INCLUDE fitzroyJunctionDrains
+ // INCLUDE fitzroyJunctionPole
  seed=save
 }
