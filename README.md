@@ -1,9 +1,16 @@
 # PEI
 
-A street-level reconstruction of Charlottetown, Prince Edward Island, in Three.js. The street layout and visible architecture are estimated from direct Street View observations. The repository contains original models, code, rendered previews and links for comparing viewpoints.
+An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. All street layout and visible architecture are estimated from direct Street View observations. One scene unit represents one metre. Dimensions and hidden areas are approximate.
 
-## Maloney Drive
+## Explore Charlottetown
 
-[Open the first project](maloney/) to find the source, build instructions and an [offline HTML viewer](maloney/Maloney-Drive.html). Download the HTML file and open it in a current browser with WebGL 2. The built-in Street View comparison is optional and requires an internet connection.
+[Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
-![Maloney Drive render](maloney/Preview.jpg)
+![Charlottetown render](Charlottetown/Preview.jpg)
+
+[Read the controls and build instructions](Charlottetown/README.md) · [View the editable city](Charlottetown/)
+
+## Project history
+
+- [The first Maloney Drive walkthrough](maloney/) follows 18 camera positions from Queen Street to the parking area.
+- [Maloney Drive and Queen Street](Charlottetown/) adds the cross street, materials and an expanded camera study.
