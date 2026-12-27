@@ -19,7 +19,9 @@ import presets from './places.json'
 import distress from './assets/pavement.webp'
 // The street modules share one set of coordinates, materials and controls.
 // The Node baker uses the same geometry section without mounting a renderer.
-export function buildDistrict({scene, camera, renderer, light, sun, hemi, sunVector, soft}) {
+export async function buildDistrict({scene, camera, renderer, light, progress, sun, hemi, sunVector, soft}) {
+let dirty=true
+await progress('Preparing surfaces', .12)
 
 // INCLUDE engine
 // INCLUDE surfaces
@@ -34,6 +36,7 @@ seed=2016791037
 // INCLUDE geometry
 // INCLUDE batches
 // INCLUDE navGrid
+await progress('Building Maloney Drive', 0.18)
 // INCLUDE maloney
 // INCLUDE theYard
 // INCLUDE canopy
@@ -46,6 +49,7 @@ seed=2016791037
 // INCLUDE restaurantKit
 // INCLUDE houseKit
 // INCLUDE banks
+await progress('Placing Queen and Eden streets', 0.28)
 // INCLUDE queen
 // INCLUDE north
 // INCLUDE eden
@@ -54,9 +58,11 @@ seed=2016791037
 // INCLUDE midtown
 // INCLUDE ladners
 // INCLUDE dqueen
+await progress('Building University Avenue', 0.39)
 // INCLUDE university
 // INCLUDE jacks
 // INCLUDE bankCorner
+await progress('Placing homes along Gerald Street', 0.46)
 // INCLUDE gerald
 // INCLUDE young
 // INCLUDE upperPrince
@@ -65,6 +71,7 @@ seed=2016791037
 // INCLUDE hillcrest
 // INCLUDE curvingRoad
 const euston=group(-445.95,0,544.9,-1.253)
+await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE upperHill
 // INCLUDE eustonJunction
 // INCLUDE eustonFlats
@@ -81,6 +88,7 @@ const euston=group(-445.95,0,544.9,-1.253)
 // INCLUDE hillsboroughPair
 // INCLUDE geraldLane
 // INCLUDE edenLane
+await progress('Placing Summer and Pond streets', 0.64)
 // INCLUDE summer
 // INCLUDE summerOuter
 // INCLUDE summerLinkEast
@@ -95,8 +103,11 @@ const euston=group(-445.95,0,544.9,-1.253)
 // INCLUDE gables
 const routes=navigationRoute()
 captureDistrict()
+await progress('Setting up traffic and pedestrians', 0.74)
 // INCLUDE motion
+await progress('Setting trees and shadows', .82)
 leaves();finish()
+await progress('Opening the view on Maloney Drive', 0.94)
 // INCLUDE explore
 return { routes, jump, getPosition: () => ({ x, z, heading, pitch, fov }) }
 }

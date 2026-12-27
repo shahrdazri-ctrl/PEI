@@ -2,7 +2,7 @@ import {build,buildSync} from "esbuild"
 import fs from "node:fs"
 import path from "node:path"
 import {deflateSync} from "node:zlib"
-import {include,sceneFile} from './sourceFiles.js'
+import {include,sceneFile,geometrySection} from './sourceFiles.js'
 const debug=process.argv.includes('--study')
 const target=debug?'qa/test.html':'Charlottetown.html'
 let base=fs.readFileSync('scene.js','utf8')
@@ -12,7 +12,7 @@ if(writeGeo){
  fs.mkdirSync(store,{recursive:true})
  const raw=include(base.split('// Graphics only')[0]+
   'function label(){} function sign(){} function decal(){} \n'+
-  base.split('// Geometry begins')[1].split('// INCLUDE motion')[0]+
+  geometrySection(base)+
   '\nfinish(globalThis.meshWrite);globalThis.plantWrite(sprays)')
  const code=buildSync({stdin:{contents:raw,resolveDir:process.cwd()},platform:'node',format:'cjs',bundle:true,write:false}).outputFiles[0].text
  let meta=[],start=0,fp=fs.openSync(path.join(store,'mesh.bin'),'w')
@@ -62,6 +62,7 @@ if(writeGeo){
   bundle:true,minify:true,format:'iife',write:false,target:'es2022'
  })
  const page=fs.readFileSync('index.html','utf8')
+  .replace('src="./House.jpg"',()=>'src="data:image/jpeg;base64,'+fs.readFileSync('House.jpg').toString('base64')+'"')
   .replace('<link rel="stylesheet" href="./ui.css">',()=>'<style>'+fs.readFileSync('ui.css','utf8')+'</style>')
   .replace('<script type="module" src="./src/main.js"></script>',()=>'<script>'+outputFiles[0].text+'</script>')
  fs.writeFileSync(target,page)

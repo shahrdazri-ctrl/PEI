@@ -3,6 +3,24 @@ import { buildDistrict } from '../scene.js'
 import { createDaylight } from './daylight.js'
 import { loadBakedLight } from './lighting.js'
 
+// Update the screen before each substantial part of the scene is built.
+// A background tab may have paused animation frames, so never wait on
+// requestAnimationFrame alone.
+async function progress(message, fraction) {
+  const loading = document.getElementById('loading')
+  if (!loading) return
+  document.getElementById('status').textContent = message + '…'
+  loading.style.setProperty('--progress', fraction)
+  if (document.hidden) return
+  await new Promise(resolve => {
+    const timeout = setTimeout(resolve, 100)
+    requestAnimationFrame(() => {
+      clearTimeout(timeout)
+      setTimeout(resolve, 0)
+    })
+  })
+}
+
 /** The application owns a single Three.js scene and WebGL canvas. */
 export async function startCharlottetown(host = document.body) {
   const scene = new THREE.Scene()
@@ -21,12 +39,15 @@ export async function startCharlottetown(host = document.body) {
   host.prepend(canvas)
 
   const daylight = createDaylight(scene, renderer)
-  const light = await loadBakedLight()
-  const district = buildDistrict({ scene, camera, renderer, light, ...daylight })
+  const lightRequest = loadBakedLight()
+  await progress('Loading light and shadows', .06)
+  const light = await lightRequest
+  const district = await buildDistrict({ scene, camera, renderer, light, progress, ...daylight })
   return { scene, camera, renderer, ...district }
 }
 
 function reportError(error) {
+  document.getElementById('loading')?.classList.add('failed')
   const status = document.getElementById('status')
   if (status) status.textContent = 'Could not start 3D. Use a browser with WebGL 2 enabled.'
   console.error(error)

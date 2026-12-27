@@ -3,11 +3,12 @@
 import turns from './turns.js'
 import fs from 'node:fs'
 import * as T from 'three'
+import {geometrySection} from '../sourceFiles.js'
 const content=name=>fs.readFileSync(name+'.js','utf8')
 const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(content(n)))
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  'function label(){} function sign(){} function decal(){}\n'+
- include(content('scene').split('// Geometry begins')[1].split('// INCLUDE motion')[0])+
+ include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
  '; return {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
 const {root,parcels,cars,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)

@@ -1,12 +1,13 @@
 // Offline traffic regression. Exercise the very same skeleton, motion and vehicle
 // routines as the viewer without needing a GL context or a real-time clock.
 import * as T from 'three'
+import {geometrySection} from '../sourceFiles.js'
 import fs from 'node:fs'
 const content=name=>fs.readFileSync(name+'.js','utf8')
 const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(content(n)))
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  'const scene=new T.Scene(),maps={shade:null},weatherUniforms={},shaderClimate=\"\";function label(){} function sign(){} function decal(){}\n'+
- include(content('scene').split('// Geometry begins')[1].split('// INCLUDE motion')[0])+
+ include(geometrySection(content('scene')))+
  include(content('motion'))+'; return {traffic,people,corridors,substep,updateMotion,meets,obstacles,followLane,routes,walkPose}'
 const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T','"use strict";\n'+src)(T)
 const seconds=+process.argv[2]||210,period=+(process.env.TRAFFIC_STEP||.05)

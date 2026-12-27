@@ -86,12 +86,13 @@ const climate=(()=>{
    const closest=luminaires.slice().sort((a,b)=>a[0].distanceToSquared(camera.position)-b[0].distanceToSquared(camera.position))
    nightLights.forEach((point,i)=>{
     const k=closest[i]
-    if(!k){point.intensity=0;return}
+    point.visible=!!k
+    if(!k)return
     point.position.copy(k[0])
     point.color.set(k[1]?0xffc689:0xe1eef8)
     point.intensity=(1-day)*83
    })
-  }else for(let p of nightLights)p.intensity=0
+  }else for(let p of nightLights)p.visible=false
  }
  change(hour,cloud,rain)
  return {update,change,read:()=>[hour,cloud,rain],raining:()=>rain>.012}

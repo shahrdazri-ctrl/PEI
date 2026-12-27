@@ -162,14 +162,28 @@ function compileBlock(b,bake){
   else g.computeBoundingSphere()
   const mesh=new T.Mesh(g,palette.get(m))
   mesh.receiveShadow=m!=='shade'
-  mesh.castShadow=lod===0&&!['grass','road','cement','lot','washed','chain','displayGlass','shade','mark','yard','lane','paving'].includes(m)
+  mesh.castShadow=castsSun(m,lod)
   mesh.matrixAutoUpdate=false
   mesh.userData.mallView=b.mallView
   mesh.name=key
   scene.add(mesh)
   return mesh
 }
+function castsSun(m,lod){
+ return lod===0&&!['grass','road','cement','lot','washed','chain','displayGlass','shade','mark','yard','lane','paving'].includes(m)
+}
+// Do not allocate a street cell until the viewer or the shadow camera
+// needs it. A roof behind the viewer can cast a shadow into the shot.
+const viewVolume=new T.Frustum(),screenProjection=new T.Matrix4(),cellSphere=new T.Sphere()
 function localVisibility(eye,overview){
+ camera.updateMatrixWorld()
+ viewVolume.setFromProjectionMatrix(screenProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+ const sunVolume=sun.shadow.getFrustum()
+ if(renderer.shadowMap.needsUpdate){
+  sun.updateWorldMatrix(true,false)
+  sun.target.updateWorldMatrix(true,false)
+  sun.shadow.updateMatrices(sun)
+ }
  for(let [center,radius,meshes] of boughs){
   const d=Math.hypot(eye.x-center.x,eye.z-center.z)
   const level=overview?2:d<radius+(movingDetail?7:30)?0:d<radius+(movingDetail?38:78)?1:d<radius+(movingDetail?165:260)?2:3
@@ -185,6 +199,9 @@ function localVisibility(eye,overview){
   if(movingDetail&&limit<=150)limit*=.769
   let visible=(!mesh.userData.mallView||mesh.userData.mallView===mallView)&&!overview&&(d<(radius+limit*(limit<125?zoomWeight:1))**2)
   if(visible&&block){
+   cellSphere.set(center,radius+.00001)
+   if(!viewVolume.intersectsSphere(cellSphere)&&
+     !(renderer.shadowMap.needsUpdate&&castsSun(block.m,block.lod)&&sunVolume.intersectsSphere(cellSphere)))continue
    cell[0]=mesh=compileBlock(block,false)
    cell[4]=null
   }

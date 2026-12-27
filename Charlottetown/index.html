@@ -5,8 +5,14 @@
 <meta name="theme-color" content="#15221f"><title>Charlottetown · Street explorer</title>
 <link rel="stylesheet" href="./ui.css"></head>
 <body>
-<div role="status" id="loading">
- <div class="loadInner"><span class="eyebrow">Prince Edward Island</span><div class="loadTitle">Charlottetown</div><div class="bar"><i></i></div><span id="status">Preparing the streets…</span></div>
+<div id="loading" role="status" aria-atomic="true">
+ <img src="./House.jpg" alt="" fetchpriority="high">
+ <div class="loadInner">
+  <span class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 13 4 9a8 8 0 1 1 16 0q0 4-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Prince Edward Island</span>
+  <div class="loadTitle">Charlottetown</div>
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <span id="status">Opening Maloney Drive…</span>
+ </div>
 </div>
 <iframe id="viewer" hidden allowfullscreen title="Google Street View"></iframe>
 <button hidden id="back" class="round"><svg viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7M2 12h20"/></svg>Return to 3D</button>

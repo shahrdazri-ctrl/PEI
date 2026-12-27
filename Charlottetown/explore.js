@@ -8,7 +8,7 @@ const overviewBounds=(()=>{
 })()
 const [minX,maxX,minZ,maxZ]=overviewBounds
 const stops=presets.map(([name,pid,compass,pitch,fov])=>pid?[...lookup.get(pid).slice(0,2),compass-245,pitch,fov]:[(minX+maxX)*.5,(minZ+maxZ)*.5,0,-89.98,58])
-let selected=-1,x=0,z=0,heading=0,pitch=0,fov=62,bird=false,playing=false,dirty=true,lastTime=0,keys={},tour=0,live=false
+let selected=-1,x=0,z=0,heading=0,pitch=0,fov=62,bird=false,playing=false,lastTime=0,keys={},tour=0,live=false
 let driving=false,enableBob=false,flyZoom=1,hintTimer,stickX=0,stickZ=0,trip=0,runTime=0,looking=false,fitHeight=0,menuOpen=false,timeFlow=0
 const dialogs=[...document.querySelectorAll('dialog')]
 const mainUI=document.body
