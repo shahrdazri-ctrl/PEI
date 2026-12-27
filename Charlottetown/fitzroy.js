@@ -115,11 +115,6 @@ const fitzroyCuts=[
  }
  noParkingRoundel(p,58.812,5.684,pi*.5)
  for(let x of [97.294,103.367])noParkingRoundel(p,x,5.917,pi*.5)
- for(let x of [91.681,110.147,122.534]){
-  const z=side.edge(x,2)
-  stripe(x,z,x,z-2.14,.092,amber)
-  stripe(x-.492,z-2.14,x+.494,z-2.14,.086,amber)
- }
  grate(p,58.711,-.916,.284)
  grate(p,67.896,.17,.293)
  grate(p,88.617,4.938,.356)

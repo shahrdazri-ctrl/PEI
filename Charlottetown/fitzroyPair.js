@@ -46,7 +46,7 @@
   const n=Math.round((b-a)/.241)
   for(let j=0;j<n;j++){
    let len=stop-start-(start>2&&j===0?.293:0),x=start+len*.5
-   box(front,x,a+(b-a)*(j+.5)/n,.049,len,(b-a)/n-.012,.062,j%2===1?clay:0xb57970,'wood')
+   box(front,x,a+(b-a)*(j+.5)/n,.049,len,(b-a)/n-.012,.062,j%2===1?clay:0xb57970)
   }
  }
  // Narrow individual frames, reed blinds on the lower row and the dark
@@ -56,8 +56,8 @@
   box(q,(x+u)*.5,mid,.092,span+.098,h+.111,.069,cream)
   for(let i=0;i<n;i++){
    const a=x+step*(i+.5),pane=group(a,mid,.119,0,q)
-   box(pane,0,0,.024,step-.066,h,.068,soot)
-   box(pane,0,0,.065,step-.093,h-.058,.019,drawn?pick([0x90613f,0x845e46,0x976d4e]):pick([0x4c5753,0x434b49,0x687270]),drawn?'wood':'glass')
+   box(pane,0,0,.024,step-.066,h,.068,cream)
+   box(pane,0,0,.065,step-.126,h-.058,.019,drawn?pick([0x90613f,0x845e46,0x976d4e]):pick([0x4c5753,0x434b49,0x687270]),drawn?'wood':'glass')
    if(drawn)for(let k=-2;k<=2;k++)box(pane,.146*k*step,0,.086,.006,h-.099,.011,k%2?0x654736:0xae7953)
    box(pane,0,.126,.094,step-.074,.032,.023,0x453c37)
    for(let s of [-1,1])box(pane,step*s*.147,h*.266,.091,.014,h*.425,.011,0x645f59)
@@ -102,6 +102,7 @@
   beam(landing,[s*.528,1.656,1.25],[s*.528,.754,2.966],.028,old)
  }
  steps(landing,0,1.273,1.191,1.068,7,.249,0,old)
+ for(let i=0;i<7;i++)box(landing,0,1.08-i*.17,1.5+i*.249,1.012,.165,.047,0x776b5e,'wood')
  box(landing,0,.086,3.129,1.349,.151,.418,0xb4a99d,'cement')
  const gate=group(1.538,1.179,.857,-.521,landing)
  gate.rotation.z=-.21
@@ -123,21 +124,21 @@
  box(p,98.356,2.932,86.327,8.461,.11,1.423,0x95908a,'tin')
  privacyPanels(p,93.27,85.926,0,10.774,1.656,0x998372)
  onSite(p,102.925,91.852,(u,t)=>tree(u,t,9.617,3.412,0x5b712f,28,.863,.483))
- onSite(p,105.807,112.386,(u,t)=>tree(u,t,3.43,1.056,0x677943,18,.371))
+ onSite(p,105.807,112.386,(u,t)=>tree(u,t,3.313,.769,0x809248,11,.273))
  chimneypot(body,-1.283,8.648,-5.962,.445,1.478,0x8c5744)
  for(let x of [104.536,107.249,108.678,109.01])plant(p,x,109.852,.496,x<105?1.744:.641,0x485225)
  gardenFringe(p,[104.516,109.407],[109.433,109.815],.46,.635,332,[0x4c5d2a,0x7b772c,0x5a6b24])
  gardenFringe(p,[108.645,110.405],[109.929,110.677],.316,.688,272,[0x8b832b,0x56662d,0x9d843a])
  // Angled work trailer with its pair of hinged loading ramps pointing up.
- const cart=group(114.171,0,110.764,.059,p)
+ const cart=group(114.096,0,110.556,.128,p)
  recordParcel(cart,0,-1.949,2.371,4.182,false,1)
  const frame=0x282830,brown=0x906948,bare=0x645445
  box(cart,0,.438,-1.964,2.131,.163,4.016,frame)
  box(cart,0,.548,-1.973,2.051,.112,3.951,0x78614d,'wood')
  box(cart,0,1.109,-3.926,2.044,1.053,.081,brown,'wood')
  for(let s of [-1,1]){
-  box(cart,s*.991,1.093,-2.031,.081,1.082,3.862,brown,'wood')
-  box(cart,s*.986,1.65,-2.023,.087,.059,3.911,bare)
+  box(cart,s*.991,1.193,-2.031,.081,1.282,3.862,brown,'wood')
+  box(cart,s*.986,1.828,-2.023,.087,.059,3.911,bare)
   box(cart,s*.417,.637,-1.969,.112,.063,3.019,0x97765d,'wood')
   box(cart,s*.773,.707,-1.914,.093,.102,3.208,bare,'wood').rotation.y=.137*s
   box(cart,s*1.073,.682,-1.969,.043,.048,3.869,frame)
@@ -160,9 +161,13 @@
  }
  patch(cart,0,-.381,3.717,8.617,0x978a75,'lot',.022)
  shade(cart,0,-1.73,3.167,5.837)
- onSite(p,116.713,108.535,(x,s)=>tree(x,s,11.16,3.828,0x364925,37,1.041,.576))
+ onSite(p,116.425,107.037,(x,s)=>tree(x,s,11.16,3.828,0x364925,37,1.041,.576))
  onSite(p,117.839,111.206,(x,s)=>tree(x,s,9.801,3.341,0x3b542a,29,.891,.221))
  for(let i=0;i<3;i++)container(p,116.699+i*.719,110.427,i===0?0x375335:0x272929)
  for(let j=0;j<4;j++)plant(p,116.729+j*.462,112.168,1.16,1.862,0x697d39)
+ for(let x of [113.729,116.381,118.262])plant(p,x,101.941,1.956,range(6.29,8.917),0x485528)
+ for(let j=0;j<5;j++)onSite(p,116.691,105.692+j*.996,(X,S)=>spray(X,2.337,-S,1.39,1.58,1.193,0x435028))
+ gardenFringe(p,[112.552,113.554],[118.217,113.916],.711,.327,381,[0x715929,0x4b4d28,0xa79043])
+ plant(p,103.39,111.964,.831,2.207,0x33411c)
  seed=save
 }
