@@ -1,0 +1,80 @@
+{
+ "basis": [
+  -59.982,
+  531.884,
+  0.0097
+ ],
+ "stations": [
+  [
+   -426.55,
+   604.97,
+   "93WGevWkqcRYlH_Eyp_Psw"
+  ],
+  [
+   -415.34,
+   601.69,
+   "uUGfesPW9JTeiFfTfDfZaw"
+  ],
+  [
+   -406.44,
+   601.3,
+   "CR1jFefq7EGxwf8p7Es1Ew"
+  ],
+  [
+   -403.74,
+   602.46,
+   "Y85Y2TjPz2nfZDKKmcd33w"
+  ],
+  [
+   -393.42,
+   601.84,
+   "_46a4MpGG89-2tKVrb2reA"
+  ],
+  [
+   -383.09,
+   601.23,
+   "hEqQ1pNihU5BsI3VmWJkhg"
+  ]
+ ],
+ "facades": {
+  "Orlebar • blue cross gable": [
+   [
+    3,
+    245,
+    542,
+    null,
+    92
+   ],
+   [
+    4,
+    245,
+    94,
+    623,
+    96
+   ],
+   [
+    5,
+    245,
+    null,
+    174,
+    94
+   ]
+  ],
+  "Orlebar • dormer base": [
+   [
+    3,
+    245,
+    682,
+    765,
+    75
+   ],
+   [
+    4,
+    245,
+    319,
+    372,
+    76
+   ]
+  ]
+ }
+}

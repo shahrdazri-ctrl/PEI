@@ -18,7 +18,7 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 
 ## Explore Charlottetown
 
-The current build connects 3.72 km across 12 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 110 views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
+The current source connects 4.03 km across 14 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 126 views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
@@ -40,3 +40,4 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 - [The expanded district](https://github.com/shahrdazri-ctrl/PEI/tree/d4d0e38ebc75203e9eaef4a93b70f8adead79c33/Charlottetown) connects Young, Upper Prince, Summer, Pond, Gerald, Walthen, Hillcrest and part of Upper Hillsborough. It includes 372 Street View reference positions, a switch between storefronts seen on different dates, and checks for collisions, lighting and navigation.
 - [The Three.js application](https://github.com/shahrdazri-ctrl/PEI/tree/421091d26839faee064b440dfe89d14fa5ef2dd9/Charlottetown/src/) includes an ES module entry point, Vite development server, lighting loader and optional portable export.
 - [Upper Hillsborough Street](Charlottetown/upperHill.js) now continues past the solar panels to the twin porch gables. The [tanker](Charlottetown/petroleumTruck.js) and [motorcycle](Charlottetown/upperHillMotorbike.js) have their own Three.js models.
+- [Upper Hillsborough to Euston](Charlottetown/upperHillSouth.js) connects the twin dormers, the green fire escape and the [corner shop](Charlottetown/eustonShop.js) to the [Hillsborough crossing](Charlottetown/eustonJunction.js).

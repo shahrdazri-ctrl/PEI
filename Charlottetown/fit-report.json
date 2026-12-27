@@ -994,6 +994,906 @@
     "evaluations": 3,
     "perturbations": 128
   },
+  "eustonEast/Euston \u2022 shop windows": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      17.56,
+      10.36,
+      -6.57,
+      4.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        null,
+        -1.3
+      ],
+      [
+        0.0,
+        0.0,
+        1.3
+      ]
+    ],
+    "rmsPx": 0.82,
+    "sensitivityMetres": [
+      0.17,
+      0.33,
+      0.26,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 gable return": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      13.58,
+      6.94,
+      -6.39,
+      7.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        -5.8
+      ],
+      [
+        null,
+        -4.4,
+        1.7
+      ],
+      [
+        0.3,
+        5.4,
+        2.9
+      ]
+    ],
+    "rmsPx": 3.42,
+    "sensitivityMetres": [
+      0.18,
+      0.21,
+      0.22,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 mansard east wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      17.71,
+      8.82,
+      10.63,
+      7.5
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.7,
+        -7.1,
+        -0.9
+      ],
+      [
+        -4.6,
+        6.8,
+        -2.1
+      ],
+      [
+        -0.3,
+        null,
+        3.3
+      ]
+    ],
+    "rmsPx": 4.56,
+    "sensitivityMetres": [
+      0.15,
+      0.21,
+      0.22,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 mansard extension": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      24.38,
+      4.36,
+      10.52,
+      6.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        6.6,
+        -0.6
+      ],
+      [
+        -5.1,
+        -7.0,
+        -0.5
+      ],
+      [
+        5.0,
+        0.1,
+        1.1
+      ]
+    ],
+    "rmsPx": 4.27,
+    "sensitivityMetres": [
+      0.15,
+      0.15,
+      0.22,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 grey eave": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      36.33,
+      17.77,
+      -6.33,
+      7.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        5.8,
+        null,
+        0.9
+      ],
+      [
+        null,
+        5.4,
+        9.7
+      ],
+      [
+        -5.6,
+        null,
+        -5.3
+      ],
+      [
+        null,
+        -5.2,
+        -1.8
+      ]
+    ],
+    "rmsPx": 5.56,
+    "sensitivityMetres": [
+      0.14,
+      0.26,
+      0.17,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 red overhang": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      45.77,
+      10.48,
+      18.16,
+      5.3
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.4,
+        -0.7
+      ],
+      [
+        -0.4,
+        0.4,
+        0.7
+      ]
+    ],
+    "rmsPx": 0.48,
+    "sensitivityMetres": [
+      0.18,
+      0.43,
+      0.64,
+      0.18
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 grey far window": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      43.1,
+      1.0,
+      -6.64,
+      4.01
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        -0.9,
+        -0.7
+      ],
+      [
+        -0.6,
+        1.3,
+        -3.9
+      ],
+      [
+        -0.5,
+        0.5,
+        3.3
+      ]
+    ],
+    "rmsPx": 1.85,
+    "sensitivityMetres": [
+      0.18,
+      0.08,
+      0.16,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 grey far pair": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      39.11,
+      2.89,
+      -6.58,
+      3.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.4,
+        -2.4,
+        -1.2
+      ],
+      [
+        -1.3,
+        3.2,
+        1.1
+      ]
+    ],
+    "rmsPx": 2.07,
+    "sensitivityMetres": [
+      0.18,
+      0.12,
+      0.26,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 red fascia band": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      45.75,
+      9.88,
+      18.22,
+      3.59
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.6,
+        -0.6,
+        -1.1
+      ],
+      [
+        -0.6,
+        0.7,
+        1.1
+      ]
+    ],
+    "rmsPx": 0.81,
+    "sensitivityMetres": [
+      0.18,
+      0.41,
+      0.64,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonEast/Euston \u2022 next gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      52.5,
+      9.99,
+      -6.65,
+      7.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        null,
+        2.8
+      ],
+      [
+        0.0,
+        0.0,
+        -2.7
+      ]
+    ],
+    "rmsPx": 1.73,
+    "sensitivityMetres": [
+      0.22,
+      0.37,
+      0.25,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 cream gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -6.54,
+      6.32,
+      -8.49,
+      6.97
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.5,
+        2.5,
+        1.3
+      ],
+      [
+        2.5,
+        -2.5,
+        -1.3
+      ]
+    ],
+    "rmsPx": 2.19,
+    "sensitivityMetres": [
+      0.18,
+      0.22,
+      0.3,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 screened porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -7.77,
+      3.55,
+      -6.73,
+      4.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        -0.5,
+        1.7
+      ],
+      [
+        -0.5,
+        0.5,
+        -1.7
+      ]
+    ],
+    "rmsPx": 1.03,
+    "sensitivityMetres": [
+      0.19,
+      0.13,
+      0.26,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 side dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -11.95,
+      1.77,
+      -12.75,
+      5.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.0,
+        2.0,
+        5.5
+      ],
+      [
+        2.0,
+        -2.0,
+        -5.5
+      ]
+    ],
+    "rmsPx": 3.59,
+    "sensitivityMetres": [
+      0.19,
+      0.16,
+      0.45,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 green twin gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -23.38,
+      16.34,
+      11.9,
+      7.89
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.5,
+        null,
+        8.0
+      ],
+      [
+        -13.4,
+        1.9,
+        -2.9
+      ],
+      [
+        4.1,
+        -1.8,
+        -1.8
+      ]
+    ],
+    "rmsPx": 5.91,
+    "sensitivityMetres": [
+      0.14,
+      0.3,
+      0.23,
+      0.14
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 green west bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -28.86,
+      3.43,
+      11.49,
+      7.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.3,
+        0.0,
+        -0.9
+      ],
+      [
+        -2.0,
+        0.6,
+        1.2
+      ],
+      [
+        1.6,
+        -0.6,
+        -0.2
+      ]
+    ],
+    "rmsPx": 1.02,
+    "sensitivityMetres": [
+      0.13,
+      0.14,
+      0.31,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 slate blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -27.84,
+      8.86,
+      -8.69,
+      7.04
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.2,
+        0.0,
+        5.8
+      ],
+      [
+        5.3,
+        -1.0,
+        0.4
+      ],
+      [
+        null,
+        0.9,
+        -7.6
+      ]
+    ],
+    "rmsPx": 4.33,
+    "sensitivityMetres": [
+      0.14,
+      0.19,
+      0.25,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 dark blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -42.67,
+      13.16,
+      -8.05,
+      6.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        5.0,
+        2.6
+      ],
+      [
+        null,
+        0.4,
+        0.3
+      ],
+      [
+        -17.9,
+        -6.6,
+        1.4
+      ],
+      [
+        18.9,
+        null,
+        -6.7
+      ]
+    ],
+    "rmsPx": 9.44,
+    "sensitivityMetres": [
+      0.11,
+      0.22,
+      0.16,
+      0.09
+    ],
+    "evaluations": 7,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 dark blue walls": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -42.53,
+      12.32,
+      -8.48,
+      6.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        2.7,
+        2.3
+      ],
+      [
+        null,
+        1.6,
+        1.9
+      ],
+      [
+        -10.0,
+        -6.6,
+        -0.1
+      ],
+      [
+        10.2,
+        null,
+        -6.2
+      ]
+    ],
+    "rmsPx": 5.83,
+    "sensitivityMetres": [
+      0.11,
+      0.22,
+      0.17,
+      0.09
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 red gable at crossing": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -42.25,
+      8.51,
+      11.85,
+      7.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.2,
+        -5.2,
+        1.8
+      ],
+      [
+        0.0,
+        0.5,
+        0.4
+      ],
+      [
+        -4.1,
+        3.9,
+        -2.2
+      ]
+    ],
+    "rmsPx": 3.08,
+    "sensitivityMetres": [
+      0.18,
+      0.23,
+      0.31,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 red white peak": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -42.27,
+      4.86,
+      11.2,
+      8.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -1.0,
+        -1.0
+      ],
+      [
+        9.7,
+        -3.6,
+        -1.5
+      ],
+      [
+        -7.8,
+        6.0,
+        2.8
+      ]
+    ],
+    "rmsPx": 4.89,
+    "sensitivityMetres": [
+      0.18,
+      0.16,
+      0.29,
+      0.16
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 slate blue bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -27.89,
+      2.42,
+      -8.3,
+      7.23
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        1.3,
+        0.3
+      ],
+      [
+        -1.4,
+        0.5,
+        1.0
+      ],
+      [
+        1.5,
+        -1.8,
+        -1.3
+      ]
+    ],
+    "rmsPx": 1.19,
+    "sensitivityMetres": [
+      0.15,
+      0.08,
+      0.21,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 green east bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -18.22,
+      3.28,
+      11.73,
+      7.87
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.5,
+        -1.2,
+        8.4
+      ],
+      [
+        -0.5,
+        1.9,
+        -1.5
+      ],
+      [
+        0.0,
+        -0.7,
+        -3.4
+      ]
+    ],
+    "rmsPx": 3.17,
+    "sensitivityMetres": [
+      0.15,
+      0.13,
+      0.23,
+      0.15
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "eustonWest/Euston \u2022 green central dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -23.46,
+      2.74,
+      12.9,
+      10.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        6.1,
+        -0.5,
+        -1.1
+      ],
+      [
+        -2.3,
+        -6.8,
+        3.1
+      ],
+      [
+        -2.2,
+        3.8,
+        -1.1
+      ],
+      [
+        0.3,
+        1.6,
+        -0.5
+      ]
+    ],
+    "rmsPx": 3.2,
+    "sensitivityMetres": [
+      0.13,
+      0.11,
+      0.19,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "gerald/Rear garage": {
     "xwhz_key": [
       "centre",
@@ -2419,6 +3319,306 @@
     "evaluations": 3,
     "perturbations": 128
   },
+  "hillsborough/Hillsborough \u2022 split colour mansard": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -16.55,
+      12.15,
+      13.33,
+      7.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.4,
+        2.0,
+        -1.6
+      ],
+      [
+        -1.5,
+        -2.2,
+        -0.6
+      ],
+      [
+        0.4,
+        1.1,
+        1.8
+      ]
+    ],
+    "rmsPx": 1.5,
+    "sensitivityMetres": [
+      0.14,
+      0.28,
+      0.29,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 cedar row": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -33.33,
+      11.88,
+      13.7,
+      5.94
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.5,
+        null,
+        -3.2
+      ],
+      [
+        3.6,
+        1.7,
+        0.4
+      ],
+      [
+        -0.7,
+        -1.7,
+        2.6
+      ]
+    ],
+    "rmsPx": 2.29,
+    "sensitivityMetres": [
+      0.16,
+      0.26,
+      0.27,
+      0.13
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 east sunroom": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -16.89,
+      5.09,
+      12.09,
+      3.36
+    ],
+    "projectedOffsetsPx": [
+      [
+        7.3,
+        -4.5,
+        -1.3
+      ],
+      [
+        -4.3,
+        1.6,
+        1.1
+      ],
+      [
+        0.4,
+        0.5,
+        -0.1
+      ]
+    ],
+    "rmsPx": 3.3,
+    "sensitivityMetres": [
+      0.14,
+      0.18,
+      0.27,
+      0.11
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 cream triple": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -44.39,
+      9.29,
+      13.78,
+      7.16
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.1,
+        0.8,
+        1.8
+      ],
+      [
+        -4.3,
+        -5.7,
+        0.1
+      ],
+      [
+        0.6,
+        3.7,
+        -2.0
+      ]
+    ],
+    "rmsPx": 3.03,
+    "sensitivityMetres": [
+      0.17,
+      0.22,
+      0.29,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 cream hip dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -44.42,
+      1.96,
+      13.49,
+      7.99
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.3,
+        -2.5
+      ],
+      [
+        0.3,
+        -0.3,
+        2.6
+      ]
+    ],
+    "rmsPx": 1.5,
+    "sensitivityMetres": [
+      0.18,
+      0.19,
+      0.53,
+      0.22
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 gable with two entries": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -55.17,
+      8.44,
+      13.93,
+      5.8
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.9,
+        -1.9,
+        0.2
+      ],
+      [
+        -2.0,
+        1.9,
+        -0.2
+      ]
+    ],
+    "rmsPx": 1.59,
+    "sensitivityMetres": [
+      0.5,
+      0.4,
+      0.65,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue bungalow": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -53.55,
+      12.43,
+      -13.96,
+      4.99
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -0.0,
+        -2.7
+      ],
+      [
+        -0.0,
+        0.0,
+        2.7
+      ]
+    ],
+    "rmsPx": 1.69,
+    "sensitivityMetres": [
+      0.42,
+      0.5,
+      0.51,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -53.35,
+      2.93,
+      -13.8,
+      6.37
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.4,
+        -2.0
+      ],
+      [
+        -0.4,
+        0.4,
+        2.0
+      ]
+    ],
+    "rmsPx": 1.19,
+    "sensitivityMetres": [
+      0.43,
+      0.18,
+      0.54,
+      0.2
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
   "maloney/Light blue residence": {
     "xwhz_key": [
       "centre",
@@ -3267,6 +4467,81 @@
       0.16
     ],
     "evaluations": 4,
+    "perturbations": 128
+  },
+  "orlebarSouth/Orlebar \u2022 blue cross gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -335.05,
+      12.38,
+      60.49,
+      5.98
+    ],
+    "projectedOffsetsPx": [
+      [
+        -10.3,
+        null,
+        18.0
+      ],
+      [
+        6.8,
+        5.2,
+        0.8
+      ],
+      [
+        null,
+        -4.2,
+        -13.0
+      ]
+    ],
+    "rmsPx": 9.94,
+    "sensitivityMetres": [
+      0.15,
+      0.27,
+      0.16,
+      0.09
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "orlebarSouth/Orlebar \u2022 dormer base": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -335.67,
+      1.72,
+      59.95,
+      6.97
+    ],
+    "projectedOffsetsPx": [
+      [
+        9.4,
+        -12.8,
+        8.9
+      ],
+      [
+        -6.6,
+        7.8,
+        -6.6
+      ]
+    ],
+    "rmsPx": 8.93,
+    "sensitivityMetres": [
+      0.2,
+      0.1,
+      0.28,
+      0.16
+    ],
+    "evaluations": 5,
     "perturbations": 128
   },
   "plaza/Value doorway": {
@@ -8972,6 +10247,611 @@
       0.15
     ],
     "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 mint twins": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -230.6,
+      11.25,
+      -0.73,
+      4.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        0.0,
+        -2.8
+      ],
+      [
+        0.0,
+        -0.0,
+        3.1
+      ]
+    ],
+    "rmsPx": 1.87,
+    "sensitivityMetres": [
+      0.16,
+      0.35,
+      0.29,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 sage with pumpkins": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -245.32,
+      12.18,
+      -0.2,
+      7.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -3.5,
+        -18.6
+      ],
+      [
+        5.1,
+        4.1,
+        0.8
+      ],
+      [
+        -5.9,
+        null,
+        13.6
+      ]
+    ],
+    "rmsPx": 9.44,
+    "sensitivityMetres": [
+      0.13,
+      0.27,
+      0.17,
+      0.12
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 umber scallops": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -257.32,
+      6.89,
+      0.56,
+      5.91
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        0.0,
+        -2.7
+      ],
+      [
+        -0.0,
+        null,
+        2.7
+      ]
+    ],
+    "rmsPx": 1.7,
+    "sensitivityMetres": [
+      0.17,
+      0.27,
+      0.26,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 daffodil bungalow": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -276.32,
+      10.81,
+      -3.22,
+      4.09
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.7,
+        3.3,
+        -1.3
+      ],
+      [
+        9.3,
+        -9.2,
+        4.2
+      ],
+      [
+        -3.9,
+        1.6,
+        -2.2
+      ]
+    ],
+    "rmsPx": 5.01,
+    "sensitivityMetres": [
+      0.14,
+      0.35,
+      0.34,
+      0.1
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 red and scalloped": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -294.96,
+      10.54,
+      1.44,
+      3.87
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -2.5,
+        -14.8
+      ],
+      [
+        2.5,
+        2.6,
+        0.7
+      ],
+      [
+        -2.7,
+        null,
+        8.0
+      ]
+    ],
+    "rmsPx": 6.64,
+    "sensitivityMetres": [
+      0.14,
+      0.3,
+      0.14,
+      0.06
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 olive shingles": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -308.21,
+      12.03,
+      -0.07,
+      4.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        0.0,
+        -3.5
+      ],
+      [
+        0.0,
+        -0.0,
+        3.7
+      ]
+    ],
+    "rmsPx": 2.3,
+    "sensitivityMetres": [
+      0.29,
+      0.49,
+      0.26,
+      0.09
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 porch arch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -334.57,
+      8.08,
+      0.89,
+      5.34
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -4.7,
+        -11.6
+      ],
+      [
+        6.2,
+        5.3,
+        1.9
+      ],
+      [
+        -8.0,
+        null,
+        4.4
+      ]
+    ],
+    "rmsPx": 6.67,
+    "sensitivityMetres": [
+      0.14,
+      0.24,
+      0.15,
+      0.09
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 star porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -349.38,
+      6.82,
+      1.58,
+      6.23
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -0.0,
+        3.3
+      ],
+      [
+        0.1,
+        null,
+        -3.7
+      ]
+    ],
+    "rmsPx": 2.23,
+    "sensitivityMetres": [
+      0.17,
+      0.26,
+      0.25,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 green fire escape": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -232.63,
+      16.23,
+      15.12,
+      7.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.6,
+        null,
+        6.0
+      ],
+      [
+        4.7,
+        4.2,
+        0.2
+      ],
+      [
+        null,
+        -3.7,
+        -5.1
+      ]
+    ],
+    "rmsPx": 4.57,
+    "sensitivityMetres": [
+      0.13,
+      0.28,
+      0.22,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 charcoal box bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -270.94,
+      9.77,
+      15.08,
+      4.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        0.5,
+        -1.0
+      ],
+      [
+        0.5,
+        -0.5,
+        1.0
+      ]
+    ],
+    "rmsPx": 0.68,
+    "sensitivityMetres": [
+      0.19,
+      0.32,
+      0.29,
+      0.09
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 carved peak": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -283.54,
+      6.67,
+      20.56,
+      6.33
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.8,
+        3.0,
+        0.2
+      ],
+      [
+        7.4,
+        -10.0,
+        -6.2
+      ],
+      [
+        -1.8,
+        2.0,
+        5.6
+      ]
+    ],
+    "rmsPx": 5.26,
+    "sensitivityMetres": [
+      0.15,
+      0.18,
+      0.25,
+      0.16
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 black sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -302.24,
+      8.79,
+      14.35,
+      4.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        1.4,
+        -0.4
+      ],
+      [
+        1.3,
+        -1.4,
+        0.4
+      ]
+    ],
+    "rmsPx": 1.15,
+    "sensitivityMetres": [
+      0.19,
+      0.3,
+      0.28,
+      0.1
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 marine shingles": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -321.72,
+      11.83,
+      15.84,
+      4.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -4.2,
+        2.2,
+        -3.6
+      ],
+      [
+        3.8,
+        -0.6,
+        1.2
+      ],
+      [
+        null,
+        -1.3,
+        1.6
+      ]
+    ],
+    "rmsPx": 2.62,
+    "sensitivityMetres": [
+      0.16,
+      0.27,
+      0.18,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 turquoise door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -334.2,
+      10.39,
+      16.29,
+      6.23
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.8,
+        -0.7,
+        -9.1
+      ],
+      [
+        1.7,
+        3.8,
+        0.5
+      ],
+      [
+        null,
+        -2.4,
+        4.8
+      ]
+    ],
+    "rmsPx": 4.07,
+    "sensitivityMetres": [
+      0.15,
+      0.23,
+      0.19,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 recessed entrance": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -364.87,
+      11.96,
+      16.13,
+      9.5
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -0.4,
+        2.4
+      ],
+      [
+        -0.1,
+        -0.2,
+        -1.8
+      ]
+    ],
+    "rmsPx": 1.27,
+    "sensitivityMetres": [
+      0.18,
+      0.37,
+      0.26,
+      0.22
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 hydrangea corner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -377.62,
+      14.74,
+      0.72,
+      6.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        25.8,
+        -1.9,
+        3.4
+      ],
+      [
+        null,
+        2.8,
+        -11.9
+      ],
+      [
+        -1.1,
+        -1.1,
+        16.5
+      ]
+    ],
+    "rmsPx": 11.74,
+    "sensitivityMetres": [
+      0.6,
+      0.93,
+      0.4,
+      0.24
+    ],
+    "evaluations": 10,
     "perturbations": 128
   },
   "upperPrinceGerald/114 gable sash": {
