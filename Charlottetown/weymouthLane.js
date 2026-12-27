@@ -16,6 +16,9 @@
  hostaClump(p,143.572,lawn(143.57,169.85),169.85,.481,.408,0x60733b,0x738137,34)
  hostaClump(p,144.011,lawn(144.02,174.52),174.52,.538,.392,0x638135,0x97b542,37)
  onSite(p,144.067,170.303,(x,s)=>fir(x,s,.409,2.066,0x334c26))
+ clippedShrub(p,143.409,.272,168.016,.534,1.223,.553,0x536420,.832)
+ clippedShrub(p,143.687,.326,170.362,.501,1.313,.527,0x3e5329,.804)
+ clippedShrub(p,144.126,.351,171.177,1.287,.577,.714,0x425828,.86)
  gardenFringe(p,[143.637,167.693],[144.421,169.26],.272,.258,149,[0x62903e,0x59722f,0x735c32],lawn)
  // Looser, taller foliage to either side of the barrel-roof porch.
  const before=seed
