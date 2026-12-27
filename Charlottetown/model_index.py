@@ -54,7 +54,7 @@ def index_models(root, cameras, rows, link):
             'The first column opens the source code. The other links open Google Maps. '
             'Numbered links show additional measurements of the same feature.', '',
             'A *review* link marks a separate inspection angle. '
-            'The [CSV](Street-View.csv) also lists additional angles by street and camera, including close-ups. '
+            'The [full CSV](Street-View.csv) and [CSVs by camera street](street-view/README.md) include close-ups. '
             'The camera address can differ from the façade in view. '
             'Its **View type** column distinguishes recorded views from measurement frames. '
             'See [all cameras](Camera-positions.csv) for the positions between buildings.', '']

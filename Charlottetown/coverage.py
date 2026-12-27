@@ -60,6 +60,37 @@ def source_catalog(views):
                        separators=(',', ':')) + '\n').encode('utf-8')
 
 
+def street_tables(root, cameras, views):
+    """Split the same rows by camera street. A junction can show multiple streets."""
+    exports = {}
+    folder = root / 'street-view'
+    page = [
+        '# Street View by camera street', '',
+        'Open a street CSV and search for an address, feature or JavaScript filename. '
+        'Click a **Street View link** for the photo. Paste the link into **Places** in the 3D viewer '
+        'to return to that camera and direction.', '',
+        'A camera can look towards another street. For all angles of a building, including '
+        'views from cross streets, use the [index by JavaScript file](../Model-references.md). '
+        'Some roads have cameras beyond the edge of the current model.', '',
+        '| Camera street | Views | Camera positions |',
+        '| --- | ---: | ---: |',
+    ]
+    for street in sorted({r[0] for r in cameras[1:]}):
+        selected = [r for r in views[1:] if r[5] == street]
+        count = sum(r[0] == street for r in cameras[1:])
+        name = re.sub(r'[^a-z0-9]+', '-', street.lower()).strip('-') + '.csv'
+        path = folder / name
+        require(name != '.csv' and path not in exports, f'Check camera street name {street}')
+        exports[path] = table([views[0], *selected])
+        page.append(f'| [{street}]({name}) | {len(selected):,} | {count:,} |')
+    page.extend(['',
+        f'[All {len(views)-1:,} views in one CSV](../Street-View.csv) · '
+        f'[All {len(cameras)-1:,} camera positions](../Camera-positions.csv) · '
+        '[How to add references](../README.md#street-view-references)', ''])
+    exports[folder / 'README.md'] = '\n'.join(page).encode('utf-8')
+    return exports
+
+
 def registers(root):
     seen, cameras, views = {}, [CAMERAS], [OBSERVATIONS.copy()]
     streets = load(root / 'cameras.json')
@@ -160,6 +191,8 @@ def registers(root):
                root / 'Street-View.csv': table(views),
                root / 'assets' / 'observations.json': source_catalog(views[1:])}
 
+    exports.update(street_tables(root, cameras, views))
+
     # The original standalone walkthrough stores its 18 IDs in the order of travel.
     legacy = root.parent / 'maloney'
     if (legacy / 'scene.js').exists():
@@ -210,6 +243,7 @@ def main():
             if options.check:
                 stale.append(path.parent.name + '/' + path.name)
             else:
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(content)
         if path.suffix == '.csv':
             print(path.parent.name + '/' + path.name, content.count(b'\n') - 1, 'references')

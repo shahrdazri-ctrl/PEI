@@ -2,7 +2,7 @@
 
 Find a JavaScript filename or a place with **Ctrl+F** or **⌘F**. The first column opens the source code. The other links open Google Maps. Numbered links show additional measurements of the same feature.
 
-A *review* link marks a separate inspection angle. The [CSV](Street-View.csv) also lists additional angles by street and camera, including close-ups. The camera address can differ from the façade in view. Its **View type** column distinguishes recorded views from measurement frames. See [all cameras](Camera-positions.csv) for the positions between buildings.
+A *review* link marks a separate inspection angle. The [full CSV](Street-View.csv) and [CSVs by camera street](street-view/README.md) include close-ups. The camera address can differ from the façade in view. Its **View type** column distinguishes recorded views from measurement frames. See [all cameras](Camera-positions.csv) for the positions between buildings.
 
 [Maloney Drive](#maloney-drive) · [Queen Street](#queen-street) · [Eden Street](#eden-street) · [University Avenue](#university-avenue) · [Young Street](#young-street) · [Upper Prince Street](#upper-prince-street) · [Gerald Street](#gerald-street) · [Walthen Drive](#walthen-drive) · [Hillcrest Avenue](#hillcrest-avenue) · [Upper Hillsborough Street](#upper-hillsborough-street) · [Euston Street](#euston-street) · [Hillsborough Street](#hillsborough-street) · [Fitzroy Street](#fitzroy-street) · [Summer Street](#summer-street) · [Pond Street](#pond-street) · [Ole King Square](#ole-king-square) · [Weymouth Street](#weymouth-street)
 

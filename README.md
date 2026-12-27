@@ -28,7 +28,7 @@ The current source connects 4.60 km across 17 streets. Start at the light-blue h
 
 ## Find a Street View reference
 
-[Browse by JavaScript file](Charlottetown/Model-references.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
+[Browse by JavaScript file](Charlottetown/Model-references.md) · [CSVs by camera street](Charlottetown/street-view/README.md) · [Look up a place or feature](Charlottetown/Street-View.csv) · [Browse all camera positions](Charlottetown/Camera-positions.csv) · [Original Maloney Drive views](maloney/Street-View.csv) · [All 18 original cameras](maloney/Camera-positions.csv)
 
 From street level, **Shift-click a building** or press and hold it to open the Street View references for that part of the model. Press **I** to inspect the centre of the screen. **GitHub ↗** opens the matching JavaScript file. The viewer prioritizes the angles facing the selected surface, so the same house can show different photos first when seen from the next street.
 

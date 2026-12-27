@@ -89,6 +89,23 @@ for street in manifest['streets'].values():
                 reviews[entry['label']] = entry
                 totals['model-sources.json', entry['label']] += 1
 observations = rows('Street-View.csv')
+# The street CSVs must partition the entire register, including additional
+# angles and the rows for which only the measurement frame is known.
+directory = root / 'street-view'
+guide = (directory/'README.md').read_text(encoding='utf-8')
+parts = re.findall(r'^\| \[([^\]]+)\]\(([a-z0-9-]+\.csv)\) \| ([\d,]+) \| ([\d,]+) \|', guide, re.M)
+assert [s for s, *_ in parts] == sorted(read('cameras.json'))
+assert sorted(name for _,name,_,_ in parts) == sorted(p.name for p in directory.glob('*.csv'))
+seen_views = 0
+for street, name, n, count in parts:
+    subset = rows(directory/name)
+    assert subset == [r for r in observations if r['Street'] == street], street
+    assert len(subset) == int(n.replace(',', ''))
+    assert sum(c['Street'] == street for c in cameras) == int(count.replace(',', ''))
+    seen_views += len(subset)
+assert seen_views == len(observations)
+print(len(parts), 'street CSVs cover the full register exactly once')
+
 browser_cases = []
 seen = set()
 for row in observations:

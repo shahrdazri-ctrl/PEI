@@ -1,0 +1,2 @@
+Subject,Street View link,Source file,View number,Station index,Street,Heading,Pitch,Zoom,Street View panorama ID,Model files,Model view,View type
+EastAllenCorner,https://www.google.com/maps/@?api=1&map_action=pano&pano=izY0RiMsphxpix6aBwHVYg&heading=113&pitch=0&fov=100,survey/upperPrinceNorth.json,2,6,Allen Street,113,0,0.4,izY0RiMsphxpix6aBwHVYg,upperNorth.js,"#sv=izY0RiMsphxpix6aBwHVYg,113,0,82.62",Recorded angle
