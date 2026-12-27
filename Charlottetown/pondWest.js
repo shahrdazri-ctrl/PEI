@@ -8,19 +8,22 @@
   let arc=(a,w,y)=>[cx-Math.sin(a)*w,y,cz-s*Math.cos(a)*w]
   for(let j=0;j<17;j++){
    let a=j*pi/34,b=a+pi/34-.002
+   // Pave only the outside of the arc. The centre is turf, running
+   // right up to the inner edge of the sidewalk at the signal.
+   face(p,[[cx-r-.337,.0373,cz-s*(r+.34)],arc(a,r-.061,.0373),arc(b+.002,r-.061,.0373)],0xd4c9c1,'road')
+   face(p,[arc(a,r-1.629,.098),arc(b+.002,r-1.629,.098),[cx,.012,cz]],0xa6a475,'grass')
    face(p,[arc(a,r,.026),arc(b,r,.026),arc(b,r,.127),arc(a,r,.127)],0xaca28d,'cement')
    face(p,[arc(a,r,.127),arc(a,r-.148,.136),arc(b,r-.148,.136),arc(b,r,.127)],0xc4b8a2,'cement')
    face(p,[arc(a,r-.146,.123),arc(b,r-.146,.123),arc(b,r-1.634,.126),arc(a,r-1.634,.126)],0xcfbea7,'cement')
   }
-  apronLot(p,cx-r-.613,cx+.343,cz,cz-s*(r+.567),0xd4c9c1,'road',.0373)
-  patch(p,s<0?-241.203:-240.168,cz+s*1.635,1.671,3.359,0xd9cbb6,'cement',.121)
+  if(s===1)patch(p,-240.168,cz+1.635,1.671,3.359,0xd9cbb6,'cement',.121)
  }
  for(let x of [-240.279,-238.231])patch(p,x,72.941,.213,9.974,0xe7e2d7,'plain',.052)
  patch(p,-235.989,70.864,.373,4.049,0xe7dece,'plain',.049)
  ribbon(p,-236.02,72.911,-224.956,72.749,.129,0xe6ac50,'plain',.047)
  grate(p,-238.103,69.596)
  signPost(p,-235.979,66.731,0,'POND','QUEEN')
- cornerStop(p,-235.919,66.702,pi/2)
+ cornerStop(p,-235.979,66.731,pi/2,true)
  for(let [l,m,t] of [[-238.287,-218.084,4.348],[-209.656,-193.707,1.223],[-187.658,-163.093,1.316],[-152.251,-115.178,5.68]]){
   const count=Math.ceil((m-l)/1.87)
   for(let k=0;k<count;k++){

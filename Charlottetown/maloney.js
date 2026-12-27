@@ -101,7 +101,9 @@ function fence(p,x,z,x2,z2,h=1,c=wood){
 // INCLUDE northYards
 // INCLUDE gardenPatio
 // INCLUDE mintHome
-// INCLUDE hankRoof
+// The timber rear facing Maloney shares the surveyed Pond roof in hankRoof.js.
+// Keep the same random stream for the original windows and blinds.
+for(let i=0;i<56;i++)r()
 // The wings visible from Queen and Pond have closer multi-view fits.
 // Keep the following decorative details seeded as before.
 for(let j=0;j<146;j++)r()
