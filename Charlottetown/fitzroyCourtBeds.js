@@ -29,5 +29,26 @@
   }
  }
  gardenFringe(court,[-2.694,31.865],[1.727,31.72],.366,.149,420,turf,courtGround)
+ // A narrow strip of broken concrete leaves the gate and turns along
+ // the house. Grass comes up through the joints and around the drain.
+ for(let [x,z,w,d,angle] of [[5.619,16.762,.71,.661,.031],[5.762,16.153,.553,.506,-.054],
+  [5.818,15.591,.562,.498,-.082],[5.873,15.017,.631,.523,-.067],[5.819,14.51,.577,.412,.063],
+  [5.984,14.04,.634,.451,.061],[5.946,13.565,.671,.434,-.023],[5.952,13.066,.645,.501,.034],
+  [5.764,12.553,.697,.465,-.029],[5.779,12.074,.733,.422,-.078],[5.831,11.633,.701,.376,.051],
+  [5.763,11.218,.747,.411,-.018],[5.702,10.836,.676,.319,-.036],[5.602,10.41,.703,.429,.068]]){
+  const rock=group(x,courtGround(x,z)-.007,z,angle,court)
+  rock.rotation.x=-Math.atan2(courtGround(x,z+.236)-courtGround(x,z-.236),.472)
+  box(rock,0,0,0,w,.08,d,pick([0x928d85,0x9e988e,0x898380,0x8d8a84]),'cement')
+ }
+ for(let [a,b,c,d,t,n] of [[4.83,17.045,4.51,23.95,.262,582],[3.809,16.512,5.246,15.352,.378,339],
+  [6.28,7.665,6.326,16.94,.154,712],[5.358,10.612,5.323,17.18,.139,372],[-4.611,1.21,-4.566,12.079,.373,670]]){
+  gardenFringe(court,[a,b],[c,d],t,.113,n,turf,courtGround)
+ }
+ for(let j=0;j<5;j++){
+  const z=31.836-j*.64,x=worn(z)+.056*Math.sin(j*1.519)
+  const slab=group(x,courtGround(x,z)+.011,z,range(-.119,.054),court)
+  slab.rotation.x=-.031-.038*j
+  box(slab,0,0,0,range(.628,.854),.091,range(.492,.615),pick([0x79756d,0x68645c,0x68605b]),'cement')
+ }
  gardenFringe(court,[4.228,31.386],[8.226,31.272],.314,.169,361,turf,courtGround)
 }
