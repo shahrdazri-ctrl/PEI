@@ -184,10 +184,18 @@ function localVisibility(eye,overview){
   sun.target.updateWorldMatrix(true,false)
   sun.shadow.updateMatrices(sun)
  }
- for(let [center,radius,meshes] of boughs){
+ for(let [center,radius,meshes,lowerDetail] of boughs){
   const d=Math.hypot(eye.x-center.x,eye.z-center.z)
   const level=overview?2:d<radius+(movingDetail?7:30)?0:d<radius+(movingDetail?38:78)?1:d<radius+(movingDetail?165:260)?2:3
-  for(let k=0;k<3;k++)meshes[k].visible=level===k
+  if(level<3){
+   const mesh=meshes[level]??=lowerDetail(meshes[0],level)
+   if(!mesh.parent){
+    // Let opaque houses and walls write depth before leafy cutouts.
+    mesh.renderOrder=20
+    scene.add(mesh)
+   }
+  }
+  for(let k=0;k<3;k++)if(meshes[k])meshes[k].visible=level===k
  }
  const zoomWeight=T.MathUtils.clamp(65/camera.fov,1,2.46)
  const visibleSignDistance=(movingDetail?77:143)*zoomWeight

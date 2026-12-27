@@ -2,7 +2,6 @@
 // with small porous octahedra inside the leafy parts for indirect sky obstruction.
 const sprays=[],twigs=[],windClock={value:0}
 const greens=[0x506930,0x838c36,0x5a7335,0x778c34,0x39542b]
-const leafColors=new Map()
 function pushFrond(origin,target,width,col,lum,kind=0,lean=0){
  const D=target.clone().sub(origin)
  if(D.lengthSq()<.00001)return
@@ -247,32 +246,43 @@ function leaves(){
   if(!clusters.has(key))clusters.set(key,[])
   clusters.get(key).push(leaf)
  }
- let matrix=new T.Matrix4(),col=new T.Color()
+ const matrix=new T.Matrix4(),col=new T.Color()
+ const n=v(),h=v(),k=v(),lean=v(.1,.92,.28)
  const mid=new T.PlaneGeometry(1,1,1,1).translate(0,.5,0)
- const far=mid.clone()
- for(let list of clusters.values()){
-  let levels=[]
-  for(let level=0;level<3;level++){
-  const nth=[1,2,5][level]
-  const mesh=new T.InstancedMesh([geo,mid,far][level],mats[list[0][5]],Math.ceil(list.length/nth))
-  levels.push(mesh)
-  list.forEach(([p,D,width,c,lum,kind,roll],i)=>{
-   if(i%nth!==0)return
-   i=Math.floor(i/nth)
-   const l=D.length(),n=D.clone().normalize()
-   let h=v().crossVectors(n,v(.1,.92,.28)).normalize().applyAxisAngle(n,roll)
-   let k=v().crossVectors(h,n)
-   matrix.makeBasis(h.multiplyScalar(width*[1,1.26,1.832][level]),D.clone().multiplyScalar([1,1.144,1.26][level]),k.multiplyScalar(Math.min(l,width)))
-   matrix.setPosition(p)
-   mesh.setMatrixAt(i,matrix)
-   mesh.setColorAt(i,col.set(c).multiplyScalar(Math.max(.24,lum)*1.31))
-  })
-  mesh.castShadow=true;mesh.receiveShadow=true
-  mesh.computeBoundingSphere()
-  scene.add(mesh)
+ // Frond orientation is shared by every distance. Only the width, length
+ // and sampling stride change. Build the other meshes on first use.
+ function lowerDetail(near,level){
+  const skip=level===1?2:5
+  const mesh=new T.InstancedMesh(mid,near.material,Math.ceil(near.count/skip))
+  const stretch=level===1?v(1.26,1.144,1):v(1.832,1.26,1)
+  for(let i=0,j=0;i<near.count;i+=skip,j++){
+   near.getMatrixAt(i,matrix)
+   mesh.setMatrixAt(j,matrix.scale(stretch))
+   near.getColorAt(i,col)
+   mesh.setColorAt(j,col)
   }
-  const sphere=levels[0].boundingSphere
-  boughs.push([sphere.center,sphere.radius,levels])
+  mesh.receiveShadow=mesh.castShadow=true
+  mesh.matrixAutoUpdate=false
+  mesh.computeBoundingSphere()
+  return mesh
+ }
+ for(const list of clusters.values()){
+  const near=new T.InstancedMesh(geo,mats[list[0][5]],list.length)
+  for(let i=0;i<list.length;i++){
+   const [p,D,width,c,lum,,roll]=list[i]
+   const length=D.length()
+   n.copy(D).divideScalar(length)
+   h.crossVectors(n,lean).normalize().applyAxisAngle(n,roll)
+   k.crossVectors(h,n)
+   matrix.makeBasis(h.multiplyScalar(width),D,k.multiplyScalar(Math.min(length,width)))
+   near.setMatrixAt(i,matrix.setPosition(p))
+   near.setColorAt(i,col.set(c).multiplyScalar(Math.max(.24,lum)*1.31))
+  }
+  near.receiveShadow=near.castShadow=true
+  near.matrixAutoUpdate=false
+  near.computeBoundingSphere()
+  const {center,radius}=near.boundingSphere
+  boughs.push([center,radius,[near,null,null],lowerDetail])
  }
  twigs.length=0
 }

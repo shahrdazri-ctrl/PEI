@@ -1,6 +1,8 @@
 pending++
 const groundAO=loader.load(occlusion,()=>{pending--;dirty=true},undefined,()=>{pending--})
 groundAO.flipY=false
+// Ground illumination is monochrome. Keep a single GPU channel at full resolution.
+groundAO.format=T.RedFormat
 groundAO.anisotropy=4
 const aoRect=new T.Vector4(...occlusionBounds)
 const receiveContact=new Set(['grass','road','cement','lot','washed','street','lawn','mark','yard','lane','tuft','paving'])
