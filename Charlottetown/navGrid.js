@@ -184,14 +184,14 @@ function navigationRoute(){
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre(eustonCuts),5.654,40)
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
- walkLot(euston,-50.322,45.902,-5.078,9.29)
+ walkLot(euston,-50.322,58.081,-5.078,9.29)
  walkLot(euston,-12.011,10.836,-8.731,10.411)
  walkLot(euston,-6.835,8.937,-12.821,-4.793)
  walkLot(euston,10.252,22.942,-6.381,-3.17)
  walkLot(upperHill,-386.446,-375.192,3.793,15.638)
  walkLot(upperHill,-359.208,-353.079,12.83,30.918)
  walkLot(upperHill,-369.734,-365.672,-7.321,6.787)
- walkLot(hillsborough,-39.537,-7.156,-6.952,8.555)
+ walkLot(hillsborough,-62.232,-7.156,-6.952,8.555)
  return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){

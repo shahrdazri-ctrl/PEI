@@ -49,7 +49,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 4.03 km of connected routes on fourteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 4.06 km of connected routes on fourteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -59,15 +59,15 @@ The current build has 4.03 km of connected routes on fourteen streets. These are
 | Summer Street | 514 m | Pond Street | 249 m |
 | Gerald Street | 338 m | Walthen Drive | 310 m |
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
-| Euston Street | 96 m | Hillsborough Street | 37 m |
+| Euston Street | 108 m | Hillsborough Street | 60 m |
 
-Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
+Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 428 distinct Google Street View positions and 129 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 428 distinct Google Street View positions and 136 named views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. Camera-positions.csv lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
-The photo dates vary. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
+The photo dates vary. At 225 Euston Street, the newer charcoal siding and white trim seen from Euston take precedence over the earlier pale facade seen from Orlebar. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 358 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 363 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 

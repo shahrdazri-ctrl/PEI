@@ -37,7 +37,7 @@
   plankGuard(escape,0,3.372,4.297,1.029,0,steel)
   plankGuard(escape,.484,3.365,3.676,1.177,pi*.5,steel)
   beam(escape,[-.507,2.544,3.971],[.459,3.291,3.913],.054,steel)
-  pane(face,-s*4.247,2.171,.043,1.172,1.434,2)
+  if(s>0)pane(face,-4.247,2.238,.043,1.172,.934,2)
  }
  for(let x of [-4.868,-2.751,-1.252,4.742]){
   pane(q,x,5.311,.049,.815,1.289)
@@ -91,12 +91,12 @@
   for(let [y,h] of [[1.685,2.949],[5.208,1.769]])box(bay,x,y,z,.173,h,.199,bright)
  }
  face(bay,profile.map(([x,z])=>[x,6.479,z]),bright)
- const dormer=group(3.269,1.681,-1.711,0,q)
- box(dormer,0,7.698,-1.278,1.26,1.435,2.599,bright,'side')
+ const dormer=group(3.269,1.209,-1.711,0,q)
+ box(dormer,0,7.137,-1.278,1.35,2.301,2.599,bright,'side')
  box(dormer,0,8.375,-1.247,1.642,.106,3.105,slate,'roof').rotation.x=.113
  box(dormer,0,8.174,.15,1.621,.13,.316,bright)
  pane(dormer,.022,7.723,.094,.766,.833)
- for(let x of [-1.717,2.498])chimneypot(q,x,12.244,-5.506,.431,2.219,0x996341)
+ for(let x of [-1.717,2.498])chimneypot(q,x,11.902,-5.506,.431,2.219,0x996341)
  for(let x of [6.021,-3.603])powerMeter(q,x,2.071,6.159)
  drain(q,-6.083,6.466)
  // Bicycle leaning against the meter and four bins at the east wall.
