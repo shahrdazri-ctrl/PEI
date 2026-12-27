@@ -74,9 +74,9 @@ function signPost(p,x,z,a,streetName,other='QUEEN',second=pi*.5){
  if(!long)continue
  box(q,0,0,0,1.45,.258,.044,0x285647)
  for(let f of [0,pi])sign(q,0,0,.026*Math.cos(f),1.42,.24,'#266551',(g,txt)=>{
- txt(long==='WALTHEN'?'CH':'RUE',.16,.137,.096,.214,'#cfdbd0')
+ txt(['WALTHEN','SPRING PARK'].includes(long)?'CH':'RUE',.16,.137,.096,.214,'#cfdbd0')
  txt(long,.728,.132,.176,.85)
- txt(['UNIVERSITY','HILLCREST','GAY'].includes(long)?'AVE':long==='WALTHEN'?'DR':long==='ELM'?'LN':'ST',1.29,.137,.108,.182,'#dbe4dd')
+ txt(['UNIVERSITY','HILLCREST','GAY'].includes(long)?'AVE':long==='SPRING PARK'?'RD':long==='WALTHEN'?'DR':long==='ELM'?'LN':'ST',1.29,.137,.108,.182,'#dbe4dd')
  },f)
  }
 }

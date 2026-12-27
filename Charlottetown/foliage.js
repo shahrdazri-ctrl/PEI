@@ -140,17 +140,17 @@ function fir(x,s,w,h,c){
  shade(root,x,z,2.89*w,2.69*w)
  place();seed=old
 }
-function bush(x,s,w,h,c=pick(greens)){
+function bush(x,s,w,h,c=pick(greens),baseY=0){
  const z=-s,save=treeSeed(x,z)
  shade(root,x,z,2.65*w,2.62*w)
- sprays.push([x,h*.512,z,w*.89,h*.54,w*.89,c])
+ sprays.push([x,baseY+h*.512,z,w*.89,h*.54,w*.89,c])
  let count=w>1?63:34
  for(let j=0;j<count;j++){
   const a=j*2.3999+range(-.29,.31)
   const d=Math.sqrt(r())*.92
   const f=Math.sqrt(1-d*d)
-  let start=v(x+Math.sin(a)*d*w*.31,h*range(.01,.17),z+Math.cos(a)*d*w*.34)
-  let tip=v(x+Math.sin(a)*d*w*range(.66,1.13),h*range(.79,1.2)*f,z+Math.cos(a)*d*w*range(.68,1.1))
+  let start=v(x+Math.sin(a)*d*w*.31,baseY+h*range(.01,.17),z+Math.cos(a)*d*w*.34)
+  let tip=v(x+Math.sin(a)*d*w*range(.66,1.13),baseY+h*range(.79,1.2)*f,z+Math.cos(a)*d*w*range(.68,1.1))
   pushFrond(start,tip,range(.56,.98)*w,c,range(.74,1.71)+f*.31,2,range(-1.61,1.61))
  }
  seed=save

@@ -15,7 +15,7 @@ const driverState={yaw:0,v:0,steer:0,roll:0,pitch:0,last:0,cam:0,drag:0,turn:0,v
 const wheelPoint=new T.Vector3()
 function walkHeight(){
  let surface=nearestSegment(x,z,null,true)
- if(x>driveMargin(-z,1)&&z< -111.7&&z>=-138.773)return yardHeight(x,-z)
+ if(x>driveMargin(-z,1)&&x<29.5&&z< -111.7&&z>=-138.773)return yardHeight(x,-z)
  if(surface.error<.16)return 0
  return Math.max(.094,localBank(x,z))
 }

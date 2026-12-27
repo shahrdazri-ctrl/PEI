@@ -1,16 +1,10 @@
 // Street View source: Navy bungalow (see Street-View.csv)
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=lgF838f8Mlw4eiS6FPN83A&heading=240&pitch=0&fov=100
 // The east courtyard is built in blueLane.js, shared by three streets.
-// West side, garage and chain fence
-let green=group(106.4,0,-27,-pi/2,street);house(green,12.41,9.71,3.31,2.18,0x639484,true)
-for(let x of [-4,2,4])pane(green,x,1.94,0,1.54,1.29,2)
-door(green,-1,.44,0)
-let shedB=group(104.4,0,-14.22,-pi/2,street);house(shedB,5.2,9,2.67,1.12,white)
-box(shedB,0,1.19,0,3.57,2.25,.24,0xdddcd5,'side')
-patch(street,94,-16,21,4.33,0xebebe4,'road');car(92,16,-pi/2,white,0,street)
-for(let i=0;i<11;i++)post(street,86+2.69*i,.62,-8,.035,1.24,0x939699)
-for(let y of [.11,1.19])box(street,99.5,y,-8,27,.036,.037,0x989c98)
-for(let i=0;i<168;i++)for(let dir of [-1,1])beam(street,[86+i*.155,.13,-8],[86+i*.155+dir*.6,1.19,-8],.005,0xb6bbbd)
+// The garage opens onto the residential side of Pond Street.
+// INCLUDE queenGarage
+// INCLUDE pondFifteen
+for(let j=0;j<12;j++)r()
 
 // 428–435 Queen. Refit against side views looking across Queen at 240 and 60 degrees.
 {
@@ -96,13 +90,13 @@ decal(street,148.4,1.19,9.38,.84,.59,'FOR SALE','#184487','#ddfa55',pi)
 // Summer connection, frontage and paired garages are surveyed in the Summer frame.
 stackCones(street,178.45,28,.99,11.47)
 stackCones(street,180.7,29,1.31,12.19)
-for(let x of [106,126.38,142.4,160.7,182.23]){
+for(let x of [118.44,126.38,142.4,160.7,182.23]){
  for(let d of [1,-1]) {
  let z=d*7.31
- if((x===160.7||x===106||x===126.38)&&d===1)continue
+ if((x===160.7||x===118.44||x===126.38)&&d===1)continue
  utility(street,x,z,10.81,false,x===142.4&&d===1)
  if(x===142.4&&d===1)continue
- let u=({106:91.2,126.38:106,142.4:126.38,160.7:142.4,182.23:160.7})[x]
+ let u=({118.44:76.856,126.38:118.44,142.4:126.38,160.7:142.4,182.23:160.7})[x]
  for(let j=0;j<4;j++){
  let h=6.11+j*.637
  serviceLine(street,[d===1?(u===160.7?164.635:u===126.38?113.61:u):u,h,z],[x,h,z],.51+j*.061,.019+.003*j)

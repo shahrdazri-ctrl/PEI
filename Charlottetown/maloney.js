@@ -102,12 +102,9 @@ function fence(p,x,z,x2,z2,h=1,c=wood){
 // INCLUDE gardenPatio
 // INCLUDE mintHome
 // INCLUDE hankRoof
-// The apartment wing seen from Queen is in queenApartmentLane.js.
-for(let j=0;j<73;j++)r()
-for(let [x,s] of [[49,153]]){
- let p=home(s,x,Math.sign(x));house(p,19,11,8,2,pick([0xabc2d4,0xd9cabc,0xdfdcc7]),true)
- for(let i=-8;i<=8;i+=3.2)for(let j=1.6;j<8;j+=2.75)pane(p,i,j,0,1.33,1.37,2)
-}
+// The wings visible from Queen and Pond have closer multi-view fits.
+// Keep the following decorative details seeded as before.
+for(let j=0;j<146;j++)r()
 function bin(x,s,c=pick([0x3a563b,0x35383d]),groundY=0,yaw=0){
  let p=group(x,groundY,-s,yaw+range(-.3,.3))
  box(p,0,.53,0,.54,.94,.58,c);box(p,0,1.01,0,.619,.09,.69,c)
@@ -180,7 +177,7 @@ for(let [x,s,height,w,c] of [[31.81,118.28,12.93,6.42,0x303d18],[6.02,38.551,13.
 // canopy is interrupted here by the row of cars visible from Queen.
 for(let j=0;j<50;j++){
  const x=j%2?range(36,54):range(-51,-35),s=range(46,185),h=range(8,17),w=range(4,7),c=pick(greens)
- if(x>0||s>108.2)tree(x,s,h,w,c,9)
+ if(x>0?s<105.9:s>108.2)tree(x,s,h,w,c,9)
 }
 for(let i=0;i<14;i++)tree(-11+2*i,182+r()*5,range(9,15),4)
 for(let i=0;i<12;i++)tree(-11.561-i*.437,143.162+3*i,range(3.6,8.2),2.541,pick(greens),9)

@@ -78,13 +78,13 @@ patch(street,9,24.88,110,32.72,0xfff7f2,'lot',.013)
 for(let [a,b] of [[-274,-89],[-43,-5],[1,74.971],[95.2,154.88],[171.991,280]])patch(street,(a+b)/2,0,b-a,.104,0xffcc54,'plain',.042)
 for(let a of [-1,1]){
  for(let x=-267;x<282;x+=1.55){
- let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||(a===1&&(Math.abs(x-158.971)<4.778||Math.abs(x-225)<4.6))||(a===-1&&Math.abs(x-168)<4.1)?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-85.378)<6.497:Math.abs(x)<3.5||Math.abs(x-80)<6||Math.abs(x+38.47)<3.64
+ let gap=(a>0&&Math.abs(x+158)<4.7)||(a<0&&Math.abs(x+205)<5)||(x<0&&a<0&&Math.abs(x+83)<5)||(a===1&&(Math.abs(x-158.971)<4.778||Math.abs(x-225)<4.6))||(a===-1&&Math.abs(x-168)<4.1)?true:a===1?Math.abs(x-19)<5||Math.abs(x+46)<5||Math.abs(x-85.378)<6.497:Math.abs(x)<3.5||(x>76.6&&x<93.11)||Math.abs(x+38.47)<3.64
  if(gap)continue
  box(street,x,.065,5.33*a,1.539,.147,.22,0xbfb8ac,'cement')
- box(street,x,.05,a===1?(x<-83||x>150?6.15:7.63):-6.15,1.532,.109,1.52,0xded8cb,'cement')
+ box(street,x,.05,a===1?(x<-83||x>150||x>90&&x<112?6.15:x>=112&&x<117?6.15+(x-112)*.296:7.63):-6.15,1.532,.109,1.52,0xded8cb,'cement')
  }
 }
-for(let x of [-74,93.091,164.693]){
+for(let x of [-74,164.693]){
  for(let i=-5;i<=5;i++)patch(street,x,i*.943,2.22,.48,0xf3ede0,'plain',.056)
  for(let a of [-1,1]){
  box(street,x,.069,6.13*a,1.8,.141,1.68,concrete)
@@ -103,8 +103,7 @@ for(let x of [19,-46]){
  let side=1
  patch(street,x,side*10,9.83,10,0xe1d8ca,'road',.026)
 }
-patch(street,80.4,-22.813,9.463,35.921,0xe5ddd7,'road',.024)
-for(let z of [-6.194,-8.319])patch(street,80.551,z,9.524,.186,white,'plain',.043)
+// INCLUDE pondQueen
 for(let x of [-6.2,12.2,48.7,72,90]){
  let z=x===-6.2||x===48.7?5:-5
  post(street,x,.048,z,.32,.019,0x4a4440)
@@ -204,14 +203,14 @@ for(let i=46;i<74;i+=2.33)box(street,i,.62,-7.73,.11,1.24,.11,wood)
 for(let y of [.42,.78,1.12])box(street,59.94,y,-7.73,27.94,.086,.1,0xa99475)
 for(let i=48;i<75;i+=2.5)bush(i-1.23,17+i*.089,2.22,range(1.93,4.37))
 for(let i=0;i<6;i++)tree(51+i*4.11,24+i*.39,range(8,13),3.88)
-for(let x of [-50.776,-3.91,11.2,31.88,46.72,72.63,91.2]){
- if(x!==-3.91)post(street,x,5.33,-7.39,.154,10.66,0x958162)
+for(let x of [-50.776,-3.91,11.2,31.88,46.72,76.856]){
+ if(x!==-3.91&&x!==76.856)post(street,x,5.33,-7.39,.154,10.66,0x958162)
  if(x===-50.776)continue
- let prev=({'-3.91':-50.776,'11.2':-3.91,'31.88':11.2,'46.72':31.88,'72.63':46.72,'91.2':72.63})[x]
+ let prev=({'-3.91':-50.776,'11.2':-3.91,'31.88':11.2,'46.72':31.88,'76.856':46.72})[x]
  for(let j=0;j<7;j++){
  let y=6+j*.37+(j===6?2:0)
  for(let k=0;k<15;k++){
- const at=t=>[prev+(x-prev)*t,y-(j%3*.17+.26)*Math.sin(t*pi),-7.33+(x===-3.91?t:prev===-3.91?1-t:0)*.767]
+ const at=t=>[prev+(x-prev)*t,y-(j%3*.17+.26)*Math.sin(t*pi),-7.33+(x===-3.91||x===76.856?t:prev===-3.91?1-t:0)*.767]
  beam(street,at(k/15),at((k+1)/15),j<2?.038:.016,0x272627)
  }
  }
