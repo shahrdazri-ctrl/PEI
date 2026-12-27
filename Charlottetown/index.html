@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%23182c2d%22%2F%3E%3Cpath%20d%3D%22M16%2027C12%2023%207%2018%207%2013a9%209%200%200%201%2018%200c0%205-5%2010-9%2014Z%22%20fill%3D%22none%22%20stroke%3D%22%23dcff81%22%20stroke-width%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2213%22%20r%3D%223.4%22%20fill%3D%22%23dcff81%22%2F%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#15221f"><title>Charlottetown · Street explorer</title>
-<style>/*STYLES*/</style></head>
+<link rel="stylesheet" href="./ui.css"></head>
 <body>
 <div role="status" id="loading">
  <div class="loadInner"><span class="eyebrow">Prince Edward Island</span><div class="loadTitle">Charlottetown</div><div class="bar"><i></i></div><span id="status">Preparing the streets…</span></div>
 </div>
-<script>window.addEventListener('error',function(){const el=document.getElementById('status');if(el)el.textContent="Couldn’t start 3D. Open this file in a browser with WebGL 2 enabled."})</script>
 <iframe id="viewer" hidden allowfullscreen title="Google Street View"></iframe>
 <button hidden id="back" class="round"><svg viewBox="0 0 24 24"><path d="M9 5l-7 7 7 7M2 12h20"/></svg>Return to 3D</button>
 <header>
@@ -83,4 +83,4 @@
  <p>One unit represents one metre. Dimensions and terrain are approximate. Parts hidden in the photos are simplified. Traffic and weather are simulated. Street View opens Google’s online viewer at the nearest recorded position.</p>
  <button id="close" class="solid">Back to the street</button>
 </dialog>
-<script>/*BUNDLE*/</script></body></html>
+<script type="module" src="./src/main.js"></script></body></html>

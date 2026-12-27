@@ -7,3 +7,6 @@ __pycache__/
 .env.*
 qa/test.html
 *.log
+dist/
+qa/frames/
+.vite/

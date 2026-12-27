@@ -1,9 +1,13 @@
 {
   "name": "charlottetown",
-  "version": "3.0.0",
-  "description": "Walk and drive through a Street View study of Charlottetown, PEI",
+  "version": "3.1.0",
+  "description": "A Three.js street reconstruction of Charlottetown, Prince Edward Island",
   "scripts": {
-    "build": "node build.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "offline": "node build.js",
+    "release": "npm run build && npm run offline",
     "study": "node build.js --study",
     "geometry": "node build.js --geometry",
     "test:traffic": "node qa/junctions.js 1800",
@@ -14,8 +18,14 @@
   "author": "",
   "type": "module",
   "dependencies": {
-    "esbuild": "^0.28.2",
     "three": "^0.180.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
 }

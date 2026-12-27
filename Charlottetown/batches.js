@@ -8,6 +8,7 @@ function frontageVersion(f,streetName){
  return f
 }
 const patches=[],boughs=[],palette=new Map()
+// INCLUDE overhead
 const smoothUv=new Set(['shade','mark','fallen','bark'])
 function classification(o){
  const {m,geo}=o.userData
@@ -31,6 +32,7 @@ function finish(bake=false){
   const {geo:g,m,mallView}=o.userData
   if(!g)return
   const e=o.matrixWorld.elements,lod=classification(o)
+  if(!bake)rememberFromAbove(o,lod)
   const unit=lod===2?28:44
   const key=[Math.floor(e[12]/unit),Math.floor(e[14]/unit),m,lod,mallView||''].join('_')
   if(!batches.has(key))batches.set(key,{m,lod,mallView,points:0,indices:0,items:[]})
@@ -40,11 +42,11 @@ function finish(bake=false){
   b.indices+=g.index?g.index.count:g.attributes.position.count
   vertexCount+=g.attributes.position.count
  })
- const ao=(!bake&&window.__bakeData&&window.__bakeData.length===vertexCount)?window.__bakeData:null
+ const ao=(!bake&&light.samples&&light.samples.length===vertexCount)?light.samples:null
  // The light bake records exact world-space bounds for the same vertex
  // stream. Off-camera cells stay as compact primitives until approached.
  let offset=0,i=0
- const bounds=ao&&window.__patchBounds
+ const bounds=ao&&light.cells
  for(let [key,b] of batches){
   const {m,lod,points:n}=b
   b.key=key
@@ -69,8 +71,6 @@ function finish(bake=false){
  if(!bake){
   labels.forEach(o=>scene.attach(o))
   if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',!!ao)
-  if(ao)delete window.__bakeData
-  delete window.__patchBounds
   // Keep the survey groups for motion coordinates, without letting them
   // retain every static primitive through parked vehicle parent links.
   function detach(block){
@@ -178,11 +178,12 @@ function localVisibility(eye,overview){
  const zoomWeight=T.MathUtils.clamp(65/camera.fov,1,2.46)
  const visibleSignDistance=(movingDetail?77:143)*zoomWeight
  for(let label of labels)label.visible=!overview&&(!label.userData.mallView||label.userData.mallView===mallView)&&label.position.distanceToSquared(eye)<visibleSignDistance*visibleSignDistance
+ birdDetail(overview)
  for(const cell of patches){
   let [mesh,center,radius,limit,block]=cell
   let d=(eye.x-center.x)**2+(eye.z-center.z)**2
   if(movingDetail&&limit<=150)limit*=.769
-  let visible=(!mesh.userData.mallView||mesh.userData.mallView===mallView)&&(overview?limit>=250:d<(radius+limit*(limit<125?zoomWeight:1))**2)
+  let visible=(!mesh.userData.mallView||mesh.userData.mallView===mallView)&&!overview&&(d<(radius+limit*(limit<125?zoomWeight:1))**2)
   if(visible&&block){
    cell[0]=mesh=compileBlock(block,false)
    cell[4]=null

@@ -1,10 +1,3 @@
-import maple from './assets/maple.jpg'
-import asphalt from './assets/asphalt_04.jpg'
-import grass from './assets/grass_ground.jpg'
-import tiles from './assets/grey_roof_01.jpg'
-import bricks from './assets/brick_wall_001.jpg'
-import cement from './assets/brushed_concrete.jpg'
-import lot from './assets/asphalt_02.jpg'
 const photos={},loader=new T.TextureLoader()
 let pending=0
 for(let [name,url] of Object.entries({grass,bark:maple,road:asphalt,roof:tiles,brick:bricks,cement,lot})){

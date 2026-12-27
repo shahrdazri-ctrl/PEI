@@ -6,6 +6,7 @@ import json,shutil,time
 project=Path(__file__).resolve().parent.parent
 parser=ArgumentParser()
 parser.add_argument("--file",type=Path,default=project/'qa/test.html')
+parser.add_argument("--url", help="URL of the Vite server running with STUDY=1")
 parser.add_argument("--out",type=Path,default=project/'qa/frames')
 parser.add_argument("--tag",default='ctrl')
 parser.add_argument("--size",default='944x562')
@@ -23,7 +24,8 @@ with sync_playwright() as pw:
         print("Problem",msg,flush=True)
     p.on('pageerror',record)
     p.on('console',lambda msg:record(msg.text) if msg.type=='error' else None)
-    p.set_content(args.file.read_text())
+    if args.url:p.goto(args.url)
+    else:p.set_content(args.file.read_text())
     p.wait_for_selector('#loading',state="detached")
     def run(cmd,arg=None):
         return p.evaluate('arg=>{const st=window.__study;'+cmd+'}',arg)
@@ -81,7 +83,10 @@ with sync_playwright() as pw:
         p.locator('#openMap').click()
         snap('Map')
         p.locator('#find').fill('Pizza')
-        p.locator('#list button').first.click()
+        # The expanded city has multiple pizza shops, sorted along each street.
+        choices=p.locator('#list button')
+        assert choices.count()>=3 and all('pizza' in x.lower() for x in choices.all_text_contents())
+        p.locator('#list button[data-s="19"]').click()
         assert run('return st.status().selected')==19
         p.set_viewport_size({'width':390,'height':844})
         p.keyboard.press('m')

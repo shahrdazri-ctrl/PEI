@@ -17,7 +17,6 @@ maps.wood=texture(512,(g,n)=>{
 maps.barkpole=maps.bark
 maps.yard=maps.grass
 maps.lane=maps.lot
-import distress from './assets/pavement.webp'
 pending++
 const roadPattern=loader.load(distress,()=>{pending--;dirty=true},undefined,()=>pending--)
 roadPattern.anisotropy=8

@@ -1,5 +1,3 @@
-import stations from './cameras.json'
-import presets from './places.json'
 const refs=Object.entries(stations).flatMap(([name,group])=>group.map(([x,z,id])=>[x,z,id,name]))
 const lookup=new Map(refs.map(k=>[k[2],k]))
 const clamp=T.MathUtils.clamp,rad=pi/180,canvas=renderer.domElement,ptr=new Map()
@@ -88,7 +86,7 @@ function updateChrome(){
  let name=bird?'Charlottetown':selected>=0?lookup.get(presets[selected][1])?.[3]:seg.road.name
  $('distance').textContent=name||seg.road.name
  $('place').textContent=bird?'Modeled area':selected>=0&&presets[selected][0]!==name?presets[selected][0]:''
- $('dial').firstChild.style.transform='rotate('+(115-heading)+'deg)'
+ $('dial').firstChild.style.transform='rotate('+(115-(bird?-camera.rotation.y/rad:heading))+'deg)'
  $('walk').classList.toggle('active',!driving&&!bird&&!playing)
  $('drive').classList.toggle('active',driving)
  $('bird').classList.toggle('active',bird)
@@ -99,8 +97,11 @@ function updateChrome(){
  if(!bird&&!mainUI.classList.contains('clean'))routeMap.redraw(true)
 }
 function look(){
- const portrait=bird&&camera.aspect<1.05
- const frameHeight=bird?Math.max((portrait?maxX-minX:maxZ-minZ),(portrait?maxZ-minZ:maxX-minX)/camera.aspect)*1.009/flyZoom:0
+ const alongX=maxX-minX,alongZ=maxZ-minZ
+ const upright=Math.max(alongZ,alongX/camera.aspect),rotated=Math.max(alongX,alongZ/camera.aspect)
+ const turnMap=bird&&rotated<upright
+ const frameHeight=bird?Math.min(upright,rotated)*1.022/flyZoom:0
+ camera.near=bird?Math.max(2,frameHeight*.32):.139
  camera.far=bird?Math.max(2360,frameHeight*3.7):760
  sky.scale.setScalar(bird?camera.far/430:1)
  camera.fov=bird?58:Math.min(103,fov*Math.max(1,1.514/camera.aspect)**.55)
@@ -112,7 +113,7 @@ function look(){
   camera.position.set(x,bird?frameHeight:eye,z)
  }
  let viewPitch=pitch
- let viewYaw=portrait?pi*.5:-heading*rad
+ let viewYaw=turnMap?pi*.5:-heading*rad
  camera.rotation.set(viewPitch*rad,viewYaw,0,'YXZ')
  sky.position.copy(camera.position)
  updateChrome()

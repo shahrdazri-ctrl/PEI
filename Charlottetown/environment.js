@@ -1,6 +1,4 @@
 // Offline angular radiance strips ray-traced from the reconstructed meshes.
-import angles from './assets/local-light.webp'
-import probeSpecs from './assets/reflections.json'
 pending++
 const localLight=loader.load(angles,()=>{pending--;dirty=true},undefined,()=>{pending--})
 localLight.flipY=false;localLight.generateMipmaps=false

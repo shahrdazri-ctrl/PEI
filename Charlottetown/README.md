@@ -1,6 +1,29 @@
 # Charlottetown in Three.js
 
-Open **Charlottetown.html** in a current WebGL 2 browser. The model, controls, textures and lighting data are all in that one file. Only the optional Street View comparison needs an internet connection. On a computer with a software graphics renderer, initial loading and long views can take several seconds.
+The application starts in [src/main.js](src/main.js). It creates the scene, WebGL renderer and perspective camera with Three.js. [scene.js](scene.js) brings together the buildings, roads, materials, lighting, pedestrians, vehicles, navigation and controls.
+
+## Run the Three.js project
+
+Use Node.js 20.19 or a current version from 22.12 onward. From this directory, run these commands.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. The development server loads JavaScript modules, CSS, textures and light data. Edit a street file and save it to reload the scene.
+
+| Command | Result |
+| --- | --- |
+| `npm run build` | Production web app in `dist/` with separate Three.js, application and asset files |
+| `npm run preview` | Local server for a production build |
+| `npm run offline` | Portable `Charlottetown.html` export for use without a server |
+| `npm run release` | Both the web app and the portable export |
+| `npm test` | Road, traffic and pedestrian checks |
+
+## Explore
+
+The optional offline export uses the same Three.js code. Open it in a WebGL 2 browser. Only the Street View comparison needs an internet connection. The first load can take a minute or more on software graphics.
 
 The first view faces the light-blue house identified as No. 26, near the parking area on Maloney Drive. Try **Play** for a tour, **Map** to jump to a place, or **Drive** to explore by road. Choose a time or rain level in the lighting panel. **Street View** opens the nearest saved panorama in Google's embedded viewer. The two lenses and eye heights can differ. Choose **Return to 3D** to close the comparison.
 
@@ -43,15 +66,15 @@ The project records 372 distinct Google Street View positions and 101 named view
 
 The photo dates vary. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 293 building fronts and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 296 building fronts, including three under study for the next street section, and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
 ## Rebuild
 
-Use Node.js 20 or newer. In the extracted Charlottetown directory run `npm ci`, then `npm run build`. The release contains the precomputed lighting, so no Python install is needed to rebuild the standalone viewer.
+[src/daylight.js](src/daylight.js) sets up the sun, sky light and shadow maps. [src/lighting.js](src/lighting.js) loads the visibility data. The list in [scene.js](scene.js) uses INCLUDE lines to place building and street fragments in their shared local frames. The Vite plugin and offline exporter both use [sourceFiles.js](sourceFiles.js) to expand them.
 
-The entry point is scene.js. build.js expands the INCLUDE directives and bundles the result into template.html. The camera locations and named viewpoints are in cameras.json and places.json. The layout uses local street coordinates in maloney.js, queen.js, eden.js and university.js. Other modules implement specific buildings, props, plants, vehicles, the scene renderer and controls.
+The camera locations and named viewpoints are in cameras.json and places.json. The layout uses local street coordinates in maloney.js, queen.js, eden.js, university.js and the connecting street files. The precomputed lighting is included, so you only need Python to regenerate scene data or run the browser checks.
 
 For geometry edits, install the Python dependencies in requirements.txt. Run the following commands from the project folder to regenerate the lighting, camera list, correspondence reports and viewer.
 
@@ -62,7 +85,7 @@ python3 bake.py --rays 64 --ground 32
 python3 coverage.py
 python3 fit.py
 python3 tiepoints.py
-npm run build
+npm run release
 ```
 
 During startup, the viewer prepares nearby geometry first. The lists in assets/cells.json are derived from the same mesh as the lighting. Regenerate both after changing geometry. The lighting bake calls cell_bounds.py automatically.
@@ -73,6 +96,7 @@ probes.py samples the modeled scene for approximate local reflections. bake.py e
 
 - `npm test` checks the routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
+- With the development server running, `python3 qa/three.py` verifies the scene, renderer, camera and draw calls and captures wide and portrait overhead views. Use `--url` if Vite selected a port other than 5173.
 - With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
 - `node build.js --study` creates qa/test.html with camera and simulation inspection hooks. Use `python3 qa/exercise.py` to check walking, driving, the map, mobile layout and weather.
 - `python3 qa/package.py` recreates the source archive in the parent directory.

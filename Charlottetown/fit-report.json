@@ -8147,36 +8147,31 @@
       "height"
     ],
     "metres": [
-      -48.96,
-      7.93,
-      -9.17,
-      6.67
+      -49.29,
+      8.54,
+      -9.64,
+      6.75
     ],
     "projectedOffsetsPx": [
       [
+        0.0,
+        -0.1,
+        3.1
+      ],
+      [
         -0.0,
-        -6.0,
-        -0.6
-      ],
-      [
-        13.8,
-        7.7,
-        -6.5
-      ],
-      [
-        -42.3,
-        null,
-        25.6
+        0.1,
+        -3.4
       ]
     ],
-    "rmsPx": 18.61,
+    "rmsPx": 1.89,
     "sensitivityMetres": [
-      0.15,
-      0.19,
-      0.2,
-      0.12
+      0.21,
+      0.29,
+      0.35,
+      0.16
     ],
-    "evaluations": 10,
+    "evaluations": 4,
     "perturbations": 128
   },
   "upperHill/Upper Hill \u2022 Geneva mail": {
@@ -8352,36 +8347,151 @@
       "height"
     ],
     "metres": [
-      -77.98,
-      8.85,
-      11.71,
-      6.99
+      -78.08,
+      8.91,
+      11.83,
+      7.0
     ],
     "projectedOffsetsPx": [
       [
-        1.4,
+        -0.1,
         null,
-        0.2
+        1.3
       ],
       [
-        -11.2,
-        -0.7,
-        -0.5
+        -9.9,
+        -0.5,
+        0.8
       ],
       [
-        3.3,
-        0.6,
-        0.2
+        6.0,
+        1.4,
+        2.0
+      ],
+      [
+        null,
+        -0.8,
+        -4.1
       ]
     ],
-    "rmsPx": 4.18,
+    "rmsPx": 4.01,
     "sensitivityMetres": [
-      0.26,
-      0.32,
-      0.32,
-      0.16
+      0.12,
+      0.17,
+      0.17,
+      0.09
     ],
-    "evaluations": 6,
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 flag brick": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -81.41,
+      9.59,
+      -8.49,
+      5.91
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        1.3,
+        0.7
+      ],
+      [
+        1.4,
+        -1.4,
+        -0.7
+      ]
+    ],
+    "rmsPx": 1.17,
+    "sensitivityMetres": [
+      0.34,
+      0.43,
+      0.53,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 rust white": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -98.53,
+      8.96,
+      -8.6,
+      5.93
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.2,
+        -0.1
+      ],
+      [
+        -0.2,
+        0.2,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.15,
+    "sensitivityMetres": [
+      0.2,
+      0.21,
+      0.27,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "upperHill/Upper Hill \u2022 74 gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -95.95,
+      8.15,
+      11.89,
+      6.0
+    ],
+    "projectedOffsetsPx": [
+      [
+        -10.2,
+        null,
+        7.7
+      ],
+      [
+        6.6,
+        4.8,
+        0.9
+      ],
+      [
+        null,
+        -4.3,
+        -9.6
+      ]
+    ],
+    "rmsPx": 7.0,
+    "sensitivityMetres": [
+      0.14,
+      0.23,
+      0.17,
+      0.1
+    ],
+    "evaluations": 5,
     "perturbations": 128
   },
   "upperPrinceGerald/114 gable sash": {

@@ -98,7 +98,7 @@ function renderCars(eye,overview){
  autoVolume.setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
  for(const pool of autoBatches.values())pool.count=0
  for(let o of cars){
-  if(o.hidden)continue
+  if(o.hidden||overview&&!o.moving)continue
   if(o.moving){
    o.q.updateWorldMatrix(true,false)
    o.matrix.copy(o.q.matrixWorld)

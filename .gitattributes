@@ -1,0 +1,8 @@
+# Mark exported bundles and machine-generated measurements as build output.
+Charlottetown/Charlottetown.html linguist-generated=true
+maloney/Maloney-Drive.html linguist-generated=true
+Charlottetown/*-report.json linguist-generated=true
+Charlottetown/assets/cells.json linguist-generated=true
+*.bin binary
+*.webp binary
+*.jpg binary

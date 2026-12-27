@@ -1,5 +1,3 @@
-import occlusion from './assets/contact.webp'
-import occlusionBounds from './assets/bounds.json'
 pending++
 const groundAO=loader.load(occlusion,()=>{pending--;dirty=true},undefined,()=>{pending--})
 groundAO.flipY=false
@@ -12,7 +10,7 @@ const insertVarying=shader=>{
 }
 function surfaceMaterial(m){
  const sh=m==='shade'
- if(sh)return new T.MeshBasicMaterial({map:maps.shade,transparent:true,depthWrite:false,opacity:window.__bakeData ? .34 : 1})
+ if(sh)return new T.MeshBasicMaterial({map:maps.shade,transparent:true,depthWrite:false,opacity:light.samples ? .34 : 1})
  const mat=new T.MeshLambertMaterial({vertexColors:true,map:maps[m]||null,side:T.DoubleSide})
  const paved=m==='paving'||m==='road'||m==='lot'||m==='washed'||m==='cement'||m==='street'||m==='lane'
  const grass=m==='grass'||m==='lawn'
