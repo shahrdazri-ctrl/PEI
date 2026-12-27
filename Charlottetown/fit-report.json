@@ -1934,6 +1934,296 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "fitzroyEast/Fitzroy \u2022 striped upper": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      17.15,
+      9.34,
+      132.85,
+      6.27
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.5,
+        -2.3,
+        -0.3
+      ],
+      [
+        1.6,
+        0.1,
+        4.6
+      ],
+      [
+        null,
+        2.2,
+        -4.0
+      ]
+    ],
+    "rmsPx": 2.56,
+    "sensitivityMetres": [
+      0.15,
+      0.21,
+      0.24,
+      0.14
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 pink door blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      32.72,
+      7.61,
+      136.34,
+      6.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        null,
+        -1.2,
+        -7.7
+      ],
+      [
+        2.8,
+        0.6,
+        2.6
+      ],
+      [
+        -2.7,
+        0.7,
+        2.2
+      ]
+    ],
+    "rmsPx": 3.34,
+    "sensitivityMetres": [
+      0.17,
+      0.2,
+      0.33,
+      0.17
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 three sash dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      32.87,
+      2.67,
+      136.49,
+      8.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -3.2
+      ],
+      [
+        -0.1,
+        0.1,
+        3.3
+      ]
+    ],
+    "rmsPx": 1.9,
+    "sensitivityMetres": [
+      0.22,
+      0.19,
+      0.32,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 corner bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      19.66,
+      3.87,
+      132.96,
+      6.53
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        -3.7
+      ],
+      [
+        -0.7,
+        0.7,
+        3.8
+      ]
+    ],
+    "rmsPx": 2.24,
+    "sensitivityMetres": [
+      0.17,
+      0.18,
+      0.36,
+      0.15
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 white chimney": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      14.84,
+      1.27,
+      132.77,
+      9.16
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.5,
+        1.5,
+        -2.5
+      ],
+      [
+        1.5,
+        -1.5,
+        2.5
+      ]
+    ],
+    "rmsPx": 1.89,
+    "sensitivityMetres": [
+      0.21,
+      0.15,
+      0.37,
+      0.22
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 white side bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      21.11,
+      3.41,
+      109.39,
+      7.98
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -0.9
+      ],
+      [
+        -0.1,
+        0.1,
+        0.9
+      ]
+    ],
+    "rmsPx": 0.5,
+    "sensitivityMetres": [
+      0.19,
+      0.15,
+      0.31,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 white side door": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      24.05,
+      3.33,
+      110.58,
+      4.15
+    ],
+    "projectedOffsetsPx": [
+      [
+        11.7,
+        -11.6,
+        -2.3
+      ],
+      [
+        -12.5,
+        12.4,
+        2.3
+      ]
+    ],
+    "rmsPx": 9.92,
+    "sensitivityMetres": [
+      0.2,
+      0.14,
+      0.29,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyEast/Fitzroy \u2022 end wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      19.43,
+      10.81,
+      109.37,
+      7.49
+    ],
+    "projectedOffsetsPx": [
+      [
+        -5.3,
+        5.2,
+        0.2
+      ],
+      [
+        5.4,
+        -5.3,
+        -0.2
+      ]
+    ],
+    "rmsPx": 4.34,
+    "sensitivityMetres": [
+      0.19,
+      0.3,
+      0.3,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "fitzroyWest/Fitzroy \u2022 central portico": {
     "xwhz_key": [
       "centre",
@@ -2035,6 +2325,186 @@
       0.4,
       0.91,
       0.43
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 red front gable": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -22.74,
+      8.05,
+      132.39,
+      6.79
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        1.3,
+        3.6
+      ],
+      [
+        1.3,
+        -1.3,
+        -3.5
+      ]
+    ],
+    "rmsPx": 2.32,
+    "sensitivityMetres": [
+      0.18,
+      0.29,
+      0.4,
+      0.17
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 arched red oriel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -21.32,
+      4.06,
+      132.33,
+      4.82
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.6,
+        -5.6,
+        2.0
+      ],
+      [
+        1.7,
+        1.1,
+        1.8
+      ],
+      [
+        -5.8,
+        2.9,
+        -4.8
+      ]
+    ],
+    "rmsPx": 3.57,
+    "sensitivityMetres": [
+      0.15,
+      0.13,
+      0.23,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 ramp and porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -29.03,
+      5.7,
+      132.36,
+      4.72
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.7,
+        5.3
+      ],
+      [
+        -0.7,
+        0.7,
+        -5.2
+      ]
+    ],
+    "rmsPx": 3.11,
+    "sensitivityMetres": [
+      0.24,
+      0.25,
+      0.44,
+      0.12
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 red roof": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -24.54,
+      15.14,
+      133.53,
+      6.17
+    ],
+    "projectedOffsetsPx": [
+      [
+        -2.2,
+        2.2,
+        3.9
+      ],
+      [
+        2.2,
+        -2.2,
+        -3.9
+      ]
+    ],
+    "rmsPx": 2.88,
+    "sensitivityMetres": [
+      0.18,
+      0.53,
+      0.45,
+      0.16
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 upper oval porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -27.01,
+      2.41,
+      132.32,
+      4.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.7,
+        -3.8,
+        0.2
+      ],
+      [
+        -3.6,
+        3.7,
+        -0.2
+      ]
+    ],
+    "rmsPx": 3.02,
+    "sensitivityMetres": [
+      0.2,
+      0.16,
+      0.42,
+      0.11
     ],
     "evaluations": 4,
     "perturbations": 128
@@ -4375,6 +4845,276 @@
       0.23,
       0.69,
       0.31
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 white band on blue": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -138.29,
+      11.62,
+      12.61,
+      6.36
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.7,
+        -1.1,
+        -3.0
+      ],
+      [
+        -7.8,
+        0.0,
+        -0.7
+      ],
+      [
+        1.2,
+        1.0,
+        4.2
+      ]
+    ],
+    "rmsPx": 3.41,
+    "sensitivityMetres": [
+      0.15,
+      0.26,
+      0.28,
+      0.15
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue twin dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -138.48,
+      3.2,
+      13.33,
+      8.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.3,
+        1.6,
+        -4.0
+      ],
+      [
+        1.7,
+        -2.5,
+        0.4
+      ],
+      [
+        -0.3,
+        0.7,
+        3.2
+      ]
+    ],
+    "rmsPx": 2.12,
+    "sensitivityMetres": [
+      0.14,
+      0.16,
+      0.3,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 blue main porch": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -140.48,
+      6.58,
+      10.58,
+      3.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        16.2,
+        -5.5,
+        -3.9
+      ],
+      [
+        -7.1,
+        1.9,
+        1.2
+      ],
+      [
+        -0.7,
+        2.1,
+        2.1
+      ]
+    ],
+    "rmsPx": 6.43,
+    "sensitivityMetres": [
+      0.14,
+      0.18,
+      0.25,
+      0.11
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 red east bay": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -139.24,
+      4.69,
+      -17.28,
+      5.66
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.9,
+        -0.8,
+        -5.7
+      ],
+      [
+        -9.0,
+        -0.6,
+        1.1
+      ],
+      [
+        1.3,
+        1.4,
+        3.2
+      ]
+    ],
+    "rmsPx": 4.01,
+    "sensitivityMetres": [
+      0.15,
+      0.17,
+      0.29,
+      0.15
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 red east wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -137.3,
+      10.19,
+      -17.21,
+      5.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        18.5,
+        -0.9,
+        -1.2
+      ],
+      [
+        -9.6,
+        -6.6,
+        1.5
+      ],
+      [
+        -0.4,
+        22.7,
+        -0.3
+      ]
+    ],
+    "rmsPx": 10.53,
+    "sensitivityMetres": [
+      0.16,
+      0.23,
+      0.29,
+      0.13
+    ],
+    "evaluations": 7,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 garage pair": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -149.94,
+      12.9,
+      -15.63,
+      7.01
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.1,
+        -2.1
+      ],
+      [
+        -0.1,
+        0.1,
+        2.1
+      ]
+    ],
+    "rmsPx": 1.24,
+    "sensitivityMetres": [
+      0.25,
+      0.5,
+      0.52,
+      0.21
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 garage peak": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -146.02,
+      3.88,
+      -14.72,
+      4.69
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        0.4,
+        -1.6
+      ],
+      [
+        0.4,
+        -0.4,
+        1.6
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.17,
+      0.2,
+      0.46,
+      0.13
     ],
     "evaluations": 3,
     "perturbations": 128
