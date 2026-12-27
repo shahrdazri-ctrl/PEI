@@ -39,7 +39,7 @@ for(const file of named)if(!actual.has(file)){
 console.log(actual.size,'indexed locations supply static geometry')
 const staticVehicles=[...cars.filter(c=>!c.moving),...builtVehicles]
 if(parking.length!==staticVehicles.length)throw Error('Unindexed parked vehicle')
-parkingIndex(staticVehicles,designs,process.argv.includes('--write-parking'))
+parkingIndex(staticVehicles,designs,process.argv.includes('--write-parking'),parcels)
 function penetration(a,b){
  const dx=b.x-a.x,dz=b.z-a.z,c=Math.abs(a.ca*b.ca+a.sa*b.sa),s=Math.abs(a.ca*b.sa-a.sa*b.ca)
  function gap(q,p){

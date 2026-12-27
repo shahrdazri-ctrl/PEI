@@ -37,7 +37,8 @@ export function inspectSurface(camera, pointer, patches, signs, vehicles = []) {
     const data = object.userData
     if (object.isInstancedMesh && data.instanceFiles) {
       const file = data.instanceFiles[instanceId]
-      if (file) return {file, point, eye: camera.position.clone(), parked: true}
+      if (file) return {file, point, eye: camera.position.clone(), parked: true,
+        subject: data.instanceSubjects?.[instanceId]}
       // Traffic is simulated. Don't attribute a passing car to a building.
       return {traffic: true}
     }
@@ -51,7 +52,7 @@ export function inspectSurface(camera, pointer, patches, signs, vehicles = []) {
 // A file may describe more than one side of a building. Estimate whether
 // the selected point lies in each saved frame, then favour a similar line
 // of sight. Keep all the file's angles available in their original groups.
-export function rankFrames(rows, {point, eye}) {
+export function rankFrames(rows, {point, eye, subject}) {
   const rad = Math.PI / 180
   const u = eye.x - point.x, v = eye.z - point.z
   const distance = Math.max(0.01, Math.hypot(u, v))
@@ -70,6 +71,6 @@ export function rankFrames(rows, {point, eye}) {
       0.5 * offset + 0.2 * Math.abs(Math.log(d / distance)) + 0.58 * lateral
   }
   return rows.map(row => ({row, score: score(row)}))
-    .sort((a, b) => a.score - b.score)
+    .sort((a, b) => (subject ? Number(b.row.title === subject) - Number(a.row.title === subject) : 0) || a.score - b.score)
     .map(item => item.row)
 }

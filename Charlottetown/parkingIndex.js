@@ -30,13 +30,55 @@ export function parkingView(frame, target) {
     .4*Math.abs(Math.log(width/9))
   return {frame,score,fits}
 }
-function best(views, target, alternate) {
+// Reject a sightline that enters a building footprint before reaching the car.
+// Transform to the rectangle's local axes, then clip the segment to both
+// intervals. This uses the same footprints as walking and driving. A car
+// inside a shop bay still gets its source, with the obstruction reported.
+export function crossesBuilding(frame, target, buildings) {
+  const dx = target.x-frame.x, dz = target.z-frame.z
+  const x0 = Math.min(frame.x,target.x), x1 = Math.max(frame.x,target.x)
+  const z0 = Math.min(frame.z,target.z), z1 = Math.max(frame.z,target.z)
+  for (const {x,z,ca,sa,a,b} of buildings) {
+    if (x+a+b < x0 || x-a-b > x1 || z+a+b < z0 || z-a-b > z1) continue
+    const X = frame.x-x, Z = frame.z-z
+    let lo = 0, hi = 1
+    const u = X*ca-Z*sa, du = dx*ca-dz*sa
+    if (Math.abs(du) < 1e-9) {
+      if (Math.abs(u) >= a) continue
+    } else {
+      const l = (-a-u)/du, r = (a-u)/du
+      lo = Math.max(lo, Math.min(l,r))
+      hi = Math.min(hi, Math.max(l,r))
+      if (hi <= lo) continue
+    }
+    const v = Z*ca+X*sa, dv = dz*ca+dx*sa
+    if (Math.abs(dv) < 1e-9) {
+      if (Math.abs(v) >= b) continue
+    } else {
+      const l = (-b-v)/dv, r = (b-v)/dv
+      lo = Math.max(lo, Math.min(l,r))
+      hi = Math.min(hi, Math.max(l,r))
+    }
+    if (hi > lo) return true
+  }
+  return false
+}
+
+function best(views, target, buildings, alternate) {
   let result
+  const seen = new Map()
   for (const frame of views) {
     if (alternate && (frame.id === alternate.id || frame.kind === 'Measurement frame' ||
-      Math.abs(frame.x-target.x) > 65 || Math.abs(frame.z-target.z) > 65)) continue
+      Math.hypot(frame.x-target.x,frame.z-target.z) > 135)) continue
     const hit = parkingView(frame,target)
-    if (alternate && !hit.fits) continue
+    if (!hit.fits || frame.kind === 'Measurement frame') continue
+    if (result && result.score <= hit.score) continue
+    if (!seen.has(frame.id)) seen.set(frame.id,crossesBuilding(frame,target,buildings))
+    hit.blocked = seen.get(frame.id)
+    if (hit.blocked) {
+      if (alternate) continue
+      hit.score += 20
+    }
     if (!result || hit.score < result.score) result = hit
   }
   return result
@@ -46,10 +88,11 @@ const csv = value => {
   const text = String(value ?? '')
   return /["\n\r,]/.test(text) ? '"' + text.replaceAll('"','""') + '"' : text
 }
-export function parkedTable(cars, designs, catalog, streets) {
+export function parkedTable(cars, designs, catalog, streets, buildings=[]) {
   const rows = [['Model file','Vehicle in file','Location','Body','Design','Paint sRGB','X (m)','Z (m)',
     'Placement file subject','Street View link','Model view','View type','Centre projects inside',
-    'Other camera subject','Other Street View link','Other model view']]
+    'Other camera subject','Other Street View link','Other model view',
+    'Photo selection','Camera distance (m)','Building in model sightline']]
   const counts = new Map(), byFile = new Map()
   for (const row of catalog) for (const file of row.files.split(', ')) {
     if (!byFile.has(file)) byFile.set(file,[])
@@ -64,17 +107,23 @@ export function parkedTable(cars, designs, catalog, streets) {
     const e = car.q.matrixWorld.elements
     const height = car.height ?? designs[car.kind][5]
     const target = {x:e[12], y:e[13]+height*e[5]*.51, z:e[14]}
-    const {frame, fits} = best(byFile.get(file),target)
-    const other = best(catalog,target,frame)?.frame
+    const candidates = byFile.get(file)
+    const preferred = car.subject ? candidates.filter(r=>r.title === car.subject) : candidates
+    const hit = best(preferred,target,buildings)
+    if (!hit) throw Error('No framed parking reference for '+file+' #'+ordinal+' '+(car.subject ?? ''))
+    const {frame,blocked} = hit
+    const other = (best(preferred,target,buildings,frame) ??
+      best(catalog,target,buildings,frame))?.frame
     rows.push([file,ordinal,streets.get(file),car.body ?? types[car.kind],car.kind,'#'+car.color.getHexString(),
       target.x.toFixed(3),target.z.toFixed(3),frame.title,frame.url,frame.key,frame.kind,
-      frame.kind === 'Measurement frame' ? 'Unknown' : fits ? 'Yes' : 'No',
-      other?.title,other?.url,other?.key])
+      'Yes',other?.title,other?.url,other?.key,
+      car.subject ? 'Linked subject' : 'Placement file',
+      Math.hypot(target.x-frame.x,target.z-frame.z).toFixed(1),blocked ? 'Yes' : 'No'])
   }
   return rows.map(row=>row.map(csv).join(',')).join('\r\n')+'\r\n'
 }
 
-export function parkingIndex(cars, designs, write=false) {
+export function parkingIndex(cars, designs, write=false, buildings=[]) {
   const lookup = new Map(), streets = new Map()
   for (const [street, entries] of Object.entries(json('cameras.json'))) {
     for (const [x,z,id] of entries) lookup.set(id,[x,z,id,street])
@@ -83,7 +132,7 @@ export function parkingIndex(cars, designs, write=false) {
     for (const name in entries) streets.set(name+'.js',street)
   }
   const catalog = indexSources(json('assets/observations.json'),lookup)
-  const actual = parkedTable(cars,designs,catalog,streets)
+  const actual = parkedTable(cars,designs,catalog,streets,buildings)
   const path = reference('Parked-vehicles.csv')
   if (write) writeFileSync(path,actual)
   if (readFileSync(path,'utf8').replaceAll('\r\n','\n') !== actual.replaceAll('\r\n','\n')) {

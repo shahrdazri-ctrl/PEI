@@ -117,15 +117,16 @@ for(let [x,s] of [[-1.152,22.97],[-1.151,22.207],[.22,53.47],[.22,54.284]])bin(x
 const paints=[0x858e93,0x4c5459,0x33363a,0xe5e2d9,0x5a6873]
 // The parking row was estimated independently from stations 13 through 17.
 // Two pairs of empty bays interrupt it and two sedans carry illuminated taxi signs.
-for(let [x,s,yaw,c,k,taxi=0] of [
- [-1.778,139.143,-1.827,0x596671,1],
- [-2.839,147.214,-1.973,0x748493,0],[-2.964,150.387,-1.827,0x42424a,0],
- [-3.496,155.021,-1.859,0x12191e,1],
- [-5.034,164.599,-1.926,0x343641,0],[-5.615,167.791,-2.024,0xb52932,0,1],
- [-5.971,170.747,-1.824,0x13151d,0,2],[-6.446,173.995,-1.91,0x99a7a4,1],
- [-6.829,177.172,-1.832,0x293034,0]
+for(let [x,s,yaw,c,k,subject,taxi=0] of [
+ [-1.778,139.143,-1.827,0x596671,1,'Charcoal parking crossover roof'],
+ [-2.839,147.214,-1.973,0x748493,0,'Grey parking sedan roof'],[-2.964,150.387,-1.827,0x42424a,0,'Dark grey parking sedan roof'],
+ [-3.496,155.021,-1.859,0x12191e,1,'Black crossover roof'],
+ [-5.034,164.599,-1.926,0x343641,0,'Charcoal sedan beyond gap roof'],[-5.615,167.791,-2.024,0xb52932,0,'City cab roof',1],
+ [-5.971,170.747,-1.824,0x13151d,0,'Charcoal cab roof',2],[-6.446,173.995,-1.91,0x99a7a4,1,'Pale crossover roof'],
+ [-6.829,177.172,-1.832,0x293034,0,'Last parked car roof']
 ]){
  const p=car(x,s,yaw,c,k)
+ p.userData.vehicle.subject=subject
  if(taxi){
    let lamp=group(0,1.46,-.379,0,p)
    box(lamp,0,.019,0,.705,.046,.333,0x323233)
@@ -146,11 +147,11 @@ for(let [x,s,yaw,c,k,taxi=0] of [
  }
 }
 car(-6.817,5.365,-pi*.493,0xf4f3ef,0);car(-6.442,7.858,-1.743,0x5d6888);car(-6.845,18.133,-1.65,0x242529,1)
-car(8.847,39.871,pi-.065,0x434341,4)
-car(21.654,64.364,pi*.529,0x364a68)
-car(28.691,65.965,pi*.494,0x933229,2)
-car(19.029,81.341,-pi*.511,0x303337,1)
-car(16.854,102.437,pi*.491,0x172746)
+car(8.847,39.871,pi-.065,0x434341,4).userData.vehicle.subject='Dark driveway minivan headlamp'
+car(21.654,64.364,pi*.529,0x364a68).userData.vehicle.subject='Gambrel parked blue trunk'
+car(28.691,65.965,pi*.494,0x933229,2).userData.vehicle.subject='Garage pickup tailgate'
+car(19.029,81.341,-pi*.511,0x303337,1).userData.vehicle.subject='Black SUV front badge'
+car(16.854,102.437,pi*.491,0x172746).userData.vehicle.subject='Mint passenger tail light'
 function wire(a,b,slack=.6){
  for(let k=0;k<13;k++){let at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-slack*Math.sin(t*pi),a[2]+(b[2]-a[2])*t];beam(root,at(k/13),at((k+1)/13),.019,iron)}
 }

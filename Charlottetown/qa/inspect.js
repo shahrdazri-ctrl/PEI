@@ -3,7 +3,7 @@
 // wall sections that share a single indexed draw.
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {parkingView, parkedTable} from '../parkingIndex.js'
+import {parkingView, parkedTable, crossesBuilding} from '../parkingIndex.js'
 import {fileAtTriangle, inspectSurface, rankFrames} from '../src/inspect.js'
 
 const runs = [
@@ -47,11 +47,14 @@ const pool = new T.InstancedMesh(new T.BoxGeometry(.74,.8,.7), new T.MeshBasicMa
 pool.userData.instanceFiles = ['leftLot.js','rightLot.js']
 const put = (i,x,z) => pool.setMatrixAt(i,new T.Matrix4().makeTranslation(x,0,z))
 const carAt = x => inspectSurface(camera, {x,y:0}, layers, [], [pool])
+pool.userData.instanceSubjects = ['Left taxi roof',null]
 put(0,-1,-2)
 put(1,1,-2)
 assert.equal(carAt(-.4).file, 'leftLot.js')
 assert.equal(carAt(.4).file, 'rightLot.js')
 assert.equal(carAt(.4).parked, true)
+assert.equal(carAt(-.4).subject, 'Left taxi roof')
+assert.equal(carAt(.4).subject, null)
 pool.count = 1
 assert.equal(carAt(.4), null)
 put(0,22,-2)
@@ -83,9 +86,26 @@ assert.equal(parkingView(rows[1],target).fits,false)
 assert.equal(parkingView({...frame,pitch:33},target).fits,false)
 const catalog = rows.map((row,id)=>({...row,id,url:'map'+id,key:'key'+id,
   files:id === 2 ? 'lot.js' : '', title:'Photo, '+id}))
+assert.equal(rankFrames(catalog,{...focus,subject:'Photo, 2'})[0].title,'Photo, 2')
 const cars = [{moving:true},{modelFile:'lot.js',kind:1,color:new T.Color(0xfafafc),
   q:{matrixWorld:new T.Matrix4()}}]
 const flat = parkedTable(cars,[null,[0,0,0,0,0,2]],catalog,new Map([['lot.js','Park']]))
 assert.equal(flat.trim().split('\n').length,2)
 assert(flat.includes('"Photo, 2",map2,key2,,Yes,"Photo, 0",map0,key0'))
+// A wall may be rotated, behind the lens, beyond the car or parallel
+// to the sightline. None of those cases should promote a hidden view.
+const footprint = {x:0,z:5,a:1,b:.2,ca:1,sa:0}
+const diagonal = {...footprint,ca:Math.SQRT1_2,sa:Math.SQRT1_2}
+assert(crossesBuilding(frame,target,[footprint]))
+assert(crossesBuilding(frame,target,[diagonal]))
+for (const delta of [{x:1.2},{z:11},{z:-2}]) {
+  assert(!crossesBuilding(frame,target,[{...footprint,...delta}]))
+}
+const options = catalog.map(f=>({...f,files:'lot.js'}))
+const table = () => parkedTable(cars,[null,[0,0,0,0,0,2]],options,new Map([['lot.js','Park']]),[footprint])
+assert(table().includes('"Photo, 0",map0,key0,,Yes,,,,Placement file,10.0,No'))
+cars[1].subject = 'Photo, 2'
+assert(table().includes('"Photo, 2",map2,key2,,Yes,"Photo, 0",map0,key0,Linked subject,10.0,Yes'))
+cars[1].subject = 'Photo, 1'
+assert.throws(table,/No framed parking reference/)
 console.log('Triangle boundaries, visibility, labels, parked car instances, traffic and opposite views passed')

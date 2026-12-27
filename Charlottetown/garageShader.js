@@ -101,6 +101,7 @@ function carPool(kind,detail){
  mesh.count=0
  // Instance slots are reassigned when cars change distance or leave the view.
  mesh.userData.instanceFiles=new Array(max).fill(null)
+ mesh.userData.instanceSubjects=new Array(max).fill(null)
  mesh.castShadow=false;mesh.receiveShadow=true
  mesh.frustumCulled=false
  scene.add(mesh);autoBatches.set(key,mesh);return mesh
@@ -126,6 +127,7 @@ function renderCars(eye,overview){
   if(!overview&&(d>(movingDetail?119:174)**2||(d>7**2&&!viewVolume.intersectsSphere(autoSphere))))continue
   const pool=carPool(o.kind,!overview&&d<detailDistance**2&&viewVolume.intersectsSphere(autoSphere)),k=pool.count++
   pool.userData.instanceFiles[k]=o.modelFile
+  pool.userData.instanceSubjects[k]=o.subject??null
   pool.setMatrixAt(k,o.matrix);pool.setColorAt(k,o.color)
   pool.geometry.attributes.roll.setX(k,o.spin)
   pool.geometry.attributes.braking.setX(k,o.brake?1:0)
