@@ -40,14 +40,33 @@
  // the metal roof just to the left of the shutters.
  const upper=group(-2.038,0,0,0,high)
  box(upper,0,4.359,-3.385,2.221,4.974,6.775,side,'side')
+ // The roof visible above the low side windows slopes into the
+ // front apex. Its left edge runs back behind the far return.
  const upperRoof=group(-.008,6.981,-3.394,0,upper)
  upperRoof.rotation.x=-.0266
- box(upperRoof,0,.036,0,2.58,.122,6.96,roof,'tin')
+ const pitch=group(.382,.249,0,0,upperRoof)
+ pitch.rotation.z=.177
+ box(pitch,0,0,0,3.235,.124,6.96,roof,'tin')
+ box(pitch,0,-.061,3.406,3.239,.126,.083,white)
+ face(upperRoof,[[-1.265,-.138,3.368],[1.974,-.138,3.368],[1.974,.503,3.368]],side,'side')
  box(upperRoof,-1.242,-.036,0,.123,.199,6.997,white)
- box(upperRoof,0,-.033,3.411,2.511,.167,.13,frost)
  const fill=[[-1.11,6.806,.001],[-1.11,7.064,.001],[-1.11,6.843,-6.766]]
  face(upper,fill,frost,'side')
  face(upper,[[-1.108,6.828,.002],[-1.108,7.068,.002],[1.009,7.068,.002],[1.009,6.828,.002]],frost,'side')
+ // A second lip peeks out above the right rake, most clearly from
+ // the gap between 228 and 236. Its back edge is hidden by the trees.
+ const rightHigh=group(2.022,0,-2.934,0,q)
+ box(rightHigh,0,4.471,-1.89,2.195,5.308,3.817,frost,'side')
+ face(rightHigh,[[-1.103,7.086,.021],[1.116,7.086,.021],[-1.103,7.502,.021]],frost,'side')
+ const returnLip=group(-.061,7.386,-1.872,0,rightHigh)
+ returnLip.rotation.z=-.168
+ box(returnLip,0,.013,0,2.585,.117,4.118,roof,'tin')
+ for(let z of [2.062,-2.062]){
+  box(returnLip,0,-.061,z,2.592,.159,.097,white)
+  box(returnLip,0,.023,z,2.672,.05,.142,aluminium)
+ }
+ box(returnLip,1.264,-.019,0,.134,.192,4.214,white)
+ box(rightHigh,1.099,6.467,.045,.086,1.341,.093,white)
  const rear=group(-.675,0,-6.735,0,high)
  box(rear,0,4.332,-2.423,7.441,4.979,4.876,frost,'side')
  box(rear,.048,1.607,-2.431,7.129,.538,4.826,0x504e50,'cement')
@@ -64,5 +83,6 @@
  // INCLUDE fitzroyCottageSashes
  // INCLUDE fitzroyCottagePorch
  // INCLUDE fitzroyCottageSteps
+ // INCLUDE fitzroyCottageService
  seed=keep
 }

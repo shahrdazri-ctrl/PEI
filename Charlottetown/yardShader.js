@@ -110,6 +110,13 @@ function yardMaterial(shader){
     vec3 flecks=vec3(.483,.454,.442)*(stones*.64+bits*.52+.029)*(.74+low*1.61);
     sand=mix(sand,flecks,compact);
     slate=mix(slate,slate*vec3(.643,.712,.808)+bits*.082,compact);
+    // Weathered asphalt beyond the pavers. Reuse both stone textures,
+    // with broader variation under the tyre arcs and small repairs.
+    float bound=smoothstep(1.8,2.39,vColor.z);
+    vec3 lotTone=(stones*.41+bits*.56+vec3(.014))*vec3(.327,.332,.358);
+    lotTone*=.648+low*1.784+smoothstep(.15,.32,big)*.148;
+    slate=mix(slate,lotTone,bound);
+    sand=mix(sand,lotTone,bound);
     float seam=smoothstep(111.702,114.983,-P.y)*(1.-smoothstep(136.524,139.5,-P.y))*(1.-smoothstep(26.128,29.502,P.x));
     vec3 adjacent=texture2D(map,P/6.).rgb*vec3(.52,.927,.36);
     lawn=mix(adjacent,lawn,max(seam,smoothstep(.12,.93,vColor.z)));

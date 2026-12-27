@@ -26,7 +26,7 @@ function sash(p,x,base,w,h,tone,drop=.49,blind=false){
  return b
 }
 {
- const attic=sash(q,-.019,5.241,.693,1.227,0x767d76,.497,true)
+ const attic=sash(q,-.019,5.241,.693,1.227,0x676962,.497,true)
  for(let s of [-1,1]){
   const shutter=group(s*.488,.603,.058,s*.031,attic)
   box(shutter,0,0,0,.202,1.176,.047,0xa1a29d,'wood')
@@ -52,7 +52,7 @@ function sash(p,x,base,w,h,tone,drop=.49,blind=false){
  // Side windows are seen obliquely and partly hidden by the downpipe.
  sash(outer,-1.64,5.359,.736,.837,0x373b40,.476)
  sash(outer,-5.234,5.356,.728,.665,0x373b40,.476)
- const mast=group(-.861,3.307,.091,0,outer)
+ const mast=group(-1.384,3.153,.091,0,outer)
  for(let k of [-1,1]){
   const u=k*.147
   box(mast,u,0,0,.208,.321,.161,0x76797a)

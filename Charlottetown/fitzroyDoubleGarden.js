@@ -74,12 +74,35 @@
   box(q,x,1.081,.087,.073,.061,.117,0xb9a99b)
  }
  // Slender volunteer shrub at the exposed corner of the lawn.
- const shrub=group(-5.111,ground(-5.111,.724),.785,0,q)
- for(let i=0;i<12;i++){
-  const u=range(-.319,.363),t=range(-.362,.387),height=range(1.198,2.129)
-  beam(shrub,[u*.23,0,t*.23],[u,height,t],.013,0x665440)
-  const pt=shrub.localToWorld(v(u,height*.416,t))
-  bush(pt.x,-pt.z,.294,height*.644,pick([0x264223,0x314c26,0x35501d]),pt.y)
+ const shrub=group(-5.41,ground(-5.41,.094),.094,0,q)
+ const leaf=[0x354924,0x42612a,0x384b29,0x2a421f,0x475929]
+ const pt=(x,y,z)=>shrub.localToWorld(v(x,y,z))
+ const base=pt(0,0,0),b=trunk(base.x,base.z)
+ // A few long stems lean across the lane, the tallest reaching the
+ // second clapboard above the door. Leave a few gaps at the outside.
+ const leaders=[[-.31,2.852,-.531],[-.45,2.328,.125],[.091,2.484,.023],
+  [-.384,1.8,-.146],[-.514,1.195,.319],[-.198,2.047,.524],[.275,1.976,.558],
+  [.128,1.631,-.17],[.379,1.569,.427],[-.149,1.76,.041],[-.761,1.871,.221]]
+ for(let i=0;i<leaders.length;i++){
+  const [x,h,z]=leaders[i],start=pt(x*.19,-.131,z*.158)
+  const mid=pt(x*.387,h*.566,z*.498),p=pt(x*.69,h*.882,z*.781),tip=pt(x,h,z)
+  b.woodPath([start,mid,p,tip],[.024,.016,.008,.002],5)
+  sprays.push([p.x,p.y-.148,p.z,.279,.429,.271,leaf[i%leaf.length]])
+  for(let j=0;j<18;j++){
+   const a=j*2.408+.433*i
+   const u=j/18
+   const base=u<.613?start.clone().lerp(mid,.243+u*1.19):mid.clone().lerp(p,(u-.613)*2.42)
+   const w=range(.133,.461)*(1-.681*u)
+   const end=base.clone().add(v(w*Math.sin(a),range(.131,.352),w*Math.cos(a)))
+   if(j===17)end.copy(tip)
+   b.woodPath([base,end],[.008,.0026],4)
+   for(let k=0;k<3;k++){
+    const from=base.clone().lerp(end,.059+.133*k)
+    const to=end.clone().add(v(.093*Math.sin(a+k*2.28),range(-.109,.074),.14*Math.cos(a+k*2.28)))
+    pushFrond(from,to,range(.141,.283),leaf[(i+j+k)%5],range(.63,1.427)+.19*u,2,range(-1.563,1.563))
+   }
+  }
  }
+ b.place()
  gardenFringe(q,[-5.197,.161],[-5.173,4.427],.284,.121,373,[0x526028,0x354d1e,0x826d45],ground)
 }

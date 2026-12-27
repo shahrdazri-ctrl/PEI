@@ -18,27 +18,15 @@
   const bank=softstep(250.684,251.616,x)
   const start=129.799+.044*softstep(245,251.2,x)
   const rise=sill(x,z)-Math.max(0,start-z)*.674
-  return [rise-bank*.314*softstep(130.437,132.344,z),.688,.829,1.68]
+  const patch=softstep(242.33,242.64,x)
+  const repair=softstep(246.979,246.715,x)*softstep(245.36,245.808,x)
+  return [rise-bank*.314*softstep(130.437,132.344,z),.714,.84,1.68+patch*(.823-repair*.106)]
  },.229)
- // Old asphalt repairs wander alongside the pavers. Thin courses define
- // the seams without covering the loose grit at either end.
+ // Put both the repaired and the older asphalt on the sloped ground
+ // itself. A flat overlay here would cut into the ramp at the curb.
  const line=z=>242.531+.018*(z-132)+Math.sin(z*1.458)*.026
  const apron=group(246,0,132,0,p)
  const slab=(x,z,y)=>[x-246,sill(x,z)+y,z-132]
- const joint=[129.884,131.568,133.276,135.311]
- for(let i=0;i<3;i++){
-  for(let j=0;j<3;j++){
-   const z=joint[j],end=joint[j+1]
-   const a=i?242.531+2.676*i:line(z),b=i?242.531+2.676*i:line(end)
-   const w=242.531+2.676*(i+1)
-   const left=t=>a+(b-a)*t
-   const tone=pick([0x625f63,0x626163,0x6a6769,0x65636a,0x57565a])
-   for(let k=0;k<6;k++){
-    const t=k/6,f=(k+1)/6,u=z+(end-z)*t,v=z+(end-z)*f-(k===5?.018:0)
-    face(apron,[slab(left(t),u,.018),slab(left(f),v,.018),slab(w-.012,v,.018),slab(w-.012,u,.018)],tone,'lot')
-   }
-  }
- }
  for(let j=0;j<11;j++){
   const z=129.827+(j+.5)*.492,x=line(z)-.484
   const s=group(x,sill(x,z)-.034,z,range(-.015,.017),p)
@@ -56,9 +44,9 @@
  const moss=[0x474b1f,0x425128,0x32431e,0x51672d]
  for(let j=0;j<5;j++){
   const z=130.277+j*.879,x=246.141+.041*Math.cos(j*2.411)
-  const stone=group(x,sill(x,z)+.01,z,range(-.041,.054),p)
+  const stone=group(x,sill(x,z)-.012,z,range(-.041,.054),p)
   stone.rotation.x=-Math.atan2(sill(x,z+.431)-sill(x,z-.431),.862)
-  box(stone,0,0,0,1.011,.084,.825,pick([0x747372,0x6c6a6c,0x837e7a]),'cement')
+  box(stone,0,0,0,1.011,.091,.825,pick([0x626162,0x605d5d,0x6d6a69]),'cement')
   for(let s of [-1,1]){
    const k=x+s*.519
    gardenFringe(p,[k,z-.414],[k,z+.414],.072,.09,63,moss,(u,v)=>sill(u,v)+.013)
@@ -71,7 +59,7 @@
   let u=x,t=z
   for(let i=0;i<10;i++){
    const nx=u+dx*.1+range(-.043,.044),nz=t+dz*.1+range(-.053,.051)
-   beam(apron,slab(u,t,.017),slab(nx,nz,.017),range(.004,.009),pick([0x373638,0x444241,0x504e4c]))
+   beam(apron,slab(u,t,.007),slab(nx,nz,.007),range(.004,.009),pick([0x26252a,0x242327,0x2e2a29]))
    t=nz;u=nx
   }
  }

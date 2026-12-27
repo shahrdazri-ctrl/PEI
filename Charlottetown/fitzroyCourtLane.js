@@ -13,7 +13,10 @@ function courtGround(x,z){
  y+=.825*softstep(18.21,32.667,z)
  const fold=softstep(.02,5.16,z)*softstep(6.621,5.449,x)
  y+=fold*(.012*Math.sin(x*1.681+z*.671)+.008*Math.cos(x*.924-2.151*z))
- return y
+ // Match the narrow fenced drive by 224 at the west edge. The table
+ // beyond the cottage stands on the lower strip under the trees.
+ y+=softstep(-11.887,-14.412,x)*softstep(17.616,21.914,z)*(1.028-y)
+ return .132+(y-.132)*softstep(-15.339,-14.642,x)
 }
 {
  const split=6.56
@@ -31,15 +34,21 @@ function courtGround(x,z){
   const nearGate=softstep(2.294,5.419,x)*softstep(12.115,16.687,z)
   const wall=softstep(5.843,6.514,x)*softstep(4.529,6.287,z)
   const verge=softstep(-3.141,-4.593,x)*softstep(14.841,9.504,z)
+  const back=softstep(19.479,25.173,z)*softstep(-2.65,-9.463,x)
+  const island=softstep(3.441,.219,Math.abs(x+.768))*softstep(21.372,11.151,z)
   const bare=1-Math.min(1,Math.max(nearGate,wall,verge)*shoulder)
+  const spur=softstep(3.241,1.407,Math.abs(z-24.546+.21*Math.sin(x*.785)))*back
+  const inner=bare*(1-island*.146)
+  const spot=Math.max(0,crest*(.069*Math.cos(1.514*z-x)+.053*Math.cos(.688*z+x*1.63)))
   const approach=softstep(3.108,.6,z)*softstep(-2.685,-1.703,x)*softstep(.028,-.167,x)
   const sink=Math.max(0,-.218-z)*.637
-  return [courtGround(x,z)-sink,mix*(1-approach)*bare,path*(1-approach)*bare,1.59]
+  return [courtGround(x,z)-sink,(mix*(1-approach)*inner+spur*.631),Math.max(0,path-spot)*(1-approach)*inner+spur*.419,1.59]
  }
  // Both ranges touch at the far end of the narrower lane. Use the
  // same height function for the camera, the meshes and the planting.
  gardenSurface(court,-5.367,split,-.334,18.799,gravel,.228)
- gardenSurface(court,-13.926,11.73,18.799,38.67,gravel,.262)
+ gardenSurface(court,-15.339,11.73,18.799,38.67,gravel,.262)
+ gardenSurface(court,-15.339,11.73,38.67,48.449,(x,z)=>[courtGround(x,z)*softstep(48.35,45.812,z),0,0,.77],.532)
  walkLot(court,-5.263,6.472,-.433,18.82)
  walkLot(court,-13.684,9.783,18.74,33.41)
  // Break up the tyre lines with small irregular flakes of loose gravel.

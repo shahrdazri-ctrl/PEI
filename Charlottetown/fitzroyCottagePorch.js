@@ -6,8 +6,8 @@
  const front=group((left+right)*.5,0,0,0,porch)
  const width=right-left,deep=2.83
  box(front,0,1.602,-deep*.5,width-.224,.497,deep-.039,0x575452,'cement')
- box(front,0,3.045,-deep*.5,width,2.438,deep,frost,'side')
- box(front,0,1.844,-deep*.5,width+.05,.104,deep+.078,white)
+ box(front,0,2.933,-deep*.5,width,2.662,deep,frost,'side')
+ box(front,0,1.633,-deep*.5,width+.05,.104,deep+.078,white)
  box(front,0,2.561,.021,width,.047,.087,aluminium)
  box(front,0,2.612,.058,width+.065,.074,.144,white)
  box(front,0,4.168,.076,width+.164,.129,.182,white)
@@ -23,7 +23,7 @@
   box(b,0,-.041,(B-A)*.5,.109,.143,B-A,white)
   box(b,s*.049,.026,(B-A)*.5,.114,.057,B-A+.071,grey)
   box(b,-s*.156,-.103,(B-A)*.5,.424,.063,B-A,aluminium)
-  box(porch,x,3.016,.026,.129,2.409,.139,white)
+  box(porch,x,2.927,.026,.129,2.628,.139,white)
   const spout=group(x+s*.031,0,.142,0,porch)
   const drain=[[s*.248,4.329,.201],[s*.242,4.124,.202],[s*.014,3.932,0],
    [s*.014,1.769,0],[.129,1.528,.114],[s<0?.472:.52,1.449,.452]]
