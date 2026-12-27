@@ -135,7 +135,7 @@
   for(const s of [-1,1]){
    tube(line(ns,u=>roofPoint(s*.986,u)),.013,edgePaint,edgeMaterial)
    tube(line(ns,u=>roofPoint(s*.929,u)),.006,cabrio?0x696460:0x27292a,0,4)
-   if(suv||van||ute){
+   if(suv||(van&&!cargo)||ute){
     const at=t=>{
      const a=roofPoint(s*.759,.093+t*.782)
      a[1]+=.031+.056*(1-cut(t)**6)
@@ -149,7 +149,7 @@
     tube(line(12,at),.025,suv?0xb9b9b7:graphite,suv?3:0,6)
    }
   }
-  if(!van&&!cabrio){
+  if(!van&&!cabrio&&!jeep){
    const [x,y,z]=roofPoint(0,.163)
    ellipse(x,y+.017,z,.041,.026,.108,graphite)
    tube([[0,y+.024,z+.067],[0,y+.09,z-.044],[0,y+.038,z-.061]],.022,black)
@@ -179,7 +179,7 @@
   }
  }
  if(truck){
-  const d=D+back,z=(back-D)/2,h=rail(-D)
+  const d=D+back,z=(back-D)/2
   slab(0,S-.444,z,1.81,.078,d,0x303337)
   for(let s of [-1,1]){
    slab(.877*s,S-.223,z,.184,.497,d,white,1)
@@ -187,7 +187,6 @@
    slab(0,S-.207,z+d*.49*s,1.785,.434,.113,0x313338)
    if(detail){
     ellipse(.779*s,S-.415,-half,.173,.204,.362,graphite)
-    slab(.819*s,h-.19,-D-.05,.198,.44,.071,red,4)
    }
   }
   slab(0,S+.015,-D,1.706,.066,.113,graphite)

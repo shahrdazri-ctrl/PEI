@@ -67,7 +67,10 @@ function modelCar(kind,detail=true){
   grid(n,rings,(a,b)=>[x+w*Math.cos(a*tau)*Math.sin(pi*b),y+h*Math.cos(pi*b),z+d*Math.sin(a*tau)*Math.sin(pi*b)],(a,b)=>[Math.cos(a*tau)*Math.sin(pi*b),Math.cos(pi*b),Math.sin(a*tau)*Math.sin(pi*b)],c,m)
  }
  const rail=q=>S-.031*q/D-(truck||jeep||ute?.012:.137)*smooth((q-bow)/(D-bow))-.034*smooth((-q-D+.44)/.44)
- const X=q=>B-.017*(q/D)**2-(cabrio?.221:boxy?.11:.17)*smooth((Math.abs(q)-D+.36)/.36)
+ const X=q=>{
+  const t=Math.max(0,(Math.abs(q)-D+.394)/.394)
+  return B-.017*(q/D)**2-(cabrio?.18:boxy?.088:.147)*(1-Math.sqrt(Math.max(0,1-t*t)))
+ }
  const corner=x=>(cabrio?.172:boxy?.049:.098)*x*x
  const base=R*(boxy?.67:.553)
  const arch=q=>{
@@ -79,7 +82,7 @@ function modelCar(kind,detail=true){
   let flare=Math.max(0,1-Math.abs(Math.abs(q)-half)*1.66)
   return X(q)-.040+.048*Math.sin(pi*factor*.89)+flare*(cabrio?.059:.032)-.032*smooth((factor-.87)/.13)
  }
- let qs=[-D,-D+.09,-D+.221]
+ let qs=[-D,-D+.023,-D+.09,-D+.221]
  for(let a of [-half,half]){
   qs.push(a-edge-.097,a-edge-.001)
   let count=detail?20:7
@@ -87,7 +90,7 @@ function modelCar(kind,detail=true){
   qs.push(a+edge+.001,a+edge+.097)
   if(a<0)qs.push(-.61,0,.46)
  }
- qs.push(D-.22,D-.091,D)
+ qs.push(D-.22,D-.091,D-.023,D)
  qs.sort((a,b)=>a-b)
  const qAt=u=>qs[Math.round(u*(qs.length-1))]
  for(let s of [-1,1]){
@@ -137,30 +140,54 @@ function modelCar(kind,detail=true){
  slab(0,base+.019,0,1.63*B,.113,L*.94,black)
  for(let s of [-1,1]){
   let q=s*D,y=rail(q)
-  // Rolled bumper skin, rear deck and bonnet with stamped outer creases.
-  grid(detail?18:6,detail?6:2,(u,t)=>{
-   const k=u*2-1,h=interp(base+.021,y,t)
-   return [k*extent(q,h),h,s*(D+corner(1)-corner(k)+.012*Math.sin(t*pi))]
-  },front(s),white,1)
-  if(!(truck&&s===-1)){
-   grid(detail?18:6,detail?11:3,(u,t)=>{
-    let k=2*u-1,q=interp(s*D,s<0?back+.14:bow-.105,t)
-    let y=rail(q),crease=Math.max(0,1-Math.abs(Math.abs(k)-.73)*14)
-    return [k*extent(q,y),y+.057*(1-k*k)+.009*crease,q+s*(corner(1)-corner(k))*(1-t)]
-   },up,white,1)
-  }
   const nose=s===1
-  let g=boxy?.63:.449,h=truck?.459:van?.326:kind===1?.279:.193
-  if(nose&&!fastback&&!jeep&&!ute){
-   grid(9,2,(u,t)=>{let f=2*u-1
-    return [f*(g-.06+.063*t),y-h-.072+t*h-.024*f*f,s*(D+.027+corner(1)-corner(f*g/B))]
-   },front(s),0x15181a)
-   if(detail)for(let k=0;k<(truck?5:3);k++){
-    let yy=y-.101-k*h/(truck?5:3)
-    let ww=g-.008*k
-    tube([[-ww,yy-.026,D+.042+corner(1)-corner(ww/B)],[0,yy,D+.049+corner(1)],[ww,yy-.026,D+.042+corner(1)-corner(ww/B)]],truck?.021:.011,k===0?rim:0x797c80,k===0?3:0)
+  const deck=(k,t)=>{
+   const z=interp(q,nose?bow-.105:back+.14,t),h=rail(z)
+   const crease=Math.max(0,1-Math.abs(Math.abs(k)-.75)*12)
+   return [k*extent(z,h),h+.057*(1-k*k)+.012*crease*Math.sin(pi*t),z+s*(corner(1)-corner(k))*(1-t)]
+  }
+  const endDepth=(k,h)=>D+corner(1)-corner(k)+
+   (.012-.053*(1-smooth((h-base)/.29)))*(1-k**10)*Math.sin(pi*Math.min(1,Math.max(0,(h-base)/(y-base))))
+  const skin=(k,t)=>{
+   const h=interp(base,y,t)+.057*(1-k*k)*smooth(t)
+   return [k*extent(q,h),h,s*endDepth(k,h)]
+  }
+  const panels=detail?16:6
+  // A common crown across the front closes the hood and deck even at low detail.
+  grid(panels,detail?8:3,(u,t)=>skin(u*2-1,t),front(s),white,1)
+  if(!(truck&&s===-1)){
+   grid(panels,detail?12:4,(u,t)=>deck(2*u-1,t),up,white,1)
+   if(detail){
+    tube(Array.from({length:panels+1},(_,i)=>deck(2*i/panels-1,0)),.0068,graphite,0,4)
+    for(const k of [-1,1]){
+     tube(Array.from({length:11},(_,i)=>deck(k*(.814-.049*i/10),i/10)),.0049,0x414247,0,4)
+    }
    }
-   if(detail)ellipse(0,y-h*.43-.066,D+corner(1)+.057,.068,.046,.027,0xcdd4da,3)
+  }
+  let g=truck?.566:boxy?.59:kind===1?.441:.413,h=truck?.459:van?.326:kind===1?.279:.193
+  if(nose&&!fastback&&!jeep&&!ute){
+   const grille=(f,t,b=0)=>{
+    const x=f*(g-(truck?.014:.068)*(1-t)-.034*Math.pow(Math.abs(2*t-1),6))
+    const ht=y-h-.042+t*h-(truck?.012:.039)*f*f
+    return [x,ht,endDepth(x/extent(q,ht),ht)+.016+b]
+   }
+   grid(detail?14:6,detail?8:3,(u,t)=>grille(2*u-1,t),front(s),0x111316)
+   if(detail){
+    for(const k of [-1,1]){
+     tube(Array.from({length:9},(_,i)=>grille(k,i/8,.009)),truck?.024:.012,truck?0x303439:rim,truck?0:3)
+    }
+    for(const j of [0,1]){
+     tube(Array.from({length:13},(_,i)=>grille(i/6-1,j,.009)),truck?.024:.012,truck?0x303439:rim,truck?0:3)
+    }
+    const ribs=truck?4:kind===1?2:3
+    for(let k=0;k<ribs;k++){
+     const t=1-(k+.72)/(ribs+.51)
+     tube(Array.from({length:11},(_,i)=>grille(i*.2-1,t,.013)),truck?.029:kind===1?.018:.011,truck?0x35393b:rim,truck?0:3)
+    }
+    if(truck)for(let j=-8;j<=8;j++)tube([grille(j*.107,.05),grille(j*.107,.978)],.009,0x282a2c,0,4)
+    ellipse(...grille(0,.537,.029),.083,.056,.026,truck?0x84888a:0xd4d5d6,3)
+    ellipse(...grille(0,.537,.043),.069,.04,.016,truck?0x181e24:0x383f47)
+   }
   }
   if(nose&&jeep){
    slab(0,.866,D+.062,1.485,.56,.043,white,1)
@@ -190,7 +217,7 @@ function modelCar(kind,detail=true){
   }
   const regY=nose?base+.212:jeep?.456:y-.288
   if(nose&&jeep)slab(0,regY,D+.231,.347,.153,.024,0xecebdd)
-  slab(0,regY,s*(D+corner(1)+.059),.369,.175,.043,black)
+  slab(0,regY,s*(D+corner(1)+.033),.369,.175,.095,black)
   slab(0,regY,s*(D+corner(1)+.083),.337,.151,.027,0xd6dad7)
   if(detail){
    for(let k of [-2,-1,0,1,2])slab(k*.038,regY,s*(D+corner(1)+.099),.019,.052,.005,0x919491)
@@ -213,31 +240,60 @@ function modelCar(kind,detail=true){
     if(!nose)slab(k*.716,.862,-D-.032,.198,.303,.079,red,4)
     continue
    }
-   let a=truck?.521:fastback?.484:ute?.596:nose?.431:.413,dy=truck?.255:fastback?.084:ute?.136:nose?.119:.146
-   let lens=(u,t,off=0)=>{
-    let f=Math.min(1,u*1.57),z=Math.max(0,(u-.56)/.44)
-    let x=interp(a,B-.07,f),y2=y-.064-(1-t)*dy*(.87+.13*Math.sin(u*pi))+.049*u
-    let q=s*(D+.033+corner(1)-corner(x/B)-z*.273+off)
-    if(z>0)x=interp(B-.103,B+.004,Math.sqrt(z))
-    if(!nose&&truck){x=interp(B-.246,B-.106,f);y2=y-.097-(1-t)*.496;q=s*(D+.039-z*.112)}
-    return [k*x,y2,q]
+   // Sweep the housing around the corner along the actual side panels.
+   // At the join the last front vertex is the first point of the fender.
+   const vertical=!nose&&(truck||van)
+   const inside=vertical?B-.349:nose?(fastback?.419:ute?.538:g-.018):kind===1?.298:.383
+   const dy=vertical?truck?.425:.408:truck?.264:fastback?.093:ute?.136:nose?.147:.161
+   const reach=vertical?.142:truck?.247:kind===1? (nose?.413:.465):fastback?.383:.339
+   const lens=(u,t,off=0)=>{
+    const f=Math.min(1,u*2),a=Math.max(0,u*2-1)
+    const z=D-reach*a
+    const rise=vertical?.021:truck?.016:kind===1&&!nose?.103:.053
+    const dh=(.72+.28*Math.sin(pi*u))*(1-(vertical?.084:truck?.176:.743)*a**2)
+    const top=y-(vertical?.08:truck?.069:.087)+rise*(.22*f+.78*a)+.017*(1-f)**2
+    const height=top-dy*(1-t)*dh
+    const b=extent(s*z,height),x=interp(inside,b,f)
+    const dist=endDepth(x/b,height)-(D-z)
+    const turn=smooth((u-.37)/.296)*pi*.5
+    const gap=.013+.015*Math.sin(pi*t)+off
+    return [k*(x+gap*Math.sin(turn)),height,s*(dist+gap*Math.cos(turn))]
    }
-   grid(detail?9:4,2,(u,t)=>lens(u,t),front(s),nose?0x97a4ad:red,4)
+   const count=detail?12:6
+   const dir=u=>[k*u,0,(1-u)*s]
+   grid(count,detail?4:2,(u,t)=>lens(u,t),dir,nose?0x727e89:0x8f1420,4)
    if(detail){
-    for(let f of [0,1])tube(Array.from({length:10},(_,i)=>lens(i/9,f,.003)),.011,graphite,0,4)
-    for(let pos of [.19,.44]){
-     let [x,h,z]=lens(pos,.48,.014)
-     if(nose)ellipse(x,h,z,.049,Math.min(.057,dy*.316),.019,0xc5d3d9,3)
+    for(const t of [0,1]){
+     grid(count,1,(u,d)=>lens(u,t,-.036*d),[0,t*2-1,0],graphite)
+     tube(Array.from({length:count+1},(_,i)=>lens(i/count,t,.002)),.009,graphite,0,4)
     }
-    grid(8,1,(u,t)=>lens(.92*u,.648+t*.19,.012),front(s),nose?pale:0xfa4330,4)
-    grid(4,1,(u,t)=>lens(.114+.35*u,.099+t*.176,.013),front(s),nose?0xeaddc2:0xe9ded7,3)
+    for(const u of [0,1])tube([lens(u,0),lens(u,.5),lens(u,1)],.009,graphite,0,4)
+    const strip=(a,b,c,d,col,m)=>{
+     const n=Math.max(3,Math.ceil(12*(b-a)))
+     grid(n,2,(u,t)=>lens(interp(a,b,u),interp(c,d,t),.009),u=>dir(interp(a,b,u)),col,m)
+    }
+    if(nose){
+     for(const t of [.148,.361]){
+      const p=lens(t,.47,.008)
+      const r=Math.min(.058,dy*.316)
+      ellipse(...p,r,r,.022,0xc5d3d9,3,10,4)
+      p[2]+=.013
+      ellipse(...p,.63*r,.63*r,.016,0xd3e0ea,4)
+     }
+     strip(.042,.94,.716,.907,pale,4)
+     strip(.631,.846,.125,.638,0xdc8832,4)
+     if(truck)strip(.027,.504,.071,.22,0xdee3e8,4)
+    }else{
+     strip(.032,.951,.646,.862,0xf13e26,4)
+     strip(.082,.461,.124,.361,0xe3d9cd,3)
+     strip(.475,.743,.158,.365,0xe12b19,4)
+    }
    }
   }
   if(!nose){
    if(detail){
-    tube([[-.56,y-.064,-D-.056],[0,y-.036,-D-corner(1)-.026],[.56,y-.064,-D-.056]],.016,rim,3)
+    if(!truck&&!jeep)tube(Array.from({length:13},(_,i)=>{const f=(i-6)/9;return [extent(q,y)*f,y-.036-.037*f*f,-endDepth(f,y)-.009]}),.011,rim,3)
     slab(0,y-.091,-D-corner(1)-.019,.129,.049,.059,truck?graphite:rim,truck?0:3)
-    for(let i of [-1,1])slab(.635*i,base+.139,-D-.021,.233,.044,.041,red,4)
    }
   }
   if(detail&&!jeep){
@@ -248,8 +304,6 @@ function modelCar(kind,detail=true){
   for(let s of [-1,1]){
    slab(s*.959,.261,.039,.198,.078,1.816,0x353432)
    for(let a of [-.697,.22])for(let h of [.551,1.07])slab((B+.006)*s,h,a,.046,.064,.137,0x514f50)
-   slab(.804*s,1.748,-.756,.074,.391,2.907,0x282a2d)
-   slab(.659*s,1.962,-.776,.074,.055,2.694,0x232324)
   }
   grid(detail?26:14,6,(u,t)=>{
    const rr=R*(.727+.271*Math.cos(t*tau))
@@ -258,8 +312,9 @@ function modelCar(kind,detail=true){
   ellipse(0,1.018,-D-.192,.291,.291,.104,0x474644,3)
  }
  if(fastback){
-  slab(0,.928,-D-.102,1.502,.036,.043,red,4)
-  slab(0,1.064,-D-.016,1.611,.048,.163,black)
+  const light=[]
+  for(let i=-7;i<=7;i++)light.push([.079*i,S-.122,-D-corner(1)+corner(i/10)-.022])
+  tube(light,.018,red,4)
  }
  // INCLUDE glazingCar
  // INCLUDE rollingStock
