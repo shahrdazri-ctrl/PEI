@@ -122,9 +122,13 @@
  for(let s of [-1,1])face(wing,[[s*5.424,6.557,0],[s*5.424,7.123,0],[s*5.424,6.604,4.256]],chalk,'side')
  const wingSide=group(5.413,0,2.122,pi*.5,wing)
  pane(wingSide,.211,5.391,.112,.818,1.609)
- powerMeter(wingSide,1.298,1.955,5.758)
- powerMeter(wingSide,1.633,1.955,2.186)
- drain(wingSide,2.088,6.465)
+ // The pair of dials and yellow service drop sit on the stair side
+ // of the top window. Keep its attachment local to the conduit.
+ powerMeter(wingSide,-1.298,1.955,5.758)
+ powerMeter(wingSide,-1.633,1.955,2.186)
+ beam(wingSide,[-1.633,2.186,.104],[-1.298,2.186,.104],.024,0x62605d)
+ box(wingSide,-1.298,5.76,.143,.091,.106,.193,0x4c4943)
+ drain(wingSide,-2.088,6.465)
  chimneypot(wing,3.893,7.862,2.761,.426,2.122)
  // The square bay steps out at the yellow corner with a separate dormer.
  const bay=group(6.36,0,-5.691,0,q)
@@ -176,7 +180,17 @@
  steps(deck,-.577,1.541,.583,1.595,3,.236,null,0x76614c)
  container(deck,1.255,1.921,0x466033)
  container(deck,.507,2.089)
- serviceLine(euston,[24.19,6.677,7.964],[25.875,5.586,10.657],.101)
+ // wingSide faces Euston, x = d + 13.331 + 2.122 - east and
+ // z = 16.667 - .611 - 5.413 - setback in Euston coordinates.
+ const mastX=13.331+d+2.122+1.298,mastZ=16.667-.611-5.413-.177
+ const pin=[mastX,5.758,mastZ]
+ const sleeve=[mastX-.203,5.893,mastZ-.413]
+ serviceLine(euston,[24.19,7.149,7.97],sleeve,.116,.017,0xc29537)
+ serviceLine(euston,sleeve,pin,.121,.017)
+ for(let k=0;k<12;k++){
+  const arc=t=>[mastX+.104*Math.cos(t*tau/12),5.622+.158*Math.sin(t*tau/12),mastZ-.031]
+  beam(euston,arc(k),arc(k+1),.014,iron)
+ }
  permitSign(euston,24.129,7.728,pi,true)
  permitSign(p,-16.936,11.674,pi)
  box(p,-15.444,.232,11.456,.334,.391,.286,0x666256,'cement')
