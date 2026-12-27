@@ -23739,6 +23739,936 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "weymouth/Weymouth \u2022 Bedford entry": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.0,
+      0.97,
+      12.74,
+      3.41
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.1,
+        -0.4
+      ],
+      [
+        0.1,
+        0.2,
+        -1.5
+      ],
+      [
+        0.2,
+        -0.5,
+        1.7
+      ],
+      [
+        0.5,
+        -1.5,
+        3.7
+      ],
+      [
+        -0.2,
+        0.6,
+        0.3
+      ],
+      [
+        -0.0,
+        0.2,
+        -0.3
+      ],
+      [
+        0.2,
+        -0.3,
+        1.3
+      ],
+      [
+        -0.7,
+        -0.4,
+        -1.7
+      ],
+      [
+        -0.0,
+        0.3,
+        -0.3
+      ]
+    ],
+    "rmsPx": 1.03,
+    "sensitivityMetres": [
+      0.1,
+      0.1,
+      0.15,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford upper pair at drive": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -148.21,
+      1.85,
+      14.87,
+      6.53
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.7,
+        -0.5
+      ],
+      [
+        -0.5,
+        0.2,
+        -2.1
+      ],
+      [
+        -0.0,
+        -0.4,
+        0.9
+      ],
+      [
+        -0.8,
+        -1.0,
+        1.0
+      ],
+      [
+        -0.1,
+        -0.4,
+        1.9
+      ],
+      [
+        0.2,
+        0.5,
+        0.2
+      ],
+      [
+        -0.0,
+        -0.3,
+        -1.4
+      ],
+      [
+        1.6,
+        0.2,
+        1.4
+      ],
+      [
+        0.5,
+        0.1,
+        0.4
+      ]
+    ],
+    "rmsPx": 0.87,
+    "sensitivityMetres": [
+      0.12,
+      0.11,
+      0.18,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford centre light": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.04,
+      0.94,
+      14.85,
+      6.56
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.1,
+        -1.1
+      ],
+      [
+        -0.8,
+        -0.6,
+        -2.4
+      ],
+      [
+        -0.2,
+        -0.6,
+        0.9
+      ],
+      [
+        -0.7,
+        -0.8,
+        1.7
+      ],
+      [
+        0.5,
+        0.3,
+        2.2
+      ],
+      [
+        1.6,
+        1.3,
+        0.1
+      ]
+    ],
+    "rmsPx": 1.13,
+    "sensitivityMetres": [
+      0.13,
+      0.13,
+      0.2,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford upper pair near 178": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -153.87,
+      1.81,
+      14.88,
+      6.58
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.1,
+        -0.8
+      ],
+      [
+        -0.1,
+        -0.6,
+        -1.2
+      ],
+      [
+        -0.2,
+        0.2,
+        0.6
+      ],
+      [
+        -0.4,
+        0.1,
+        1.8
+      ],
+      [
+        0.0,
+        0.0,
+        1.2
+      ],
+      [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      [
+        0.6,
+        0.4,
+        -2.3
+      ],
+      [
+        0.2,
+        0.6,
+        1.3
+      ],
+      [
+        0.4,
+        -0.0,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.78,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.17,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford east lower sash": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -153.85,
+      2.36,
+      14.87,
+      3.65
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.8,
+        -0.1,
+        -0.6
+      ],
+      [
+        -0.4,
+        0.5,
+        1.1
+      ],
+      [
+        -0.0,
+        0.3,
+        0.5
+      ],
+      [
+        -0.1,
+        -0.5,
+        -0.4
+      ],
+      [
+        0.8,
+        -0.0,
+        -0.3
+      ],
+      [
+        -0.0,
+        -0.5,
+        -0.4
+      ],
+      [
+        -0.4,
+        0.2,
+        0.8
+      ],
+      [
+        -0.6,
+        0.3,
+        0.9
+      ],
+      [
+        1.0,
+        0.2,
+        -0.8
+      ]
+    ],
+    "rmsPx": 0.55,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.23,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford house sign": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -148.2,
+      1.26,
+      14.77,
+      4.59
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        -0.0,
+        0.7
+      ],
+      [
+        0.3,
+        -0.1,
+        -0.6
+      ],
+      [
+        -0.3,
+        -0.0,
+        0.7
+      ],
+      [
+        -0.6,
+        0.1,
+        0.5
+      ],
+      [
+        -0.3,
+        0.3,
+        -1.1
+      ],
+      [
+        0.1,
+        -0.2,
+        -1.4
+      ],
+      [
+        -0.4,
+        -0.1,
+        0.9
+      ],
+      [
+        1.3,
+        0.1,
+        0.2
+      ]
+    ],
+    "rmsPx": 0.59,
+    "sensitivityMetres": [
+      0.08,
+      0.09,
+      0.24,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford porch light at drive": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -150.06,
+      0.56,
+      12.77,
+      3.49
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.2,
+        0.0,
+        0.8
+      ],
+      [
+        -0.2,
+        -0.1,
+        -1.5
+      ],
+      [
+        -0.2,
+        -0.6,
+        1.4
+      ],
+      [
+        -0.1,
+        -0.2,
+        0.6
+      ],
+      [
+        -0.5,
+        0.3,
+        0.5
+      ],
+      [
+        -0.4,
+        0.4,
+        -1.7
+      ]
+    ],
+    "rmsPx": 0.77,
+    "sensitivityMetres": [
+      0.1,
+      0.1,
+      0.2,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford porch light at 178": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.95,
+      0.56,
+      12.81,
+      3.5
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        -0.5,
+        0.6
+      ],
+      [
+        -0.2,
+        -0.2,
+        -1.9
+      ],
+      [
+        0.6,
+        -0.2,
+        1.1
+      ],
+      [
+        -0.3,
+        0.2,
+        0.7
+      ],
+      [
+        -0.2,
+        -0.0,
+        0.7
+      ],
+      [
+        -0.0,
+        0.8,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.77,
+    "sensitivityMetres": [
+      0.1,
+      0.1,
+      0.2,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford wall": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.11,
+      9.71,
+      14.79,
+      6.7
+    ],
+    "projectedOffsetsPx": [
+      [
+        2.1,
+        0.4,
+        -0.5
+      ],
+      [
+        -0.9,
+        -0.3,
+        -1.2
+      ],
+      [
+        0.4,
+        -0.6,
+        0.6
+      ],
+      [
+        -1.5,
+        0.7,
+        0.2
+      ],
+      [
+        -0.6,
+        -0.4,
+        2.0
+      ]
+    ],
+    "rmsPx": 1.02,
+    "sensitivityMetres": [
+      0.15,
+      0.19,
+      0.22,
+      0.12
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford upper porch fascia": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -150.88,
+      4.02,
+      12.62,
+      3.84
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.4,
+        0.1,
+        -0.4
+      ],
+      [
+        11.0,
+        -3.5,
+        -3.9
+      ],
+      [
+        -0.7,
+        -1.5,
+        1.3
+      ],
+      [
+        1.5,
+        2.6,
+        1.3
+      ],
+      [
+        -1.1,
+        1.4,
+        1.1
+      ],
+      [
+        -1.6,
+        0.7,
+        -0.0
+      ]
+    ],
+    "rmsPx": 3.09,
+    "sensitivityMetres": [
+      0.11,
+      0.13,
+      0.27,
+      0.08
+    ],
+    "evaluations": 5,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford lower porch apron": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -151.0,
+      2.94,
+      12.71,
+      1.92
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.9,
+        0.8
+      ],
+      [
+        0.4,
+        -0.6,
+        0.2
+      ],
+      [
+        0.2,
+        0.9,
+        -1.5
+      ],
+      [
+        -2.1,
+        0.5,
+        -2.1
+      ],
+      [
+        0.2,
+        -1.0,
+        1.9
+      ],
+      [
+        0.3,
+        1.0,
+        0.7
+      ]
+    ],
+    "rmsPx": 1.08,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.22,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford drive chimney": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -145.9,
+      0.7,
+      18.51,
+      9.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.1,
+        0.7,
+        -0.7
+      ],
+      [
+        1.2,
+        -1.0,
+        2.5
+      ],
+      [
+        1.0,
+        -0.2,
+        -0.4
+      ],
+      [
+        0.5,
+        -2.9,
+        0.1
+      ],
+      [
+        -2.6,
+        1.4,
+        -0.6
+      ]
+    ],
+    "rmsPx": 1.4,
+    "sensitivityMetres": [
+      0.18,
+      0.17,
+      0.32,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford chimney near 178": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -153.31,
+      0.68,
+      19.34,
+      10.26
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        1.1,
+        0.2
+      ],
+      [
+        -0.4,
+        0.8,
+        -0.0
+      ],
+      [
+        0.7,
+        -0.8,
+        1.0
+      ],
+      [
+        0.6,
+        -0.8,
+        0.3
+      ],
+      [
+        0.3,
+        -0.7,
+        -1.5
+      ]
+    ],
+    "rmsPx": 0.76,
+    "sensitivityMetres": [
+      0.12,
+      0.17,
+      0.32,
+      0.17
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford central ridge": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -150.94,
+      1.53,
+      19.21,
+      9.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.7,
+        -0.0,
+        -1.3
+      ],
+      [
+        0.8,
+        -0.6,
+        -0.5
+      ],
+      [
+        2.0,
+        -1.9,
+        1.3
+      ],
+      [
+        -3.0,
+        2.7,
+        -0.6
+      ],
+      [
+        -0.1,
+        0.0,
+        1.6
+      ]
+    ],
+    "rmsPx": 1.45,
+    "sensitivityMetres": [
+      0.14,
+      0.17,
+      0.34,
+      0.18
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford left sash by drive": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -147.33,
+      0.65,
+      14.81,
+      3.61
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.1,
+        -1.4
+      ],
+      [
+        0.3,
+        0.1,
+        0.5
+      ],
+      [
+        0.1,
+        -0.1,
+        0.8
+      ],
+      [
+        -0.2,
+        0.3,
+        0.3
+      ],
+      [
+        -0.4,
+        0.4,
+        -0.7
+      ],
+      [
+        -0.0,
+        -0.5,
+        0.6
+      ]
+    ],
+    "rmsPx": 0.51,
+    "sensitivityMetres": [
+      0.11,
+      0.1,
+      0.28,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "weymouth/Weymouth \u2022 Bedford lower centre by drive": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -148.21,
+      1.11,
+      14.84,
+      3.6
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.0,
+        -0.9
+      ],
+      [
+        0.2,
+        -0.6,
+        0.5
+      ],
+      [
+        -0.1,
+        -0.1,
+        0.6
+      ],
+      [
+        0.4,
+        0.1,
+        0.1
+      ],
+      [
+        0.2,
+        0.2,
+        -0.8
+      ],
+      [
+        -0.4,
+        0.5,
+        0.5
+      ]
+    ],
+    "rmsPx": 0.43,
+    "sensitivityMetres": [
+      0.11,
+      0.1,
+      0.28,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "young/Dominos lightbox": {
     "xwhz_key": [
       "centre",

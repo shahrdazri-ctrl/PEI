@@ -191,6 +191,7 @@ function navigationRoute(){
  const we=corridor('Weymouth Street',weymouth,centre([...weymouthCuts,...weToFitzroy.slice(1)]),5.977,40)
  walkLot(weymouth,-215.123,-90.831,-5.914,9.751)
  walkLot(weymouth,-171.072,-156.071,9.213,18.336)
+ walkLot(weymouth,-145.93,-143.343,14.581,24.582)
  walkLot(weymouth,-156.23,-143.268,9.419,14.894)
  walkLot(weymouth,-159.069,-156.077,13.627,21.621)
  walkLot(weymouth,-215.108,-196.101,-10.679,-5.358)
