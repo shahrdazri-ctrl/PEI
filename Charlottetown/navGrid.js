@@ -186,7 +186,10 @@ function navigationRoute(){
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
  const fz=corridor('Fitzroy Street',fitzroy,centre(fitzroyCuts),4.406,40)
  fz.oneWay=-1
- walkLot(fitzroy,-36.138,93.745,-8.573,8.713)
+ walkLot(fitzroy,-36.138,128.39,-8.573,8.713)
+ walkLot(fitzroy,80.621,106.913,7.175,22.997)
+ walkLot(fitzroy,102.316,127.944,-10.403,-4.196)
+ walkLot(fitzroy,106.761,128.416,7.151,11.686)
  walkLot(fitzroy,35.548,38.964,-19.987,-4.023)
  walkLot(fitzroy,81.462,89.382,-33.43,-4.118)
  walkLot(fitzroy,56.566,60.06,5.553,22.782)
