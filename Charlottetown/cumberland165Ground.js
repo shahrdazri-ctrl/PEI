@@ -13,7 +13,10 @@ let cornerGrade
  const mix=(a,b,t)=>a+(b-a)*t
  const drive=z=>softstep(133.811,134.638,z)*softstep(139.04,137.987,z)
  const rear=z=>softstep(149.312,150.368,z)
+ // The wheel contact patches on the driveway sit a little above
+ // the line from the pump stand to the gravel edge of the walk.
  const flat=x=>.658-.0218*(x-291.56)-.076*Math.max(0,x-300.812)
+  +.095*softstep(292.231,293.406,x)*softstep(301.311,296.57,x)
  cornerGrade=function(x,z){
   const first=drive(z),second=rear(z),curb=walkEdge(z)
   const yard=.68-.091*(x-298.113)-.056*Math.max(0,x-301.919)

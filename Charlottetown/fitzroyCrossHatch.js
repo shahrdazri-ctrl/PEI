@@ -11,7 +11,7 @@
  }
  for(let s of [-1,1]){
   const z=s<0?-2.153:2.009
-  panel(28,18,(u,t)=>end(s,u*2-1,blend(.247,edge(z),t)),body,'sheet',s<0)
+  panel(28,18,(u,t)=>end(s,u*2-1,blend(.247,edge(z),t)),body,'clearcoat',s<0)
   panel(24,5,(u,t)=>end(s,u*2-1,blend(.215,.432,t),.024),ash,'plain',s<0)
   panel(19,4,(u,t)=>end(s,(u*2-1)*(.73+.074*t),.235+.138*t,.038),satin,'sheet',s<0)
   for(let i=0;i<2;i++){
@@ -74,7 +74,7 @@
  panel(18,3,(u,t)=>{
   const a=2*u-1
   return [a*(.678-.029*t),1.636-.054*a*a-.044*t,-1.661+t*(-.277+.084*a*a)]
- },body,'sheet')
+ },body,'clearcoat')
  cord(t=>[.419*(t-.5),1.568,-1.929],6,.012,red)
  beam(q,[.268,1.214,-2.216],[.021,1.231,-2.198],.014,seal)
  beam(q,[.068,1.239,-2.201],[-.33,1.236,-2.174],.014,seal)

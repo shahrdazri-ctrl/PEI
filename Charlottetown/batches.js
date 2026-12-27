@@ -98,7 +98,7 @@ function compileBlock(b,bake){
   const xyz=new Float32Array(n*3),norm=new Float32Array(n*3)
   const colors=new Float32Array(n*3),ix=n<65535?new Uint16Array(k):new Uint32Array(k)
   const fallback=!ao&&!['grass','road','cement','lot','washed'].includes(m)
-  const textured=smoothUv.has(m),omitUV=bake||m==='plain'||m==='tuft'||m==='glass'||m==='paint'||m==='lamp'||m==='displayGlass'||m==='sheet'
+  const textured=smoothUv.has(m),omitUV=bake||m==='plain'||m==='tuft'||m==='glass'||m==='paint'||m==='lamp'||m==='displayGlass'||m==='sheet'||m==='clearcoat'||m==='autoGlass'
   const uv=omitUV?null:new Float32Array(n*2)
   // Three returns an index into the triangle stream when raycasting. A
   // range per change of file keeps that information without extra draws,

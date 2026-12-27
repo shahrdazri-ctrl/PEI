@@ -24,13 +24,13 @@ const light=(s,u,t,off=0)=>{
   return [k*rail(z),pin(z)+(1-k*k)*(.062+.029*Math.sin(pi*t)),
    z+.11*(1-k*k)*(2*t-1)]
  }
- panel(26,22,canopy,body,'sheet',true)
+ panel(26,22,canopy,body,'clearcoat',true)
  for(let s of [-1,1]){
   cord(t=>canopy(s<0?.035:.965,t),21,.009,lit)
   cord(t=>canopy(s<0?.064:.936,t),21,.006,deep)
   // Paint continues around the A post, the high solid rear corner
   // and the slim strip just above the glass rubber.
-  panel(34,14,(u,t)=>pane(s,u,t),body,'sheet',s>0)
+  panel(34,14,(u,t)=>pane(s,u,t),body,'clearcoat',s>0)
   const frame=(u,t,off)=>{
    const limit=blend(-1.667,-1.362,t)+.06*Math.exp(-((1-t)*24))
    const z=blend(limit,rake(t)-.103,u)
@@ -49,7 +49,7 @@ const light=(s,u,t,off=0)=>{
     const f=.105+.735*t,z=blend(a(f),b(f),u)
     return flank(s,z,f,.022)
    }
-   panel(12,9,point,i===0?0x17232c:i===1?0x1f2c39:glass,'sheet',s>0)
+   panel(12,9,point,i===0?0x17232c:i===1?0x1f2c39:glass,'autoGlass',s>0)
    cord(t=>point(t,0),12,.007,steel)
    cord(t=>point(t,1),12,.011,dark)
    for(let fixed of [0,1])cord(t=>point(fixed,t),9,.01,dark)
@@ -77,15 +77,15 @@ const light=(s,u,t,off=0)=>{
   const mirror=group(.883*s,.979,.756,s*pi*.5,q)
   beam(mirror,[.079,-.059,-.167],[.014,-.027,.017],.023,dark)
   part(mirror,new T.SphereGeometry(1,14,9),0,-.014,0,.085,.046,.122,dark)
-  part(mirror,new T.SphereGeometry(1,14,9),0,.015,.012,.087,.059,.123,body,'sheet')
+  part(mirror,new T.SphereGeometry(1,14,9),0,.015,.012,.087,.059,.123,body,'clearcoat')
   part(mirror,new T.SphereGeometry(1,14,9),.074*s,.003,.012,.016,.041,.091,steel,'glass')
  }
  for(let s of [-1,1]){
   const frame=(u,t)=>light(s,.014+u*.972,.016+.922*t,.007)
   const window=(u,t)=>light(s,.045+u*.91,.052+.854*t,.018)
-  panel(22,12,(u,t)=>light(s,u,t),body,'sheet',s<0)
+  panel(22,12,(u,t)=>light(s,u,t),body,'clearcoat',s<0)
   panel(23,14,frame,dark,'plain',s<0)
-  panel(24,14,window,s===1?screen:glass,'glass',s<0)
+  panel(24,14,window,s===1?screen:glass,'autoGlass',s<0)
   for(let j of [0,1]){
    cord(t=>frame(j,t),17,.012,dark)
    cord(t=>frame(t,j),22,.011,seal)

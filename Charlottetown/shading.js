@@ -17,6 +17,7 @@ function surfaceMaterial(m){
  const paved=m==='paving'||m==='road'||m==='lot'||m==='washed'||m==='cement'||m==='street'||m==='lane'
  const grass=m==='grass'||m==='lawn'
  const masonry=m==='paintedBlock'||m==='paintedBrick'
+ const autoFinish=m==='autoGlass'||m==='clearcoat'
  const shine=m==='paint'||m==='glass'||m==='displayGlass'
  if(m==='displayGlass'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.354;mat.side=T.FrontSide}
  const shadow=receiveContact.has(m)
@@ -24,9 +25,9 @@ function surfaceMaterial(m){
  if(m==='balcony'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.181;mat.side=T.FrontSide}
  if(m==='drape'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.741}
  mat.onBeforeCompile=shader=>{
-  if(paved||shine||m==='sheet')brighten(shader)
+  if(paved||shine||autoFinish||m==='sheet')brighten(shader)
   if(m==='lamp'){shader.uniforms.skyDay=weatherUniforms.skyDay;shader.fragmentShader='uniform float skyDay;\n'+shader.fragmentShader}
-  if(shadow||shine||masonry||m==='sheet'||m==='cedar'||m==='side'||m==='plain'||m==='block'||m==='redBlock'||m==='brick')insertVarying(shader)
+  if(shadow||shine||autoFinish||masonry||m==='sheet'||m==='cedar'||m==='side'||m==='plain'||m==='block'||m==='redBlock'||m==='brick')insertVarying(shader)
   let effects=''
   if(paved)effects+=`
     vec2 p=vMapUv;
@@ -137,6 +138,35 @@ function surfaceMaterial(m){
     vec3 warm=vec3(.727,.391,.146)*(.87+.13*panel);
     outgoingLight+=warm*smoothstep(.11,.764,lightVar)*(1.-skyDay)*.64;
     `:''}
+    #include <opaque_fragment>`)
+  // Sculpted cars use the same local reflection atlas as the fleet.
+  // Keep the clear coat separate from the architectural sheet metal
+  // and let sky reflections show through overcast and night changes.
+  if(autoFinish)shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 eye=normalize(cameraPosition-worldP);
+    vec3 n=inverseTransformDirection(normal,viewMatrix);
+    vec3 ray=reflect(-eye,n);
+    float rim=pow(1.-clamp(abs(dot(eye,n)),0.,1.),4.);
+    vec3 env=surrounding(worldP,ray,n.xz*1.06,386.);
+    float hit=pow(max(0.,dot(skySun,ray)),143.);
+    float exposed=smoothstep(-.119,.19,ray.y);
+    float sparkle=illumination*(1.-overcast)*hit;
+    ${m==='autoGlass'?`
+    vec3 tint=mix(env,vec3(dot(env,vec3(.238,.62,.142))),.277);
+    float glare=.105+.153*exposed+.447*rim;
+    outgoingLight=mix(outgoingLight*.716,tint,glare)+vec3(.001,.003,.006)*illumination;
+    outgoingLight+=vec3(.932,.93,.862)*sparkle*.401;
+    `:`
+    // The metallic base scatters more strongly toward a reflected
+    // sky. Grazing rays pick up the less saturated, polished layer.
+    float skyFacing=smoothstep(-.202,.352,ray.y);
+    float intensity=mix(.407,1.054,skyFacing)+.11*max(0.,n.y);
+    vec3 base=outgoingLight*intensity;
+    vec3 colour=mix(vec3(1.),sqrt(max(diffuseColor.rgb,vec3(.01))),.42);
+    float gloss=.083+.137*exposed+.368*rim;
+    outgoingLight=mix(base,env*colour,gloss);
+    outgoingLight+=vec3(.993,.963,.81)*sparkle*.567;
+    `}
     #include <opaque_fragment>`)
   if(m==='sheet')shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
     vec3 n=inverseTransformDirection(normal,viewMatrix);

@@ -18,8 +18,8 @@
   const width=profile(borderZ,cap)
   return [k*width,y+(cap-blend(top,belt(cowl),t))*Math.pow(k,4),z]
  }
- panel(36,17,lid,body,'sheet')
- panel(38,24,(u,t)=>bow(u*2-1,blend(sill(hoodZ)-.018,top,t)),body,'sheet')
+ panel(36,17,lid,body,'clearcoat')
+ panel(38,24,(u,t)=>bow(u*2-1,blend(sill(hoodZ)-.018,top,t)),body,'clearcoat')
  cord(t=>bow(t*2-1,top-.006,.009),34,.0065,deep)
  for(let s of [-1,1]){
   const crease=t=>lid(.5+s*(.289+.036*t),t)
@@ -84,7 +84,7 @@
  // The side views show only the end of the hatch and a small part
  // of each rear light, immediately behind the rear quarter glass.
  const tail=(x,y,extra=0)=>[x*profile(tailZ,y),y,tailZ-.113*(1-x*x)-extra]
- panel(30,19,(u,t)=>tail(u*2-1,blend(sill(tailZ)-.021,belt(tailZ),t)),body,'sheet',true)
+ panel(30,19,(u,t)=>tail(u*2-1,blend(sill(tailZ)-.021,belt(tailZ),t)),body,'clearcoat',true)
  for(let s of [-1,1]){
   const marker=(u,t)=>{
    const x=.654+.427*u+.079*t,y=.666+.422*t-.042*u

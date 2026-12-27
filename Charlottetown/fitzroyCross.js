@@ -41,7 +41,7 @@
     const y=blend(floor(z),edge(z),t)
     return side(s,z,y,0)
    }
-   panel(bend?24:14,15,evaluate,body,'sheet',s>0)
+   panel(bend?24:14,15,evaluate,body,'clearcoat',s>0)
    if(!bend)panel(12,3,(u,t)=>{
     let z=blend(bands[j-1],bands[j],u),y=floor(z)-.084+t*.136
     return side(s,z,y,.012)

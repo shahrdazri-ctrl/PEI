@@ -48,7 +48,7 @@
    panel(cut?28:17,17,(t,f)=>{
     const z=blend(u,v,cut?.5-.5*Math.cos(pi*t):t)
     return side(s,blend(sill(z),belt(z),f),z,0)
-   },body,'sheet',s===1)
+   },body,'clearcoat',s===1)
    if(!cut){
     panel(14,3,(t,l)=>{
      const z=blend(u+.001,v-.001,t)
@@ -62,7 +62,7 @@
   }
   // The centre trim stands proud of the shallow crease in the door.
   const rub=(t,y,gap)=>side(s,.431-.032*blend(-.878,.831,t)+y,blend(-.878,.831,t),gap)
-  panel(32,4,(t,f)=>rub(t,(f-.5)*.054,.014+.015*Math.sin(pi*f)),copper,'sheet',s===1)
+  panel(32,4,(t,f)=>rub(t,(f-.5)*.054,.014+.015*Math.sin(pi*f)),copper,'clearcoat',s===1)
   cord(t=>rub(t,.018,.029),24,.007,edge)
   cord(t=>rub(t,-.027,.015),24,.007,deep)
   cord(t=>{
@@ -75,13 +75,13 @@
     return side(s,y,z,bias)
    }
    panel(32,2,(u,t)=>lip(u,arch,.009-.222*t),dark,'plain',s<0)
-   panel(32,5,(u,t)=>lip(u,arch-.002+.062*t,.002+.013*Math.sin(pi*t)),body,'sheet',s<0)
+   panel(32,5,(u,t)=>lip(u,arch-.002+.062*t,.002+.013*Math.sin(pi*t)),body,'clearcoat',s<0)
    cord(u=>lip(u,arch-.003,.013),29,.008,deep)
    cord(u=>lip(u,arch+.055,.009),29,.005,lit)
    for(let j of [-1,1]){
     const z=hub(k)+arch*j
     panel(3,3,(u,t)=>side(s,blend(sill(z+j*.002)-.014,R+.012,t),z+.056*j*u,.009),
-     body,'sheet',s===j)
+     body,'clearcoat',s===j)
     box(q,s*(profile(z,.249)-.081),.247,z,.172,.118,.022,dark)
    }
   }

@@ -19279,6 +19279,1936 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 front tyre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      296.23,
+      0.66,
+      135.34,
+      0.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -0.1,
+        1.7
+      ],
+      [
+        0.3,
+        0.2,
+        -0.8
+      ],
+      [
+        0.4,
+        0.2,
+        1.7
+      ],
+      [
+        -0.2,
+        -0.3,
+        -1.7
+      ],
+      [
+        0.4,
+        0.6,
+        -2.7
+      ],
+      [
+        -0.3,
+        -0.0,
+        1.5
+      ],
+      [
+        -0.1,
+        0.3,
+        -0.9
+      ],
+      [
+        0.2,
+        0.0,
+        -1.2
+      ],
+      [
+        0.5,
+        -0.2,
+        1.5
+      ],
+      [
+        -0.1,
+        -0.3,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.15,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear tyre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.59,
+      0.66,
+      135.3,
+      0.99
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.5,
+        1.6
+      ],
+      [
+        0.4,
+        0.7,
+        -0.9
+      ],
+      [
+        0.4,
+        0.3,
+        1.4
+      ],
+      [
+        -0.3,
+        -0.5,
+        -1.9
+      ],
+      [
+        0.1,
+        -0.3,
+        -2.9
+      ],
+      [
+        -0.4,
+        -0.3,
+        1.5
+      ],
+      [
+        -0.5,
+        -0.4,
+        1.4
+      ],
+      [
+        0.4,
+        0.2,
+        -0.9
+      ],
+      [
+        0.3,
+        0.4,
+        -0.8
+      ],
+      [
+        0.4,
+        0.3,
+        1.4
+      ],
+      [
+        -0.2,
+        -0.1,
+        -1.8
+      ]
+    ],
+    "rmsPx": 0.97,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 front rim": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      296.23,
+      0.41,
+      135.34,
+      0.97
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.2,
+        1.3
+      ],
+      [
+        0.2,
+        0.3,
+        -1.2
+      ],
+      [
+        0.2,
+        0.0,
+        1.3
+      ],
+      [
+        -0.1,
+        -0.1,
+        -1.8
+      ],
+      [
+        -0.1,
+        -0.1,
+        1.0
+      ],
+      [
+        0.2,
+        0.3,
+        -1.2
+      ],
+      [
+        0.3,
+        0.1,
+        1.2
+      ],
+      [
+        -0.1,
+        -0.1,
+        -1.9
+      ]
+    ],
+    "rmsPx": 0.82,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.15,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear rim": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.58,
+      0.42,
+      135.3,
+      0.99
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        -0.4,
+        1.6
+      ],
+      [
+        0.3,
+        0.4,
+        -0.8
+      ],
+      [
+        0.4,
+        0.4,
+        1.5
+      ],
+      [
+        -0.3,
+        -0.3,
+        -1.9
+      ],
+      [
+        0.2,
+        -0.2,
+        -3.0
+      ],
+      [
+        -0.5,
+        -0.3,
+        1.6
+      ],
+      [
+        -0.4,
+        -0.2,
+        1.3
+      ],
+      [
+        0.3,
+        0.3,
+        -1.0
+      ],
+      [
+        0.4,
+        0.2,
+        -0.9
+      ],
+      [
+        0.4,
+        0.3,
+        1.4
+      ],
+      [
+        -0.2,
+        -0.1,
+        -1.9
+      ]
+    ],
+    "rmsPx": 0.98,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 front handle": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.82,
+      0.18,
+      135.31,
+      1.5
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.2,
+        1.3
+      ],
+      [
+        0.2,
+        0.1,
+        -1.1
+      ],
+      [
+        0.1,
+        0.1,
+        1.4
+      ],
+      [
+        0.0,
+        -0.2,
+        -1.9
+      ],
+      [
+        0.0,
+        -0.1,
+        -2.6
+      ],
+      [
+        -0.2,
+        0.1,
+        1.3
+      ],
+      [
+        -0.2,
+        0.0,
+        1.1
+      ],
+      [
+        0.2,
+        0.2,
+        -1.2
+      ],
+      [
+        0.1,
+        0.1,
+        1.3
+      ],
+      [
+        0.2,
+        -0.1,
+        -1.9
+      ]
+    ],
+    "rmsPx": 0.92,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.14,
+      0.07
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear handle": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.91,
+      0.18,
+      135.31,
+      1.53
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.3,
+        1.2
+      ],
+      [
+        0.4,
+        0.5,
+        -1.0
+      ],
+      [
+        0.3,
+        0.3,
+        1.4
+      ],
+      [
+        -0.1,
+        -0.3,
+        -2.0
+      ],
+      [
+        0.2,
+        0.1,
+        -2.8
+      ],
+      [
+        -0.3,
+        -0.2,
+        1.3
+      ],
+      [
+        -0.4,
+        -0.1,
+        1.2
+      ],
+      [
+        0.1,
+        0.1,
+        -1.0
+      ],
+      [
+        0.3,
+        0.3,
+        1.4
+      ],
+      [
+        0.0,
+        -0.2,
+        -1.9
+      ]
+    ],
+    "rmsPx": 0.95,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 black mirror": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      295.57,
+      0.25,
+      135.32,
+      1.66
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -0.2,
+        1.6
+      ],
+      [
+        -0.0,
+        0.1,
+        -1.1
+      ],
+      [
+        0.3,
+        -0.3,
+        1.4
+      ],
+      [
+        0.0,
+        -0.2,
+        -2.0
+      ],
+      [
+        0.5,
+        -0.2,
+        -2.5
+      ],
+      [
+        0.4,
+        -0.1,
+        -2.6
+      ],
+      [
+        0.0,
+        0.2,
+        1.7
+      ],
+      [
+        -0.1,
+        -0.0,
+        1.7
+      ],
+      [
+        0.0,
+        0.6,
+        -1.1
+      ],
+      [
+        -0.7,
+        -0.2,
+        -1.1
+      ],
+      [
+        0.5,
+        -0.0,
+        1.4
+      ],
+      [
+        0.3,
+        0.3,
+        -1.6
+      ]
+    ],
+    "rmsPx": 1.02,
+    "sensitivityMetres": [
+      0.08,
+      0.11,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 base of B pillar": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.67,
+      0.14,
+      135.41,
+      1.64
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        -0.7,
+        1.6
+      ],
+      [
+        0.2,
+        0.2,
+        -0.8
+      ],
+      [
+        0.4,
+        0.1,
+        1.4
+      ],
+      [
+        -0.0,
+        0.2,
+        -1.7
+      ],
+      [
+        -0.0,
+        -0.1,
+        -2.4
+      ],
+      [
+        -0.3,
+        -0.3,
+        1.5
+      ],
+      [
+        0.1,
+        0.1,
+        -0.8
+      ],
+      [
+        0.2,
+        -0.1,
+        -0.7
+      ],
+      [
+        0.5,
+        0.8,
+        1.7
+      ],
+      [
+        -0.0,
+        0.2,
+        -1.7
+      ]
+    ],
+    "rmsPx": 0.92,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.15,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 front side glass": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      295.23,
+      1.01,
+      135.44,
+      1.63
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -0.5,
+        1.3
+      ],
+      [
+        0.8,
+        0.4,
+        -1.2
+      ],
+      [
+        0.1,
+        0.2,
+        1.2
+      ],
+      [
+        -1.2,
+        0.3,
+        -1.9
+      ],
+      [
+        -0.9,
+        0.2,
+        -2.5
+      ],
+      [
+        0.2,
+        -0.4,
+        1.1
+      ],
+      [
+        -0.2,
+        -0.3,
+        1.1
+      ],
+      [
+        0.8,
+        0.3,
+        -1.2
+      ],
+      [
+        -0.0,
+        0.2,
+        1.5
+      ],
+      [
+        -1.0,
+        0.3,
+        -1.8
+      ]
+    ],
+    "rmsPx": 0.99,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.15,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear side glass": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.1,
+      0.97,
+      135.41,
+      1.67
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.6,
+        -0.3,
+        1.3
+      ],
+      [
+        0.4,
+        0.2,
+        -1.1
+      ],
+      [
+        0.3,
+        0.4,
+        1.4
+      ],
+      [
+        0.3,
+        -0.2,
+        -1.9
+      ],
+      [
+        0.0,
+        -0.1,
+        -2.8
+      ],
+      [
+        -0.3,
+        -0.2,
+        1.2
+      ],
+      [
+        -0.3,
+        -0.2,
+        1.3
+      ],
+      [
+        0.1,
+        0.2,
+        -1.1
+      ],
+      [
+        0.6,
+        0.4,
+        1.3
+      ],
+      [
+        0.2,
+        -0.2,
+        -1.9
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.14,
+      0.07
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 tail lamp tip": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.86,
+      0.08,
+      135.4,
+      1.59
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.4,
+        -0.4,
+        1.5
+      ],
+      [
+        0.3,
+        0.5,
+        -0.9
+      ],
+      [
+        0.4,
+        0.1,
+        1.8
+      ],
+      [
+        -0.0,
+        -0.2,
+        -1.9
+      ],
+      [
+        0.1,
+        -0.6,
+        -2.9
+      ],
+      [
+        -0.3,
+        -1.0,
+        -2.7
+      ],
+      [
+        -0.5,
+        -0.5,
+        1.7
+      ],
+      [
+        -0.4,
+        -0.1,
+        1.9
+      ],
+      [
+        0.3,
+        0.6,
+        -0.9
+      ],
+      [
+        0.3,
+        0.4,
+        -0.8
+      ],
+      [
+        0.3,
+        0.3,
+        2.0
+      ],
+      [
+        0.1,
+        -0.4,
+        -1.8
+      ]
+    ],
+    "rmsPx": 1.12,
+    "sensitivityMetres": [
+      0.08,
+      0.11,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 sill": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.91,
+      1.79,
+      135.32,
+      0.9
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.3,
+        1.5
+      ],
+      [
+        0.2,
+        0.1,
+        -1.0
+      ],
+      [
+        0.3,
+        0.1,
+        1.6
+      ],
+      [
+        -0.0,
+        -0.3,
+        -2.0
+      ],
+      [
+        -0.1,
+        0.3,
+        -2.7
+      ],
+      [
+        -0.2,
+        0.2,
+        1.5
+      ],
+      [
+        0.2,
+        0.7,
+        -0.9
+      ],
+      [
+        -0.1,
+        -0.3,
+        1.5
+      ],
+      [
+        -0.1,
+        -0.4,
+        -1.9
+      ]
+    ],
+    "rmsPx": 1.0,
+    "sensitivityMetres": [
+      0.09,
+      0.12,
+      0.17,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 antenna": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.86,
+      0.16,
+      136.08,
+      2.12
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.4,
+        0.8,
+        1.4
+      ],
+      [
+        0.4,
+        0.2,
+        -0.8
+      ],
+      [
+        -1.5,
+        -1.5,
+        1.2
+      ],
+      [
+        -0.7,
+        -0.7,
+        -1.7
+      ],
+      [
+        -0.3,
+        -0.6,
+        -2.9
+      ],
+      [
+        0.6,
+        0.9,
+        1.4
+      ],
+      [
+        0.3,
+        0.6,
+        1.5
+      ],
+      [
+        0.6,
+        0.1,
+        -0.8
+      ],
+      [
+        0.4,
+        0.3,
+        -0.7
+      ],
+      [
+        -1.0,
+        -1.0,
+        1.2
+      ],
+      [
+        -0.7,
+        -0.6,
+        -1.8
+      ]
+    ],
+    "rmsPx": 1.06,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 tow strap under bumper": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      297.2,
+      0.09,
+      136.12,
+      0.74
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.2,
+        -1.8,
+        0.8
+      ],
+      [
+        0.4,
+        0.5,
+        -1.6
+      ],
+      [
+        1.1,
+        1.4,
+        2.0
+      ],
+      [
+        -1.2,
+        -1.6,
+        0.6
+      ],
+      [
+        0.4,
+        0.6,
+        -1.9
+      ],
+      [
+        0.4,
+        0.4,
+        -1.8
+      ],
+      [
+        1.1,
+        1.4,
+        1.7
+      ]
+    ],
+    "rmsPx": 1.26,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.22,
+      0.09
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 upper door crease": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.91,
+      1.76,
+      135.3,
+      1.07
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.0,
+        -0.5,
+        1.4
+      ],
+      [
+        0.0,
+        0.4,
+        -1.2
+      ],
+      [
+        0.6,
+        0.2,
+        1.1
+      ],
+      [
+        -0.3,
+        -0.5,
+        -2.1
+      ],
+      [
+        -0.4,
+        0.4,
+        -2.9
+      ],
+      [
+        -0.3,
+        -0.1,
+        1.4
+      ],
+      [
+        0.1,
+        0.8,
+        -1.0
+      ],
+      [
+        0.1,
+        -0.3,
+        1.2
+      ]
+    ],
+    "rmsPx": 1.0,
+    "sensitivityMetres": [
+      0.08,
+      0.12,
+      0.17,
+      0.08
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 spoiler near tip": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.71,
+      0.11,
+      135.61,
+      1.73
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        -0.4,
+        2.0
+      ],
+      [
+        -0.1,
+        0.2,
+        -1.2
+      ],
+      [
+        0.9,
+        0.5,
+        1.7
+      ],
+      [
+        0.1,
+        -0.4,
+        -1.8
+      ],
+      [
+        0.6,
+        0.3,
+        -2.6
+      ],
+      [
+        0.3,
+        0.1,
+        -2.5
+      ],
+      [
+        -0.5,
+        -0.1,
+        2.2
+      ],
+      [
+        -0.7,
+        -0.2,
+        2.1
+      ],
+      [
+        0.0,
+        0.0,
+        -1.2
+      ],
+      [
+        -0.0,
+        -0.1,
+        -1.3
+      ],
+      [
+        1.1,
+        0.6,
+        1.9
+      ],
+      [
+        0.6,
+        0.1,
+        -1.7
+      ]
+    ],
+    "rmsPx": 1.16,
+    "sensitivityMetres": [
+      0.08,
+      0.11,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 forward wheel contact": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      296.23,
+      0.11,
+      135.34,
+      0.67
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.0,
+        1.2
+      ],
+      [
+        0.1,
+        0.3,
+        -1.0
+      ],
+      [
+        0.2,
+        0.1,
+        1.4
+      ],
+      [
+        0.2,
+        -0.3,
+        -1.7
+      ],
+      [
+        -0.3,
+        -0.2,
+        1.2
+      ],
+      [
+        0.1,
+        0.2,
+        -0.9
+      ],
+      [
+        -0.0,
+        0.3,
+        -1.1
+      ],
+      [
+        0.3,
+        0.1,
+        1.3
+      ],
+      [
+        0.2,
+        -0.4,
+        -1.6
+      ]
+    ],
+    "rmsPx": 0.78,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.17,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear wheel contact": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.58,
+      0.12,
+      135.3,
+      0.7
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.5,
+        -0.3,
+        1.4
+      ],
+      [
+        0.3,
+        0.6,
+        -1.0
+      ],
+      [
+        0.6,
+        0.3,
+        1.6
+      ],
+      [
+        -0.0,
+        -0.4,
+        -1.9
+      ],
+      [
+        0.2,
+        -0.4,
+        -2.7
+      ],
+      [
+        -0.4,
+        -0.3,
+        1.5
+      ],
+      [
+        -0.4,
+        -0.2,
+        1.6
+      ],
+      [
+        0.3,
+        0.5,
+        -0.9
+      ],
+      [
+        0.2,
+        0.3,
+        -0.9
+      ],
+      [
+        0.5,
+        0.3,
+        1.3
+      ],
+      [
+        0.1,
+        -0.4,
+        -1.8
+      ]
+    ],
+    "rmsPx": 0.96,
+    "sensitivityMetres": [
+      0.09,
+      0.1,
+      0.14,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 headlight corner": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      296.66,
+      0.07,
+      135.45,
+      1.44
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.1,
+        0.8
+      ],
+      [
+        0.3,
+        0.3,
+        -1.7
+      ],
+      [
+        0.3,
+        -0.0,
+        0.8
+      ],
+      [
+        -0.2,
+        -0.1,
+        0.9
+      ],
+      [
+        -0.2,
+        -0.0,
+        0.9
+      ],
+      [
+        0.3,
+        0.1,
+        -1.4
+      ],
+      [
+        -0.2,
+        -0.3,
+        -1.6
+      ],
+      [
+        0.4,
+        0.3,
+        0.8
+      ]
+    ],
+    "rmsPx": 0.71,
+    "sensitivityMetres": [
+      0.07,
+      0.1,
+      0.2,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 side badge below mirror": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      295.89,
+      0.07,
+      135.32,
+      1.46
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.0,
+        -0.0,
+        0.9
+      ],
+      [
+        0.1,
+        -0.1,
+        -1.6
+      ],
+      [
+        0.3,
+        0.1,
+        1.0
+      ],
+      [
+        -0.3,
+        -0.0,
+        0.9
+      ],
+      [
+        -0.4,
+        -0.1,
+        0.9
+      ],
+      [
+        0.1,
+        -0.1,
+        -1.6
+      ],
+      [
+        0.4,
+        0.2,
+        -1.8
+      ],
+      [
+        0.3,
+        0.3,
+        1.0
+      ]
+    ],
+    "rmsPx": 0.74,
+    "sensitivityMetres": [
+      0.08,
+      0.1,
+      0.2,
+      0.08
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 roof above doors": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      294.59,
+      0.69,
+      135.57,
+      2.1
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.1,
+        -0.9,
+        1.4
+      ],
+      [
+        -0.4,
+        1.5,
+        -0.7
+      ],
+      [
+        0.3,
+        -0.7,
+        1.0
+      ],
+      [
+        0.1,
+        -0.2,
+        -2.0
+      ],
+      [
+        -0.9,
+        -0.8,
+        -2.9
+      ],
+      [
+        0.1,
+        -0.2,
+        1.3
+      ],
+      [
+        0.1,
+        -0.5,
+        1.2
+      ],
+      [
+        -0.6,
+        1.3,
+        -0.9
+      ],
+      [
+        0.5,
+        0.1,
+        1.0
+      ],
+      [
+        0.7,
+        -0.7,
+        -2.0
+      ]
+    ],
+    "rmsPx": 1.06,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.15,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 quarter glass seam": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.89,
+      0.06,
+      135.44,
+      1.76
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        -0.1,
+        1.1
+      ],
+      [
+        0.6,
+        0.8,
+        -1.4
+      ],
+      [
+        0.5,
+        0.3,
+        1.5
+      ],
+      [
+        -0.3,
+        -0.3,
+        -2.2
+      ],
+      [
+        -0.3,
+        -0.2,
+        1.5
+      ],
+      [
+        -0.5,
+        -0.4,
+        0.8
+      ],
+      [
+        0.2,
+        0.1,
+        -1.3
+      ],
+      [
+        0.3,
+        0.2,
+        1.2
+      ],
+      [
+        -0.1,
+        -0.3,
+        -2.1
+      ]
+    ],
+    "rmsPx": 0.92,
+    "sensitivityMetres": [
+      0.09,
+      0.11,
+      0.16,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 tail lamp centre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.73,
+      0.2,
+      135.52,
+      1.55
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.1,
+        0.0,
+        1.2
+      ],
+      [
+        1.4,
+        0.7,
+        -0.8
+      ],
+      [
+        -0.4,
+        0.5,
+        1.6
+      ],
+      [
+        0.7,
+        -1.5,
+        -1.7
+      ],
+      [
+        0.4,
+        -1.5,
+        -2.7
+      ],
+      [
+        -0.2,
+        -1.5,
+        -2.8
+      ],
+      [
+        -1.0,
+        0.5,
+        1.6
+      ],
+      [
+        -1.2,
+        0.3,
+        1.3
+      ],
+      [
+        1.4,
+        0.4,
+        -0.8
+      ],
+      [
+        -0.6,
+        0.6,
+        1.5
+      ],
+      [
+        1.0,
+        -1.7,
+        -1.7
+      ]
+    ],
+    "rmsPx": 1.28,
+    "sensitivityMetres": [
+      0.1,
+      0.12,
+      0.13,
+      0.07
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear panel inset": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.61,
+      0.17,
+      136.16,
+      1.38
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.4,
+        0.6
+      ],
+      [
+        0.9,
+        -1.1,
+        -0.4
+      ],
+      [
+        0.9,
+        -0.6,
+        -2.0
+      ],
+      [
+        0.8,
+        -0.5,
+        -2.0
+      ],
+      [
+        -0.5,
+        0.6,
+        0.6
+      ],
+      [
+        -0.6,
+        0.3,
+        1.1
+      ],
+      [
+        0.7,
+        -0.8,
+        -0.4
+      ]
+    ],
+    "rmsPx": 0.9,
+    "sensitivityMetres": [
+      0.17,
+      0.15,
+      0.27,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 rear lower trim": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.53,
+      0.2,
+      136.13,
+      0.94
+    ],
+    "projectedOffsetsPx": [
+      [
+        -1.0,
+        0.6,
+        1.3
+      ],
+      [
+        1.0,
+        -1.2,
+        -0.8
+      ],
+      [
+        1.1,
+        -1.1,
+        -1.6
+      ],
+      [
+        -0.5,
+        0.7,
+        0.8
+      ],
+      [
+        1.1,
+        -0.6,
+        -0.9
+      ]
+    ],
+    "rmsPx": 0.99,
+    "sensitivityMetres": [
+      0.23,
+      0.17,
+      0.35,
+      0.11
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 deck edge above centre": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      292.52,
+      0.16,
+      136.08,
+      1.66
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.8,
+        0.7,
+        0.9
+      ],
+      [
+        1.1,
+        -1.4,
+        -0.3
+      ],
+      [
+        0.9,
+        -1.2,
+        -1.8
+      ],
+      [
+        1.1,
+        -1.1,
+        -2.0
+      ],
+      [
+        -1.0,
+        0.9,
+        1.2
+      ],
+      [
+        1.1,
+        -0.4,
+        -0.3
+      ]
+    ],
+    "rmsPx": 1.09,
+    "sensitivityMetres": [
+      0.21,
+      0.17,
+      0.3,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroySedan/Fitzroy \u2022 Sedan \u2022 back glass near cabin": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      293.69,
+      0.33,
+      136.08,
+      1.96
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.1,
+        0.7,
+        1.0
+      ],
+      [
+        0.3,
+        -1.4,
+        0.1
+      ],
+      [
+        0.6,
+        -0.6,
+        -1.4
+      ],
+      [
+        1.6,
+        0.0,
+        -1.9
+      ],
+      [
+        -0.7,
+        0.5,
+        0.4
+      ],
+      [
+        0.4,
+        -0.6,
+        0.1
+      ]
+    ],
+    "rmsPx": 0.88,
+    "sensitivityMetres": [
+      0.24,
+      0.18,
+      0.32,
+      0.1
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "fitzroyShop/Fitzroy \u2022 Peak above the storefront": {
     "xwhz_key": [
       "centre",
