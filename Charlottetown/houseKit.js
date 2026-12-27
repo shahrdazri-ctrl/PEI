@@ -287,3 +287,59 @@ function threeGables(p,w,d,top,ridge,peak,cheek,main,sides,body,board,trim,shing
  for(const [x,y0,apex,edge,front,span] of sides)dormer(x,y0,apex,edge,front,span,.222)
  shade(p,0,-d*.5,w+3.073,d+3.918)
 }
+
+// Thin curved canopy with a boarded face, rolled edge and a dark
+// four-lobed plaque. The front and side doors have different projections.
+function archCanopy(p,x,y,z,w,d,h,board,top){
+ const q=group(x,y,z,0,p),r=w*.5
+ const line=(k,z,rise=0)=>[Math.cos(k*pi/28)*r,Math.sin(k*pi/28)*(h+rise),z]
+ for(let k=0;k<28;k++){
+  const l=line(k,d),b=line(k+1,d)
+  face(q,[[0,0,d],l,b],board)
+  face(q,[l,line(k,0),line(k+1,0),b],top,'roof')
+  face(q,[l,line(k,d,.057),line(k+1,d,.057),b],0x695f4f)
+  beam(q,l,b,.022,0x867f73)
+ }
+ box(q,0,-.029,d*.5,w,.078,d+.034,board)
+ box(q,0,-.016,d+.015,w,.059,.052,0xe1d8c8)
+ const count=Math.ceil(w/.114)
+ for(let j=1;j<count;j++){
+  const t=2*j/count-1,g=h*Math.sqrt(1-t*t)
+  box(q,t*r,g*.5,d+.013,.012,g-.02,.013,0xc2b49c)
+ }
+ const badge=group(0,h*.461,d+.049,0,q)
+ for(let [x,y,r] of [[0,0,.183],[-.16,.003,.094],[.16,.003,.094],[0,.156,.089],[0,-.15,.102]]){
+  post(badge,x,y,0,r,.047,0x926f44).rotation.x=pi*.5
+  post(badge,x,y,.025,r*.86,.017,0x513826).rotation.x=pi*.5
+ }
+ box(badge,0,.034,.042,.28,.019,.018,0xe2c990)
+ box(badge,0,-.021,.042,.208,.014,.017,0xc6aa78)
+ post(badge,0,-.114,.047,.029,.026,0xb6935f).rotation.x=pi*.5
+}
+function duplexWindow(p,x,y,z,w,h,parts,style=0){
+ const trim=0xf1efe5
+ box(p,x,y,z+.044,w+.124,h+.113,.113,trim)
+ box(p,x,y,z+.096,w+.007,h+.001,.053,0x928c7d)
+ box(p,x,y,z+.136,w-.039,h-.051,.048,style===1?0x738088:0x43525f,'glass')
+ box(p,x,y+h*.5+.058,z+.075,w+.162,.036,.11,0xe5dbca)
+ box(p,x,y-h*.5-.058,z+.104,w+.14,.056,.17,trim)
+ let left=x-w*.5
+ for(let [j,s] of parts.entries()){
+  let b=w*s,u=left+b*.5
+  if(j)box(p,left,y,z+.186,.068,h,.057,trim)
+  if(s<=.31&&h>1.06){
+   box(p,u,y+.048,z+.193,b-.031,.044,.061,trim)
+  }
+  if(style===0&&s>.36){
+   for(let k=-6;k<=6;k++)box(p,u+(b-.071)*k/13,y,z+.174,(b-.063)/13,h-.099,.015,[0xd1cfbf,0xe3ddcf,0xc4c1b0][(k+6)%3])
+  }
+  if(style===5){
+   for(let i=0;i<27;i++)box(p,u,y+h*.465-(h-.116)*i/26,z+.176,b-.059,h*.036,.017,0xc2c1b4).rotation.x=-.162
+  }
+  if(style===2||style===3&&j===0){
+   for(let i=0;i<14;i++)box(p,u,y+h*.444-(h-.119)*i/14,z+.177,b-.066,h*.051,.017,0xaca99a).rotation.x=-.387
+  }
+  if(style===1&&j===0)box(p,u,y-.346*h,z+.178,b-.073,h*.172,.021,0x959690)
+  left+=b
+ }
+}

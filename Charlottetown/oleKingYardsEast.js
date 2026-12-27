@@ -17,7 +17,7 @@
  gardenSurface(p,106.559,117.721,182.885,186.754,(x,z)=>[base(x,z),.062,(1-softstep(183.174,183.642,z))*.757],.223)
  gardenSurface(p,117.725,129.553,179.977,186.765,(x,z)=>{
   const b=.993*(1-softstep(181.505,182.58,z))+.422*(1-softstep(181.973,183.984,z))*(1-softstep(1.381,2.418,Math.abs(x-123.41)))
-  return [base(x,z),.064,Math.min(.943,b)]
+  return [base(x,z)*(1-.904*softstep(127.111,127.498,x)*softstep(181.695,182.219,z)),.064,Math.min(.943,b)]
  },.235)
  pathSlope(p,111.542,184.486,111.701,186.706,.829,base,'cement',0xb39a7f,4)
  pathSlope(p,123.389,184.346,123.415,186.75,1.78,base,'cement',0xb9a98f,4)

@@ -146,6 +146,15 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE oleKingYardsEast
 // INCLUDE oleKingPole
 // INCLUDE oleKingStump
+const weymouth=group(153.799,0,0,pi*.5,euston)
+// INCLUDE oleKingYellow
+// INCLUDE oleKingArch
+// INCLUDE oleKingTree
+// INCLUDE oleKingBench
+// INCLUDE weymouthYellow
+// INCLUDE weymouthCanopy
+// INCLUDE weymouthSteps
+// INCLUDE weymouthLane
 // INCLUDE geraldLane
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)
