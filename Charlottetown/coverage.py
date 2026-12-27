@@ -10,6 +10,8 @@ from pathlib import Path
 import re
 from urllib.parse import urlencode
 
+from model_index import index_models
+
 ROOT = Path(__file__).resolve().parent
 FRAME_W, FRAME_H, FOCAL = 800, 465, 264.63
 CAMERAS = ['Street', 'X (metres)', 'Z (metres)', 'Street View panorama ID', 'Street View link']
@@ -46,7 +48,7 @@ def load(path):
 
 
 def registers(root):
-    seen, cameras, views = {}, [CAMERAS], [OBSERVATIONS]
+    seen, cameras, views = {}, [CAMERAS], [OBSERVATIONS.copy()]
     for name, stations in load(root / 'cameras.json').items():
         for x, z, pid in stations:
             require(pid not in seen and math.isfinite(x) and math.isfinite(z),
@@ -84,7 +86,9 @@ def registers(root):
                     zoom = row[4] if key == 'points' and len(row) == 5 else .4
                     views.append([label, link(pid, heading, 0, zoom), source, number, station,
                                   seen[pid][2], heading, 0, zoom, pid])
-    exports = {root / 'Camera-positions.csv': table(cameras),
+    page = index_models(root, seen, views, link)
+    exports = {root / 'Model-references.md': page,
+               root / 'Camera-positions.csv': table(cameras),
                root / 'Street-View.csv': table(views)}
 
     # The original standalone walkthrough stores its 18 IDs in the order of travel.
@@ -111,7 +115,8 @@ def main():
                 stale.append(path.name)
         else:
             path.write_bytes(content)
-        print(path.parent.name + '/' + path.name, content.count(b'\n') - 1, 'references')
+        if path.suffix == '.csv':
+            print(path.parent.name + '/' + path.name, content.count(b'\n') - 1, 'references')
     if stale:
         raise SystemExit('Run python3 coverage.py and commit the updated files: ' + ', '.join(stale))
 

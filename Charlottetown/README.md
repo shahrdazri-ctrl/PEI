@@ -77,13 +77,16 @@ The front steps, lawn slope, side stairs, hedges, paths and surrounding building
 
 ## Street View references
 
+Start with the [clickable model index](Model-references.md). Select a street and find the JavaScript file you plan to edit. Click the subject for its first Street View angle, or a number for a different angle. The first column takes you straight to the code.
+
 Search [Street-View.csv](Street-View.csv) by the name shown in Places, a façade label from [fit-report.json](fit-report.json), or a detail in [tiepoint-report.json](tiepoint-report.json). The link opens the recorded panorama looking in the direction used for that observation. For example, [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01) faces the blue house. [Camera-positions.csv](Camera-positions.csv) also covers stations recorded between measurements. The camera street can differ from the building address.
 
+- **Model files** lists the JavaScript fragments linked to a view. Some measurements at the current edges cover buildings that are still awaiting construction, so the column can be empty. The index marks later review angles as *review*. Their source in the CSV is `model-sources.json`.
 - **Source file** and **Subject** identify the input. The view number starts at 1 within the subject’s observation list, or within `places.json` for a preset. The station index starts at 0 within that source file. Each panorama ID stays independent of list ordering.
 - Each façade row records the level projection used for fitting. Point measurements retain their saved zoom. A named view retains its heading and pitch. Google Maps can crop the view differently, especially on phones and at wide angles. Use the stored zoom with an 800 × 465 comparison frame for the original projection. Google can change or retire panoramas.
 - The overhead camera, inferred hidden geometry and simulated effects have no independent Street View photograph.
 
-When adding a reference, record the actual panorama in `cameras.json`, then add the observation to `survey/`, `measurements/` or `places.json`. Run `npm run references` and commit the generated CSV changes alongside the model. Run `npm run test:references` to catch stale exports, unknown stations or broken URL parameters. The checks use local data and require only Node and Python 3. They cannot guarantee future availability on Google Maps.
+When adding a reference, record the actual panorama in `cameras.json`, then add the observation to `survey/`, `measurements/` or `places.json`. Associate each new location-specific scene file in [model-sources.json](model-sources.json) with the exact place name or the `surveyName/subject` key used in the fit report. For an additional angle, supply the original panorama ID, heading, pitch, zoom and a unique review label. Keep the shared list for reusable code without a location. Run `npm run references` and commit the updated CSV and Markdown index alongside the model. Run `npm run test:references` to catch stale exports, unknown stations or broken URL parameters. The checks use local data and require only Node and Python 3. They cannot guarantee future availability on Google Maps.
 
 ## Rebuild
 

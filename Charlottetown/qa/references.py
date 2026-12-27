@@ -3,6 +3,7 @@ from collections import Counter
 import csv
 import json
 import math
+import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -50,13 +51,26 @@ for name, pid, *_ in places:
     if pid:
         totals['places.json', name] += 1
 
+manifest = read('model-sources.json')
+reviews, models = {}, set()
+for street in manifest['streets'].values():
+    for name, views in street.items():
+        models.add(name+'.js')
+        for entry in views:
+            if isinstance(entry, dict):
+                assert entry['label'] not in reviews
+                reviews[entry['label']] = entry
+                totals['model-sources.json', entry['label']] += 1
 observations = rows('Street-View.csv')
 seen = set()
 for row in observations:
     file, name, index = row['Source file'], row['Subject'], int(row['View number']) - 1
     assert index >= 0 and (file, name, index) not in seen
     seen.add((file, name, index))
-    if file == 'places.json':
+    if file == 'model-sources.json':
+        review = reviews[name]
+        pid, heading, pitch, zoom = (review[k] for k in ['pano','heading','pitch','zoom'])
+    elif file == 'places.json':
         label, pid, heading, pitch, vfov = places[index]
         assert label == name
         zoom = max(.4, min(3.14, .4 + math.log2(math.tan(math.radians(41.31)) /
@@ -77,4 +91,17 @@ for row in observations:
     assert 10 <= float(args['fov'][0]) <= 100
     totals[file, name] -= 1
 assert not any(totals.values()), 'Missing or repeated references'
+mapped = {file for row in observations for file in row['Model files'].split(', ') if file}
+assert mapped == models, sorted(models ^ mapped)
+page = (root/'Model-references.md').read_text(encoding='utf-8')
+urls = {row['Street View link'] for row in observations}
+links = re.findall(r'\]\(([^)]+)\)', page)
+for href in links:
+    if href.startswith('https:'):
+        assert href in urls, href
+    elif not href.startswith('#'):
+        assert (root/href.split('#')[0]).is_file(), href
+for model in models:
+    assert f'[{model}]({model})' in page
+print(len(mapped), 'model files indexed,', len(reviews), 'additional review angles')
 print(len(cameras), 'stations and', len(observations), 'directed Street View links verified')
