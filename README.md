@@ -18,7 +18,7 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 
 ## Explore Charlottetown
 
-The current source connects 4.12 km across 14 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 141 views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
+The current source connects 4.12 km across 14 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 146 views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
@@ -43,3 +43,4 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 - [Upper Hillsborough to Euston](Charlottetown/upperHillSouth.js) connects the twin dormers, the green fire escape and the [corner shop](Charlottetown/eustonShop.js) to the [Hillsborough crossing](Charlottetown/eustonJunction.js).
 - [The Euston crossing](Charlottetown/eustonSlate.js), [225 Euston](Charlottetown/eustonWreath.js), and [the Hillsborough pair](Charlottetown/hillsboroughPair.js) include the wraparound siding, entrance stairs, dormers and parking areas observed from several angles.
 - [Vehicle bodywork](Charlottetown/coachwork.js), [glass and mirrors](Charlottetown/glazingCar.js), [wheels](Charlottetown/rollingStock.js) and [parked shadows](Charlottetown/parkedShadows.js) are built in Three.js. The [map](Charlottetown/atlas.js) keeps street names clear of nearby markers and supports pinch zoom.
+- [The lodge on Hillsborough](Charlottetown/hillsboroughLodge.js) and [white corner house](Charlottetown/hillsboroughWhite.js) face the [grey house](Charlottetown/hillsboroughVilla.js) above the [iron fence](Charlottetown/hillsboroughSlope.js). Find **Curved veranda** on the map for a view from Fitzroy Street.

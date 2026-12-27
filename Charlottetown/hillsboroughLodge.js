@@ -102,6 +102,7 @@
   for(let i=1;i<12;i++)box(a,s*.649,1.714,-i*z/12,.049,.934,.057,oak,'wood')
  }
  steps(q,0,z,level,1.403,6,.277,null,0x877058)
+ for(let j=0;j<6;j++)box(q,0,level*(5.5-j)/6,z+(j+1)*.277-.052,1.392,.199,.081,0x53483b,'wood')
  pathSlope(q,0,3.017,.092,6.85,1.319,(u,t)=>.08+.011*(6.85-t),'redBlock',0xaa7e5c,5)
  const lawn=(x,t)=>.078+.076*Math.min(1,(t-7.511)/6.72)
  gardenSurface(p,-94.264,-82.896,7.531,14.37,(x,t)=>[lawn(x,t),.327+.086*Math.cos(2.114*x+t),0,0])

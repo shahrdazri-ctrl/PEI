@@ -1934,6 +1934,111 @@
     "evaluations": 4,
     "perturbations": 128
   },
+  "fitzroyWest/Fitzroy \u2022 central portico": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -24.12,
+      5.69,
+      99.2,
+      5.95
+    ],
+    "projectedOffsetsPx": [
+      [
+        3.0,
+        -2.3,
+        2.4
+      ],
+      [
+        -2.4,
+        2.4,
+        -2.3
+      ]
+    ],
+    "rmsPx": 2.48,
+    "sensitivityMetres": [
+      0.19,
+      0.33,
+      0.85,
+      0.23
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 east oriel": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -18.59,
+      5.5,
+      97.82,
+      9.86
+    ],
+    "projectedOffsetsPx": [
+      [
+        1.0,
+        -0.6,
+        2.1
+      ],
+      [
+        -0.9,
+        0.9,
+        -2.2
+      ]
+    ],
+    "rmsPx": 1.44,
+    "sensitivityMetres": [
+      0.25,
+      0.33,
+      0.9,
+      0.34
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "fitzroyWest/Fitzroy \u2022 arched attic": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -24.01,
+      7.62,
+      97.93,
+      12.03
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.3,
+        0.6,
+        3.7
+      ],
+      [
+        0.4,
+        -0.4,
+        -3.6
+      ]
+    ],
+    "rmsPx": 2.14,
+    "sensitivityMetres": [
+      0.19,
+      0.4,
+      0.91,
+      0.43
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
   "gerald/Rear garage": {
     "xwhz_key": [
       "centre",
@@ -4167,6 +4272,111 @@
       0.13
     ],
     "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 hip break": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -102.43,
+      11.71,
+      16.81,
+      11.29
+    ],
+    "projectedOffsetsPx": [
+      [
+        4.9,
+        -4.8,
+        -1.0
+      ],
+      [
+        -5.1,
+        4.9,
+        1.0
+      ]
+    ],
+    "rmsPx": 4.06,
+    "sensitivityMetres": [
+      0.18,
+      0.55,
+      0.83,
+      0.4
+    ],
+    "evaluations": 4,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 white eave": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -102.8,
+      14.22,
+      13.76,
+      7.04
+    ],
+    "projectedOffsetsPx": [
+      [
+        0.2,
+        -0.3,
+        -2.2
+      ],
+      [
+        -0.3,
+        0.3,
+        2.2
+      ]
+    ],
+    "rmsPx": 1.29,
+    "sensitivityMetres": [
+      0.18,
+      0.61,
+      0.67,
+      0.22
+    ],
+    "evaluations": 3,
+    "perturbations": 128
+  },
+  "hillsborough/Hillsborough \u2022 dormer": {
+    "xwhz_key": [
+      "centre",
+      "width",
+      "setback",
+      "height"
+    ],
+    "metres": [
+      -102.59,
+      3.06,
+      14.13,
+      9.35
+    ],
+    "projectedOffsetsPx": [
+      [
+        -0.2,
+        0.2,
+        -0.5
+      ],
+      [
+        0.2,
+        -0.2,
+        0.5
+      ]
+    ],
+    "rmsPx": 0.34,
+    "sensitivityMetres": [
+      0.18,
+      0.23,
+      0.69,
+      0.31
+    ],
+    "evaluations": 3,
     "perturbations": 128
   },
   "maloney/Light blue residence": {

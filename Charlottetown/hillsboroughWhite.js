@@ -6,7 +6,16 @@
  const w=13.56,d=13.533,h=7.046
  const clap=0xe4e3db,frame=0x494b4c,smoke=0x242a2d,slate=0x454347
  walls(q,w,d,h,clap,.382)
- hip(q,w,d,h,5.05,slate)
+ // Two oblique views show the broad upper deck, with only a small
+ // inward jog at each end. The eaves are much wider than the cornice.
+ const lo=[[-7.121,h,.337],[7.121,h,.337],[7.121,h,-d-.337],[-7.121,h,-d-.337]]
+ const hi=[[-5.635,11.194,-2.654],[5.693,11.194,-2.654],[5.693,11.194,-d+2.524],[-5.635,11.194,-d+2.524]]
+ for(let i=0;i<4;i++){
+  const j=(i+1)%4
+  face(q,[lo[i],lo[j],hi[j],hi[i]],0x5b5a5b,'roof')
+  beam(q,lo[i],hi[i],.042,0x676460)
+ }
+ face(q,hi,slate,'roof')
  for(let side of [-1,1]){
   const a=group(0,h,side>0?.175:-d-.175,side>0?0:pi,q)
   box(a,0,-.194,0,w+.161,.338,.392,0x383a3b)
@@ -17,11 +26,11 @@
   box(b,0,-.034,.148,d+.669,.129,.165,0xb8b7b4)
   for(let j=-13;j<=13;j++)box(b,j*.496,-.244,.168,.078,.268,.291,frame)
  }
- chimneypot(q,-3.993,11.338,-4.512,.432,3.691,0x945443)
- chimneypot(q,1.914,11.771,-5.656,.572,3.617,0x724937)
- const dormer=group(-.15,7.677,-1.123,0,q)
- box(dormer,0,.622,-1.623,2.676,1.344,3.321,clap,'side')
- pediment(dormer,0,1.223,.061,2.921,1.306,3.851,clap,frame,slate,'side',.197)
+ chimneypot(q,-3.993,11.982,-4.092,.432,3.691,0x945443)
+ chimneypot(q,1.914,12.244,-4.219,.572,3.617,0x724937)
+ const dormer=group(.083,7.759,-.174,0,q)
+ box(dormer,0,.622,-1.643,2.741,1.416,3.361,clap,'side')
+ pediment(dormer,0,1.239,.061,3.141,1.523,3.041,clap,frame,slate,'side',.197)
  for(let s of [-1,1]){
   box(dormer,s*1.203,.666,.072,.216,1.299,.163,clap,'side')
   pane(dormer,s*.803,.613,.09,.418,1.146)
@@ -52,6 +61,7 @@
  box(e,0,1.977,.114,1.872,2.698,.032,0x151b1e,'glass')
  box(e,0,2.831,.139,1.891,.093,.037,frame)
  for(let i of [-1,1]){
+  pane(group(1.702*i,0,-.813,i*pi*.5,e),0,2.337,.04,.624,1.44,1,frame)
   box(e,i*.848,1.687,.152,.086,2.232,.034,frame)
   box(e,i*.553,1.922,.163,.086,2.789,.043,frame)
   box(e,i*.364,1.664,.188,.062,2.21,.042,clap)
@@ -88,7 +98,11 @@
  container(p,-106.578,9.574,0x383f32)
  const end=group(w*.5,0,0,pi*.5,q)
  drain(end,.137,6.835)
- powerMeter(end,2.617,1.678,4.169)
+ powerMeter(end,7.632,1.678,4.169)
+ box(end,4.137,.249,.052,1.373,.356,.169,0x2a2c2b)
+ for(let i=0;i<5;i++)box(end,3.654+i*.246,.213,.144,.021,.339,.029,0x656154)
+ for(let x of [5.539,6.108])box(end,x,.329,.088,.471,.598,.292,0xa5a3a1)
+ container(end,7.98,1.36,0x30312b)
  onSite(p,-112.674,10.493,(u,s)=>tree(u,s,16.382,5.166,0x596023,36,1.147,.381))
  seed=save
 }
