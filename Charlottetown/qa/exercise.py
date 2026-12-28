@@ -317,6 +317,30 @@ with sync_playwright() as pw:
             print('Orlebar steering',X,Z,h,turn,trials,flush=True)
             for moving,x,z,low in trials:
                 assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3]
+    if 'service' in args.test or 'drive' in args.test:
+        # The eastern track used to stop at the angled corner of the
+        # first bin. Start in the cut and reverse out after contact.
+        for lane in [397.79,406.675]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253),v=256.614
+              const X=-445.95+c*arg+s*v,Z=544.9-s*arg+c*v
+              st.lookAt(X,Z,136.791612)
+              st.enterCar()
+              const pos=()=>{const {x,z,speed}=st.status()
+                return [(x-X)*c-(z-Z)*s,(x-X)*s+(z-Z)*c,speed]}
+              const a=pos()
+              for(let i=0;i<36;i++)st.step(.05,1,0,false)
+              const b=pos()
+              for(let i=0;i<55;i++)st.step(.05,1,0,false)
+              const end=pos()
+              for(let i=0;i<53;i++)st.step(.05,-1,0,false)
+              const back=pos()
+              st.exitCar()
+              return [a,b,end,back]""",lane)
+            print('Science yard',lane,result,flush=True)
+            a,b,end,back=result
+            assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
+            assert b[1]>6 and b[2]>6 and 11<end[1]<13 and end[2]==0
+            assert back[1]<end[1]-8 and back[2]<-5
     if 'edward' in args.test or 'drive' in args.test:
         # Approach the north turn on the one-way and two-way portions
         # independently. Change the steering onset by 1.6 m overall.
