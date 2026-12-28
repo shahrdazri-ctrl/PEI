@@ -8,7 +8,7 @@
  // The last span ends at the leaning pole in fitzroyEastCables.
  const row=[[205.785,7.871,10.752,null],near,far]
  powerRun(p,row,[6.604,7.438,8.512,10.131],.452,-1)
- powerRun(p,[[207.582,-4.376,8.833,null],[235.217,-4.924,8.704],[251.318,-4.694,8.919]],[8.168,8.308,8.941,9.117,10.41],.375)
+ powerRun(p,[[207.988,-4.981,8.833,null],[235.06,-4.815,8.704],[251.318,-4.694,8.919]],[8.168,8.308,8.941,9.117,10.41],.375)
  for(let [x,z,h] of [near,far]){
   const top=group(x,h-.656,z,0,p)
   box(top,0,.044,0,.155,.153,2.336,0x94816b,'barkpole')

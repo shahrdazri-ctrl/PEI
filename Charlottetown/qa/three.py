@@ -23,7 +23,11 @@ with sync_playwright() as pw:
     page.goto(args.url)
     page.wait_for_selector('#loading',state='detached')
     data=page.evaluate("""async()=>{
-       const {city}=await import('/src/main.js')
+       // Match Vite's timestamped module URL after a live reload. Importing
+       // the bare path again starts a second renderer on the same controls.
+       const entry=document.querySelector('script[type="module"][src*="src/main.js"]')
+       const {city}=await import(entry.src)
+       if(document.querySelectorAll('canvas[data-renderer]').length!==1)throw Error('Duplicate renderer')
        const {scene,renderer,camera,routes,jump}=await city
        window.testCity={scene,renderer,camera,jump}
        return {revision:renderer.domElement.dataset.threeRevision,scene:scene.isScene,renderer:renderer.isWebGLRenderer,

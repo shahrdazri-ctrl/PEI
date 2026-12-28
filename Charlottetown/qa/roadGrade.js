@@ -79,3 +79,13 @@ for(const file of ['adlLower.js','adlBrick.js']){
   near(terrain.offset(x,0,z,datum),terrain.at(x,z))
  }
 }
+// The narrow red return and the white front meet at the same cap height.
+const step=5.764+actual(199)
+for(const file of ['adlYard.js','adlGate.js','adlTanks.js']){
+ const datum=terrain.floor(file)
+ for(const u of [228.18,231.55,237.9]){
+  const [x,z]=world(u,111.872)
+  near(terrain.offset(x,0,z,datum),terrain.at(x,z))
+  near(6.09+terrain.offset(x,6.09,z,datum),step,.004)
+ }
+}
