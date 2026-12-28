@@ -14,6 +14,7 @@
   const edge=group((x+u)*.5,(start+end)*.5,(t+z)*.5,Math.atan2(z-t,u-x),p)
   edge.rotation.order='YXZ'
   edge.rotation.z=Math.atan2(end-start,len)
+  box(edge,0,-.43,-.003,len+.006,.111,.034,0x785a41,'wood')
   for(let j=0;j<2;j++){
    const h=-.096-.195*j
    box(edge,0,h,0,len+.003,.191,.049,pick([0xc0a586,0xccab88,0xc4a689,0xd5b794]))
@@ -32,10 +33,10 @@
   const z=line[i-1],t=line[i],h=top(z),k=top(t)
   boards(a(z),z,a(t),t,h,k)
   box(p,a(t)-.068,k-.159,t,.076,.409,.086,0x987557)
-  face(p,[[301.766,h-.038,z],[a(z),h-.017,z],[a(t),k-.018,t],[301.766,k-.035,t]],i===1?0x576e26:0x634737,i===1?'grass':'lot')
+  face(p,[[301.766,h-.038,z],[a(z),h-.017,z],[a(t),k-.018,t],[301.766,k-.035,t]],i===1?0x576e26:0xb29783,i===1?'grass':'lot')
   for(let j=0;j<42;j++){
    const s=range(t,z),x=range(301.87,a(s)-.063)
-   patch(p,x,s,range(.023,.117),range(.016,.057),pick([0x795e39,0x604230,0x946c45,0x8b703d]),'lot',top(s)-.014).rotateZ(range(-1.87,1.98))
+   patch(p,x,s,range(.023,.117),range(.016,.057),pick([0xc29971,0x987454,0xb38660,0x9e8068]),'lot',top(s)-.014).rotateZ(range(-1.87,1.98))
   }
  }
  boards(301.77,109.49,a(109.49)+.019,109.49,.654,.614)
@@ -44,15 +45,27 @@
  face(p,[[301.77,.062,109.494],[301.77,.65,109.494],[301.77,.746,98.451],[301.77,.062,98.451]],0x68513f,'lot')
  // The low galvanized strip is seen edge-on below the overhanging
  // greenery. Perforations follow the entire visible length.
- const strip=group(303.611,.669,103.323,.161,p)
- strip.rotation.z=-.008
+ const strip=group(303.674,.669,103.332,2.117,p)
+ strip.rotation.x=.054
+ strip.rotation.z=.006
+ box(strip,0,1.831,.028,.303,.433,.018,0xbec3bb)
+ sign(strip,0,1.831,.039,.294,.424,'#e3e1cf',(g,t)=>{
+  g.lineWidth=.017
+  g.strokeStyle='#2e6747'
+  g.beginPath();g.arc(.147,.121,.092,0,2*pi);g.stroke()
+  t('P',.147,.123,.18,.126,'#1b5a3c')
+  t('15 min',.146,.293,.063,.238,'#252728')
+  g.fillStyle='#363535'
+  g.fillRect(.089,.368,.117,.01)
+  for(let i=0;i<6;i++)g.fillRect(.074+i*.008,.37-i*.004,.008,.006+i*.009)
+ })
+ for(let y of [1.638,2.018])post(strip,0,y,.046,.008,.012,0x807e75).rotation.x=pi/2
  box(strip,0,1.142,0,.046,2.381,.019,0xb0aea5)
  for(let s of [-1,1])box(strip,s*.022,1.14,-.02,.009,2.37,.028,0x8c8c89)
  for(let j=0;j<49;j++)box(strip,0,.012+j*.047,.011,.014,.019,.002,0x686767)
  const palette=[0x34501d,0x516c31,0x5c7837,0x3f622c,0x28401d,0x344323]
- for(let [x,z,w,h] of [[302.739,107.296,.462,1.053],[302.827,106.937,.548,1.334],[303.101,106.257,.529,.855],[302.639,104.882,.509,.8],[303.041,104.269,.39,1.247],[302.946,102.716,.386,.814],[302.905,102.118,.454,.68]]){
-  onSite(p,x,z,(u,s)=>bush(u,s,w,h,pick(palette),top(z)-.046))
- }
+ // INCLUDE cumberlandDrain
+ // INCLUDE cumberlandRoses
  gardenFringe(p,[301.814,109.138],[303.4,109.167],.389,.19,238,palette,(x,z)=>top(z)-.027)
  for(let i=0;i<14;i++)hostaClump(p,range(302.231,303.123),.572,range(108.174,109.352),.173,.157,0x557326,0x7d8e35)
  const pt=(x,y,z)=>p.localToWorld(v(x,y,z))
@@ -83,16 +96,25 @@
     const drop=wide&&j%4===1
     const tip=extend(start,turn,range(.189,.691),drop?range(-.497,.041):range(.088,.655))
     wood.woodPath([start,tip],[.011,.001],4)
-    const c=pick(palette),w=bare?.16:wide?.709:.485
+    const c=pick(palette)
+    const radius=wide?.541:.396
+    if(!bare&&tip.y<2.914)tip.y+=(2.984-tip.y)*.879
+    const w=bare?.138:tip.y<3.464?radius*.594:radius
     if(!bare||r()>.431)spray(tip.x,tip.y,tip.z,w,w*.758,w,c)
-    if(!bare)pushFrond(tip,extend(tip,turn+.269,.162,drop?-.731:-.228),w*.931,c,1.061,2,turn)
+    if(!bare)pushFrond(tip,extend(tip,turn+.269,.214,drop?-.312:-.21),w*.871,c,1.061,2,turn)
    }
   }
  }
- // The two arcing branches meet over the gap just above the post.
+ // The pale blue garden tie wraps both stems above the ramp.
+ for(let j=0;j<3;j++){
+  const wrap=part(p,new T.TorusGeometry(.117,.005,5,21),302.113,1.369+j*.034,109.017,1,1,.91,0x4a909a)
+  wrap.rotation.x=1.46+j*.174
+ }
+ beam(p,[302.19,1.386,109.091],[302.291,1.314,109.146],.007,0x78a7b5)
+ // The arcing branches meet directly above the parking post.
  for(let i=0;i<29;i++){
-  const point=pt(303.08+range(-.691,.891),range(3.283,5.294),range(99.43,102.12))
-  const w=range(.533,.856)
+  const point=pt(303.08+range(-.691,.891),range(3.624,5.294),range(99.43,102.12))
+  const w=range(.502,.756)
   spray(point.x,point.y,point.z,w,w*.905,w,pick(palette))
  }
  wood.place()
