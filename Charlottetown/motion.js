@@ -23,6 +23,7 @@ function updateMotion(time,empty=false){
  for(let i=0;i<n;i++)substep(Math.max(0,elapsed/n),actor)
  physicsClock=time
  updateGuests(time)
+ updateGraftonSignals(time)
  for(let w of people){
    let {rig,speed,phase,stride,scale,progress,yaw}=w
    rig.mesh.position.set(w.x,w.h+terrain.at(w.x,w.z),w.z)

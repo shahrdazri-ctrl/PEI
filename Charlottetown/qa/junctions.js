@@ -10,8 +10,19 @@ const include=text=>text.replace(/\/\/ INCLUDE ([\w\/-]+)/g,(_,n)=>include(conte
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  'const scene=new T.Scene(),maps={shade:null},weatherUniforms={},shaderClimate=\"\";function label(){} function sign(){} function decal(){}\n'+
  include(geometrySection(content('scene')))+
- include(content('motion'))+'; return {traffic,people,corridors,substep,updateMotion,meets,obstacles,followLane,routes,walkPose}'
-const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ include(content('motion'))+'; return {traffic,people,corridors,substep,updateMotion,meets,obstacles,followLane,routes,walkPose,graftonPhase}'
+const {traffic,people,corridors,substep,updateMotion,meets,routes,obstacles,walkPose,graftonPhase}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+// Sample two cycles including the instants of every transition.
+for(let i=0;i<1200;i++){
+ const t=i/10,a=graftonPhase(t,false),b=graftonPhase(t,true)
+ for(const [phase,offset] of [[a,0],[b,30]]){
+  const local=(t+offset)%60
+  if(phase.lamp!==(local<24?'green':local<27?'amber':'red')||
+     phase.ped!==(local<12?'walk':'stop'))throw Error('Grafton signal at '+t)
+ }
+ if(a.lamp!=='red'&&b.lamp!=='red')throw Error('Conflicting greens at '+t)
+ if((a.lamp==='red'&&b.lamp==='red')!==(t%30>=27))throw Error('Missing clearance at '+t)
+}
 const seconds=+process.argv[2]||210,period=+(process.env.TRAFFIC_STEP||.05)
 if(!Number.isFinite(period)||period<=0||period>.1)throw Error("Set TRAFFIC_STEP between zero and .1 second")
 const events=new Map()
