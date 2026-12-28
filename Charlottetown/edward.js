@@ -11,7 +11,7 @@ const edwardCuts=[[188.813,-465.96,-456.389],[199.078,-465.97,-456.273],[208.869
  seed=460203
  const r=curvingRoad(edward,edwardCuts,0xada39e,.031,[false,false],[[],[]],12)
  r.walk(1,188.813,238.214,1.314,[[194.58,198.61],[205.72,209.23],[213.764,217.113]])
- r.walk(0,188.813,235.401,1.298,[[190.13,193.63],[200.469,204.309],[208.562,211.152]])
+ r.walk(0,188.813,235.401,1.298,[[190.13,193.63],[200.469,204.309],[208.562,211.152],[215.498,217.928]])
  // Return each curb with a radiused fan of asphalt to the tangent.
  // Inside the bend, keep the sidewalk panels on the grass side.
  function corner(x,z,rx,rz,w){

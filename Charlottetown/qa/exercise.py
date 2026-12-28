@@ -349,6 +349,48 @@ with sync_playwright() as pw:
             assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
             assert b[1]>6 and b[2]>6 and 11<end[1]<13 and end[2]==0
             assert back[1]<end[1]-8 and back[2]<-5
+    if 'blue' in args.test or 'drive' in args.test:
+        # The asphalt on Edward and both gravel pads on Kent have
+        # different obstacles at their heads. Start inside each lip
+        # and check the vehicle stays on the chosen line in reverse.
+        for u,v,east,lo,hi in [(467.32,216.729,True,1.85,2.58),
+                               (475.948,237.592,False,3.67,4.38),
+                               (486.715,237.482,False,3.681,4.53)]:
+            result=run("""const [u,v,east]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const X=-445.95+c*u+s*v,Z=544.9-s*u+c*v
+              st.lookAt(X,Z,east?46.791612:316.791612)
+              st.enterCar()
+              const pos=()=>{const {x,z,speed,driving}=st.status()
+                const a=(x-X)*c-(z-Z)*s,b=(X-x)*s+(Z-z)*c
+                return east?[b,a,speed,driving]:[a,b,speed,driving]}
+              const a=pos()
+              for(let i=0;i<62;i++)st.step(.05,1,0,false)
+              const b=pos()
+              for(let i=0;i<37;i++)st.step(.05,-1,0,false)
+              const back=pos()
+              st.exitCar()
+              return [a,b,back]""",[u,v,east])
+            print('Edward and Kent driveways',u,v,result,flush=True)
+            a,b,back=result
+            assert all(q[3] and abs(q[0])<.02 for q in result) and abs(a[1])<.02
+            assert lo<b[1]<hi and b[2]==0 and back[1]<0 and back[2]<-2
+    if 'blue' in args.test or 'walk' in args.test:
+        paths=[([467,230.113],[471.952,230.113]),([467.1,225.026],[471.953,225.026]),
+                          ([479.754,231.741],[479.754,227.122]),([485.309,226.411],[485.309,225.561]),([485.309,225.561],[486.122,225.561]),([486.122,225.568],[486.122,221.607])]
+        distances=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          return arg.map(segment=>{
+            const path=segment.map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+            st.lookAt(...path[0],245)
+            return [path[1],path[0]].map(([x,z])=>{
+              const a=st.status()
+              st.checkMove(a.z-z,x-a.x)
+              const b=st.status()
+              return Math.hypot(b.x-x,b.z-z)
+            })
+          })""",paths)
+        for (start,end),residuals in zip(paths,distances,strict=True):
+            print('Blue house stair',start,residuals,flush=True)
+            assert max(residuals)<.023
     if 'cedar' in args.test or 'drive' in args.test:
         # Take both paved branches. Check actual impact and reverse,
         # including the parked car, without a lane snap on entry.

@@ -186,3 +186,11 @@ for(let [u,v,y] of [[450.61,234.47,-1.322],[452.659,232.96,-1.605],
  near(actual(u,v)-actual(end)+2.56,y,.006)
 }
 for(let f of ['','Roof','Steps','Doors','Sash','Plant'])near(terrain.floor('edwardCedar'+f+'.js'),actual(end)-5.12)
+
+// The narrow blacktop beside 50 ends at a pair of carts. Keep its
+// rise separate from the front apron and the lower Kent sidewalk.
+for(let [u,v,y] of [[472,216.64,-1.793],[473.1,230.3,-1.952],[485.93,230.9,-2.092]]){
+ near(actual(u,v)-actual(end)+2.56,y,.004)
+}
+for(let f of ['edwardBlue','edwardBlueRoof','edwardBlueEntry','kentBlueDeck','kentBlueStair'])
+ near(terrain.floor(f+'.js'),actual(end)-5.12)

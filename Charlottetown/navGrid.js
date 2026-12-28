@@ -43,7 +43,9 @@ function capturePaving(o,geo,m){
   const width=Math.abs(size.width*o.scale.x),depth=Math.abs(size.height*o.scale.y)
   if(Math.min(width,depth)<2.38||width*depth<11||o.matrixWorld.elements[13]>.082)return
  }else if(m!=='road'&&m!=='lot'&&m!=='washed'&&m!=='lane'&&m!=='yard')return
- const pos=geo.attributes.position,idx=geo.index?.array,fields=m==='yard'&&geo.attributes.fields
+ // A strip built only for a driveway can have grass between the tyre
+ // tracks. Retain the whole footprint for parking and starting the car.
+ const pos=geo.attributes.position,idx=geo.index?.array,fields=m==='yard'&&o.userData.paved!==true&&geo.attributes.fields
  const a=v(),b=v(),c=v()
  for(let n=0;n<(idx?idx.length:pos.count);n+=3){
   const i=idx?idx[n]:n,j=idx?idx[n+1]:n+1,k=idx?idx[n+2]:n+2

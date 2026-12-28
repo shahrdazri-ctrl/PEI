@@ -464,6 +464,30 @@ for(let x=314.52;x<326.064;x+=.109){
 for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
 }
+// Curb transitions at the blue corner. Exercise the width available
+// to the player as well as the inner obstacles and reverse direction.
+// A starting position needs a direct sample, even on the unworn strip.
+for(const x of [475.948,486.715])for(let z=233.97;z<238;z+=.081){
+ for(let a of [-.61,-.21,0,.21,.61])if(!surfaceAt(...axis(euston,x+a,z)))throw Error('Kent track start '+[x+a,z])
+}
+for(let dx of [-.134,0,.134])for(let a of [-.034,0,.034])for(let d of [0,Math.PI]){
+ for(let x=461.26;x<=469.312;x+=.073)checkDrive('50 lane',x,216.719+dx,Math.PI/2+a+d)
+ for(let z=243.5;z>=234.285;z-=.073)checkDrive('Kent gravel pad',475.949+dx,z,a+d)
+ for(let z=242;z>=233.88;z-=.073)checkDrive('Kent camper',486.731+dx,z,a+d)
+}
+checkDrive('Bins at 50',470.86,216.689,Math.PI/2,false)
+checkDrive('Blue house',475.949,233.113,0,false)
+checkDrive('Camper drawbar',486.785,232.867,0,false)
+for(const [x,z,dx,dz,n,minimum=.418] of [[467,230.113,.025,0,196],[467.108,225.026,.025,0,195],
+ [479.754,231.741,0,-.025,180],[485.309,226.411,0,-.025,34,.156],[485.309,225.561,.025,0,33,.112],[486.122,225.568,0,-.025,157,3.11]]){
+ let prev
+ for(let i=0;i<=n;i++){
+  const pt=axis(euston,x+i*dx,z+i*dz),y=terrain.at(...pt)+localBank(...pt)
+  if(!canVisit(...pt)||meets(...pt)||Math.abs(y-prev)>.249)throw Error('Blue corner step '+[x,z,i,y,prev])
+  prev=y
+ }
+ if(localBank(...axis(euston,x+n*dx,z+n*dz))<minimum)throw Error('Blue corner landing '+x)
+}
 // All three entrances on the cedar duplex should have an unbroken
 // climb from the sidewalk or the rear walk, including the lawn break.
 for(let [x,z,dx,dz,n] of [[455.139,233.02,-.031,0,131],[455.139,222.78,-.031,0,131],[442.819,234.137,0,-.031,64]]){
