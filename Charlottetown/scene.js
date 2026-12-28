@@ -93,6 +93,10 @@ await progress('Building Hillsborough and Euston', 0.54)
 // INCLUDE eustonSlate
 // INCLUDE eustonOxblood
 // INCLUDE eustonWreath
+// INCLUDE orlebarRoad
+// INCLUDE orlebarSigns
+// INCLUDE orlebarLot
+// INCLUDE euston220Lot
 // INCLUDE hillsboroughCream
 // INCLUDE hillsboroughBlue
 // INCLUDE hillsboroughPair

@@ -75848,5 +75848,1287 @@
       0.718,
       259.057
     ]
+  },
+  "orlebarEntry/Pole in sidewalk by east drive": {
+    "position": [
+      -389.631,
+      -597.622,
+      0.082
+    ],
+    "rmsPowerPx": 4.75,
+    "offsetsPx": [
+      [
+        -1.46,
+        -8.49
+      ],
+      [
+        -0.73,
+        -8.11
+      ],
+      [
+        3.11,
+        0.24
+      ],
+      [
+        -1.71,
+        2.04
+      ],
+      [
+        -1.25,
+        -1.99
+      ],
+      [
+        0.01,
+        10.38
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarEntry/Pole cap at east drive": {
+    "position": [
+      -389.002,
+      -597.95,
+      11.495
+    ],
+    "rmsPowerPx": 0.78,
+    "offsetsPx": [
+      [
+        0.81,
+        0.23
+      ],
+      [
+        -1.27,
+        -0.36
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Second white corner board": {
+    "position": [
+      -388.322,
+      -595.626,
+      0.269
+    ],
+    "rmsPowerPx": 5.08,
+    "offsetsPx": [
+      [
+        0.4,
+        8.2
+      ],
+      [
+        3.9,
+        -6.23
+      ],
+      [
+        -1.3,
+        -6.83
+      ],
+      [
+        0.1,
+        6.05
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/First white corner board": {
+    "position": [
+      -400.628,
+      -596.341,
+      0.7
+    ],
+    "rmsPowerPx": 1.55,
+    "offsetsPx": [
+      [
+        -0.58,
+        -0.27
+      ],
+      [
+        -2.76,
+        2.13
+      ],
+      [
+        1.28,
+        -0.48
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/No parking post by gravel": {
+    "position": [
+      -375.932,
+      -603.692,
+      0.642
+    ],
+    "rmsPowerPx": 2.45,
+    "offsetsPx": [
+      [
+        -2.08,
+        -1.83
+      ],
+      [
+        -1.84,
+        -2.47
+      ],
+      [
+        1.93,
+        3.03
+      ],
+      [
+        -0.9,
+        -4.12
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarEntry/Green wall west corner": {
+    "position": [
+      -379.4,
+      -594.666,
+      0.399
+    ],
+    "rmsPowerPx": 2.6,
+    "offsetsPx": [
+      [
+        4.92,
+        -1.45
+      ],
+      [
+        -3.39,
+        -1.12
+      ],
+      [
+        -0.02,
+        1.23
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/East end of green steps": {
+    "position": [
+      -379.851,
+      -595.973,
+      0.642
+    ],
+    "rmsPowerPx": 1.13,
+    "offsetsPx": [
+      [
+        -0.0,
+        0.08
+      ],
+      [
+        1.18,
+        1.47
+      ],
+      [
+        -1.18,
+        -1.65
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarEntry/Stop pole at west end": {
+    "position": [
+      -414.654,
+      -598.439,
+      -0.08
+    ],
+    "rmsPowerPx": 0.8,
+    "offsetsPx": [
+      [
+        0.75,
+        -0.33
+      ],
+      [
+        -0.93,
+        -0.17
+      ],
+      [
+        1.04,
+        1.09
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Stop at west end": {
+    "position": [
+      -414.698,
+      -598.451,
+      2.317
+    ],
+    "rmsPowerPx": 4.63,
+    "offsetsPx": [
+      [
+        -0.82,
+        2.02
+      ],
+      [
+        0.45,
+        -0.44
+      ],
+      [
+        0.44,
+        4.44
+      ],
+      [
+        0.15,
+        -12.1
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Lamp at stop": {
+    "position": [
+      -413.994,
+      -600.74,
+      7.568
+    ],
+    "rmsPowerPx": 1.84,
+    "offsetsPx": [
+      [
+        1.38,
+        -0.62
+      ],
+      [
+        -3.12,
+        1.25
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Street blade post": {
+    "position": [
+      -417.612,
+      -608.293,
+      -0.111
+    ],
+    "rmsPowerPx": 1.75,
+    "offsetsPx": [
+      [
+        0.45,
+        -0.59
+      ],
+      [
+        -0.08,
+        -1.05
+      ],
+      [
+        -0.78,
+        4.02
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Street blade pair": {
+    "position": [
+      -417.4,
+      -608.189,
+      2.258
+    ],
+    "rmsPowerPx": 1.68,
+    "offsetsPx": [
+      [
+        0.06,
+        -2.62
+      ],
+      [
+        -0.05,
+        2.09
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Tree behind street blade": {
+    "position": [
+      -410.236,
+      -607.65,
+      0.717
+    ],
+    "rmsPowerPx": 1.52,
+    "offsetsPx": [
+      [
+        0.65,
+        -2.14
+      ],
+      [
+        0.61,
+        1.97
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/West stay at sidewalk": {
+    "position": [
+      -420.404,
+      -598.685,
+      0.138
+    ],
+    "rmsPowerPx": 2.34,
+    "offsetsPx": [
+      [
+        -1.49,
+        -1.87
+      ],
+      [
+        2.43,
+        1.54
+      ],
+      [
+        1.8,
+        3.94
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarEntry/East stay at sidewalk": {
+    "position": [
+      -419.33,
+      -598.488,
+      0.013
+    ],
+    "rmsPowerPx": 0.76,
+    "offsetsPx": [
+      [
+        -0.47,
+        -0.59
+      ],
+      [
+        0.41,
+        0.88
+      ],
+      [
+        1.0,
+        0.99
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Euston manhole": {
+    "position": [
+      -423.431,
+      -606.226,
+      0.725
+    ],
+    "rmsPowerPx": 4.14,
+    "offsetsPx": [
+      [
+        -0.93,
+        0.55
+      ],
+      [
+        6.08,
+        6.41
+      ],
+      [
+        0.63,
+        -4.84
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarEntry/North wire fence post west": {
+    "position": [
+      -403.869,
+      -596.382,
+      0.555
+    ],
+    "rmsPowerPx": 0.36,
+    "offsetsPx": [
+      [
+        0.2,
+        -0.63
+      ],
+      [
+        0.01,
+        0.31
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Curb at Orlebar pole": {
+    "position": [
+      -389.703,
+      -597.979,
+      0.303
+    ],
+    "rmsPowerPx": 4.19,
+    "offsetsPx": [
+      [
+        1.87,
+        1.84
+      ],
+      [
+        -1.31,
+        -5.03
+      ],
+      [
+        4.88,
+        -2.6
+      ],
+      [
+        2.6,
+        8.32
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarEntry/Parking lot apartment corner": {
+    "position": [
+      -396.22,
+      -611.087,
+      0.264
+    ],
+    "rmsPowerPx": 2.63,
+    "offsetsPx": [
+      [
+        -1.2,
+        -6.57
+      ],
+      [
+        -1.95,
+        0.89
+      ],
+      [
+        -0.71,
+        4.23
+      ],
+      [
+        2.52,
+        0.04
+      ],
+      [
+        1.74,
+        2.37
+      ],
+      [
+        0.37,
+        -0.59
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Lot notice": {
+    "position": [
+      -396.168,
+      -611.824,
+      2.35
+    ],
+    "rmsPowerPx": 2.23,
+    "offsetsPx": [
+      [
+        0.0,
+        -2.02
+      ],
+      [
+        -0.05,
+        3.97
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Lot entrance canopy": {
+    "position": [
+      -395.003,
+      -619.755,
+      3.107
+    ],
+    "rmsPowerPx": 1.36,
+    "offsetsPx": [
+      [
+        -0.0,
+        -1.75
+      ],
+      [
+        0.05,
+        2.08
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Corner against service cans": {
+    "position": [
+      -390.346,
+      -619.764,
+      0.196
+    ],
+    "rmsPowerPx": 1.69,
+    "offsetsPx": [
+      [
+        0.03,
+        -2.44
+      ],
+      [
+        -0.22,
+        2.32
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Apron on west side": {
+    "position": [
+      -391.753,
+      -608.904,
+      0.313
+    ],
+    "rmsPowerPx": 0.01,
+    "offsetsPx": [
+      [
+        -0.0,
+        0.01
+      ],
+      [
+        -0.0,
+        -0.02
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarEntry/Corner at road edge": {
+    "position": [
+      -394.559,
+      -605.249,
+      0.129
+    ],
+    "rmsPowerPx": 2.86,
+    "offsetsPx": [
+      [
+        -2.05,
+        4.41
+      ],
+      [
+        -1.2,
+        -2.76
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Lawn sapling behind curb": {
+    "position": [
+      -399.757,
+      -608.322,
+      0.369
+    ],
+    "rmsPowerPx": 4.9,
+    "offsetsPx": [
+      [
+        0.87,
+        5.07
+      ],
+      [
+        -1.28,
+        11.9
+      ],
+      [
+        -0.18,
+        -0.45
+      ],
+      [
+        -1.21,
+        -7.24
+      ],
+      [
+        0.25,
+        -3.97
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Eastern white stair": {
+    "position": [
+      -393.171,
+      -596.114,
+      0.086
+    ],
+    "rmsPowerPx": 0.1,
+    "offsetsPx": [
+      [
+        0.0,
+        -0.09
+      ],
+      [
+        0.05,
+        0.17
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarEntry/Top of downspout": {
+    "position": [
+      -396.235,
+      -611.367,
+      6.66
+    ],
+    "rmsPowerPx": 1.87,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.8
+      ],
+      [
+        -2.76,
+        2.04
+      ],
+      [
+        2.86,
+        -0.58
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Corner of lot below blue house": {
+    "position": [
+      -378.996,
+      -608.948,
+      0.305
+    ],
+    "rmsPowerPx": 2.51,
+    "offsetsPx": [
+      [
+        0.01,
+        1.65
+      ],
+      [
+        -3.03,
+        -1.9
+      ],
+      [
+        2.77,
+        -3.82
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarEntry/Broken eastern apron lip": {
+    "position": [
+      -385.602,
+      -609.4,
+      -0.12
+    ],
+    "rmsPowerPx": 5.1,
+    "offsetsPx": [
+      [
+        0.51,
+        1.16
+      ],
+      [
+        -6.57,
+        -3.07
+      ],
+      [
+        -0.35,
+        3.16
+      ],
+      [
+        5.6,
+        -10.6
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarEntry/Back of lot blue side": {
+    "position": [
+      -375.375,
+      -627.61,
+      0.204
+    ],
+    "rmsPowerPx": 2.17,
+    "offsetsPx": [
+      [
+        3.4,
+        0.82
+      ],
+      [
+        -0.04,
+        -2.47
+      ],
+      [
+        -2.75,
+        1.5
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Gate side of bins": {
+    "position": [
+      -390.352,
+      -619.295,
+      0.137
+    ],
+    "rmsPowerPx": 2.11,
+    "offsetsPx": [
+      [
+        -0.3,
+        3.12
+      ],
+      [
+        1.25,
+        -1.58
+      ],
+      [
+        -0.15,
+        2.38
+      ],
+      [
+        -1.38,
+        -3.76
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Door canopy left end": {
+    "position": [
+      -393.922,
+      -619.858,
+      3.131
+    ],
+    "rmsPowerPx": 1.27,
+    "offsetsPx": [
+      [
+        -1.04,
+        0.18
+      ],
+      [
+        0.29,
+        -0.93
+      ],
+      [
+        0.91,
+        2.84
+      ],
+      [
+        -0.38,
+        -1.34
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Chimney base by ramp": {
+    "position": [
+      -394.55,
+      -623.801,
+      0.138
+    ],
+    "rmsPowerPx": 2.01,
+    "offsetsPx": [
+      [
+        -0.25,
+        -0.1
+      ],
+      [
+        0.48,
+        1.74
+      ],
+      [
+        0.04,
+        1.86
+      ],
+      [
+        -0.51,
+        -5.02
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Chimney cap": {
+    "position": [
+      -394.544,
+      -623.431,
+      8.948
+    ],
+    "rmsPowerPx": 2.08,
+    "offsetsPx": [
+      [
+        -0.44,
+        1.06
+      ],
+      [
+        0.39,
+        -3.02
+      ],
+      [
+        -1.43,
+        3.47
+      ],
+      [
+        -0.06,
+        0.16
+      ],
+      [
+        -0.57,
+        -2.8
+      ],
+      [
+        3.35,
+        2.78
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Euston door bottom": {
+    "position": [
+      -408.571,
+      -620.938,
+      1.684
+    ],
+    "rmsPowerPx": 1.3,
+    "offsetsPx": [
+      [
+        -0.42,
+        -0.1
+      ],
+      [
+        0.31,
+        2.28
+      ],
+      [
+        0.3,
+        -2.13
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Euston portico peak": {
+    "position": [
+      -408.546,
+      -620.961,
+      5.013
+    ],
+    "rmsPowerPx": 0.87,
+    "offsetsPx": [
+      [
+        -0.67,
+        1.26
+      ],
+      [
+        0.48,
+        -0.81
+      ],
+      [
+        0.78,
+        -1.02
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Euston basement window": {
+    "position": [
+      -407.729,
+      -616.034,
+      2.33
+    ],
+    "rmsPowerPx": 0.15,
+    "offsetsPx": [
+      [
+        0.0,
+        0.21
+      ],
+      [
+        0.0,
+        -0.21
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarEntry/Euston left corner": {
+    "position": [
+      -408.176,
+      -612.691,
+      1.643
+    ],
+    "rmsPowerPx": 0.11,
+    "offsetsPx": [
+      [
+        -0.0,
+        -0.17
+      ],
+      [
+        -0.01,
+        0.14
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarEntry/Euston maple": {
+    "position": [
+      -412.359,
+      -621.039,
+      1.601
+    ],
+    "rmsPowerPx": 3.99,
+    "offsetsPx": [
+      [
+        0.52,
+        -4.82
+      ],
+      [
+        -0.86,
+        1.88
+      ],
+      [
+        -0.59,
+        8.21
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Walk end": {
+    "position": [
+      -415.119,
+      -622.695,
+      0.67
+    ],
+    "rmsPowerPx": 2.57,
+    "offsetsPx": [
+      [
+        -0.14,
+        -1.73
+      ],
+      [
+        -0.84,
+        4.76
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Worn asphalt below pole": {
+    "position": [
+      -389.593,
+      -597.596,
+      0.042
+    ],
+    "rmsPowerPx": 3.42,
+    "offsetsPx": [
+      [
+        1.06,
+        -0.63
+      ],
+      [
+        -0.27,
+        -3.75
+      ],
+      [
+        1.94,
+        8.53
+      ],
+      [
+        -0.62,
+        0.92
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Green corner at cellar": {
+    "position": [
+      -379.405,
+      -594.709,
+      0.481
+    ],
+    "rmsPowerPx": 3.4,
+    "offsetsPx": [
+      [
+        -1.16,
+        -2.32
+      ],
+      [
+        1.07,
+        4.58
+      ],
+      [
+        -3.89,
+        -3.99
+      ],
+      [
+        5.68,
+        0.34
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Corner of 220": {
+    "position": [
+      -432.794,
+      -621.513,
+      0.835
+    ],
+    "rmsPowerPx": 1.76,
+    "offsetsPx": [
+      [
+        0.38,
+        -1.1
+      ],
+      [
+        -0.07,
+        -3.01
+      ],
+      [
+        -0.06,
+        2.86
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Rear edge of black crossover": {
+    "position": [
+      -433.31,
+      -631.584,
+      0.464
+    ],
+    "rmsPowerPx": 3.53,
+    "offsetsPx": [
+      [
+        -5.33,
+        0.57
+      ],
+      [
+        3.45,
+        -3.23
+      ],
+      [
+        3.95,
+        2.81
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Euston pole by lawn": {
+    "position": [
+      -411.801,
+      -631.104,
+      0.867
+    ],
+    "rmsPowerPx": 1.21,
+    "offsetsPx": [
+      [
+        -0.06,
+        -0.25
+      ],
+      [
+        1.66,
+        0.05
+      ],
+      [
+        -2.36,
+        0.65
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/West corner against blue gable": {
+    "position": [
+      -408.519,
+      -612.706,
+      0.093
+    ],
+    "rmsPowerPx": 0.79,
+    "offsetsPx": [
+      [
+        0.07,
+        -0.35
+      ],
+      [
+        1.19,
+        0.31
+      ],
+      [
+        -1.43,
+        0.19
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Euston right corner": {
+    "position": [
+      -406.308,
+      -628.89,
+      1.853
+    ],
+    "rmsPowerPx": 0.87,
+    "offsetsPx": [
+      [
+        -0.06,
+        1.6
+      ],
+      [
+        -0.03,
+        -0.68
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Apartment west basement light": {
+    "position": [
+      -403.007,
+      -611.646,
+      0.678
+    ],
+    "rmsPowerPx": 2.27,
+    "offsetsPx": [
+      [
+        0.47,
+        -3.25
+      ],
+      [
+        -2.29,
+        2.34
+      ],
+      [
+        1.42,
+        2.71
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Bottom of red brick chimney": {
+    "position": [
+      -394.493,
+      -623.969,
+      0.16
+    ],
+    "rmsPowerPx": 1.98,
+    "offsetsPx": [
+      [
+        0.21,
+        -2.61
+      ],
+      [
+        1.02,
+        3.26
+      ],
+      [
+        -1.78,
+        1.31
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Notice below overhang": {
+    "position": [
+      -396.14,
+      -611.814,
+      2.286
+    ],
+    "rmsPowerPx": 2.48,
+    "offsetsPx": [
+      [
+        -1.8,
+        3.22
+      ],
+      [
+        0.66,
+        -1.72
+      ],
+      [
+        -0.89,
+        -4.14
+      ],
+      [
+        -0.26,
+        2.69
+      ],
+      [
+        1.68,
+        4.08
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarEntry/Far fence step": {
+    "position": [
+      -385.184,
+      -624.521,
+      2.448
+    ],
+    "rmsPowerPx": 0.94,
+    "offsetsPx": [
+      [
+        -0.0,
+        -1.75
+      ],
+      [
+        -0.15,
+        0.91
+      ],
+      [
+        0.23,
+        1.15
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Garden below blue stairs": {
+    "position": [
+      -372.227,
+      -623.409,
+      0.904
+    ],
+    "rmsPowerPx": 2.02,
+    "offsetsPx": [
+      [
+        -0.82,
+        -1.61
+      ],
+      [
+        0.11,
+        -0.21
+      ],
+      [
+        -0.21,
+        4.28
+      ],
+      [
+        1.61,
+        -2.89
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Left end of rail at walk": {
+    "position": [
+      -393.188,
+      -619.496,
+      1.139
+    ],
+    "rmsPowerPx": 2.03,
+    "offsetsPx": [
+      [
+        -0.05,
+        -4.09
+      ],
+      [
+        0.05,
+        1.63
+      ],
+      [
+        0.64,
+        3.37
+      ],
+      [
+        -1.22,
+        0.41
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarEntry/Rear lawn edge": {
+    "position": [
+      -388.624,
+      -626.286,
+      0.157
+    ],
+    "rmsPowerPx": 3.58,
+    "offsetsPx": [
+      [
+        1.89,
+        1.65
+      ],
+      [
+        -0.07,
+        -5.36
+      ],
+      [
+        -4.14,
+        4.96
+      ]
+    ],
+    "evaluations": 5
   }
 }

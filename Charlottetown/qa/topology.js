@@ -111,6 +111,20 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
+for(const [x,end] of [[-402.24,587],[-386.21,587],[-381.648,589]]){
+ for(let z=601;z>=end;z-=.25)checkDrive('Orlebar dropped curb',x,z,0,true,root)
+}
+for(const x of [-389,-388,-387])for(let z=601;z<622;z+=.25)checkDrive('Orlebar apartment lot',x,z,Math.PI,true,root)
+// The end bin occupies the back of the swing into the last stall.
+for(let z=612;z<=623;z+=2.7)for(let x=-388;x<-380;x+=.25){
+ const clear=z<622||x>=-387.5
+ checkDrive('Orlebar bays',x,z,Math.PI/2,clear,root)
+}
+for(let x of [79.91,82.528,87.752])for(let z=4;z<15;z+=.25)checkDrive('Euston stalls',x,z,Math.PI)
+checkDrive('Occupied Euston stall',85.381,13.857,Math.PI,false)
+for(let [x,z] of [[-414.654,598.439],[-389.831,597.785],[-386.37,582.54],[-383.945,589],[-390.94,619.843]]){
+ checkDrive('Orlebar obstacle',x,z,0,false,root)
+}
 for(const [name,x,end] of [['Holland west',259,53],['Holland east',275.7,53],['ADL',244,85]]){
  for(let z=122;z>=end;z-=.25)checkDrive(name,x,z,0)
  for(let i=0;i<=50;i++){
