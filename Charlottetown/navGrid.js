@@ -275,7 +275,7 @@ function navigationRoute(){
  const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1),...east]),4.406,40)
  const arm=centre([...cumberlandNorth,...cumberlandSouth,...campusCuts.slice(1)]).map(([z,x,w])=>[x,z,w])
  const cu=corridor('Cumberland Street',euston,arm,4.596,40)
- const kent=corridor('Kent Street',euston,centre([...kentWestCuts.slice(0,-1),...kentCuts]),6.4,40)
+ const kent=corridor('Kent Street',euston,centre([...kentLoopCuts.slice(0,-1),...kentWestCuts.slice(0,-1),...kentCuts]),6.4,40)
  kent.oneWay=1
  walkLot(euston,301,315,157.3,242)
  walkLot(euston,290,380,239,257)
@@ -287,7 +287,7 @@ function navigationRoute(){
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts),[155.542,192.009,3.757]],4.39,30)
  ok.oneWay=1
- const we=corridor('Weymouth Street',weymouth,centre([...weymouthCuts,...weToFitzroy.slice(1),...wePastDairy.slice(1)]),5.977,40)
+ const we=corridor('Weymouth Street',weymouth,centre([...weKentCuts.slice(0,-1),...weymouthCuts,...weToFitzroy.slice(1),...wePastDairy.slice(1)]),5.977,40)
  walkLot(weymouth,-215.123,-49.337,-5.914,10.923)
  walkLot(euston,163.71,168.3,77.99,90.833)
  walkLot(weymouth,-171.072,-156.071,9.213,18.336)

@@ -139,6 +139,28 @@ with sync_playwright() as pw:
         assert .2<limit[0]<3.5 and limit[1]==0 and limit[2]<-2
         snap('GarageTurn',True)
         run('st.exitCar()')
+    if 'weykent' in args.test or 'drive' in args.test:
+        # Start in each Weymouth lane and turn onto eastbound Kent.
+        # Vary the start of steering without snapping to another lane.
+        for X,Z,h,turn in [(-621.3429,763.7651,137,-1),(-644.6349,776.1641,317,1)]:
+            for tick in [30,34,38]:
+                result=run("""const [x,z,h,turn,tick]=arg
+                  st.lookAt(x,z,h)
+                  st.enterCar()
+                  const start=st.status()
+                  let low=Infinity
+                  for(let i=0;i<176;i++){
+                    const steer=i>=tick&&i<tick+50?turn*.77:0
+                    st.step(.05,st.status().speed<3.96?1:.027,steer,false)
+                    if(i>24)low=Math.min(low,st.status().speed)
+                  }
+                  const end=st.status()
+                  st.exitCar()
+                  const dx=end.x-start.x,dz=end.z-start.z
+                  return [end.driving,.31247*dx+.94993*dz,-.94993*dx+.31247*dz,low,(end.h+605)%360]""",[X,Z,h,turn,tick])
+                print('Weymouth to Kent',h,tick,result,flush=True)
+                assert result[0] and result[1]>16 and 9<-turn*result[2]<17
+                assert result[3]>3 and 38<result[4]<57
     if 'campus' in args.test or 'drive' in args.test:
         # Drive into the junction on Cumberland. Apply steering at walking
         # speed, release it, then follow Kent past the accessible bay.

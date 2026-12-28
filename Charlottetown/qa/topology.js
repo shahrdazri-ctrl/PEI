@@ -122,10 +122,23 @@ for(let x=308;x<=332;x+=.25){
  checkDrive('College side drive',x,190.12+.07*(x-314),Math.PI/2)
  checkDrive('Between the maples',x,180.34+.03*(x-314),Math.PI/2)
 }
+// Sweep both arms past the curb returns and the diagonal bay flare.
+for(let x=132;x<=186;x+=.25){
+ for(let z of [242.74,244.07,245.96,247.32,249.79])checkDrive('Kent loop',x,z,Math.PI/2)
+}
+for(let z=212;z<=270;z+=.25){
+ for(let x of [151.93,153.35,155.17,157.2,159.13])checkDrive('Weymouth loop',x,z,0)
+}
+for(let [x,z] of [[172.146,253.034],[180.48,241.173],[161.206,258.755],[161.187,231.674]])
+ checkDrive('Loop roadside obstacle',x,z,0,false)
+for(let z=248;z<=255.5;z+=.16){
+ checkDrive('Kent end bay',177.5+(z-256)*.211,z,Math.PI-.209)
+ checkDrive('Kent end bay',181.5+(z-256)*.279,z,Math.PI-.273)
+}
 checkDrive('Kent bollards',306.601,259.05,0,false)
 for(let x=275;x<=287.5;x+=.25)checkDrive('Garage apron',x,216.63,Math.PI/2)
 for(let x of [276.2,285.14,291.53])checkDrive('Garage wall',x,212.61,0,false)
-for(let [x,end] of [[281.71,215],[243.84,224],[221.26,226]]){
+for(let [x,end] of [[184.03,233.6],[281.71,215],[243.84,224],[221.26,226]]){
  for(let offset of [-.45,0,.45]){
   for(let z=242;z>=end;z-=.25)checkDrive('North Kent driveway',x+offset,z,0)
   for(let j=0;j<=48;j++){

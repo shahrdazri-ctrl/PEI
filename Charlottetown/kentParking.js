@@ -41,7 +41,7 @@
   stripe(p,x,lane(x),u,lane(u),c,.119)
  for(let [x,z] of [[265.77,254.32],[205.2,253.53],[200.11,253.65]])symbol(x,z,pi+.699,true)
  for(let [x,z] of [[293.8,253.93],[259.97,254.38]])symbol(x,z,.699,false)
- for(let [x,z,w,access] of [[281.35,242.55,7.62,false],[250.04,242.44,7.38,true],
+ for(let [x,z,w,access] of [[184.12,241.54,4.57,false],[281.35,242.55,7.62,false],[250.04,242.44,7.38,true],
   [243.67,242.61,5.36,false],[220.99,242.49,5.33,false]]){
   symbol(x,z,pi/2,access)
   for(let s of [-1,1]){

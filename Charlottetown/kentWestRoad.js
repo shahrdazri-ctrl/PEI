@@ -11,7 +11,7 @@ const kentWestCuts=[[180.5,240.06,252.35],[204,240.35,252.69],[223.8,240.42,252.
  const south=x=>256.46+(x-180.5)*.0097
  const sections=kentWestCuts.map(([x,l,z])=>[x,l,x<=294.76?south(x):z])
  const road=curvingRoad(p,sections,0xa29995,.036,[false,false])
- const drives=[[219.28,223.48],[241.18,246.32],[278.99,284.58]]
+ const drives=[[182.275,186.423],[219.28,223.48],[241.18,246.32],[278.99,284.58]]
  road.walk(0,180.5,297.4,1.321,drives)
  road.walk(1,180.5,294.76,1.472,[[265,269],[202,205]])
  road.walk(1,294.76,297.4,.161)
