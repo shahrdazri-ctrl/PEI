@@ -107,13 +107,13 @@ def extend(heights, file, first, count):
         heights[pid]=round(float(np.median(samples)),3)
     return heights
 
-def campus(heights):
+def campus(heights,west=False):
     # The long brick elevation is visible from both streets. Intersect
     # horizontal bearings first, independently of camera elevation. Fit
     # one shared height per repeated feature with the first new eye fixed.
     from math import radians, sin, cos, atan, tan
     from tiepoints import campus_drop
-    d=read('measurements/montgomery.json')
+    d=read('measurements/kentWest.json' if west else 'measurements/montgomery.json')
     x0,z0,angle=read('assets/fitzroy-grade.json')['origin']
     def local(x,z,pid):
         return [(x-x0)*cos(angle)-(z-z0)*sin(angle),
@@ -139,6 +139,27 @@ def campus(heights):
             samples.append((i,n,Y))
     used=sorted(set(i for i,n,y in samples))
     anchor=used[0]
+    if west:
+        # Five fixed eyes on the previously solved block constrain the
+        # absolute elevation. Fit each new eye relative to that datum.
+        grade=read('assets/fitzroy-grade.json')
+        def base(u):
+            return grade['gradient']*(min(grade['end'],max(grade['start'],u))-grade['end'])
+        eyes=[heights.get(pid,2.55)+base(u)-campus_drop(u,v)
+              for (_,_,pid),(u,v) in zip(stations[:5],coords)]
+        def west_cost(q):
+            return [q[i]+y-q[len(coords)+n] for i,n,y in samples]+[
+                (q[i]-e)*20 for i,e in enumerate(eyes)]
+        init=np.full(len(coords)+len(d['controls']),2.55)
+        fit=least_squares(west_cost,init,loss='soft_l1',f_scale=.055)
+        assert fit.success and np.linalg.matrix_rank(fit.jac)==len(init)
+        assert np.median(abs(fit.fun))<.08
+        for i in range(5,len(coords)):
+            eye=round(float(fit.x[i]+campus_drop(*coords[i])-base(coords[i][0])),3)
+            assert 2.1<eye<2.9
+            heights[stations[i][2]]=eye
+        print(len(coords)-5,'west Kent eyes, median height residual',round(float(np.median(abs(fit.fun))),3))
+        return heights
     def cost(q):
         return [q[used.index(i)]+y-q[len(used)+n] for i,n,y in samples]+[(q[0]-2.55)*10]
     init=np.full(len(used)+len(d['controls']),2.55)
@@ -166,7 +187,7 @@ if __name__ == '__main__':
     glass=extend(transformer,'adlGlass',29,4)
     bands=extend(glass,'adlBands',33,3)
     # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
-    text=json.dumps(campus(extend(bands,'adlWestWing',4,1)),indent=1)+'\n'
+    text=json.dumps(campus(campus(extend(bands,'adlWestWing',4,1)),west=True),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

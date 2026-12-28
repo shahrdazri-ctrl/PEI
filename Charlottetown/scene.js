@@ -223,6 +223,14 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE fitzroyJunction
 // INCLUDE campusRoad
 // INCLUDE kentCampus
+// INCLUDE kentWestRoad
+// INCLUDE kentParking
+// INCLUDE kentCrossing
+// INCLUDE kentBrick
+// INCLUDE kentAtrium
+// INCLUDE kentWalkDoor
+// INCLUDE kentArch
+// INCLUDE kentGround
 // INCLUDE montgomeryHall
 // INCLUDE montgomeryDoors
 // INCLUDE montgomeryLawn

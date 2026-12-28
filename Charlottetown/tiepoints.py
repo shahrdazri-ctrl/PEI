@@ -20,7 +20,16 @@ def campus_drop(u,v):
     drop=.019*min(80,max(0,v-181))+.013*min(45,max(0,v-216))
     street=drop+.027*min(64,max(0,u-307))*ramp((v-203)/38)
     pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
-    return ramp((u-278)/23)*(street+(2.13-street)*pad)
+    old=ramp((u-278)/23)*(street+(2.13-street)*pad)
+    # Kent rises to the west. The two banks slope in opposite directions
+    # between its sidewalk, the side entrance and the arched doorway.
+    rise=lambda k:max(0,u-k)
+    west=.36+.006*rise(198)+.006*rise(228)+.012*rise(278)+.005*rise(291)
+    west+=1.72*ramp((u-272)/17)*ramp((v-256)/25)
+    west+=.45*ramp((u-223)/13)*(1-ramp((u-250)/18))*ramp((v-257)/15)
+    west-=.92*(1-ramp((u-205)/22))*ramp((v-257)/12)
+    weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
+    return old+(west-old)*weight
 
 
 def solve(data, obs, heights=None):
@@ -78,7 +87,7 @@ def solve(data, obs, heights=None):
     if profile:
         u,v,h=local(q[0],-q[1])
         if data.get('campus'):
-            h-=2.56  # Rigid building datum in src/roadGrade.js
+            h=grade["gradient"]*(grade["end"]-grade["start"])-2.56  # Rigid building datum in src/roadGrade.js
         record['fitzroy']=np.round([u,q[2]-h,v],3).tolist()
     return record
 

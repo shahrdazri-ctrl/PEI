@@ -103,3 +103,9 @@ for(const file of ['montgomeryHall.js','montgomeryDoors.js']){
   near(terrain.offset(x,0,z,level),terrain.at(x,z))
  }
 }
+// Match the unobstructed road and the walk-level entrance on west Kent.
+near(actual(248,249),gradient*(248-start)-.78)
+near(actual(290,281),gradient*(290-start)-3.148)
+for(let x=179;x<=303;x+=.1){
+ for(let z of [240,249,258,267,281])assert.ok(Math.abs(actual(x,z)-actual(x-.1,z))<.025)
+}

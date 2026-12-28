@@ -12,15 +12,23 @@ export function createRoadGrade(profile){
  // Repeated details on Montgomery Hall constrain the descent to Kent.
  // Hold a lower terrace under the entrance. All distances are local.
  function campus(u,v){
-  if(v<=181||u<=278)return 0
+  if(v<=181||u<=145)return 0
   const drop=.019*Math.min(80,v-181)+.013*Math.max(0,Math.min(45,v-216))
   const street=drop+.027*Math.max(0,Math.min(64,u-307))*ramp((v-203)/38)
   const pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
-  return -ramp((u-278)/23)*(street+(2.13-street)*pad)
+  const old=ramp((u-278)/23)*(street+(2.13-street)*pad)
+  // West Kent rises past the atrium. The bank falls to the walk on
+  // Cumberland and rises to the arched entrance at the opposite end.
+  let west=.36+.006*Math.max(0,u-198)+.006*Math.max(0,u-228)+.012*Math.max(0,u-278)+.005*Math.max(0,u-291)
+  west+=1.72*ramp((u-272)/17)*ramp((v-256)/25)
+  west+=.45*ramp((u-223)/13)*(1-ramp((u-250)/18))*ramp((v-257)/15)
+  west-=.92*(1-ramp((u-205)/22))*ramp((v-257)/12)
+  const weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
+  return -old-(west-old)*weight
  }
  function at(x,z){
   const u=along(x,z)
-  if(u<=start)return 0
+  if(u<=145)return 0
   const v=across(x,z)
   return v>=84?height(u)+campus(u,v):v<=15?0:height(u)*ramp((v-15)/69)
  }
@@ -32,7 +40,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js'])datum.set(file,height(end)-3.76)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -64,7 +72,7 @@ export function createRoadGrade(profile){
  function onPlane(matrix){
   const e=matrix.elements,x=e[12],z=e[14]
   const y=at(x,z)
-  if(y===0&&along(x,z)<start-5)return
+  if(y===0&&along(x,z)<140)return
   const dx=(at(x+1,z)-at(x-1,z))*.5,dz=(at(x,z+1)-at(x,z-1))*.5
   e[13]+=y
   for(let i=0;i<12;i+=4)e[i+1]+=dx*e[i]+dz*e[i+2]
@@ -74,11 +82,11 @@ export function createRoadGrade(profile){
  function bounds(cell){
   const [key,n,x,y,z,r]=cell
   const u=along(x,z),v=across(x,z)
-  if(u+r<start-.32||v+r<15)return cell
+  if(u+r<144.68||v+r<15)return cell
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
   const hi=height(u-r)*ramp((v-r-15)/69)
-  const extra=u+r>278&&v+r>181?3.86:0
+  const extra=u+r>145&&v+r>181?3.86:0
   return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+extra+.231]
  }
  const glsl=`
@@ -89,7 +97,13 @@ export function createRoadGrade(profile){
    float drop=.019*clamp(v-181.,0.,80.)+.013*clamp(v-216.,0.,45.);
    float street=drop+.027*clamp(u-307.,0.,64.)*smoothstep(203.,241.,v);
    float pad=smoothstep(312.,334.,u)*smoothstep(190.,207.,v)*(1.-smoothstep(219.,241.,v));
-   return -smoothstep(278.,301.,u)*mix(street,2.13,pad)+${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
+   float old=smoothstep(278.,301.,u)*mix(street,2.13,pad);
+   float west=.36+.006*max(0.,u-198.)+.006*max(0.,u-228.)+.012*max(0.,u-278.)+.005*max(0.,u-291.);
+   west+=1.72*smoothstep(272.,289.,u)*smoothstep(256.,281.,v);
+   west+=.45*smoothstep(223.,236.,u)*(1.-smoothstep(250.,268.,u))*smoothstep(257.,272.,v);
+   west-=.92*(1.-smoothstep(205.,227.,u))*smoothstep(257.,269.,v);
+   float weight=smoothstep(145.,183.,u)*(1.-smoothstep(291.,303.,u))*smoothstep(183.,240.,v);
+   return -mix(old,west,weight)+${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
   }
  `
  function place(object){

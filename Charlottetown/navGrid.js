@@ -275,7 +275,7 @@ function navigationRoute(){
  const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1),...east]),4.406,40)
  const arm=centre([...cumberlandNorth,...cumberlandSouth,...campusCuts.slice(1)]).map(([z,x,w])=>[x,z,w])
  const cu=corridor('Cumberland Street',euston,arm,4.596,40)
- const kent=corridor('Kent Street',euston,centre(kentCuts),6.4,40)
+ const kent=corridor('Kent Street',euston,centre([...kentWestCuts.slice(0,-1),...kentCuts]),6.4,40)
  kent.oneWay=1
  walkLot(euston,301,315,157.3,242)
  walkLot(euston,290,380,239,257)

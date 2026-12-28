@@ -123,6 +123,19 @@ for(let x=308;x<=332;x+=.25){
  checkDrive('Between the maples',x,180.34+.03*(x-314),Math.PI/2)
 }
 checkDrive('Kent bollards',306.601,259.05,0,false)
+for(let [x,end] of [[281.71,232],[243.84,224],[221.26,226]]){
+ for(let offset of [-.45,0,.45]){
+  for(let z=242;z>=end;z-=.25)checkDrive('North Kent driveway',x+offset,z,0)
+  for(let j=0;j<=48;j++){
+   const a=j*Math.PI/96
+   checkDrive('North Kent turn',x+offset-5+5*Math.sin(a),242+5*Math.cos(a),Math.PI/2-a)
+  }
+ }
+}
+for(let x of [290.12,286.86,269,256.74,249.75,242.76,232.49,218.53,211.69,207.81,203.22,198.54]){
+ for(let z=248;z<=255.53;z+=.16)checkDrive('Kent diagonal bay',x+(z-257)*.84,z,Math.PI-.698)
+}
+for(let [x,z] of [[262.7,254.76],[224.84,254.19],[278.84,254.53],[204.11,242.45]])checkDrive('Kent occupied',x,z,0,false)
 checkDrive('Montgomery Hall',325,201,0,false)
 for(let i=0;i<=50;i++){
  const a=i*Math.PI/100

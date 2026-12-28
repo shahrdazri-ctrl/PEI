@@ -2,16 +2,17 @@
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=lhKy8q9p0mlKd9aFH4RgQQ&heading=137&pitch=0&fov=100
 // Kent is one way past the college. The old continuation of Cumberland
 // beyond the crossing is now pedestrian space with two black bollards.
-const kentCuts=[[290.2,241.96,254.45],[301.6,241.68,254.11],[307.94,241.47,254],
+const kentCuts=[[297.4,241.22,252.75],[301.6,241.68,254.11],[307.94,241.47,254],
  [314.43,241.39,253.94],[327.5,241.22,253.81],[347.1,240.96,253.41],[366.5,240.66,253.16],[380,240.51,253.02]]
 {
  const save=seed,p=euston
  seed=301298
  const road=curvingRoad(p,kentCuts,0xa89e9a,.036,[false,false])
- road.walk(0,290.2,301.8,1.38,[[299,302]])
+ road.walk(0,297.4,301.8,1.38,[[299,302]])
  road.walk(0,314.16,380,1.49,[[314,316]])
- road.walk(1,290.2,380,1.69,[[303,312]],[[304,312]])
- for(let x=293.14;x<379;x+=8.97)if(x<297||x>314)patch(p,x,(road.edge(x,1)+road.edge(x,2))/2,3.04,.101,0xe3dbcb,'mark',.045)
+ road.walk(1,297.4,304,.161,[[303,304]])
+ road.walk(1,311.98,380,1.69,[[311,312]])
+ for(let x=302.11;x<379;x+=8.97)if(x<297||x>314)patch(p,x,(road.edge(x,1)+road.edge(x,2))/2,3.04,.101,0xe3dbcb,'mark',.045)
  for(let x of [300.77,303.26,312.35,314.79]){
   patch(p,x,247.71,.106,12.25,0xebe3d2,'mark',.045)
  }
@@ -38,7 +39,7 @@ const kentCuts=[[290.2,241.96,254.45],[301.6,241.68,254.11],[307.94,241.47,254],
   post(p,x,1.549,259.05,.113,.068,0x242429)
   recordParcel(p,x,259.05,.25,.25,false,2)
  }
- for(let [x,z] of [[302.32,255.58],[316.16,253.44]]){
+ for(let [x,z] of [[316.16,253.44]]){
   post(p,x,1.24,z,.042,2.42,0x9c958b)
   const q=group(x,2.16,z,pi/2,p)
   for(let [r,d,c] of [[.399,0,white],[.366,.02,0xc2292b]])post(q,0,0,d,r,.03,c).rotation.x=pi/2
