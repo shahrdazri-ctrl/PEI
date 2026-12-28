@@ -30,7 +30,7 @@
  function bank(p,start,end,heights,blinds,high){
   const w=(end-start)/4,[a,b,c,d]=heights,top=heights.at(-1)
   const span=end-start,mid=(start+end)/2
-  box(p,mid,(a+top)/2,-.38,span,top-a,.073,0x091925)
+  box(p,mid,(a+top)/2,-.38,span,top-a,.073,0x071c30)
   box(p,mid,a-.017,.008,span+.044,.064,.172,shadow)
   box(p,mid,a+.009,.063,span+.055,.028,.089,al)
   box(p,mid,top+.027,-.028,span+.057,.064,.122,shadow)
@@ -45,15 +45,16 @@
    const [lo,hi,tint]=blinds[j]
    if(hi>lo){
     box(p,x,(hi+lo)/2,-.112,w-.086,hi-lo,.017,tint)
-    for(let y=hi-.034;y>lo;y-=.042)
-     box(p,x,y,-.101,w-.098,.006,.009,tint).rotation.x=-.51
+    // Smooth blue roller fabric and a dark header just below the transom.
+    box(p,x,hi-.013,-.082,w-.085,.033,.054,0x143451)
     box(p,x,lo,-.094,w-.087,.023,.034,shadow)
-    for(let k of [-1,1])box(p,x+k*(w*.5-.149),(hi+lo)/2,-.092,.005,hi-lo,.006,0x8292a0)
+    if(!high)for(let y=lo+.039;y<hi;y+=.043)
+     box(p,x,y,-.101,w-.102,.007,.01,0x667785).rotation.x=-.4
    }
    for(let k=1;k<heights.length-2;k++){
     const l=heights[k],h=heights[k+1]
     if(high&&j>=2&&k===3)grille(p,x,(l+h)/2,-.02,w-.05,h-l-.028,5)
-    else part(p,plane,x,(l+h)/2,.002,w-.049,h-l-.025,1,high&&k===2?0x3393d1:0x102a42,'displayGlass')
+    else part(p,plane,x,(l+h)/2,.002,w-.049,h-l-.025,1,high&&k===2?0x3393d1:0x0a3251,'displayGlass')
    }
    for(let y of heights){
     box(p,x,y,-.062,w-.044,.067,.174,seal)
@@ -61,6 +62,14 @@
     box(p,x,y+.019,.043,w-.072,.012,.01,edge)
    }
    box(p,x,b+.022,-.177,w-.077,.038,.327,shadow)
+  }
+  if(high)for(let i of [0,3]){
+   const x=start+w*(i+.5)
+   for(let k of [-1,1]){
+    box(p,x+k*(w/2-.084),(b+c)/2,.027,.074,c-b,.078,al)
+    box(p,x,k<0?b+.054:c-.052,.036,w-.112,.048,.061,al)
+   }
+   box(p,x,b+.059,.075,.115,.032,.027,shadow)
   }
   for(let i=0;i<=4;i++){
    const x=start+i*w,y=(top+a)/2,h=top-a+.063
@@ -82,7 +91,7 @@
  bank(front,.012,4.637,[1.096,2.053,2.676,4.07,4.786,6.456],
   [0x449ad5,0x409ad7,0x4798d1,0x4095ce].map(c=>[2.711,3.968,c]),true)
  for(const [x,w,y] of [[1.963,.412,.851],[4.39,1.062,.864],[6.227,1.035,.861],[8.086,1.012,.859]])
-  grille(front,x,y,-.014,w,.472,3)
+  grille(front,x,y,-.014,w,.472,2)
  for(let y of [5.357,5.931])box(front,7.299,y,.041,1.179,.064,.092,edge)
  grille(front,7.299,5.645,.002,1.169,.614,4)
  function cameraMount(p,x,y){
@@ -148,4 +157,5 @@
  condenser(front,7.069,1.534,7.648,3.587)
  beam(front,[7.65,1.218,.061],[7.65,.631,.04],.013,al)
  beam(front,[7.65,.631,.04],[7.745,.563,.11],.013,al)
+ // INCLUDE adlLower
 }

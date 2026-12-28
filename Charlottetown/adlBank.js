@@ -7,11 +7,11 @@
  const old=seed
  seed=215062
  const left=z=>163.607+.108*softstep(104,92,z)-.056*softstep(107,115,z)
- const curb=x=>115.102+.372*softstep(175,163,x)
+ const curb=x=>115.102+.372*softstep(175,163,x)+.315*softstep(202,226,x)
  const faceZ=x=>111.519+.0115*(x-174.2)
  function height(x,z){
   const wx=x-left(z),fz=curb(x)-z
-  const rise=.753+.168*softstep(102,92,z)-.057*softstep(169,177,x)-.177*softstep(180,189,x)+.039*softstep(189,199,x)
+  const rise=.753+.168*softstep(102,92,z)-.057*softstep(169,177,x)-.177*softstep(180,189,x)+.039*softstep(189,199,x)-.159*softstep(199,208,x)+.117*softstep(210,218,x)-.106*softstep(221,228,x)
   const u=softstep(-.16,4.613,wx),v=softstep(-.198,3.884,fz)
   const verge=.099+.017*softstep(164,171,x)
   const edge=softstep(-.122,.227,wx)*softstep(-.081,.1,fz)
@@ -28,15 +28,18 @@
   const grass=softstep(.26,1.37,Math.abs(x-180.086)-1.093)
   y+=.033*Math.sin(x*3.4-z*1.7)*Math.sin(z*2.873)*edge*grass*(1-path)
   // Fade only beyond the last observed piece of grass at each end.
-  return .006+(y-.006)*edge*softstep(90.92,92.08,z)*softstep(200.116,198.96,x)
+  const toe=softstep(228.57,228.093,x+.54*softstep(112.46,115.32,z))
+  const pad=softstep(1.475,1.28,Math.abs(x-208.235))*softstep(.788,.633,Math.abs(z-112.692))
+  return .006+(y-.006)*edge*softstep(90.92,92.08,z)*toe*(1-pad)+pad*.365
  }
- gardenSurface(p,163.383,200.116,90.92,115.627,(x,z)=>{
+ gardenSurface(p,163.383,228.57,90.92,115.627,(x,z)=>{
   const path=Math.abs(x-180.088)-1.119
   const wallDistance=Math.abs(faceZ(x)-z)
   const gravel=softstep(.48,.058,wallDistance)*softstep(180.671,181.613,x)
   const foot=softstep(.131,-.129,path)*softstep(111.526,111.97,z)
   const dry=.09+.21*Math.sin(.96*x+1.42*z)**2+.203*Math.cos(x*1.521-z*.712)**4
-  return [height(x,z),gravel,foot,dry]
+  const drive=softstep(227.974,228.433,x+.54*softstep(112.46,115.32,z))
+  return [height(x,z),Math.max(drive,gravel),foot,dry+.086*softstep(191,205,x)]
  },.161)
  // Walk from the steps runs over the top of the clipped lawn.
  const walk=(x,z)=>.251-.073*(z-113.87)-.005*(x-180.1)
@@ -55,6 +58,15 @@
   const x=range(181.284,188.795),z=faceZ(x)+range(.028,.345)
   patch(p,x,z,range(.019,.102),range(.016,.057),pick([0x918679,0x706963,0xb4a694,0x8c817b]),'lot',height(x,z)+.012).rotateZ(range(0,pi))
  }
+ // Gravel along the new sill. Keep the concrete inspection cover clear.
+ for(let i=0;i<1360;i++){
+  const x=range(188.79,228.113),z=faceZ(x)+range(.095,.431)
+  if(x>206.84&&x<209.62)continue
+  patch(p,x,z,range(.015,.077),range(.018,.049),pick([0x848183,0x70717b,0xb4ada6,0x898588]),'lot',height(x,z)+.014).rotateZ(range(0,pi))
+ }
+ for(let [a,b] of [[188.76,206.783],[209.754,227.682]])
+  gardenFringe(p,[a,faceZ(a)+.466],[b,faceZ(b)+.466],.127,.063,850,blades,height)
+ gardenFringe(p,[188.94,114.973],[227.46,115.261],.074,.05,1650,blades,height)
  // Dark uplight west of the landing and the faded traffic cone behind
  // the timber pole. The detour plaque already lives in fitzroyLoading.
  const fixture=group(178.099,height(178.099,111.739),111.739,-.095,p)

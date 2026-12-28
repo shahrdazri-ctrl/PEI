@@ -71,3 +71,11 @@ for(const u of [189.02,193.65,198.96]){
  near(terrain.offset(x,6.45,z,datum),actual(189.02))
  near(terrain.offset(x,0,z,datum),actual(u))
 }
+for(const file of ['adlLower.js','adlBrick.js']){
+ for(const u of [198.96,208.67,213.45,228.18]){
+  const [x,z]=world(u,111.91),datum=terrain.floor(file)
+  near(terrain.offset(x,.71,z,datum),actual(199))
+  near(terrain.offset(x,5.74,z,datum),actual(199))
+  near(terrain.offset(x,0,z,datum),terrain.at(x,z))
+ }
+}
