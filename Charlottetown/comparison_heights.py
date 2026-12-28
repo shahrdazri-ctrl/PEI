@@ -1,4 +1,4 @@
-"""Recover relative capture heights from 165 Cumberland, the crossing and Hashem’s.
+"""Recover relative capture heights from 165 Cumberland, the crossing, shop and transformer.
 
 Only adjusts the eye used for comparison frames. No absolute elevations or
 camera metadata are available. The two ends of the same ridge are assumed
@@ -113,7 +113,8 @@ if __name__ == '__main__':
     args=parser.parse_args()
     path=ROOT/'assets/comparison-heights.json'
     crossing=extend(solve(),'fitzroyJunction',21,3)
-    text=json.dumps(extend(crossing,'hashem',24,2),indent=1)+'\n'
+    northern=extend(crossing,'hashem',24,2)
+    text=json.dumps(extend(northern,'cumberlandTransformer',26,3),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

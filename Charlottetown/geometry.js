@@ -11,6 +11,7 @@ function part(parent,geo,x,y,z,w,h,d,c,m='plain'){
  return new DistrictPart(parent,geo,x,y,z,w,h,d,c,m)
 }
 function box(p,x,y,z,w,h,d,c,m){
+ if(c===undefined||!Number.isFinite(w+h+d))throw new RangeError('Invalid box in '+modelFile+' near '+[x,y,z])
  let geo=cube
  if((m==='cedar'||m==='tin'||m==='side'||m==='brick'||m==='block'||m==='paintedBlock'||m==='paintedBrick'||m==='redBlock'||m==='roof'||m==='wood'||(h>=2&&m===undefined))&&Math.max(w*h,h*d,w*d)>4){
  const nx=Math.max(1,Math.ceil(w/1.1)),ny=Math.max(1,Math.ceil(h/.87)),nz=Math.max(1,Math.ceil(d/1.1))

@@ -71,6 +71,8 @@ const cumberlandSouth=[
  // INCLUDE cumberlandNorthPost
  // INCLUDE cumberlandNorthBed
  // INCLUDE cumberlandNorthBins
+ // INCLUDE cumberlandTransformer
+ // INCLUDE cumberlandLanePole
  // INCLUDE cumberlandWorkWalk
  // INCLUDE cumberlandWorkRails
  // INCLUDE cumberlandWorkTools
