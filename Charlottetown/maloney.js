@@ -7,7 +7,9 @@ for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  const cx=(i+.5)*138+2.657,cz=(j+.5)*138-1.711
  // At the changes in grade on east Fitzroy and Edward small triangles
  // prevent the ground under the road from peeking through the asphalt.
- const div=(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
+ // The west college lawn spans two more tiles. Keep the steeper
+ // bank below the steps clear of their treads and the Grafton walk.
+ const div=i===-6&&(j===5||j===6)?184:(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
  const geo=new T.PlaneGeometry(138,138,div,div)
  const surface=part(root,geo,cx,-.022,cz,1,1,1,0xc4f6ae,'grass')
  surface.rotation.x=-pi*.5

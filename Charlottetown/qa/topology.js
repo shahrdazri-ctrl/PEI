@@ -714,6 +714,29 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// Grafton steps into West Wing. Climb the two flights (10 + 4) and
+// the three risers at the doorway on both sides of the middle rail.
+for(let dx of [-.858,-.522,.522,.858]){
+ let risers=0,last
+ for(let z=358.37;z>=346.073;z-=.018){
+  // Turn in toward the glazed leaf before entering the narrower reveal.
+  const turn=Math.min(1,Math.max(0,(z-347.05)/2.07))
+  const pt=axis(euston,203.098+dx*turn+Math.sign(dx)*.329*(1-turn),z)
+  const height=terrain.at(...pt)+Math.max(.094,localBank(...pt))
+  const delta=height-last
+  if(!canVisit(...pt)||meets(...pt)||Math.abs(delta)>.203||delta<-.031)
+   throw Error('West Wing steps '+[dx,z,height,last])
+  if(delta>.121)risers++
+  last=height
+ }
+ if(risers!==17||Math.abs(last-terrain.floor('simmonsGrafton.js')-5.858)>.012)
+  throw Error('West Wing landing '+[dx,risers,last])
+}
+for(let x of [201.756,203.098,204.44])for(let z of [352.105,354.19,356.954]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing West Wing handrail '+[x,z])
+}
+for(let [x,z] of [[203.098,345.573],[210.214,347.215],[205.914,346.6],[182.84,340.68],[223.318,340.31],[188.63,335.51]])
+ if(!meets(...axis(euston,x,z)))throw Error('Missing West Wing wall '+[x,z])
 // Climb all six treads to the Grafton landing. Allow no car
 // surface between the railings or across the narrow shelter pad.
 for(const offset of [-.81,0,.81]){

@@ -260,3 +260,11 @@ for(let x of [300.5,304,308.5])for(let z=344;z<392;z+=.075)
 near(actual(314.492,349.609)-actual(end)+2.56+1.074,-.543,.004)
 near(actual(337,354)-actual(end)+2.56+.135,-2.02,.009)
 near(actual(337,354)-actual(337,352),-.02,.002)
+// The lawn at West Wing spans three grades. The lowest windows meet the
+// grass at the east end. Keep the stone courses level between the ends.
+for(const file of ['simmonsWing','simmonsBay','simmonsEast','simmonsGrafton'])
+ near(terrain.floor(file+'.js'),actual(end)-3.76)
+for(let [u,v,y] of [[183.27,335.4,4.375],[203,346,4.106],[223.33,344,2.514]])
+ near(actual(u,v)-actual(end)+2.56,y,.012)
+for(let u of [183,199,203,209,217,223])
+ near(actual(u,358)-actual(end)+2.56,2.35-.014*(u-160)-.0138*(u-175)+.049)

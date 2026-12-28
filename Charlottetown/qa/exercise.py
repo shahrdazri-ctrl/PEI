@@ -543,6 +543,26 @@ with sync_playwright() as pw:
         print('Charge and pickup bay approach',result,flush=True)
         for active,distance,speed,retreat,reverse in result:
             assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'westwing' in args.test or 'walk' in args.test:
+        for offset in [-.67,.67]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const path=[358.2,357.18,356.31,355.06,354.148,353.597,
+                352.18,351.57,349.97,348.211,347.197,346.11]
+                .map(v=>{
+                  const u=203.098+arg*(v<348?.5:1)
+                  return [-445.95+c*u+s*v,544.9-s*u+c*v]
+                })
+              st.lookAt(...path[0],245)
+              let max=0
+              for(let [x,z] of [...path,...path.slice().reverse()]){
+                const before=st.status()
+                st.checkMove(before.z-z,x-before.x)
+                const after=st.status()
+                max=Math.max(max,Math.hypot(x-after.x,z-after.z))
+              }
+              return max""",offset)
+            print('West Wing entrance and back',offset,result,flush=True)
+            assert result<.023
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],
