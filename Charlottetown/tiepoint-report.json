@@ -78460,5 +78460,966 @@
       ]
     ],
     "evaluations": 5
+  },
+  "orlebarGerald/Intersection pole at sidewalk": {
+    "position": [
+      6.476,
+      -584.064,
+      -0.07
+    ],
+    "rmsPowerPx": 1.8,
+    "offsetsPx": [
+      [
+        0.83,
+        -0.45
+      ],
+      [
+        -0.54,
+        -0.75
+      ],
+      [
+        -0.46,
+        1.17
+      ],
+      [
+        -0.94,
+        -1.37
+      ],
+      [
+        -1.54,
+        4.88
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Orlebar stop sign east face": {
+    "position": [
+      10.01,
+      -583.526,
+      2.038
+    ],
+    "rmsPowerPx": 1.95,
+    "offsetsPx": [
+      [
+        -0.89,
+        1.77
+      ],
+      [
+        0.66,
+        0.24
+      ],
+      [
+        0.56,
+        -4.48
+      ],
+      [
+        -1.19,
+        2.02
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarGerald/West stop sign at hedge": {
+    "position": [
+      -1.564,
+      -582.031,
+      2.709
+    ],
+    "rmsPowerPx": 1.67,
+    "offsetsPx": [
+      [
+        -0.1,
+        -1.54
+      ],
+      [
+        0.56,
+        3.46
+      ],
+      [
+        -0.14,
+        1.43
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Hydrant beside guards": {
+    "position": [
+      6.254,
+      -592.473,
+      0.34
+    ],
+    "rmsPowerPx": 5.83,
+    "offsetsPx": [
+      [
+        1.84,
+        -4.6
+      ],
+      [
+        1.64,
+        7.66
+      ],
+      [
+        -0.03,
+        -4.92
+      ],
+      [
+        2.68,
+        11.32
+      ],
+      [
+        1.4,
+        9.61
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Near red guard foot": {
+    "position": [
+      6.026,
+      -591.897,
+      0.159
+    ],
+    "rmsPowerPx": 5.46,
+    "offsetsPx": [
+      [
+        2.49,
+        -9.23
+      ],
+      [
+        6.39,
+        2.84
+      ],
+      [
+        -0.55,
+        -9.43
+      ],
+      [
+        -0.23,
+        3.79
+      ],
+      [
+        2.32,
+        6.19
+      ],
+      [
+        -0.3,
+        8.34
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Gerald stop behind guards": {
+    "position": [
+      6.107,
+      -593.239,
+      2.296
+    ],
+    "rmsPowerPx": 7.17,
+    "offsetsPx": [
+      [
+        -1.09,
+        0.38
+      ],
+      [
+        1.19,
+        0.32
+      ],
+      [
+        0.76,
+        -16.76
+      ],
+      [
+        0.55,
+        2.62
+      ],
+      [
+        1.97,
+        14.8
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Stop at corner of gravel lot": {
+    "position": [
+      -3.124,
+      -592.272,
+      0.142
+    ],
+    "rmsPowerPx": 3.37,
+    "offsetsPx": [
+      [
+        0.83,
+        -2.69
+      ],
+      [
+        0.16,
+        -0.56
+      ],
+      [
+        -0.48,
+        -1.04
+      ],
+      [
+        1.83,
+        8.82
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Yellow house corner foundation": {
+    "position": [
+      9.582,
+      -591.44,
+      0.209
+    ],
+    "rmsPowerPx": 2.98,
+    "offsetsPx": [
+      [
+        -1.97,
+        -1.34
+      ],
+      [
+        2.77,
+        -0.84
+      ],
+      [
+        2.84,
+        1.46
+      ],
+      [
+        0.57,
+        6.81
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Yellow fence close to house": {
+    "position": [
+      18.175,
+      -591.011,
+      0.429
+    ],
+    "rmsPowerPx": 5.87,
+    "offsetsPx": [
+      [
+        2.41,
+        13.27
+      ],
+      [
+        2.05,
+        -3.63
+      ],
+      [
+        -1.22,
+        2.41
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Child crossing sign centre": {
+    "position": [
+      21.445,
+      -590.215,
+      2.568
+    ],
+    "rmsPowerPx": 5.85,
+    "offsetsPx": [
+      [
+        0.01,
+        1.42
+      ],
+      [
+        -0.03,
+        -11.62
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Manhole level with drive": {
+    "position": [
+      28.773,
+      -586.321,
+      0.036
+    ],
+    "rmsPowerPx": 5.7,
+    "offsetsPx": [
+      [
+        -2.5,
+        3.79
+      ],
+      [
+        -9.6,
+        -1.58
+      ],
+      [
+        -2.61,
+        -7.77
+      ],
+      [
+        -1.29,
+        -8.71
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Pole following split level": {
+    "position": [
+      32.27,
+      -582.537,
+      0.338
+    ],
+    "rmsPowerPx": 5.58,
+    "offsetsPx": [
+      [
+        -0.67,
+        9.64
+      ],
+      [
+        -0.62,
+        -0.54
+      ],
+      [
+        -0.13,
+        -6.08
+      ],
+      [
+        -1.29,
+        -7.91
+      ],
+      [
+        0.21,
+        10.79
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Green bin lid": {
+    "position": [
+      27.548,
+      -571.036,
+      1.669
+    ],
+    "rmsPowerPx": 6.34,
+    "offsetsPx": [
+      [
+        -4.43,
+        9.63
+      ],
+      [
+        5.97,
+        1.53
+      ],
+      [
+        -2.25,
+        -9.26
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Road end of grey fence": {
+    "position": [
+      32.703,
+      -582.37,
+      0.528
+    ],
+    "rmsPowerPx": 5.22,
+    "offsetsPx": [
+      [
+        -2.34,
+        7.69
+      ],
+      [
+        0.49,
+        0.56
+      ],
+      [
+        -6.19,
+        -6.08
+      ],
+      [
+        -1.28,
+        -8.71
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Side stair foot at split": {
+    "position": [
+      20.786,
+      -576.255,
+      1.122
+    ],
+    "rmsPowerPx": 2.82,
+    "offsetsPx": [
+      [
+        0.04,
+        2.74
+      ],
+      [
+        -0.37,
+        -4.91
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Drive lip towards stop": {
+    "position": [
+      25.542,
+      -583.224,
+      0.162
+    ],
+    "rmsPowerPx": 8.87,
+    "offsetsPx": [
+      [
+        -1.61,
+        0.29
+      ],
+      [
+        5.72,
+        18.43
+      ],
+      [
+        1.95,
+        -9.64
+      ]
+    ],
+    "evaluations": 9
+  },
+  "orlebarGerald/Drive lip away from stop": {
+    "position": [
+      29.403,
+      -583.535,
+      0.076
+    ],
+    "rmsPowerPx": 5.11,
+    "offsetsPx": [
+      [
+        -1.41,
+        6.8
+      ],
+      [
+        -2.22,
+        -7.16
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/End of yellow fence": {
+    "position": [
+      32.667,
+      -590.522,
+      0.377
+    ],
+    "rmsPowerPx": 1.36,
+    "offsetsPx": [
+      [
+        -0.37,
+        0.86
+      ],
+      [
+        1.92,
+        -1.88
+      ],
+      [
+        0.49,
+        -1.67
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Side lane white sedan rear tyre": {
+    "position": [
+      34.445,
+      -598.828,
+      -0.068
+    ],
+    "rmsPowerPx": 3.69,
+    "offsetsPx": [
+      [
+        -0.23,
+        4.92
+      ],
+      [
+        2.62,
+        -6.79
+      ],
+      [
+        -0.2,
+        -2.14
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Second circular lid": {
+    "position": [
+      48.737,
+      -588.379,
+      0.019
+    ],
+    "rmsPowerPx": 1.45,
+    "offsetsPx": [
+      [
+        1.36,
+        0.7
+      ],
+      [
+        2.18,
+        -1.12
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Concrete strip turns to grass": {
+    "position": [
+      47.239,
+      -590.984,
+      0.176
+    ],
+    "rmsPowerPx": 3.77,
+    "offsetsPx": [
+      [
+        2.71,
+        8.03
+      ],
+      [
+        1.05,
+        -1.71
+      ],
+      [
+        1.12,
+        -2.85
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Manhole in Gerald crossing": {
+    "position": [
+      2.77,
+      -587.048,
+      -0.026
+    ],
+    "rmsPowerPx": 5.53,
+    "offsetsPx": [
+      [
+        -1.2,
+        2.26
+      ],
+      [
+        -1.69,
+        -12.93
+      ],
+      [
+        2.03,
+        1.68
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Apartment meters by stairs": {
+    "position": [
+      -10.054,
+      -592.943,
+      2.437
+    ],
+    "rmsPowerPx": 3.26,
+    "offsetsPx": [
+      [
+        -0.65,
+        -5.61
+      ],
+      [
+        1.65,
+        0.89
+      ],
+      [
+        0.65,
+        -8.34
+      ],
+      [
+        2.51,
+        -0.64
+      ],
+      [
+        -2.85,
+        2.64
+      ],
+      [
+        0.29,
+        0.09
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Apartment downpipe at paired cars": {
+    "position": [
+      -20.682,
+      -592.651,
+      -0.218
+    ],
+    "rmsPowerPx": 4.31,
+    "offsetsPx": [
+      [
+        -0.6,
+        -2.83
+      ],
+      [
+        2.67,
+        4.17
+      ],
+      [
+        2.62,
+        8.47
+      ]
+    ],
+    "evaluations": 10
+  },
+  "orlebarGerald/Rear fire stair landing": {
+    "position": [
+      -21.348,
+      -598.399,
+      3.145
+    ],
+    "rmsPowerPx": 4.76,
+    "offsetsPx": [
+      [
+        0.22,
+        3.15
+      ],
+      [
+        -0.85,
+        9.28
+      ],
+      [
+        -0.03,
+        -6.23
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Hillcrest pole under speed limit": {
+    "position": [
+      -52.001,
+      -585.943,
+      -0.271
+    ],
+    "rmsPowerPx": 4.27,
+    "offsetsPx": [
+      [
+        -3.91,
+        1.06
+      ],
+      [
+        1.53,
+        -0.16
+      ],
+      [
+        2.16,
+        1.17
+      ],
+      [
+        -0.3,
+        0.09
+      ],
+      [
+        12.24,
+        -2.72
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Meter lid opposite pole": {
+    "position": [
+      -54.701,
+      -591.963,
+      -0.017
+    ],
+    "rmsPowerPx": 3.54,
+    "offsetsPx": [
+      [
+        2.66,
+        -2.03
+      ],
+      [
+        5.27,
+        3.34
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/Two storm grates nearest stop": {
+    "position": [
+      -61.384,
+      -585.562,
+      -0.093
+    ],
+    "rmsPowerPx": 1.64,
+    "offsetsPx": [
+      [
+        -1.28,
+        -1.42
+      ],
+      [
+        3.44,
+        -0.4
+      ],
+      [
+        1.54,
+        1.34
+      ],
+      [
+        0.7,
+        1.15
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarGerald/Maximum forty sign": {
+    "position": [
+      -51.22,
+      -585.68,
+      2.909
+    ],
+    "rmsPowerPx": 3.45,
+    "offsetsPx": [
+      [
+        0.58,
+        -6.95
+      ],
+      [
+        -0.17,
+        2.54
+      ],
+      [
+        -0.12,
+        -4.04
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Stop behind stone wall": {
+    "position": [
+      -62.636,
+      -583.56,
+      2.537
+    ],
+    "rmsPowerPx": 1.93,
+    "offsetsPx": [
+      [
+        -1.09,
+        -1.17
+      ],
+      [
+        -0.06,
+        1.58
+      ],
+      [
+        2.06,
+        2.09
+      ],
+      [
+        4.03,
+        -0.01
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Turn into blue gable": {
+    "position": [
+      -55.968,
+      -592.487,
+      0.229
+    ],
+    "rmsPowerPx": 6.24,
+    "offsetsPx": [
+      [
+        9.83,
+        9.42
+      ],
+      [
+        4.64,
+        7.56
+      ],
+      [
+        2.34,
+        -2.67
+      ],
+      [
+        3.92,
+        -4.38
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Sidewalk maple by apartment": {
+    "position": [
+      -27.401,
+      -582.35,
+      -0.014
+    ],
+    "rmsPowerPx": 3.47,
+    "offsetsPx": [
+      [
+        0.9,
+        -2.04
+      ],
+      [
+        -1.96,
+        6.27
+      ]
+    ],
+    "evaluations": 6
+  },
+  "orlebarGerald/West end of Gerald stop bar": {
+    "position": [
+      3.083,
+      -593.285,
+      -0.123
+    ],
+    "rmsPowerPx": 0.72,
+    "offsetsPx": [
+      [
+        -0.12,
+        -0.49
+      ],
+      [
+        -0.24,
+        0.32
+      ],
+      [
+        0.14,
+        -1.29
+      ],
+      [
+        -0.21,
+        1.41
+      ]
+    ],
+    "evaluations": 3
+  },
+  "orlebarGerald/White shed behind paired drive": {
+    "position": [
+      -58.41,
+      -595.466,
+      1.975
+    ],
+    "rmsPowerPx": 1.65,
+    "offsetsPx": [
+      [
+        -1.46,
+        1.3
+      ],
+      [
+        2.02,
+        -1.74
+      ]
+    ],
+    "evaluations": 8
+  },
+  "orlebarGerald/Blue house two green bins": {
+    "position": [
+      -55.904,
+      -600.385,
+      0.002
+    ],
+    "rmsPowerPx": 1.61,
+    "offsetsPx": [
+      [
+        -0.67,
+        0.41
+      ],
+      [
+        1.23,
+        1.7
+      ],
+      [
+        0.86,
+        -3.12
+      ]
+    ],
+    "evaluations": 5
+  },
+  "orlebarGerald/Red crossover front tyre": {
+    "position": [
+      -24.498,
+      -593.426,
+      0.044
+    ],
+    "rmsPowerPx": 2.65,
+    "offsetsPx": [
+      [
+        1.44,
+        0.47
+      ],
+      [
+        -0.34,
+        -1.24
+      ],
+      [
+        -0.14,
+        6.17
+      ]
+    ],
+    "evaluations": 7
+  },
+  "orlebarGerald/Blue compact front tyre": {
+    "position": [
+      -25.878,
+      -594.676,
+      -0.316
+    ],
+    "rmsPowerPx": 0.47,
+    "offsetsPx": [
+      [
+        -0.35,
+        -0.75
+      ],
+      [
+        0.08,
+        0.45
+      ]
+    ],
+    "evaluations": 4
+  },
+  "orlebarGerald/Curbside pole at west drive": {
+    "position": [
+      -22.292,
+      -585.088,
+      0.049
+    ],
+    "rmsPowerPx": 7.85,
+    "offsetsPx": [
+      [
+        -1.95,
+        -14.94
+      ],
+      [
+        -1.19,
+        0.78
+      ],
+      [
+        1.61,
+        11.73
+      ]
+    ],
+    "evaluations": 10
+  },
+  "orlebarGerald/Slope of fence at hostas": {
+    "position": [
+      41.85,
+      -582.084,
+      0.311
+    ],
+    "rmsPowerPx": 6.79,
+    "offsetsPx": [
+      [
+        -0.73,
+        12.64
+      ],
+      [
+        -0.36,
+        -4.89
+      ]
+    ],
+    "evaluations": 6
   }
 }

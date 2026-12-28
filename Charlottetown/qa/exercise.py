@@ -139,14 +139,35 @@ with sync_playwright() as pw:
         assert .2<limit[0]<3.5 and limit[1]==0 and limit[2]<-2
         snap('GarageTurn',True)
         run('st.exitCar()')
-    if 'orlebar' in args.test or 'drive' in args.test:
+    if {'orlebar','gerald','drive'}.intersection(args.test):
         # Test both skew approaches, then steer across the dropped
         # sidewalk and through the broken lip into the apartment lot.
-        for X,Z,h,turn,span,first,steps,bounds in [
+        entry=[
             (-433.1,589.93,47,-1,40,38,171,(-411,-406,600,604)),
             (-425.1,616.8,227,1,59,26,171,(-406,-401,601,605)),
             (-417.3,602.4,335,-1,49,46,130,(-404,-401,589,593)),
-            (-401.701,601.8,335,1,52,38,130,(-390,-386,614,618))]:
+            (-401.701,601.8,335,1,52,38,130,(-390,-386,614,618))]
+        # All four approaches to Gerald, both turns from Hillcrest,
+        # the gravel drive and the side lane beside the white sedan.
+        junction=[
+            (3.6,573.35,65,-1,50,42,136,(15,18,586,589)),
+            (3.6,573.35,65,1,50,42,136,(-13,-10,586,590)),
+            (3.6,601.3,245,-1,50,30,136,(-14,-10,587,590)),
+            (3.6,601.3,245,1,50,38,136,(18,21,585,588)),
+            (-11.3,588.1,335,-1,50,42,136,(1,4,573,576)),
+            (-11.3,588.1,335,1,50,46,136,(3,6,600,604)),
+            (18.5,587,155,1,50,50,136,(1,4,573,576)),
+            (18.5,587,155,-1,50,46,136,(2,5,598,601)),
+            (-59.5,575.7,65,-1,50,38,136,(-47,-44,588,591)),
+            (-59.5,575.7,65,1,50,38,136,(-77,-74,588,591)),
+            (12.3,587.63,335,-1,50,42,118,(25,28,576,579)),
+            (22.66,587,335,1,50,42,124,(37,40,597,600))]
+        cases=[]
+        if 'drive' in args.test or 'orlebar' in args.test:
+            cases.extend(entry)
+        if 'drive' in args.test or 'gerald' in args.test:
+            cases.extend(junction)
+        for X,Z,h,turn,span,first,steps,bounds in cases:
             trials=run('''const [x,z,h,turn,span,first,steps]=arg
               return [first,first+4,first+8].map(tick=>{
                 st.lookAt(x,z,h)
@@ -161,7 +182,7 @@ with sync_playwright() as pw:
                 st.exitCar()
                 return [end.driving,end.x,end.z,low]
               })''',[X,Z,h,turn,span,first,steps])
-            print('Orlebar steering',h,turn,trials,flush=True)
+            print('Orlebar steering',X,Z,h,turn,trials,flush=True)
             for moving,x,z,low in trials:
                 assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3]
     if 'weykent' in args.test or 'drive' in args.test:

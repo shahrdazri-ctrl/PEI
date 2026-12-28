@@ -111,6 +111,22 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
+// Follow the changing centre of the worn gravel, then test the side
+// lane, open driveways, and the fixed objects bordering both corners.
+for(let z=587;z>=573.8;z-=.2){
+ const x=27.403+Math.max(0,581-z)*.036
+ for(const dx of [-.37,0,.37])checkDrive('Split-level gravel',x+dx,z,z>578?0:.15,true,root)
+}
+for(const [x,a,b] of [[37.48,587,601.61],[38.63,587,601.61],[-17.673,579,588],[-44.52,589,597],[-39.18,589,597],[-59.21,589,598.01]]){
+ for(let z=a;z<=b;z+=.2)checkDrive('Orlebar driveway',x,z,0,true,root)
+}
+for(let x=-75.4;x<50.44;x+=.247){
+ const [X,Z]=followLane(routes.orG,x+78.002)
+ for(let d of [-1.58,-.82,.82,1.58])checkDrive('Hillcrest to Gerald',X,Z+d,Math.PI/2,true,root)
+}
+for(let [x,z] of [[27.45,573.56],[34.713,598.597],[6.24,592.56],[6.406,584.077],[-23.994,594.803],[-60.994,596.696],[-6.526,594.099]]){
+ checkDrive('Orlebar obstruction',x,z,0,false,root)
+}
 for(const [x,end] of [[-402.24,587],[-386.21,587],[-381.648,592]]){
  for(let z=601;z>=end;z-=.25)checkDrive('Orlebar dropped curb',x,z,0,true,root)
 }

@@ -268,6 +268,9 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE hashemWhite
 // INCLUDE hashemBlueCar
 // INCLUDE geraldLane
+// INCLUDE orlebarGerald
+// INCLUDE orlebarHillcrest
+// INCLUDE orlebarGravel
 // INCLUDE edenLane
 await progress('Placing Summer and Pond streets', 0.64)
 // INCLUDE summer

@@ -226,7 +226,7 @@ function navigationRoute(){
  walkLot(geraldEast,25.313,34.937,-18.447,19.751)
  walkLot(geraldEast,37.676,40.891,-17.887,-2.446)
  walkLot(geraldEast,44.912,48.874,3.392,21.112)
- const geL=corridor('Gerald Street',geraldLane,[[.007,.112,3.652],[7.125,.04,3.188],[33.135,.124],[68.772,.162],[97.129,.136],[106.458,.131],[115.352,.19,3.467]],3.064,25)
+ const geL=corridor('Gerald Street',geraldLane,[[.007,.112,3.652],[7.125,.04,3.188],[33.135,.124],[68.772,.162],[97.129,.136],[106.458,.131],[115.352,.19,3.467],[119.564,.115,3.381],[129.104,.024,3.221]],3.064,25)
  walkLot(geraldLane,6.55,116.725,-4.295,4.736)
  for(let [x,z,u,t] of [[31.43,-17.551,38.264,-2.792],[54.466,-19.854,61.924,-2.219],[70.322,-17.782,78.349,-2.911],[84.424,-15.309,90.331,-2.182],[44.855,2.715,49.061,19.837],[90.807,2.617,95.433,18.345]])walkLot(geraldLane,x,u,z,t)
  const wa=corridor('Walthen Drive',walthen,[[-157.482,1.167],[-121.776,1.197],[-90.02,1.188],[-48.967,1.192],[.014,1.225],[35.211,1.21],[64.493,1.147],[82.477,1.077],[120.511,1.061],[124.672,1.029],[152.864,.983]],4.864,30)
@@ -268,6 +268,15 @@ function navigationRoute(){
  const centre=cuts=>cuts.map(([x,l,r])=>[x,(l+r)*.5,(r-l)*.5])
  const eu=corridor('Euston Street',euston,centre([...eustonCuts,...euOrlebar.slice(1)]),5.654,40)
  const or=corridor('Orlebar Street',root,centre(orlebarCuts),3.74,40)
+ const orG=corridor('Orlebar Street',root,centre(orlebarGeraldCuts),3.286,40)
+ walkLot(root,-78.002,52.574,583.181,593.189)
+ walkLot(root,22.917,30.025,570.644,586.691)
+ walkLot(root,32.656,40.778,588.976,603.174)
+ walkLot(root,-10.19,1.369,589.121,602.64)
+ walkLot(root,-29.612,-21.653,591.211,598.322)
+ walkLot(root,-19.782,-15.612,577.201,585.431)
+ walkLot(root,-63.15,-55.641,591.628,600.19)
+ walkLot(geraldLane,109.1,129.104,-4.52,4.541)
  const hs=corridor('Hillsborough Street',hillsborough,[...centre(atSquare.slice(0,-1)),...centre(belowFitzroy),...centre(hillsboroughCuts),[-2.133,.83,6.37]],6.356,40)
  // The side road is already in the Euston frame and runs along +Z.
  // Change axes here so widths, verges and the four physical turns
@@ -353,7 +362,7 @@ function navigationRoute(){
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,or}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,or,orG}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null

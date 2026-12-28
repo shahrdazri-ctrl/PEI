@@ -50,11 +50,11 @@ const geraldLane=group(2.537,0,473.64,-pi/2+.0097)
  // White stop bars and the two narrow crossing boundaries at Orlebar.
  patch(p,107.598,1.741,.42,3.183,0xeeeae0,'plain',.054)
  for(let [z,a,b] of [[-3.295,110.681,116.621],[-4.741,110.682,116.981],[3.358,110.136,116.899],[4.908,110.281,116.852]])patch(p,(a+b)*.5,z,b-a,.157,0xf0eee3,'plain',.051)
- cornerStop(p,108.203,5.102,-pi*.5)
- cornerStop(p,117.921,6.231,pi)
- signPost(p,117.914,6.211,0,'ORLEBAR','GERALD')
- cornerStop(p,109.387,-7.702,0)
- signPost(p,109.394,-7.714,0,'ORLEBAR','GERALD')
+ cornerStop(p,108.253,5.102,-pi*.5)
+ cornerStop(p,118.556,6.812,0)
+ signPost(p,118.556,6.812,0,'ORLEBAR','GERALD')
+ cornerStop(p,109.953,-6.428,pi)
+ signPost(p,109.953,-6.428,0,'ORLEBAR','GERALD')
  // INCLUDE geraldShade
  // INCLUDE geraldShakes
  // INCLUDE geraldPorches

@@ -28,9 +28,10 @@
  let roof=group(1.456,0,.992,0,side)
  gable(roof,1.824,1.024,2.734,.439,snow,0x736e64)
  for(let x of [-.722,.718])beam(roof,[x,2.121,-.92],[x,2.706,-.067],.042,white)
- pane(side,3.668,3.716,.123,.554,.921)
- borderPath(p,104.032,-14.843,110.147,-15.33,.84)
- apronLot(p,103.861,110.419,-23.491,-19.854,0xd0baa6,'lot')
+ pane(side,3.147,3.659,.123,1.318,1.119,2)
+ borderPath(p,104.956,-14.843,104.897,-19.141,.84)
+ // The gravel apron is now fitted to the bins and both wheel tracks
+ // in orlebarGravel. The path branches just past the corner.
  chimneypot(q,-1.461,6.111,-5.447,.434,1.066)
  chimneypot(wing,.019,6.132,-4.693,.38,1.185)
  let tones=[0x606b2c,0x798040,0x807243,0x607133]
