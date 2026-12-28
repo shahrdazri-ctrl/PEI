@@ -136,7 +136,7 @@ A useful test of the project is whether someone can ask “Why is that there?”
 | 17,132 directed reference rows | 14,392 recorded angles, 1,206 review angles, 1,083 additional angles, 436 named views and 15 level measurement frames. |
 | 3,848 distinct Maps URLs | A single URL can support many features. There are 3,906 distinct model view strings since wide Google links are capped at 100° horizontally. |
 | 515 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
-| 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. |
+| 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
 | 1,340 fitted individual points | [38 measurement files](measurements/) with 9,789 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
 | 662 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 

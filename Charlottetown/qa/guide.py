@@ -20,7 +20,7 @@ def check(page, args):
     page.set_content(args.file.read_text(encoding='utf-8'), wait_until='load')
     register = read('Street-View.csv')
     photos = read('continuation/Views.csv')
-    direct = {r['Street View link'] for r in register + photos}
+    direct = {r['Street View link'] for r in register + photos + read('Camera-positions.csv')}
     urls = page.locator('article a[href^="https://www.google.com/"]').evaluate_all(
         "all=>all.map(a=>a.href)")
     assert set(urls) <= direct and all(r['Street View link'] in urls for r in photos)

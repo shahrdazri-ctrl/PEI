@@ -109,6 +109,34 @@ To add a position, move within Street View and open the panorama’s full Google
 
 The notebook holds 55 frames across 25 stations. At handoff, 49 frames use 19 current cameras and the six views [W37](https://www.google.com/maps/@?api=1&map_action=pano&pano=2-w2-uQ2iFDtob0iOfezyw&heading=317&pitch=-3&fov=100), [W38](https://www.google.com/maps/@?api=1&map_action=pano&pano=YOoRGvft_zd1z9Yba9MLxA&heading=317&pitch=-3&fov=100), [W39](https://www.google.com/maps/@?api=1&map_action=pano&pano=kTRLj_nOGkO7O5DXYaqBRw&heading=317&pitch=-3&fov=100), [W40](https://www.google.com/maps/@?api=1&map_action=pano&pano=adNnG90nLTm6fHrr0eoFug&heading=317&pitch=-3&fov=100), [W41](https://www.google.com/maps/@?api=1&map_action=pano&pano=5uVqlaWLBIkxKytUjb4WYA&heading=317&pitch=-3&fov=100) and [W42](https://www.google.com/maps/@?api=1&map_action=pano&pano=CTCnSet_h8pOV_RqTV3AHg&heading=317&pitch=-3&fov=100) are pending. W34–W36 already exist ahead of the actual asphalt. Check the registration, street name and elevation before adding W37–W42. If Maps changes a panorama, retain the original ID in history and take fresh observations for the new one. Never reuse the old pixel positions with a replacement photograph.
 
+### Why the fit uses 264.63 pixels
+
+The first focal length estimate came from the parapet at 418 Queen Street. The [original script](https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/survey.py), [stored result](https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/survey.json) and [early build notes](https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/README.md) are in the Queen Street commit. Do not confuse that old top-level `survey.json` with the current [survey directory](survey/).
+
+The script records four matching horizontal pixel positions in the first frame and a view rotated by 45°. To fit the front, it then identifies three features at four camera centres. The table matches the original X and Z pairs to [the camera register](Camera-positions.csv). These four links pin camera **positions**. The script did not save absolute Google headings and there is no guarantee of the original crop. [The current Pharmacy view](https://www.google.com/maps/@?api=1&map_action=pano&pano=0KWVJFC3v4XsnK9wgbZQvw&heading=70&pitch=0&fov=68.24) gives a directed comparison of the subject in [queen.js](queen.js).
+
+| Camera and world X, Z | Left column | Logo column | Right column |
+| --- | ---: | ---: | ---: |
+| [Queen · 1.89, 11.34](https://www.google.com/maps/@?api=1&map_action=pano&pano=GAtxRZ9XkEkmnGZToYUPmg) | 407 | 447 | 657 |
+| [Queen · −8.40, 12.27](https://www.google.com/maps/@?api=1&map_action=pano&pano=0KWVJFC3v4XsnK9wgbZQvw) | 325 | 365 | 581 |
+| [Queen · −18.65, 13.31](https://www.google.com/maps/@?api=1&map_action=pano&pano=yGVDXfJdBEwMVaSkt7UhMw) | 235 | 277 | 502 |
+| [Maloney · 0, 0](https://www.google.com/maps/@?api=1&map_action=pano&pano=QxUi7M_jCX0Fj5H96_uQfg) | 398 | 426 | 584 |
+
+This self-contained check reproduces the original focal length in a ZIP or shallow clone. The centre column is 410 including the border. It tries 10,001 focal lengths from 215 to 315 pixels. The minimum RMS reprojection residual for the rotated frame is about 1.7834 pixels. This describes four correspondences at one storefront.
+
+```sh
+python3 - <<'PY'
+straight = [407, 447, 460, 657]
+turned = [142, 209, 229, 399]
+def rms(f):
+    offsets = [((x-410)-f)/(1+(x-410)/f) - (y-410)
+               for x,y in zip(straight, turned)]
+    return (sum(d*d for d in offsets)/len(offsets))**0.5
+f = min((n/100 for n in range(21500, 31501)), key=rms)
+print(f, rms(f))
+PY
+```
+
 ### From a pixel to a 3D coordinate
 
 Use the [window draft](continuation/adl-windows.json) for a worked example. The first feature is **West corner of middle pink frame at header**. The F02 row is `[2, 328, 692, 178, 0.871, 1]`, ordered as station, heading, pixel X, pixel Y, zoom, pitch. It refers to the middle bank further along the wall. Nine views [F00](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=358&pitch=1&fov=92.11) through [F08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=246&pitch=0&fov=58.01) fit that point to approximately `[198.975, 4.903, 111.756]` with a residual of 1.01 px. Reproduce the estimate directly from the draft without modifying the model.

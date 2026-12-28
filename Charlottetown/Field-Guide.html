@@ -498,7 +498,7 @@ details code{overflow-wrap:anywhere}
 </tr>
 <tr class="even">
 <td>931 fitted façade features</td>
-<td><a href="https://github.com/shahrdazri-ctrl/PEI/tree/main/Charlottetown/survey" target="_blank" rel="noopener noreferrer">61 survey files</a> with 4,618 observation rows. <a href="https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/fit-report.json" target="_blank" rel="noopener noreferrer">Results</a> include estimated dimensions and sensitivity to input changes.</td>
+<td><a href="https://github.com/shahrdazri-ctrl/PEI/tree/main/Charlottetown/survey" target="_blank" rel="noopener noreferrer">61 survey files</a> with 4,618 observation rows. <a href="https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/fit-report.json" target="_blank" rel="noopener noreferrer">Results</a> include estimated dimensions and sensitivity to input changes. The <a href="#handoff-why-the-fit-uses-26463-pixels">early Queen Street study</a> explains the focal length.</td>
 </tr>
 <tr class="odd">
 <td>1,340 fitted individual points</td>
@@ -698,6 +698,56 @@ python3 qa/check.py --file qa/test.html --size 800x465 --clean --hour 13.77 --ta
 </ol>
 <p>To add a position, move within Street View and open the panorama’s full Google Maps location. Copy the expanded address containing both <code>@latitude,longitude,</code> and <code>!1s…!2e0</code>. Set <code>MAPS_URL</code> to that quoted address, then run <code>python3 continuation/review.py --station "$MAPS_URL"</code>. It converts only the printed position using the project’s existing origin and rotation. A short link or a query URL with just an ID has no position to convert. Compare the result with adjoining known cameras. Reuse registered coordinates if the ID already exists. Follow the road in both directions and take side views as well.</p>
 <p>The notebook holds 55 frames across 25 stations. At handoff, 49 frames use 19 current cameras and the six views <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=2-w2-uQ2iFDtob0iOfezyw&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W37</a>, <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=YOoRGvft_zd1z9Yba9MLxA&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W38</a>, <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=kTRLj_nOGkO7O5DXYaqBRw&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W39</a>, <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=adNnG90nLTm6fHrr0eoFug&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W40</a>, <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=5uVqlaWLBIkxKytUjb4WYA&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W41</a> and <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=CTCnSet_h8pOV_RqTV3AHg&amp;heading=317&amp;pitch=-3&amp;fov=100" target="_blank" rel="noopener noreferrer">W42</a> are pending. W34–W36 already exist ahead of the actual asphalt. Check the registration, street name and elevation before adding W37–W42. If Maps changes a panorama, retain the original ID in history and take fresh observations for the new one. Never reuse the old pixel positions with a replacement photograph.</p>
+<h3 id="handoff-why-the-fit-uses-26463-pixels">Why the fit uses 264.63 pixels</h3>
+<p>The first focal length estimate came from the parapet at 418 Queen Street. The <a href="https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/survey.py" target="_blank" rel="noopener noreferrer">original script</a>, <a href="https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/survey.json" target="_blank" rel="noopener noreferrer">stored result</a> and <a href="https://github.com/shahrdazri-ctrl/PEI/blob/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown/README.md" target="_blank" rel="noopener noreferrer">early build notes</a> are in the Queen Street commit. Do not confuse that old top-level <code>survey.json</code> with the current <a href="https://github.com/shahrdazri-ctrl/PEI/tree/main/Charlottetown/survey" target="_blank" rel="noopener noreferrer">survey directory</a>.</p>
+<p>The script records four matching horizontal pixel positions in the first frame and a view rotated by 45°. To fit the front, it then identifies three features at four camera centres. The table matches the original X and Z pairs to <a href="https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/Camera-positions.csv" target="_blank" rel="noopener noreferrer">the camera register</a>. These four links pin camera <strong>positions</strong>. The script did not save absolute Google headings and there is no guarantee of the original crop. <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=0KWVJFC3v4XsnK9wgbZQvw&amp;heading=70&amp;pitch=0&amp;fov=68.24" target="_blank" rel="noopener noreferrer">The current Pharmacy view</a> gives a directed comparison of the subject in <a href="https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/queen.js" target="_blank" rel="noopener noreferrer">queen.js</a>.</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Camera and world X, Z</th>
+<th style="text-align: right;">Left column</th>
+<th style="text-align: right;">Logo column</th>
+<th style="text-align: right;">Right column</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=GAtxRZ9XkEkmnGZToYUPmg" target="_blank" rel="noopener noreferrer">Queen · 1.89, 11.34</a></td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">657</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=0KWVJFC3v4XsnK9wgbZQvw" target="_blank" rel="noopener noreferrer">Queen · −8.40, 12.27</a></td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">365</td>
+<td style="text-align: right;">581</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=yGVDXfJdBEwMVaSkt7UhMw" target="_blank" rel="noopener noreferrer">Queen · −18.65, 13.31</a></td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">277</td>
+<td style="text-align: right;">502</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=QxUi7M_jCX0Fj5H96_uQfg" target="_blank" rel="noopener noreferrer">Maloney · 0, 0</a></td>
+<td style="text-align: right;">398</td>
+<td style="text-align: right;">426</td>
+<td style="text-align: right;">584</td>
+</tr>
+</tbody>
+</table></div>
+<p>This self-contained check reproduces the original focal length in a ZIP or shallow clone. The centre column is 410 including the border. It tries 10,001 focal lengths from 215 to 315 pixels. The minimum RMS reprojection residual for the rotated frame is about 1.7834 pixels. This describes four correspondences at one storefront.</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+straight = [407, 447, 460, 657]
+turned = [142, 209, 229, 399]
+def rms(f):
+    offsets = [((x-410)-f)/(1+(x-410)/f) - (y-410)
+               for x,y in zip(straight, turned)]
+    return (sum(d*d for d in offsets)/len(offsets))**0.5
+f = min((n/100 for n in range(21500, 31501)), key=rms)
+print(f, rms(f))
+PY</code></pre>
 <h3 id="handoff-from-a-pixel-to-a-3d-coordinate">From a pixel to a 3D coordinate</h3>
 <p>Use the <a href="https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/continuation/adl-windows.json" target="_blank" rel="noopener noreferrer">window draft</a> for a worked example. The first feature is <strong>West corner of middle pink frame at header</strong>. The F02 row is <code>[2, 328, 692, 178, 0.871, 1]</code>, ordered as station, heading, pixel X, pixel Y, zoom, pitch. It refers to the middle bank further along the wall. Nine views <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=9oR8POMUqjdVvnjG2jcdRg&amp;heading=358&amp;pitch=1&amp;fov=92.11" target="_blank" rel="noopener noreferrer">F00</a> through <a href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=9ji-KmVbFna8zmuhnRvtxQ&amp;heading=246&amp;pitch=0&amp;fov=58.01" target="_blank" rel="noopener noreferrer">F08</a> fit that point to approximately <code>[198.975, 4.903, 111.756]</code> with a residual of 1.01 px. Reproduce the estimate directly from the draft without modifying the model.</p>
 <pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
