@@ -231,6 +231,10 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE kentWalkDoor
 // INCLUDE kentArch
 // INCLUDE kentGround
+// INCLUDE kentLife
+// INCLUDE kentGarage
+// INCLUDE kentApron
+// INCLUDE kentOfficeGardens
 // INCLUDE montgomeryHall
 // INCLUDE montgomeryDoors
 // INCLUDE montgomeryLawn

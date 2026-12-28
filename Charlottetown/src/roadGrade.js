@@ -23,8 +23,12 @@ export function createRoadGrade(profile){
   west+=1.72*ramp((u-272)/17)*ramp((v-256)/25)
   west+=.45*ramp((u-223)/13)*(1-ramp((u-250)/18))*ramp((v-257)/15)
   west-=.92*(1-ramp((u-205)/22))*ramp((v-257)/12)
+  // The lawns above the north sidewalk flatten at the office foundations.
+  const bank=(.93*ramp((240-v)/9)+.52*ramp((240-v)/3.7))*ramp((v-189)/24)*ramp((u-173)/17)*(1-ramp((u-296)/9))
   const weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
-  return -old-(west-old)*weight
+  const terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
+  const lawn=-old-(west-old)*weight+bank
+  return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
  function at(x,z){
   const u=along(x,z)
@@ -40,7 +44,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js'])datum.set(file,height(end)-3.76)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -102,8 +106,11 @@ export function createRoadGrade(profile){
    west+=1.72*smoothstep(272.,289.,u)*smoothstep(256.,281.,v);
    west+=.45*smoothstep(223.,236.,u)*(1.-smoothstep(250.,268.,u))*smoothstep(257.,272.,v);
    west-=.92*(1.-smoothstep(205.,227.,u))*smoothstep(257.,269.,v);
+   float bank=(.93*(1.-smoothstep(231.,240.,v))+.52*(1.-smoothstep(236.3,240.,v)))*smoothstep(189.,213.,v)*smoothstep(173.,190.,u)*(1.-smoothstep(296.,305.,u));
    float weight=smoothstep(145.,183.,u)*(1.-smoothstep(291.,303.,u))*smoothstep(183.,240.,v);
-   return -mix(old,west,weight)+${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
+   float terrace=smoothstep(262.,273.,u)*(1.-smoothstep(295.,304.,u))*smoothstep(192.,204.,v)*(1.-smoothstep(213.,225.,v));
+   float datum=${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
+   return mix(-mix(old,west,weight)+bank+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }
  `
  function place(object){

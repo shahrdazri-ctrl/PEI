@@ -109,3 +109,15 @@ near(actual(290,281),gradient*(290-start)-3.148)
 for(let x=179;x<=303;x+=.1){
  for(let z of [240,249,258,267,281])assert.ok(Math.abs(actual(x,z)-actual(x-.1,z))<.025)
 }
+// Kent north. Maintain a level sill but let the plinth follow the bank.
+for(const [u,v,name] of [[291,231.9,'kentLife'],[252,230.4,'kentPresident'],[236,231,'kentVice']]){
+ const floor=terrain.floor(name+'.js')
+ for(const side of [-4,4]){
+  const [x,z]=world(u+side,v)
+  near(terrain.offset(x,5,z,floor),actual(end)-3.76)
+  near(terrain.offset(x,0,z,floor),actual(u+side,v))
+ }
+ const rise=actual(u,v)-actual(u,240)
+ assert.ok(rise>1.32&&rise<1.65)
+}
+for(let x of [273.13,279,284.16,294.51])near(actual(x,212.61),actual(end)+1.786)

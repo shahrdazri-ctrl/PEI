@@ -28,8 +28,15 @@ def campus_drop(u,v):
     west+=1.72*ramp((u-272)/17)*ramp((v-256)/25)
     west+=.45*ramp((u-223)/13)*(1-ramp((u-250)/18))*ramp((v-257)/15)
     west-=.92*(1-ramp((u-205)/22))*ramp((v-257)/12)
+    bank=(.93*ramp((240-v)/9)+.52*ramp((240-v)/3.7))*ramp((v-189)/24)*ramp((u-173)/17)*(1-ramp((u-296)/9))
     weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
-    return old+(west-old)*weight
+    lawn=old+(west-old)*weight-bank
+    terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
+    if not terrace:
+        return lawn
+    grade=json.loads((root/'assets/fitzroy-grade.json').read_text())
+    target=grade["gradient"]*(u-grade["end"])-1.786
+    return lawn+(target-lawn)*terrace
 
 
 def solve(data, obs, heights=None):
