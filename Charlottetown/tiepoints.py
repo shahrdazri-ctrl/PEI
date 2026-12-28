@@ -35,6 +35,7 @@ def campus_drop(u,v):
     lawn=old+(west-old)*weight-bank+well+entry
     mall=ramp((u-291.5)/10)*(1-ramp((u-317.5-19*ramp((v-281)/12))/9))*ramp((v-260)/14)*(1-ramp((v-346)/16))
     lawn+=mall*(3.143+.017*min(24,max(0,v-274))-lawn)
+    lawn+=.23*ramp((u-299)/4)*(1-ramp((u-309.6)/3.25))*ramp((v-299)/5.15)*(1-ramp((v-310)/35))
     if u>377.42:
         descent=.026*min(u-377.42,54)+.014*min(rise(431.42),29)+.006*min(rise(460.42),31)
         apron=ramp((u-392)/9)*(1-ramp((u-421)/17))*ramp((v-198)/20)*(1-ramp((v-235)/6))

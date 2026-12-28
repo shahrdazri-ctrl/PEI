@@ -683,6 +683,27 @@ for(let x=163;x<166.28;x+=.05){
   if(!meets(...axis(euston,x,z)))throw Error('Missing campus obstacle '+[x,z])
  }
 }
+// The walk continues through the gap but this asphalt can only
+// carry a full-size vehicle on the service side of the two hoops.
+for(let z=296.82;z<=311.23;z+=.047){
+ const pos=axis(euston,308.288+.557*Math.max(0,Math.min(1,(z-300.24)/2.52)),z)
+ if(!canVisit(...pos)||meets(...pos))throw Error('Service walk blocked at '+z)
+}
+for(const [x,z] of [[307.51,299.28],[309.14,299.42],[299.384,281.954],
+ [295.522,282.149],[300.657,287.025],[318.55,292.11],[325.77,292.7],[329.34,293.934]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing campus fixture '+[x,z])
+}
+for(let z=301.51;z<345.07;z+=.12){
+ const shift=(z-299.498)*Math.tan(.029)
+ for(let x of [304.88,305.154,305.419]){
+  if(!surfaceAt(...axis(euston,x-shift,z)))throw Error('Missing service pavement at '+z)
+  for(let bearing of [.029,Math.PI+.029])checkDrive('Campus service lane',x-shift,z,bearing)
+ }
+ if(z>311.42)for(let x of [305.86,307.08,308.57])checkDrive('Campus service apron',x-shift,z,.029)
+}
+checkDrive('Campus service vehicle',307.05,306.25,.029,false)
+checkDrive('Campus service hoops',308.29,300.61,.029,false)
+for(let z=303;z<327;z+=.12)checkDrive('Service lane at concrete edge',308.941-(z-299.498)*Math.tan(.029),z,.029)
 checkDrive('Kent bollards',306.601,259.05,0,false)
 for(let x=275;x<=287.5;x+=.25)checkDrive('Garage apron',x,216.63,Math.PI/2)
 for(let x of [276.2,285.14,291.53])checkDrive('Garage wall',x,212.61,0,false)

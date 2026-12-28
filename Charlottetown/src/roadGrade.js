@@ -38,6 +38,9 @@ export function createRoadGrade(profile){
   // foundation level where the service door meets the bottom path.
   const mall=ramp((u-291.5)/10)*(1-ramp((u-317.5-19*ramp((v-281)/12))/9))*ramp((v-260)/14)*(1-ramp((v-346)/16))
   lawn+=mall*(-3.143-.017*Math.min(24,Math.max(0,v-274))-lawn)
+  // From the bollards the lane drops to the rear tyres, then eases
+  // back toward the plinth near the end of the brick wall.
+  lawn-=.23*ramp((u-299)/4)*(1-ramp((u-309.6)/3.25))*ramp((v-299)/5.15)*(1-ramp((v-310)/35))
   // The eastward descent slows near Edward. Hold the lawn by the two
   // doors and ease to the dock without changing the earlier deck at 305.
   if(u>377.42){
@@ -182,6 +185,7 @@ export function createRoadGrade(profile){
    float lawn=-mix(old,west,weight)+bank-well-entry;
    float mall=smoothstep(291.5,301.5,u)*(1.-smoothstep(317.5,326.5,u-19.*smoothstep(281.,293.,v)))*smoothstep(260.,274.,v)*(1.-smoothstep(346.,362.,v));
    lawn=mix(lawn,-3.143-.017*clamp(v-274.,0.,24.),mall);
+   lawn-=.23*smoothstep(299.,303.,u)*(1.-smoothstep(309.6,312.85,u))*smoothstep(299.,304.15,v)*(1.-smoothstep(310.,345.,v));
    if(u>377.42){
     float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
     float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));
