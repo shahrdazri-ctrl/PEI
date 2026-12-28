@@ -445,6 +445,36 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'weygrafton' in args.test or 'drive' in args.test:
+        # Cover the entire new link under power. The test starts a
+        # little south of Kent, turns at the lights and crosses the seam
+        # between the school and the Cumberland approach.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const rows=[]
+          for(let shift of [-4,0,4]){
+            const u=152.91,v=273.4
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,136.791612)
+            st.enterCar(true)
+            const start=st.status()
+            let low=8,steering=0,turn=false
+            for(let i=0;i<1220;i++){
+              const b=st.status()
+              const south=s*(b.x-x)+c*(b.z-z)
+              if(south>86.48+.198*shift)turn=true
+              st.step(.05,b.speed<3.96?1:.027,turn&&steering++<50?-.77:0,false)
+              if(i>24)low=Math.min(low,st.status().speed)
+              if(low<1)break
+            }
+            const end=st.status()
+            st.exitCar()
+            rows.push([start.driving,Math.hypot(start.x-x,start.z-z),low,
+                       u+c*(end.x-x)-s*(end.z-z),v+s*(end.x-x)+c*(end.z-z),(end.h+605)%360])
+          }
+          return rows""")
+        print('Weymouth and Grafton from Kent to Cumberland',result,flush=True)
+        for active,drift,low,u,v,h in result:
+            assert active and drift<.02 and low>3.5 and 293<u<321 and 360<v<374 and 42<h<52
     if 'grafton' in args.test or 'drive' in args.test:
         # Start under power in the court, cross both shoulders and keep
         # going over the two white lines. Return past the same crossing.

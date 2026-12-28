@@ -241,6 +241,13 @@ for(let [u,v] of [[470.847,202.314],[476.242,204.958],[480.214,205.288]])
  near(actual(u,v)-actual(end)+2.56,-1.178,.006)
 for(let f of ['','Roof','Sash','Porch','Side'])near(terrain.floor('edward52'+f+'.js'),actual(end)-5.12)
 
+// The road descends from Kent to Grafton and past the school.
+for(let x of [148.35,153,159.31])for(let v=271;v<391;v+=.1)
+ near(actual(x,v),actual(x,v+.1),.0051)
+for(let v of [360.79,366.5,372.18])for(let x=127.55;x<280;x+=.1)
+ near(actual(x,v),actual(x+.1,v),.0051)
+near(actual(154,365)-actual(end)+2.56,2.35)
+near(actual(221,365)-actual(end)+2.56,.8612)
 // Match the Grafton crossfall and the slope across both offset mouths.
 // The lane must not acquire a vertical step where the survey changes.
 for(let [u,v,y] of [[302.45,360,-1.449],[316.658,357.29,-1.741],[310.824,380.603,-1.845]]){

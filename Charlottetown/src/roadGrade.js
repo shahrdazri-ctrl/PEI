@@ -12,7 +12,7 @@ export function createRoadGrade(profile){
  // Repeated details on Montgomery Hall constrain the descent to Kent.
  // Hold a lower terrace under the entrance. All distances are local.
  function campus(u,v){
-  if(v<=165||u<=145||(v<=181&&u<=377.42))return 0
+  if(v<=165||u<=99||(v<=181&&u<=377.42))return 0
   const drop=.019*Math.min(80,Math.max(0,v-181))+.013*Math.max(0,Math.min(45,v-216))
   const street=drop+.027*Math.max(0,Math.min(64,u-307))*ramp((v-203)/38)
   const pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
@@ -54,6 +54,16 @@ export function createRoadGrade(profile){
   // Bring the street plane under the landing and shelter pad.
   const approach=ramp((u-245)/26)*(1-ramp((u-346)/27))*Math.max(ramp((v-346.1)/10.9),ramp((u-308)/5)*ramp((v-322)/27))*(1-ramp((v-412)/24))
   lawn-=(grafton+lawn)*approach
+  // Follow the two downhill runs to the traffic lights and then
+  // Cumberland. Blend before the already measured east approach.
+  if(u<274.8&&v>272.34){
+   const leg=3.918-.0203*Math.min(63,v-272.34)-.0105*Math.max(0,v-335.34)
+   const street=2.35+.005*Math.min(0,u-152)-.014*Math.max(0,u-160)-.0138*Math.max(0,u-175)-.007*(v-365)
+   const local=leg+(street-leg)*ramp((v-335)/22)
+   const weight=ramp((u-99)/22)*(1-ramp((u-265)/9.8))*ramp((v-272.34)/9)
+    *(1-ramp((v-404)/32))*(1-ramp((u-169)/66)*(1-ramp((v-309)/34)))
+   lawn+=weight*(height(end)-2.56+local-height(u)-lawn)
+  }
   // The eastward descent slows near Edward. Hold the lawn by the two
   // doors and ease to the dock without changing the earlier deck at 305.
   if(u>377.42){
@@ -108,7 +118,7 @@ export function createRoadGrade(profile){
  }
  function at(x,z){
   const u=along(x,z)
-  if(u<=145)return 0
+  if(u<=99)return 0
   const v=across(x,z)
   return v>=84?height(u)+campus(u,v):v<=15?0:height(u)*ramp((v-15)/69)
  }
@@ -169,11 +179,11 @@ export function createRoadGrade(profile){
  function bounds(cell){
   const [key,n,x,y,z,r]=cell
   const u=along(x,z),v=across(x,z)
-  if(u+r<144.68||v+r<15)return cell
+  if(u+r<98.68||v+r<15)return cell
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
   const hi=height(u-r)*ramp((v-r-15)/69)
-  const extra=u+r>145&&v+r>165?(u+r>377?5.86:3.86):0
+  const extra=u+r>99&&v+r>165?(u+r>377?5.86:3.86):0
   return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+extra+.231]
  }
  const glsl=`
@@ -207,6 +217,13 @@ export function createRoadGrade(profile){
    float grafton=4.015+.022*(u-302.45)+.01*(v-360.);
    float approach=smoothstep(245.,271.,u)*(1.-smoothstep(346.,373.,u))*max(smoothstep(346.1,357.,v),smoothstep(308.,313.,u)*smoothstep(322.,349.,v))*(1.-smoothstep(412.,436.,v));
    lawn-=(grafton+lawn)*approach;
+   if(u<274.8&&v>272.34){
+    float leg=3.918-.0203*min(63.,v-272.34)-.0105*max(0.,v-335.34);
+    float line=2.35+.005*min(0.,u-152.)-.014*max(0.,u-160.)-.0138*max(0.,u-175.)-.007*(v-365.);
+    float w=smoothstep(99.,121.,u)*(1.-smoothstep(265.,274.8,u))*smoothstep(272.34,281.34,v)
+     *(1.-smoothstep(404.,436.,v))*(1.-smoothstep(169.,235.,u)*(1.-smoothstep(309.,343.,v)));
+    lawn=mix(lawn,${(height(end)-2.56).toFixed(8)}+mix(leg,line,smoothstep(335.,357.,v))-datum,w);
+   }
    if(u>377.42){
     float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
     float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));

@@ -43,6 +43,13 @@ def campus_drop(u,v):
     grafton=4.015+.022*(u-302.45)+.01*(v-360)
     approach=ramp((u-245)/26)*(1-ramp((u-346)/27))*max(ramp((v-346.1)/10.9),ramp((u-308)/5)*ramp((v-322)/27))*(1-ramp((v-412)/24))
     lawn+=(grafton-lawn)*approach
+    if 99<u<274.8 and v>272.34:
+        leg=3.918-.0203*min(63,v-272.34)-.0105*max(0,v-335.34)
+        line=2.35+.005*min(0,u-152)-.014*max(0,u-160)-.0138*max(0,u-175)-.007*(v-365)
+        local=leg+(line-leg)*ramp((v-335)/22)
+        weight=ramp((u-99)/22)*(1-ramp((u-265)/9.8))*ramp((v-272.34)/9)
+        weight*=(1-ramp((v-404)/32))*(1-ramp((u-169)/66)*(1-ramp((v-309)/34)))
+        lawn+=weight*(2.56+.0112351*(302.974-max(188.12,u))-local-lawn)
     if u>377.42:
         descent=.026*min(u-377.42,54)+.014*min(rise(431.42),29)+.006*min(rise(460.42),31)
         apron=ramp((u-392)/9)*(1-ramp((u-421)/17))*ramp((v-198)/20)*(1-ramp((v-235)/6))

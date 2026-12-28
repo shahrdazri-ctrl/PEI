@@ -322,13 +322,15 @@ function navigationRoute(){
  const kent=corridor('Kent Street',euston,centre([...kentLoopCuts.slice(0,-1),...kentWestCuts.slice(0,-1),...kentCuts,...kentEastCuts.slice(1)]),6.4,40)
  kent.oneWay=1
  const parkKent=corridor('Kent Street',euston,centre(kentParkCuts),5.88,40)
- const grafton=corridor('Grafton Street',euston,centre(graftonCuts),7.688,40)
+ const grafton=corridor('Grafton Street',euston,centre([...graftonWestCuts.slice(0,-1),...graftonCuts]),7.688,40)
  // From the pickup aisle into the offset south leg of Cumberland.
  // The kerb cuts are wider than the line taken through the crossing.
  const cuSouth=corridor('Cumberland Street',southCumberland,[
   [318.86,-305.768,2.516],[335.921,-305.333,2.62],[346.54,-304.991,4.385],
   [355.641,-305.141,3.927],[366.52,-306.261,5.348],[374.78,-307.551,5.762],
   ...centre(southCumberlandCuts.slice(1))],5.74,30)
+ walkLot(euston,127.538,274.8,356.716,375.641)
+ walkLot(euston,145.96,162.72,272.34,391.51)
  walkLot(euston,274.8,341.224,355.68,376.734)
  walkLot(euston,298.226,315.209,346.11,395.506)
  const ed=corridor('Edward Street',edward,centre(edwardCuts),4.936,40)
@@ -349,7 +351,7 @@ function navigationRoute(){
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts),[155.542,192.009,3.757]],4.39,30)
  ok.oneWay=1
- const we=corridor('Weymouth Street',weymouth,centre([...weKentCuts.slice(0,-1),...weymouthCuts,...weToFitzroy.slice(1),...wePastDairy.slice(1)]),5.977,40)
+ const we=corridor('Weymouth Street',weymouth,centre([...weSouthCuts.slice(0,-1),...weKentCuts.slice(0,-1),...weymouthCuts,...weToFitzroy.slice(1),...wePastDairy.slice(1)]),5.977,40)
  walkLot(weymouth,-215.123,-49.337,-5.914,10.923)
  walkLot(euston,163.71,168.3,77.99,90.833)
  walkLot(weymouth,-171.072,-156.071,9.213,18.336)

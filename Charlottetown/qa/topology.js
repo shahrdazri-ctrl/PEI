@@ -155,6 +155,24 @@ for(const [x,z,deg,clear] of [[-401.428811,597.88011,7.000189,true],[-401.208603
  if(!clear||!blocked)throw Error('Incomplete angled bin sweep')
  console.log('Angled bin',clear,'clear poses and',blocked,'actual contacts')
 }
+// Shoulders and both turn approaches, including the school pavement
+// seam and the west stop line. Exercise the full path in each direction.
+{
+ const before=access
+ for(let z=269;z<389;z+=.17){
+  for(let x of [151.36,152.822,154.22,155.913,157.46,158.647])
+   for(let yaw of [0,Math.PI])checkDrive('Weymouth south',x,z,yaw)
+  for(let x of [149.023,158.631])
+   if(!surfaceAt(...axis(euston,x,z)))throw Error('Unpaved Weymouth strip '+[x,z])
+ }
+ for(let x=130;x<277.6;x+=.17){
+  for(let z of [362.851,363.984,365.28,366.69,367.894])
+   for(let s of [-1,1])checkDrive('Grafton west',x,z,s*Math.PI/2)
+  for(let z of [362.057,371.15])
+   if(!surfaceAt(...axis(euston,x,z)))throw Error('Unpaved Grafton strip '+[x,z])
+ }
+ console.log(access-before,'Weymouth and Grafton approaches')
+}
 // Cross the offset entrance on either wheel track. These samples
 // include the road and parking strips, beyond the centre-line turns.
 {
