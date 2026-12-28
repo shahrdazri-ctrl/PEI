@@ -1,9 +1,10 @@
 // A survey aid, separate from the full car sweep in turns.js. Search
 // from a known through road with the driver's centre clearance on a
-// 40 cm grid. Areas are approximate. A point can fit through a gap that
-// a turning car cannot. Road-only navigation fallbacks are excluded.
-export default function pavement({paving,cellSize,meets,onPaving,surfaceAt,obstacles,nearestSegment,followLane,routes}){
- const step=.4,n=Math.round(cellSize/step),pad=3
+// grid matching the surface samples. Areas are approximate.
+// A point can fit through a gap that a turning car cannot.
+// Road-only navigation fallbacks are excluded.
+export default function pavement({paving,cellSize,pitchCells,meets,onPaving,surfaceAt,obstacles,nearestSegment,followLane,routes}){
+ const step=1/pitchCells,n=cellSize*pitchCells,pad=Math.ceil(1.04/step)
  // Invert surfaceTile's signed keys. Leave an empty outer cell so the
  // neighbour loop below can never wrap across the edge of a row.
  const tiles=Array.from(paving.keys(),key=>{
@@ -15,7 +16,7 @@ export default function pavement({paving,cellSize,meets,onPaving,surfaceAt,obsta
  const width=Math.max(...xs)+n+pad+1-x0,height=Math.max(...zs)+n+pad+1-z0
  const surface=new Uint8Array(width*height)
  const index=(x,z)=>(z-z0)*width+x-x0
- const worldX=i=>(x0+i%width)*step+.1,worldZ=i=>(z0+Math.floor(i/width))*step+.1
+ const worldX=i=>(x0+i%width)*step+step/2,worldZ=i=>(z0+Math.floor(i/width))*step+step/2
  const points=[]
  for(const [a,b] of tiles){
   for(let v=b-pad;v<b+n+pad;v++)for(let u=a-pad;u<a+n+pad;u++){
@@ -42,7 +43,7 @@ export default function pavement({paving,cellSize,meets,onPaving,surfaceAt,obsta
  function connected(){
   for(const i of points)open[i]=meets(worldX(i),worldZ(i),.787)?0:1
   const [x,z]=followLane(routes.q,routes.q.distance*.5)
-  return flood(index(Math.round((x-.1)/step),Math.round((z-.1)/step)))
+  return flood(index(Math.floor(x/step),Math.floor(z/step)))
  }
  // Keep the second pass identical except for parked cars. This only
  // changes the headless QA copy of the collision grid, never the viewer.

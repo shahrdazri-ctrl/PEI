@@ -4,7 +4,7 @@ const banks=[]
 function gardenSurface(p,x1,x2,z1,z2,sample,spacing=.334){
  const [X,Z]=axis(p,0,0),m=p.matrixWorld.elements
  banks.push({X,Z,ca:m[0],sa:-m[2],x1,x2,z1,z2,sample})
- stripYard(p,(x1+x2)*.5,(z1+z2)*.5,Math.ceil((x2-x1)/spacing),Math.ceil((z2-z1)/spacing),(u,t)=>{
+ return stripYard(p,(x1+x2)*.5,(z1+z2)*.5,Math.ceil((x2-x1)/spacing),Math.ceil((z2-z1)/spacing),(u,t)=>{
   let x=x1+(x2-x1)*u,z=z1+(z2-z1)*t
   let [h,gravel=0,path=0,fade=0]=sample(x,z)
   return [x,h,z,gravel,path,fade]

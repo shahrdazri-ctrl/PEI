@@ -26,8 +26,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -111,6 +111,21 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
+// The lane at 14 Upper Hillsborough has very little lateral clearance.
+// Check both travel directions and the two actual side walls.
+for(const bearing of [Math.PI,0]){
+ for(let z=8;z<31.65;z+=.1)checkDrive('Marine gravel lane',-328.32,z,bearing,true,upperHill)
+ for(let x of [-328.76,-327.86])checkDrive('Marine side wall',x,21,bearing,false,upperHill)
+}
+// The lot texture also appears on flower beds. These are actual world
+// samples formerly captured as pavement, including the fenced stair path.
+for(const [x,z] of [[296.1,417.1],[234.5,238.9],[-604.3,654.9],[146.3,96.5],
+ [-578.9,560.1],[146.5,114.3],[-637.1,682.3],[-550.3,566.1],[-621.3,674.7],
+ [-395.9,536.9],[-554.7,555.3]]){
+ if(surfaceAt(x,z))throw Error('Unexpected vehicle surface '+[x,z])
+}
+for(let z=8;z>=-11.1;z-=.2)checkDrive('Drive by the arch',-343.86,z,0,true,upperHill)
+checkDrive('Arch driveway shed',-343.86,-11.6,0,false,upperHill)
 // Follow the changing centre of the worn gravel, then test the side
 // lane, open driveways, and the fixed objects bordering both corners.
 for(let z=587;z>=573.8;z-=.2){
@@ -252,4 +267,4 @@ if(process.argv.includes('--bounds')){
 }
 console.log(count,'drive checks',parking.length,'parked vehicles, including',inside,'inside service bays',parcels.length,'parcel rectangles',bad,'issues')
 if(bad)process.exitCode=1
-if(process.argv.includes('--pavement'))pavement({paving,cellSize,meets,onPaving,surfaceAt,obstacles,nearestSegment,followLane,routes})
+if(process.argv.includes('--pavement'))pavement({paving,cellSize,pitchCells,meets,onPaving,surfaceAt,obstacles,nearestSegment,followLane,routes})

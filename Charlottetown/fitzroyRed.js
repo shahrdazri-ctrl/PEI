@@ -228,7 +228,7 @@ function segmentLight(p,x,y,z,w,h,edge,tone=0x465057,trim=.076,panes=3){
  gardenSurface(p,-36.537,-8.991,128.477,143.716,(x,z)=>{
   const a=softstep(2.563,1.924,Math.abs(x+27.076))*softstep(128.295,130.946,z)*softstep(133,132.489,z)
   return [lawn(x,z)+a*.018,.191+a*.612,0,.114]
- },.302)
+ },.302).userData.paved=false
  pathSlope(p,-26.932,128.408,-26.986,130.901,1.22,lawn,'paving',0xaba597,7)
  const step=group(-26.995,0,131.854,pi,p)
  for(let i=0;i<4;i++){

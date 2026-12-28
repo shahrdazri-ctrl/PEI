@@ -13,7 +13,7 @@
    for(let x=span;x<t;x+=.224){
     let z=1.773+.142*Math.sin((x-span)*1.68)
     let edge=shrubs===1||x<2.546||x>9.121?z+.557:1.182+.221*Math.cos(x*2.385)
-    pathSlope(a,x,.071,x,edge,.251,ground,'lot',0x957a6b,3)
+    pathSlope(a,x,.071,x,edge,.251,ground,'mulch',0x957a6b,3)
    }
   }
   for(let u of [-11.521,.611,11.271]){

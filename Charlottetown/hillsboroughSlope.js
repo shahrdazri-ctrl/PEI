@@ -19,7 +19,7 @@
  gardenSurface(p,-112.642,-76.396,-42.84,-7.582,(x,z)=>{
   const colour=.117+.114*Math.sin(.819*x+.041*z)+.397*softstep(-99.402,-108.547,x)
   return [grade(x,z),colour,0,0]
- },.288)
+ },.288).userData.paved=false
  const tarmac=0xc8c2bc
  pathSlope(p,-80.814,-7.613,-80.851,-27.738,6.935,grade,'road',tarmac,59)
  pathSlope(p,-80.811,-6.137,-80.814,-7.646,6.936,(x,z)=>.014+.072*softstep(6.178,7.357,-z),'cement',0xbbaea4)
@@ -104,7 +104,7 @@
  spears(-111.743,-9.137,0,21.719,9)
  spears(-111.743,-9.137,pi/2,14.197,6)
  spears(-111.743,-24.882,pi/2,17.716,8)
- pathSlope(p,-111.667,-24.114,-102.282,-24.013,1.334,(x,z)=>grade(x,z)+.013,'road',0xbeb0a8,23)
+ pathSlope(p,-111.667,-24.114,-102.282,-24.013,1.334,(x,z)=>grade(x,z)+.013,'footpath',0xbeb0a8,23)
  for(let j=0;j<6;j++)box(p,-112.119+.316*j,.146+.155*j,-24.111,.319,.158,1.493,0x9d9187,'cement')
  for(let s of [-1,1]){
   const z=-24.117+s*.728

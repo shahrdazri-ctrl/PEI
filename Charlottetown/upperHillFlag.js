@@ -119,7 +119,7 @@
   banner.scale.set(1,1,1)
   banner.geometry=cloth
  }
- apronLot(q,-5.03,5.013,.01,2.599,0x56412e,'lot')
+ apronLot(q,-5.03,5.013,.01,2.599,0x56412e,'mulch')
  for(let j=0;j<4;j++){
   let b=1.603+j*.278
   ribbon(q,-1.126,b,1.091,b,.269,0xcabeb0,'cement',.039)

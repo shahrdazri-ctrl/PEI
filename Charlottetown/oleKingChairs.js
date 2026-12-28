@@ -77,7 +77,7 @@
  const bed=group(70.707,.032,224.44,-.215,p)
  for(let j=0;j<28;j++){
   const at=i=>[1.918*Math.cos(i*tau/28),.01,1.093*Math.sin(i*tau/28)]
-  face(bed,[[0,.013,0],at(j),at(j+1)],0x5a473a,'lot')
+  face(bed,[[0,.013,0],at(j),at(j+1)],0x5a473a,'mulch')
  }
  for(let j=-2;j<3;j++){
   let w=1.629-.139*j*j

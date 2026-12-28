@@ -34,6 +34,7 @@ function surfaceAt(x,z){
  return paving.get(surfaceTile(i,j))?.[surfaceIndex(i,j)]||0
 }
 function capturePaving(o,geo,m){
+ if(o.userData.paved===false)return
  // 'washed' is the lighter asphalt used in shopping centre lots.
  // Wide, low concrete aprons also carry cars. Exclude raised promenade
  // slabs, narrow paths and the brick walk at the Royal Bank.

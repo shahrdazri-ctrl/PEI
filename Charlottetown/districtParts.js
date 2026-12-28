@@ -16,7 +16,13 @@ class DistrictPart{
   this._angles=null
   this._axis=null
   this.matrixWorld=null
+  // Keep the render material and batch of planted beds and stair
+  // paths without adding them to the vehicle surface.
   this.userData={geo,c,m,modelFile}
+  if(m==='mulch'||m==='footpath'){
+   this.userData.m=m==='mulch'?'lot':'road'
+   this.userData.paved=false
+  }
   parent.children.push(this)
  }
  get rotation(){return this._angles??=new T.Euler()}

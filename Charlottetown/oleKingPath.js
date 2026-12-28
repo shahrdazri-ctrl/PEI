@@ -30,7 +30,7 @@
  const bed=group(68.428,.055,207.181,-.106,p)
  for(let k=0;k<36;k++){
   const at=i=>[1.944*Math.cos(i*tau/36),.012,.921*Math.sin(i*tau/36)]
-  face(bed,[[0,.018,0],at(k),at(k+1)],0x635144,'lot')
+  face(bed,[[0,.018,0],at(k),at(k+1)],0x635144,'mulch')
   beam(bed,at(k),at(k+1),.043,0x8d7462)
  }
  for(let y of [-.355,.052,.394])floweringBorder(bed,[[-1.49,y],[1.463,y]],.011,.239,0x698130,[0x933032,0xe1ac48,0xc45534,0xd28093])

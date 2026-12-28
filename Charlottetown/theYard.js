@@ -15,7 +15,7 @@ function stripYard(p,u,v0,n,m,getPoint){
  geo.setAttribute('position',new T.Float32BufferAttribute(pos,3))
  geo.setAttribute('fields',new T.Float32BufferAttribute(fields,3))
  geo.setIndex(ix);geo.computeVertexNormals()
- part(p,geo,u,0,v0,1,1,1,white,'yard')
+ return part(p,geo,u,0,v0,1,1,1,white,'yard')
 }
 function yardHeight(x,s){
  const edge=path(s)+.5*path(s,2)

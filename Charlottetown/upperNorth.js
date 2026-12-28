@@ -25,7 +25,7 @@
  privacyPanels(p,1.768,27.44,0,7.46,1.883,0xc7bfad)
  // The small blue strip alongside the path and the low row of exposed soil.
  apronLot(p,10.975,12.427,7.857,24.371,0x7ba987,'cement',.023)
- apronLot(p,12.453,13.785,7.701,24.246,0x895330,'lot',.026)
+ apronLot(p,12.453,13.785,7.701,24.246,0x895330,'mulch',.026)
  for(let k=0;k<6;k++)post(p,12.925,.481,8.276+k*2.222,.021,.954,0x9f9278)
  const b=frontage(p,20.915,13.4,8.012,12.733,6.791,1.951,0xc4c9cb,false,0x616268,.771)
  const sun=sunPorch(b,2.158,2.612,3.414,4.437,1.211,0xe1dfdb,0x686a6c,.81)

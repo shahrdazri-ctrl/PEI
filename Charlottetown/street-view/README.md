@@ -8,26 +8,26 @@ A camera can look towards another street. For all angles of a building, includin
 | --- | ---: | ---: |
 | [Allen Street](allen-street.csv) | 1 | 2 |
 | [Cumberland Street](cumberland-street.csv) | 3,344 | 21 |
-| [Eden Street](eden-street.csv) | 141 | 38 |
+| [Eden Street](eden-street.csv) | 143 | 38 |
 | [Elm Lane](elm-lane.csv) | 2 | 10 |
 | [Euston Street](euston-street.csv) | 228 | 17 |
-| [Fitzroy Street](fitzroy-street.csv) | 9,687 | 36 |
+| [Fitzroy Street](fitzroy-street.csv) | 9,691 | 36 |
 | [Gay Avenue](gay-avenue.csv) | 1 | 9 |
 | [Gerald Street](gerald-street.csv) | 191 | 30 |
 | [Hillcrest Avenue](hillcrest-avenue.csv) | 57 | 10 |
-| [Hillsborough Street](hillsborough-street.csv) | 394 | 19 |
+| [Hillsborough Street](hillsborough-street.csv) | 396 | 19 |
 | [Kent Street](kent-street.csv) | 1,963 | 23 |
 | [Maloney Drive](maloney-drive.csv) | 500 | 18 |
-| [Ole King Square](ole-king-square.csv) | 656 | 15 |
+| [Ole King Square](ole-king-square.csv) | 664 | 15 |
 | [Orlebar Street](orlebar-street.csv) | 507 | 24 |
 | [Pond Street](pond-street.csv) | 385 | 47 |
 | [Queen Street](queen-street.csv) | 232 | 48 |
-| [Summer Street](summer-street.csv) | 184 | 52 |
+| [Summer Street](summer-street.csv) | 188 | 52 |
 | [University Avenue](university-avenue.csv) | 263 | 39 |
-| [Upper Hillsborough Street](upper-hillsborough-street.csv) | 200 | 37 |
-| [Upper Prince Street](upper-prince-street.csv) | 123 | 31 |
+| [Upper Hillsborough Street](upper-hillsborough-street.csv) | 207 | 37 |
+| [Upper Prince Street](upper-prince-street.csv) | 126 | 31 |
 | [Walthen Drive](walthen-drive.csv) | 171 | 25 |
 | [Weymouth Street](weymouth-street.csv) | 1,535 | 17 |
 | [Young Street](young-street.csv) | 72 | 13 |
 
-[All 20,837 views in one CSV](../Street-View.csv) · [All 581 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 20,867 views in one CSV](../Street-View.csv) · [All 581 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
