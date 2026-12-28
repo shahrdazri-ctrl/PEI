@@ -4,9 +4,17 @@ An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. Al
 
 ## The current model and where to resume
 
-[Download the field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 ADL and Longworth views](Charlottetown/continuation/Photos.md) · [Download version 3.15.0](https://github.com/shahrdazri-ctrl/PEI/raw/72d6be67e0c16b7f6638a9b7efa25ac7afafda06/Charlottetown/Charlottetown.html)
+[Download the field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 ADL and Longworth views](Charlottetown/continuation/Photos.md) · [Download version 3.16.0](https://github.com/shahrdazri-ctrl/PEI/raw/dc066e9f4f5a5175dc92dfc9c48dc60577f6282d/Charlottetown/Charlottetown.html)
 
-Open **Field-Guide.html** for the illustrated tour, agent instructions, next-block photographs linked on Google Maps and a searchable index of 20,837 observations. Open **Charlottetown.html** to walk or drive. [Download the whole project](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) for both HTML files, editable source and the original Maloney Drive build.
+Open **Field-Guide.html** for the illustrated tour, agent instructions, next-block photographs linked on Google Maps and a searchable index of 22,244 observations. Open **Charlottetown.html** to walk or drive. [Download the whole project](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) for both HTML files, editable source and the original Maloney Drive build.
+
+**Version 3.16.0** opens the sloping parking court opposite Montgomery Hall. Press **M** and search for **Collection day at the parking entrance**. Take the wide opening to the left of the bins. Drive between the cone and the parked cars, then brake beside the yellow van and reverse back to Cumberland.
+
+On Weymouth, try **Gravel lane beside 166 Weymouth**. The drive past the green house has room to pull in and back out. The adjacent drive at 164 ends at the parked hatchback. The city and campus are still in progress.
+
+| [Grey shingles at 147 and 151 Cumberland](https://www.google.com/maps/@?api=1&map_action=pano&pano=ap58T3ERBIIi0y0okj4nFg&heading=222&pitch=3&fov=87.44) | [Green dormer at 161 Cumberland](https://www.google.com/maps/@?api=1&map_action=pano&pano=vV053zMYi0DSmRivHeqxvw&heading=227&pitch=6&fov=80.73) |
+| --- | --- |
+| ![The two entrances on Cumberland](Charlottetown/guide/cumberland-grey.jpg) | ![The green dormer and gravel lane](Charlottetown/guide/cumberland-green.jpg) |
 
 **Version 3.15.0** adds two stretches of Orlebar Street and opens more sloping driveways across the city. Press **M** and search for **Twin drive at 48 Summer**. Both strips now carry a car uphill to the garage doors. Try turning at **Orlebar four-way stop** or entering the **Orlebar apartment lot** from Euston. The two sections of Orlebar connect to the existing network, with a gap between them.
 
@@ -42,7 +50,7 @@ Version 3.12.0 follows Fitzroy past the ADL receiving door, three window banks a
 | --- | --- |
 | ![Opening view in Three.js at the light-blue house on Maloney Drive](Charlottetown/guide/home.jpg) | ![The glass corner at Fitzroy and Weymouth in Three.js](Charlottetown/guide/dairy.jpg) |
 
-The illustrations are renders. The headings open the corresponding Street View photographs. For older and newer sections alike, use the [index of 575 location files](Charlottetown/Model-references.md) or the [23 tables by camera street](Charlottetown/street-view/README.md).
+The illustrations are renders. The headings open the corresponding Street View photographs. For older and newer sections alike, use the [index of 590 location files](Charlottetown/Model-references.md) or the [23 tables by camera street](Charlottetown/street-view/README.md).
 
 ## Run the Three.js project
 
@@ -60,7 +68,7 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 
 ## Explore Charlottetown
 
-The current source connects 5.839 km across 20 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 507 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
+The current source connects 5.839 km across 20 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 523 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/2f8cf3c6c3e833042dadf545b18ac31a65b5e644/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
@@ -116,6 +124,7 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 - [Pond Street](Charlottetown/street-view/pond-street.csv), [the two sides of 190](Charlottetown/fitzroy190.js) and [the Fitzroy courtyards](Charlottetown/fitzroyCourt.js) connect the earlier streets to [the 3.9.0 checkpoint](https://github.com/shahrdazri-ctrl/PEI/commit/1ad499f2fea6b846a0fab5073ea3dde542805f28).
 - [3.10.0](https://github.com/shahrdazri-ctrl/PEI/commit/b87529d3f5e19b131dbd7e23f16039a2116ec853) follows the [downhill stretch of Fitzroy](Charlottetown/fitzroyEastRoad.js) to [Hashem’s Variety](Charlottetown/hashem.js), [Cumberland](Charlottetown/street-view/cumberland-street.csv) and the [college staff lot](Charlottetown/hollandLot.js).
 - [3.11.0](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) adds the [ADL corner](Charlottetown/adlGlass.js), [raised lettering](Charlottetown/adlLetters.js), [receiving entrance](Charlottetown/adlReceiving.js) and [sloping lawn](Charlottetown/adlBank.js). The [first unfinished section](Charlottetown/continuation/README.md#1-the-three-window-banks) is the row of windows east of the sign.
+- [3.16.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/dc066e9f4f5a5175dc92dfc9c48dc60577f6282d/Charlottetown/Charlottetown.html) adds the [Cumberland court](Charlottetown/cumberlandCourt.js) and [Weymouth lanes](Charlottetown/weymouth164Drive.js).
 - [3.15.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/72d6be67e0c16b7f6638a9b7efa25ac7afafda06/Charlottetown/Charlottetown.html) adds [Orlebar at Gerald](Charlottetown/orlebarGerald.js), [the Euston turn](Charlottetown/orlebarRoad.js), [the wellness entrance](Charlottetown/kentRamp.js) and [access on graded asphalt](Charlottetown/navGrid.js).
 - [3.14.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/c7c3e07e3f3b1044d6fad74b93cfb31ea4860ca7/Charlottetown/Charlottetown.html) adds the [Kent and Weymouth crossing](Charlottetown/kentLoop.js), [Holland College entrance](Charlottetown/kentAtrium.js) and [garage apron](Charlottetown/kentApron.js).
 - [3.13.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/2f8cf3c6c3e833042dadf545b18ac31a65b5e644/Charlottetown/Charlottetown.html) includes [Montgomery Hall](Charlottetown/montgomeryHall.js), [300 Kent](Charlottetown/kentEntrance.js) and [driving on paved surfaces](Charlottetown/navGrid.js).

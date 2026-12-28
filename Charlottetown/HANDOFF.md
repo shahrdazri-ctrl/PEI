@@ -1,10 +1,10 @@
-# Continuing Charlottetown from 3.15.0
+# Continuing Charlottetown from 3.16.0
 
-[Download 3.15.0](https://github.com/shahrdazri-ctrl/PEI/raw/72d6be67e0c16b7f6638a9b7efa25ac7afafda06/Charlottetown/Charlottetown.html) · [Asphalt](https://github.com/shahrdazri-ctrl/PEI/commit/ec68e9410d0576690cf6568766842464937f1b98) · [Holland College](https://github.com/shahrdazri-ctrl/PEI/commit/ee600d62d334c15d389ea53dad68b8087afb7013) · [Side entrance](https://github.com/shahrdazri-ctrl/PEI/commit/7fe0534025302f2e58d4c48c112eefa59d04e320) · [Gerald](https://github.com/shahrdazri-ctrl/PEI/commit/d71618cd249c0793b992a1fea33fdaaa9594e714)
+[Download 3.16.0](https://github.com/shahrdazri-ctrl/PEI/raw/dc066e9f4f5a5175dc92dfc9c48dc60577f6282d/Charlottetown/Charlottetown.html) · [Cumberland](https://github.com/shahrdazri-ctrl/PEI/commit/a24898a73fd790171b72b7267c5ff3979314d0ed) · [Weymouth](https://github.com/shahrdazri-ctrl/PEI/commit/f5b54476d047606b5c8802b11aae46c6ccafdf8f) · [Pavement audit](https://github.com/shahrdazri-ctrl/PEI/commit/51e7a0102e54924d03de3368b4d7f41dbf9ffbd5)
 
-The 25,171,572-byte standalone SHA-256 is `d2c7bdaaaa30dfe4f16e90c4cfdf00994fd4ce6a7cbf5ebb0d531c45d6dc6983`. The network covers 5.839 km on 20 streets. The build uses 3,440 cells, 13,190,936 vertex samples and 581 probes. The register includes 575 location files, 507 named street views and 20,837 records. All 3.14.0 direct links and model views remain in the register.
+The 25,459,703-byte standalone SHA-256 is `12a59bb216f09f67249e40f72b9918e44997c50a7de37f10aa71dac2fd2158b1`. The network covers 5.839 km on 20 streets. The build uses 3,457 cells, 13,396,310 vertex samples and 581 probes. The register includes 590 location files, 523 named street views and 22,244 records. All 3.15.0 direct links and model views remain in the register.
 
-Start with [Twin drive at 48 Summer](https://www.google.com/maps/@?api=1&map_action=pano&pano=FHHz0reQcCN0ale4zLgMYw&heading=155&pitch=-5&fov=81.52) · [Model](http://localhost:5173/#sv=FHHz0reQcCN0ale4zLgMYw,155,-5,53.234). The development source now distinguishes the reviewed plantings from drives, with 30 additional source records from 26 angles. The standalone still reflects 3.15.0. The new court opposite Montgomery Hall is in the development source. Continue from the rear walk alongside the yellow van. Keep the garage depth and the gap in the campus rear court provisional until they can be measured.
+Continue from [Collection day at the parking entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=DbO-0ywbB0arpTbadzer5Q&heading=223&pitch=-6&fov=83.09) · [Model](http://localhost:5173/#sv=DbO-0ywbB0arpTbadzer5Q,223,-6,54.517). Inspect the rear court from both sides of the pole. On the college side of Cumberland, verify both lanes toward the back of Montgomery Hall before extending them. Preserve the drivable approach around the parked vehicles.
 
 ## Cumberland opposite Holland College
 
