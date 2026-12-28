@@ -25,7 +25,7 @@
  const returnWall=group(w*.5,0,0,pi/2,q)
  for(const x of [1.682,4.271])kentLight(returnWall,x,8.174,9.526,.789,2,3)
  const dormer=group(0,0,.121,0,q)
- box(dormer,0,9.459,-1.341,3.54,2.407,3.117,frost,'side')
+ box(dormer,0,9.459,-1.553,3.54,2.407,3.117,frost,'side')
  gable(dormer,3.562,3.119,10.625,.944,cream,roofing)
  for(let s of [-1,1]){
   kentLight(dormer,s*.451,8.609,10.244,.905,2,4,0x574b40)
