@@ -22,7 +22,7 @@ const maps={...photos,
    }
    g.putImageData(pix,0,0);seed=s
  }),washed:photos.lot,block:photos.brick,redBlock:photos.brick,
- paintedBlock:photos.cement,paintedBrick:photos.cement,
+ paintedBlock:photos.cement,paintedBrick:photos.cement,faceBrick:photos.cement,
  tin:texture(512,(g,n)=>{for(let i=0;i<n;i++){let a=i%32;let t=239+6*(r()-.5)-(a<4?38*Math.cos(a*.383):0)+(a>27?13:0);g.fillStyle='rgb('+t+','+t+','+t+')';g.fillRect(i,0,1,n)}}),
  side:texture(512,(g,n)=>{
  const px=g.createImageData(n,n)

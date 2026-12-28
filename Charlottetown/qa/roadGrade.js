@@ -103,6 +103,10 @@ for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js'
   near(terrain.offset(x,0,z,level),terrain.at(x,z))
  }
 }
+// The approach is roughly one riser below the bottom step.
+const approach=actual(374.45,215.18)+.067
+near(approach,actual(end)-2.279)
+near(terrain.floor('kentAdultEntry.js')+1.2+.4235-approach,.1425)
 // Match the unobstructed road and the walk-level entrance on west Kent.
 near(actual(248,249),gradient*(248-start)-.78)
 near(actual(290,281),gradient*(290-start)-3.148)
@@ -126,6 +130,6 @@ for(let x of [273.13,279,284.16,294.51])near(actual(x,212.61),actual(end)+1.786)
 for(let [u,v,level] of [[202,231,4.33],[199,235,4.0],[208,234,4.06],[214,231,4.54]]){
  assert.ok(Math.abs(actual(u,v)-actual(end)+2.56-level)<.08)
 }
-for(let name of ['kent277','kentWellness','kentRamp','kentWhite','kentSideDoor','weymouth158','weymouth158Porch','weymouth158Stair','weymouth164','weymouth164Entry','weymouth166','cumberland151','cumberland151Steps','cumberland161','cumberlandShed']){
+for(let name of ['kentAdult','kentAdultEnd','kentAdultEntry','kentAdultDeck','kentAdultPost','kent277','kentWellness','kentRamp','kentWhite','kentSideDoor','weymouth158','weymouth158Porch','weymouth158Stair','weymouth164','weymouth164Entry','weymouth166','cumberland151','cumberland151Steps','cumberland161','cumberlandShed']){
  near(terrain.floor(name+'.js'),actual(end)-3.76)
 }

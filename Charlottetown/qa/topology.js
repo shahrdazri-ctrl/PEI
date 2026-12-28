@@ -211,6 +211,26 @@ for(let x=314.52;x<326.064;x+=.109){
 for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
 }
+// Reach the glazed doors from Kent and climb the eastern platform.
+for(let [x,end] of [[374.45,213.956],[392.611,227.839]]){
+ let height=0
+ for(let z=240.116;z>end;z-=.047){
+  const pos=axis(euston,x,z),rise=localBank(...pos)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked Kent stair '+[x,z])
+  if(Math.abs(height-rise)>.237)throw Error('Kent step height '+[x,z,height,rise])
+  height=rise
+ }
+ if(height<(x>380?.417:.234))throw Error('Kent landing missed '+x)
+}
+for(let [x,z] of [[376.69,219.21],[394.42,229.118],[393.106,235.07],[388.41,238.26],[371.11,234.59],[373.95,213.51]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing Kent obstruction '+[x,z])
+}
+// At the middle of each tread the camera support must match the top
+// of the rigid concrete above this part of the terrace.
+for(const [z,h] of [[.411,.6935],[1.028,.5595],[1.364,.4235]]){
+ const rise=localBank(...axis(euston,373.988+z*Math.sin(.04),213.576+z*Math.cos(.04)))
+ if(Math.abs(.214+rise-h)>.003)throw Error('Adult Education tread '+[z,rise])
+}
 // Sweep both approaches to the two sloping drives across from the hall.
 // Check actual wheel locations, not only the centre of the body.
 const courtCars=cars.filter(car=>car.modelFile==='cumberlandCourt.js')

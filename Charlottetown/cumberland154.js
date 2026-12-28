@@ -69,7 +69,8 @@
   cumberlandLight(south,x,y,.89,1.329,blind)
  for(let y of [4.667,10.434]){
   box(south,-.978,y,.042,1.062,1.179,.088,trim)
-  part(south,plane,-.978,y,.091,.878,1.002,1,0x22292c,'displayGlass')
+  box(south,-.978,y,.097,.878,1.002,.02,0x222422)
+  part(south,plane,-.978,y,.117,.878,1.002,1,0x22292c,'displayGlass')
  }
  box(south,.156,8.462,.064,.144,.211,.159,iron)
  box(south,.156,8.431,.151,.143,.118,.066,white,'lamp')

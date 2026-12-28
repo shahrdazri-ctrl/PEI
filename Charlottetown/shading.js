@@ -16,7 +16,7 @@ function surfaceMaterial(m){
  const mat=new T.MeshLambertMaterial({vertexColors:true,map:maps[m]||null,side:T.DoubleSide})
  const paved=m==='paving'||m==='road'||m==='lot'||m==='washed'||m==='cement'||m==='street'||m==='lane'
  const grass=m==='grass'||m==='lawn'
- const masonry=m==='paintedBlock'||m==='paintedBrick'
+ const masonry=m==='paintedBlock'||m==='paintedBrick'||m==='faceBrick'
  const autoFinish=m==='autoGlass'||m==='clearcoat'
  const shine=m==='paint'||m==='glass'||m==='displayGlass'
  if(m==='displayGlass'){mat.transparent=true;mat.depthWrite=false;mat.opacity=.354;mat.side=T.FrontSide}
@@ -99,6 +99,15 @@ function surfaceMaterial(m){
    float shadow=1.-.185*(1.-smoothstep(.17,.98,localY));
    float relief=.00073*tooth-.00127*seam;
    diffuseColor.rgb=vec3(coating*shadow*(1.-.192*seam));
+  `
+  if(m==='faceBrick')effects+=`
+   // The campus face brick has pale recessed mortar. Keep the joint
+   // coverage filtered with the painted masonry code above.
+   vec2 course=floor(cell);
+   float firing=fract(52.982*fract(dot(course,vec2(.06711,.00584))));
+   float amount=(firing-.5)*.221;
+   vec3 clay=vec3(1.+amount,1.+1.29*amount,1.+1.48*amount);
+   diffuseColor.rgb=coating*shadow*mix(clay,vec3(1.21,2.47,3.32),seam*.83);
   `
   if(m==='brick')effects+=`
     diffuseColor.rgb*=vec3(1.96,2.18,2.12);
