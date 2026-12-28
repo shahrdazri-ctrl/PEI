@@ -15,8 +15,7 @@
   const w=Math.hypot(u-x,v-z),angle=Math.atan2(z-v,u-x)
   const s=group((x+u)*.5,0,(z+v)*.5,angle,p)
   recordParcel(s,0,-.499,w+.074,1.026,j===4)
-  const point=(x,y,z)=>[x,y,z]
-  const q=(t,y)=>point(t[0],y,t[1])
+  const q=(t,y)=>[t[0],y,t[1]]
   for(let [y,c] of [[.935,0x969082],[4.733,0x8d9197],[6.262,0x8b8e94],[10.163,0x84888c]]){
    face(p,[q(origin,y),q(edge[j+1],y),q(edge[j],y)],c)
   }
@@ -53,15 +52,15 @@
    }
    if(j<4||j===6||(!upper&&j===4)){
     const drop=upper?[2.9,2.865,2.84,1.104,0,0,.357][j]:[2.572,2.57,2.568,2.548,1.357,0,.54][j]
-    box(s,0,top-drop*.5,-.181,w-.068,drop,.015,upper?0x697f90:0x436478)
+    box(s,0,top-drop*.5,-.181,w-.068,drop,.015,upper?0x456480:0x24486a)
     for(let f=.037;f<drop;f+=.058){
-     box(s,0,top-f,-.159,w-.092,.011,.031,upper?0x8a9ca7:0x69879b).rotation.x=-.422
+     box(s,0,top-f,-.159,w-.092,.009,.013,upper?0x567292:0x365679).rotation.x=-.422
     }
     box(s,0,top-drop,-.161,w-.08,.033,.037,0x82959d)
    }
    for(let k=0;k<3;k++){
     const h=panes[k+1]-panes[k],y=panes[k]+h/2
-    part(s,plane,0,y,.001,w-.039,h-.012,1,upper?0x24618d:0x2d5f78,'displayGlass')
+    part(s,plane,0,y,.001,w-.039,h-.012,1,upper?0x256aa7:0x155886,'displayGlass')
    }
    for(let y of [lo,hi]){
     box(s,0,y,-.018,w-.026,.057,.127,shadeRail)

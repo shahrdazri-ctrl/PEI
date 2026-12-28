@@ -10,11 +10,13 @@
  function skin(q,x0,x1,y0,y1,c=zinc,ribs=true){
   const w=x1-x0,h=y1-y0,y=(y1+y0)*.5
   box(q,x0+w*.5,y,-.057,w,h,.107,c,'sheet')
-  const bays=Math.round(w/.17)
-  for(let j=0;j<bays;j++){
-   const x=x0+(j+.5)*w/bays
-   box(q,x,y,.002,.019,h,.017,c,'sheet')
-   if(ribs&&j%3===1)box(q,x+.019,y,-.001,.009,h,.011,0xc8cacd)
+  // Set out from one origin. Re-dividing each band independently
+  // misaligns the ribs at the top of the entrance and parapet step.
+  const pitch=.168
+  for(let j=0;(j+.5)*pitch<w-.012;j++){
+   const x=x0+(j+.5)*pitch
+   box(q,x,y,-.001,.014,h,.006,c,'sheet')
+   if(ribs&&j%3===1)box(q,x+.012,y,-.003,.007,h,.004,0xb8bac2,'sheet')
   }
  }
  const wall=group(168.355,0,92.08,-pi*.5-.01396,p)

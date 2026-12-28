@@ -8,7 +8,7 @@ const south=group(174.201,0,111.511,-.0107,p)
  box(south,tall*.5,5.066,-2.831,tall,10.35,5.116,0x686366)
  box(south,width*.5,3.052,-2.865,width,6.402,5.129,0x767378)
  box(south,width*.5,.439,-.111,width,1.114,.173,0x505368,'cement')
- skin(south,0,4.911,.991,3.517)
+ skin(south,0,5.031,.991,3.517)
  skin(south,0,width,3.518,6.635)
  skin(south,0,tall,6.636,10.674)
  box(south,tall*.5,10.435,-.139,tall,.441,.158,zinc)
@@ -43,3 +43,9 @@ const south=group(174.201,0,111.511,-.0107,p)
  }
 }
 // The blue fascia and the stone inset continue across this wall.
+// INCLUDE adlFascia
+// INCLUDE adlVeneer
+// INCLUDE adlLetters
+// INCLUDE adlReceiving
+// INCLUDE adlLanding
+// INCLUDE adlBank
