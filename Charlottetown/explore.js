@@ -77,7 +77,7 @@ addEventListener('resize',resize)
 resize()
 function walkable(X,Z){
  let s=nearestSegment(X,Z,null,true)
- return (s.error<=(s.road===routes.m?.946:s.road===routes.u?3.8:2.34)||canVisit(X,Z))&&!meets(X,Z)
+ return (s.error<=(s.road===routes.m?.946:s.road===routes.u?3.8:2.34)||onPaving(X,Z)||canVisit(X,Z))&&!meets(X,Z)
 }
 function move(a,b){
  if(bird||driving)return

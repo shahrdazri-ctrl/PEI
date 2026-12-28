@@ -16,6 +16,7 @@ const wheelPoint=new T.Vector3()
 function walkHeight(){
  let surface=nearestSegment(x,z,null,true)
  if(x>driveMargin(-z,1)&&x<29.5&&z< -111.7&&z>=-138.773)return yardHeight(x,-z)
+ if(surfaceAt(x,z))return pavingHeight(x,z)
  if(surface.error<.16)return 0
  return Math.max(.094,localBank(x,z))
 }
@@ -47,8 +48,9 @@ function driveAt(){
  const along=Math.cos((heading-loc.angle)*rad)
  const direction=loc.road.oneWay||(loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1)
  const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06)
- let found=false
- for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
+ // Starting in an open lot should not snap the driver back to the street.
+ let found=loc.distance>loc.width+.3&&surfaceAt(x,z)&&vehicleClear(x,z,heading*rad,true)
+ if(!found)for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
   let [X,Z,a]=followLane(row,s,offset)
   let rot=a+(direction<0?pi:0)
@@ -75,8 +77,8 @@ function vehicleClear(X,Z,angle,active=true){
  const cx=Math.sin(angle),cz=-Math.cos(angle)
  for(let off of [-1.369,0,1.369]){
   const a=X+cx*off,b=Z+cz*off
-  let edge=nearestSegment(a,b,null,true)
-  if(edge.error>-.78||meets(a,b,.787))return false
+  if(!onPaving(a,b)&&nearestSegment(a,b,null,true).error>.25)return false
+  if(meets(a,b,.787))return false
   if(active&&typeof traffic!=='undefined'){
    for(let obj of traffic){
     let model=obj.model
@@ -95,7 +97,7 @@ function updateDriver(dt,accel,lateral,braking){
  const b=driverState
  const sub=dt>0?Math.ceil(dt/.015):1,t=dt/sub
  let approach=nearestSegment(x,z,null,true)
- let top=approach.road===routes.ee?6.412:approach.road===routes.m?6.13:approach.road===routes.y||approach.road===routes.sm?7.82:approach.road===routes.e?11.9:17.164
+ let top=approach.error>1?7.8:approach.road===routes.ee?6.412:approach.road===routes.m?6.13:approach.road===routes.y||approach.road===routes.sm?7.82:approach.road===routes.e?11.9:17.164
  const before=b.v
  let hit=false
  for(let j=0;j<sub;j++){
@@ -109,8 +111,8 @@ function updateDriver(dt,accel,lateral,braking){
   let drag=(accel?.021:.453)+.0187*b.v*b.v
   b.v=Math.sign(b.v)*Math.max(0,Math.abs(b.v)-drag*t)
   b.v=clamp(b.v,-5.42,Math.max(top,Math.abs(before)-dt*4.72))
-  let steering=lateral*(.61/(1+.0132*b.v*b.v))
-  if((approach.road===routes.m||approach.road===routes.ee)&&Math.abs(lateral)<.08&&b.v>.25){
+  let steering=lateral*(.61+.104*Math.max(0,1-Math.abs(b.v)/7))/(1+.0132*b.v*b.v)
+  if(approach.error<-.55&&Math.abs(Math.cos(b.yaw-approach.angle*rad))>.91&&(approach.road===routes.m||approach.road===routes.ee)&&Math.abs(lateral)<.08&&b.v>.25){
    const here=nearestSegment(x,z,approach.road),s=Math.sign(Math.cos(b.yaw-here.angle*rad))
    const [mx,mz]=followLane(approach.road,here.s+s*5.36,s*.213)
    let diff=Math.atan2(mx-x,z-mz)-b.yaw
@@ -131,8 +133,15 @@ function updateDriver(dt,accel,lateral,braking){
  let av=dt===0?0:(b.v-before)/dt
  b.roll+=((-.0032*b.v*b.v*Math.tan(b.steer))-b.roll)*(1-Math.exp(-dt*7.1))
  b.pitch+=(clamp(-av*.0034,-.027,.043)-b.pitch)*(1-Math.exp(-dt*7.54))
- hero.position.set(x,.038+.003213*Math.sin(pilot.spin*.597),z)
- hero.rotation.set(b.pitch,pi-b.yaw,b.roll,'YXZ')
+ // Fit a plane through the four contact patches on sloping lots.
+ const fx=Math.sin(b.yaw),fz=-Math.cos(b.yaw)
+ const contact=(u,w)=>pavingHeight(x+fx*u-fz*w,z+fz*u+fx*w)
+ const fl=contact(1.372,-.79),fr=contact(1.372,.79),rl=contact(-1.372,-.79),rr=contact(-1.372,.79)
+ const slope=clamp((fl+fr-rl-rr)/5.488,-.25,.25)
+ const bank=clamp((fl+rl-fr-rr)/3.16,-.25,.25)
+ b.floor=Math.max(.033,(fl+fr+rl+rr)*.25)
+ hero.position.set(x,b.floor+.005+.003213*Math.sin(pilot.spin*.597),z)
+ hero.rotation.set(b.pitch-Math.atan(slope),pi-b.yaw,b.roll+Math.atan(bank),'YXZ')
  terrain.place(hero)
  taillights.visible=braking||accel<0||hit;pilot.brake=taillights.visible
  b.cam+=(b.yaw-b.cam)*(1-Math.exp(-dt*7.3))
@@ -147,7 +156,7 @@ function updateDriver(dt,accel,lateral,braking){
  }
  $('velocity').textContent=Math.round(Math.abs(b.v)*3.6)
  $('gear').textContent=b.v<-.01?'R':braking?'P':'D'
- const wrong=approach.road.oneWay&&b.v>1.3&&Math.cos(b.yaw-approach.angle*rad)*approach.road.oneWay<-.72
+ const wrong=approach.error<0&&approach.road.oneWay&&b.v>1.3&&Math.cos(b.yaw-approach.angle*rad)*approach.road.oneWay<-.72
  if(wrong&&!b.wrongWay)notifyUser(approach.road.name+' is one way')
  b.wrongWay=wrong
  b.road=approach.road
@@ -157,8 +166,8 @@ function chaseView(){
  const b=driverState
  let theta=heading*rad,h=Math.sin(theta),k=-Math.cos(theta)
  let dist=6.82+.067*Math.abs(b.v)
- let height=3.022-.059*b.viewPitch
- if(b.view)return [x+.832*Math.sin(b.yaw),1.656+.034*Math.sin(pilot.spin*.007),z-.832*Math.cos(b.yaw)]
+ let height=2.989+b.floor-.059*b.viewPitch
+ if(b.view)return [x+.832*Math.sin(b.yaw),1.623+b.floor+.034*Math.sin(pilot.spin*.007),z-.832*Math.cos(b.yaw)]
  for(let d=1.8;d<dist;d+=.34){
   if(meets(x-h*d,z-k*d,.321)&&d>2.52){
    height+=Math.max(0,dist-d)*.135

@@ -31,6 +31,8 @@ The optional offline export uses the same Three.js code. Open it in a WebGL 2 br
 
 The first view faces the light-blue house identified as No. 26, near the parking area on Maloney Drive. Try **Play** for a tour, **Places** to jump to a location, or **Drive** to explore by road. Choose a time or rain level in the lighting panel. **Street View** opens the nearest saved panorama in Google's embedded viewer. The two lenses and eye heights can differ. Choose **Return to 3D** to close the comparison.
 
+Drive across the curb cuts to enter parking lots, service yards and driveways. On clear paving off the road, **C** starts the car at your current position and heading. Try both Holland College entrances on Fitzroy Street. Low-speed steering allows tighter turns. Buildings, parked cars, fences with collision geometry and moving traffic still block travel.
+
 ## Controls
 
 | Action | Keyboard and mouse |

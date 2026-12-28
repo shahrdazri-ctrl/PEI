@@ -1,6 +1,8 @@
-# Continuing Charlottetown from 3.12.0
+# Continuing Charlottetown from 3.12.1
 
-[Download the current viewer](https://github.com/shahrdazri-ctrl/PEI/raw/3169c38f2991ec1e50ad75be9e301354792b4cd8/Charlottetown/Charlottetown.html) · [3.12.0 geometry](https://github.com/shahrdazri-ctrl/PEI/commit/3ca9db3c5deccc7e7ac166015fe9afade8c9c53e) · [Illustrated tour](PROJECT.md) · [Measurement notebook](continuation/README.md)
+Driving now uses the actual pavement mesh for parking areas, driveways, service yards and junction edges. Run `npm run test:roads` for 859 additional access samples and `python3 qa/exercise.py --test lots` for three browser starts away from street centres. Solid obstacles remain active. The next priority is the Cumberland approach to Holland College and Montgomery Hall on Kent. The earlier Weymouth boundary below remains open work.
+
+[Download 3.12.0](https://github.com/shahrdazri-ctrl/PEI/raw/3169c38f2991ec1e50ad75be9e301354792b4cd8/Charlottetown/Charlottetown.html) · [3.12.0 geometry](https://github.com/shahrdazri-ctrl/PEI/commit/3ca9db3c5deccc7e7ac166015fe9afade8c9c53e) · [Illustrated tour](PROJECT.md) · [Measurement notebook](continuation/README.md)
 
 The 3.12.0 standalone SHA-256 is `09d7e5f9fb0ef32c5d7e876303c29d38e6bb37fcb95ea3bc1719083ec6267b57`. It uses 3,189 cells, 12,244,760 samples and 541 reflection probes. The register covers 530 location files, 448 named street views and 17,850 observations. It retains every direct link and camera key from the 3.11.0 handoff.
 

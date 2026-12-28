@@ -79,6 +79,21 @@ with sync_playwright() as pw:
         snap("Hood")
         p.keyboard.press('f')
         assert not run("return st.status().driving")
+    if 'lots' in args.test or 'drive' in args.test:
+        # Starting off the road must preserve the selected aisle and heading.
+        # The old road-only test teleported these starts to Fitzroy.
+        for X,Z in [(-468.5612,824.9906),(-463.3429,840.8544),(-473.2483,810.7417)]:
+            trial=run('''const [X,Z]=arg
+              st.lookAt(X,Z,316.792)
+              st.enterCar()
+              const a=st.status()
+              for(let i=0;i<52;i++)st.step(.05,1,0,false)
+              const b=st.status()
+              return [a.driving,Math.hypot(X-a.x,Z-a.z),b.x-a.x,b.z-a.z,b.speed]''',[X,Z])
+            print('Lot start and travel',trial,flush=True)
+            assert trial[0] and trial[1]<.02 and trial[2]>9 and trial[3]<-2 and trial[4]>4
+        snap('InsideYard',True)
+        run('st.exitCar()')
     if 'oneway' in args.test or 'drive' in args.test:
         # Start on the older mesh, drive through its last section and
         # cross onto the new approach to Longworth on the same route.

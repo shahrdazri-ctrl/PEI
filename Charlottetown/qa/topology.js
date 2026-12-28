@@ -25,8 +25,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
-const {root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
+const {axis,euston,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -99,6 +99,28 @@ for(let [name,q] of Object.entries(routes)){
 const distances=new Map()
 for(const path of Object.values(routes))distances.set(path.name,(distances.get(path.name)||0)+path.distance)
 console.log('Route metres',Math.round([...distances.values()].reduce((a,b)=>a+b,0)),Object.fromEntries([...distances.entries()].map(([k,v])=>[k,Math.round(v)])))
+// Independently exercise paved ground away from route centres. An approach
+// starts on Fitzroy, turns at the dropped curb and continues into the lot.
+let access=0
+function checkDrive(label,x,z,bearing,open=true){
+ const pos=axis(euston,x,z)
+ if(vehicleClear(...pos,bearing-euston.rotation.y,false)!==open){
+  console.error('Unexpected clearance',label,x,z)
+  bad++
+ }
+ access++
+}
+for(const [name,x,end] of [['Holland west',259,53],['Holland east',275.7,53],['ADL',244,85]]){
+ for(let z=122;z>=end;z-=.25)checkDrive(name,x,z,0)
+ for(let i=0;i<=50;i++){
+  const t=i*Math.PI/100
+  checkDrive(name,x+5-5*Math.sin(t),117+5*Math.cos(t),t-Math.PI/2)
+ }
+}
+checkDrive('Weymouth parking',169,74,0)
+checkDrive('College fence',250.5,90,0,false)
+checkDrive('Beyond the district',1000,800,0,false)
+console.log(access,'apron, aisle, turn and boundary checks')
 bad+=turns(routes,vehicleClear,process.argv.includes('--turns'))
 if(process.argv.includes('--bounds')){
  const envelopes=parcels.filter(a=>a.a>2.11&&a.b>2.11)

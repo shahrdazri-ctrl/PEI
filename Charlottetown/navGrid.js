@@ -19,11 +19,73 @@ function recordParcel(owner,x,z,w,d,building=true,kind=0,openings=null){
   }
  }
 }
+// Project the actual lane, parking, apron and driveway triangles into
+// sparse 8 m tiles before batching. Each 20 cm sample stores millimetres
+// above a local -1 m datum. Zero means there is no pavement here.
+const paving=new Map(),pitchCells=5,tileWidth=cellSize*pitchCells
+function surfaceTile(i,j){
+ return Math.floor(i/tileWidth)*20000+Math.floor(j/tileWidth)
+}
+function surfaceIndex(i,j){
+ return (j-Math.floor(j/tileWidth)*tileWidth)*tileWidth+i-Math.floor(i/tileWidth)*tileWidth
+}
+function surfaceAt(x,z){
+ const i=Math.floor(x*pitchCells),j=Math.floor(z*pitchCells)
+ return paving.get(surfaceTile(i,j))?.[surfaceIndex(i,j)]||0
+}
+function capturePaving(o,geo,m){
+ if(m!=='road'&&m!=='lot'&&m!=='lane'&&m!=='yard')return
+ const pos=geo.attributes.position,idx=geo.index?.array,fields=m==='yard'&&geo.attributes.fields
+ const a=v(),b=v(),c=v()
+ for(let n=0;n<(idx?idx.length:pos.count);n+=3){
+  const i=idx?idx[n]:n,j=idx?idx[n+1]:n+1,k=idx?idx[n+2]:n+2
+  if(fields&&fields.getX(i)+fields.getX(j)+fields.getX(k)<1.5)continue
+  a.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
+  b.fromBufferAttribute(pos,j).applyMatrix4(o.matrixWorld)
+  c.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld)
+  if(Math.max(a.y,b.y,c.y)>2.5||Math.min(a.y,b.y,c.y)<-.65)continue
+  const u=b.x-a.x,w=b.z-a.z,r=c.x-a.x,s=c.z-a.z,d=u*s-w*r
+  // Discard near-vertical faces, gravel flecks and small repair decals.
+  if(Math.abs(d)<.003||Math.hypot(w*(c.y-a.y)-s*(b.y-a.y),u*(c.y-a.y)-r*(b.y-a.y))>.62*Math.abs(d))continue
+  const x0=Math.ceil(Math.min(a.x,b.x,c.x)*pitchCells-.5),x1=Math.floor(Math.max(a.x,b.x,c.x)*pitchCells-.5)
+  const z0=Math.ceil(Math.min(a.z,b.z,c.z)*pitchCells-.5),z1=Math.floor(Math.max(a.z,b.z,c.z)*pitchCells-.5)
+  for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){
+   const dx=(i+.5)/pitchCells-a.x,dz=(j+.5)/pitchCells-a.z
+   const f=(dx*s-dz*r)/d,g=(dz*u-dx*w)/d
+   if(f< -1e-6||g< -1e-6||f+g>1.000001)continue
+   const key=surfaceTile(i,j),index=surfaceIndex(i,j)
+   let tile=paving.get(key)
+   if(!tile)paving.set(key,tile=new Uint16Array(tileWidth*tileWidth))
+   tile[index]=Math.max(tile[index],Math.round(1000*(1+a.y+f*(b.y-a.y)+g*(c.y-a.y))))
+  }
+ }
+}
+// Allow the body to overhang a curb and cross a sidewalk at a driveway.
+// The geometry tests for parked cars, gates, buildings and poles still apply.
+function onPaving(x,z){
+ if(surfaceAt(x,z))return true
+ for(let i=0;i<12;i++){
+  const angle=i*pi/6
+  if(surfaceAt(x+Math.sin(angle)*1.04,z+Math.cos(angle)*1.04))return true
+ }
+ return false
+}
+function pavingHeight(x,z){
+ const hit=surfaceAt(x,z)
+ if(hit)return hit*.001-1
+ let sum=0,count=0
+ for(let i=0;i<8;i++){
+  const a=i*pi/4,n=surfaceAt(x+Math.sin(a)*1.04,z+Math.cos(a)*1.04)
+  if(n){sum+=n;count++}
+ }
+ return count?sum*.001/count-1:localBank(x,z)
+}
 function captureDistrict(){
  root.updateMatrixWorld()
  root.traverse(o=>{
   let {geo,m}=o.userData
   if(!geo)return
+  capturePaving(o,geo,m)
   let e=o.matrixWorld.elements
   if(geo.type==='BoxGeometry'&&e[5]>1.76&&(e[13]<e[5]*.5+1.2||localBank(e[12],e[14])>e[13]-e[5]*.5-1.2)&&e[13]>1.01&&Math.hypot(e[0],e[2])>2.01&&Math.hypot(e[8],e[10])>1.86&&m!=='carproxy')recordParcel(o,0,0,1,1)
   else if(geo===cyl&&e[5]>2.1&&e[13]<e[5]*.5+.27&&Math.hypot(e[0],e[2])>.067)recordParcel(o,0,0,1.8,1.8,false,2)
