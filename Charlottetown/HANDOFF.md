@@ -4,13 +4,22 @@
 
 The 26,947,934-byte standalone SHA-256 is `44b108c8199091188036ee054aaf148bec2e0216b77e61f8fbf7447748c0ef60`. The network covers 6.046 km on 21 streets, excluding the 90 m roadwork on Edward and 47 m of campus service lane. The bake includes 3,676 cells, 15,194,168 vertex samples and 599 probes. The register covers 671 location files, 680 named street views and 30,307 records. All 3.20.0 direct links and model views remain in the register.
 
+## Shipping and receiving at Holland College
+
+Use the study build for work after 3.21.0. Open [Closed shipping door and service entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=-LUEBB1GSp-1-x9aREWPlQ&heading=223&pitch=8&fov=99.32) · [Model](http://localhost:5173/#sv=-LUEBB1GSp-1-x9aREWPlQ,223,8,68.788) and [Charging points under Shipping and Receiving](https://www.google.com/maps/@?api=1&map_action=pano&pano=mgXfclKoknjb4NSnFklZUg&heading=319&pitch=2&fov=100) · [Model](http://localhost:5173/#sv=mgXfclKoknjb4NSnFklZUg,319,2,71.59) for both faces of the brick corner. Four Cumberland positions reached from the south supplement the long views from Kent. The row in front of the two low windows is clear. The condenser and short bollards stand closer to the grilles.
+
+At [Hitch and jack from beside the crossover](https://www.google.com/maps/@?api=1&map_action=pano&pano=-LUEBB1GSp-1-x9aREWPlQ&heading=254&pitch=-8&fov=97.75) · [Model](http://localhost:5173/#sv=-LUEBB1GSp-1-x9aREWPlQ,254,-8,67.315) the wheels sit behind a timber deck with two narrow braces extending to the jack. Drive around the tongue from the service lane. Keep the separate collision tests for the arms, jack and rolled turf. Run `python3 qa/exercise.py --test collegeapron collegeyard` and `node qa/topology.js --pavement`. The pedestrian hoops still close the approach from Kent.
+
+The 483 observations in [campusGarage.json](measurements/campusGarage.json) resolve 66 points with a median RMS residual of 2.83 pixels. The Kent views of stored materials differ from the nearer Cumberland views. The placement of the trailer and rolls follows the latter. Some of the high Kent angles differ by 10–16 pixels around the far jamb. The underside of the trailer, cable slack, small print and hidden roof surfaces are estimates. Do not project the older Cumberland houses across the service lane.
+
+Continue around the charging corner. Extend the paved area to the inset brick wall and across to the accessible space and white door. Register the remaining road from the south and inspect the opposite side of the lane. Keep the charging spaces open for driving.
+
 ## Behind the two benches on the Cumberland walk
 
 After 3.21.0 use the study build. Compare [Recessed service door behind the benches](https://www.google.com/maps/@?api=1&map_action=pano&pano=0aK0Ir1yn50yAQcqXTFU_w&heading=133&pitch=-2&fov=25.5) · [Model](http://localhost:5173/#sv=0aK0Ir1yn50yAQcqXTFU_w,133,-2,14.882) with [Green cabinets between masonry screens](https://www.google.com/maps/@?api=1&map_action=pano&pano=jPiu6yZEhD2mUnLiWZZVxQ&heading=162&pitch=-1&fov=26.45) · [Model](http://localhost:5173/#sv=jPiu6yZEhD2mUnLiWZZVxQ,162,-1,15.559). The three cap ends fit near X 295.45 m, Z 285.87, 288.98 and 291.25 m. The unequal gaps expose different amounts of each cabinet. The [survey](measurements/campusService.json) adds 23 landmarks from 134 observations with median RMS error 1.72 pixels. The cabinet depth, hidden back wall and shrubs are less certain than the coping.
 
 From [Brown double doors by the benches](https://www.google.com/maps/@?api=1&map_action=pano&pano=lhKy8q9p0mlKd9aFH4RgQQ&heading=150&pitch=-2&fov=25.7) · [Model](http://localhost:5173/#sv=lhKy8q9p0mlKd9aFH4RgQQ,150,-2,15.108), follow the walk past the corner to the dark door. The floor of the return shares the Montgomery datum. The path rises locally to meet the sill. Run `npm run test:grade` for both thresholds and `python3 qa/exercise.py --test mallwalk` for the round trip. Compare [Pair of fans on the high corner](https://www.google.com/maps/@?api=1&map_action=pano&pano=jPiu6yZEhD2mUnLiWZZVxQ&heading=168.5&pitch=8&fov=25.84) · [Model](http://localhost:5173/#sv=jPiu6yZEhD2mUnLiWZZVxQ,168.5,8,15.191) with the view from the opposite end of Kent. Only the tops of the cowls are visible. Their supports and the roof surface below them are estimates.
 
-Continue at the next brick corner beyond the cabinets. Look for the paired groups of windows and the garage facing the asphalt, then survey the trailer, the green stack and the edge of the pavement. Confirm the far drive from additional positions before joining it to another street.
 
 ## Turning room and access in 3.21.0
 

@@ -116,6 +116,11 @@ const serviceDoor=terrain.floor('kentReturn.js')+1.2-.079
 near(actual(290,281),gradient*(290-start)-2.848895497)
 near(actual(291.012,280.497)+.064,lowerDoor,.04)
 near(actual(291.621,285.303)+.079,serviceDoor,.02)
+// Compare the raised shoulder with both trailer wheel contacts.
+near(terrain.floor('kentGarageWing.js'),terrain.floor('kentReturn.js'))
+for(let [x,z,y] of [[302.523,307.456,-.987],[302.53,306.568,-1.01]]){
+ near(actual(x,z)+.031,terrain.floor('kentGarageWing.js')+1.2+y,.052)
+}
 near(terrain.floor('kentScreens.js'),terrain.floor('kentReturn.js'))
 for(let x=179;x<=303;x+=.1){
  for(let z of [240,249,258,267,281])assert.ok(Math.abs(actual(x,z)-actual(x-.1,z))<.025)

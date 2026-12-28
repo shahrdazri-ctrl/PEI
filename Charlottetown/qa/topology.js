@@ -726,6 +726,55 @@ for(let z=301.51;z<345.07;z+=.12){
  }
  if(z>311.42)for(let x of [305.86,307.08,308.57])checkDrive('Campus service apron',x-shift,z,.029)
 }
+// Cross the old edge of the service lane, turn in front of the
+// loading door and return along the other side of the flatbed.
+for(let z=313.182;z<=318.08;z+=.18){
+ for(let x=296.89;x<306.77;x+=.125){
+  if(!surfaceAt(...axis(euston,x,z)))throw Error('Gap in garage apron '+[x,z])
+  checkDrive('Across the garage apron',x,z,Math.PI/2)
+ }
+}
+for(let r of [4.316,4.575,4.836])for(let i=0;i<=144;i++){
+ const a=i*Math.PI/144
+ const x=302.063+r*Math.cos(a),z=312.481+r*Math.sin(a)
+ for(let h of [a,Math.PI+a])checkDrive('Around the campus flatbed',x,z,h)
+}
+// A narrow steel tongue projects beyond the deck. Test the two
+// slivers of usable pavement alongside the jack and the rolls.
+for(let z=310.22;z<=312.88;z+=.066){
+ for(let x of [303.641,303.769,303.955,304.205,304.386])checkDrive('Past the jack',x,z,0)
+}
+for(let z=312.147;z<=316.147;z+=.08){
+ for(let x of [297.317,297.629,297.817,299.275,299.381])checkDrive('Inside the tow frame turn',x,z,0)
+}
+// Test the narrow end separately from the body of the trailer. A
+// rectangular extension would close two strips of open pavement.
+{
+ const [X,Z]=axis(euston,301.55,311.245)
+ const nearby=all.filter(q=>Math.hypot(q.x-X,q.z-Z)<q.a+q.b+8)
+ let clear=0,blocked=0
+ for(let i=0;i<60;i++)for(let j=0;j<=72;j++){
+  const yaw=i*Math.PI/30-euston.rotation.y
+  const [x,z]=axis(euston,299.495+j*.057,313.023+.692*Math.sin(i*.713))
+  const car={x,z,ca:Math.cos(yaw),sa:-Math.sin(yaw)}
+  const open=!nearby.some(q=>driverOverlap(car,q))
+  if(vehicleClear(x,z,yaw,false)!==open)throw Error('Trailer tongue clearance '+[i,j])
+  if(open)clear++
+  else blocked++
+ }
+ console.log('Tow frame',clear,'clear',blocked,'contacts')
+ if(!clear||!blocked)throw Error('Missing tow frame sweep')
+}
+checkDrive('Garage door jamb',294.36,316,Math.PI/2,false)
+checkDrive('Flatbed axle',301.396,307.45,-.028,false)
+checkDrive('Hitch',301.54,313.774,0,false)
+for(let x of [300.56,302.56])checkDrive('Beside hitch',x,313.591,0)
+checkDrive('Turf roll',298.964,307.811,0,false)
+checkDrive('Condenser plinth',295.486,305.5,0,false)
+checkDrive('Paving slabs',295.711,310.258,0,false)
+for(let z of [295.038,296.362]){
+ if(!meets(...axis(euston,300.138,z)))throw Error('Missing stack beside apron')
+}
 checkDrive('Campus service vehicle',307.05,306.25,.029,false)
 checkDrive('Campus service hoops',308.29,300.61,.029,false)
 for(let z=303;z<327;z+=.12)checkDrive('Service lane at concrete edge',308.941-(z-299.498)*Math.tan(.029),z,.029)

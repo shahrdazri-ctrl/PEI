@@ -43,6 +43,8 @@ export function createRoadGrade(profile){
   // From the bollards the lane drops to the rear tyres, then eases
   // back toward the plinth near the end of the brick wall.
   lawn-=.23*ramp((u-299)/4)*(1-ramp((u-309.6)/3.25))*ramp((v-299)/5.15)*(1-ramp((v-310)/35))
+  // Level loading sill with a fall to the south end of the parking bays.
+  lawn+=(-3.556-.224*ramp((v-313)/22)-lawn)*ramp((u-276)/8)*(1-ramp((u-303)/3.12))*ramp((v-294)/11)*(1-ramp((v-346)/14))
   // The eastward descent slows near Edward. Hold the lawn by the two
   // doors and ease to the dock without changing the earlier deck at 305.
   if(u>377.42){
@@ -109,7 +111,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js','cumberland154.js','cumberland154Door.js','cumberland154Balconies.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentGarageWing.js','kentCharging.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  for(const file of ['kentScienceEast.js','kentHopper.js'])datum.set(file,height(end)-4.18)
  datum.set('kentResidence.js',height(end)-5.23)
  datum.set('kentResidenceDoor.js',height(end)-5.23)
@@ -189,6 +191,7 @@ export function createRoadGrade(profile){
    lawn=mix(lawn,-3.143-.017*clamp(v-274.,0.,24.),mall);
    lawn+=.331*smoothstep(287.,290.,u)*(1.-smoothstep(291.61,297.38,u))*smoothstep(273.,282.9,v)*(1.-smoothstep(285.5,292.3,v));
    lawn-=.23*smoothstep(299.,303.,u)*(1.-smoothstep(309.6,312.85,u))*smoothstep(299.,304.15,v)*(1.-smoothstep(310.,345.,v));
+   lawn+=(-3.556-.224*smoothstep(313.,335.,v)-lawn)*smoothstep(276.,284.,u)*(1.-smoothstep(303.,306.12,u))*smoothstep(294.,305.,v)*(1.-smoothstep(346.,360.,v));
    if(u>377.42){
     float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
     float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));

@@ -445,6 +445,52 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'collegeapron' in args.test or 'drive' in args.test:
+        # Full steering at walking speed, turning from the service lane
+        # into the garage apron, then back from the opposite side.
+        for u,v,turn in [(305.72,312.35,1),(306.09,312.74,1),(296.741,313.811,-1)]:
+            result=run("""const [u,v,turn]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+              st.lookAt(x,z,136.791612)
+              st.enterCar(true)
+              const seat=st.status()
+              let slow=Infinity,far=0
+              for(let j=0;j<(turn===1?86:130);j++){
+                st.step(.05,st.status().speed<3.25?1:0,j<84?turn:0,false)
+                const q=st.status()
+                if(j>17)slow=Math.min(slow,q.speed)
+                far=Math.max(far,s*(q.x-x)+c*(q.z-z))
+              }
+              const end=st.status()
+              st.exitCar()
+              const dx=end.x-x,dz=end.z-z
+              return [seat.driving,Math.hypot(seat.x-x,seat.z-z),slow,far,
+                      (c*dx-s*dz)*turn,s*dx+c*dz]""",[u,v,turn])
+            print('Garage turn',u,v,turn,result,flush=True)
+            active,drift,slow,far,across,along=result
+            assert active and drift<.02 and slow>3 and 4<far<6
+            assert -8.6<across<-8
+            if turn==1: assert -1<along<.6
+            else: assert -7.9<along<-7
+        # Stop at the closed garage, then repeat at the exposed frame.
+        for u,v,heading,lo,hi in [(305.2,315.74,226.791612,8,10),
+                                  (301.54,317.78,316.791612,3,5.5)]:
+            result=run("""const [u,v,h]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+              st.lookAt(x,z,h)
+              st.enterCar(true)
+              const seat=st.status()
+              for(let j=0;j<72;j++)st.step(.05,1,0,false)
+              const stop=st.status()
+              for(let j=0;j<24;j++)st.step(.05,-1,0,false)
+              const back=st.status()
+              st.exitCar()
+              const d=q=>Math.hypot(q.x-x,q.z-z)
+              return [seat.driving,d(seat),d(stop),stop.speed,d(back),back.speed]""",[u,v,heading])
+            print('Garage contact and reverse',u,result,flush=True)
+            active,drift,distance,speed,retreat,reverse=result
+            assert active and drift<.02 and lo<distance<hi
+            assert speed==0 and reverse<0 and retreat<distance-1
     if 'collegeyard' in args.test or 'drive' in args.test:
         # Start in the lane beyond the pedestrian barrier. Pass the
         # crossover both ways and approach each measured obstacle.
