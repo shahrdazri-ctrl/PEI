@@ -25201,6 +25201,1262 @@
       116.078
     ]
   },
+  "hashemBlueCar/Base of front glass": {
+    "position": [
+      -464.277,
+      -858.127,
+      0.357
+    ],
+    "rmsPowerPx": 1.55,
+    "offsetsPx": [
+      [
+        -1.09,
+        -0.57
+      ],
+      [
+        -0.69,
+        1.22
+      ],
+      [
+        1.19,
+        -3.15
+      ],
+      [
+        0.65,
+        2.01
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      291.816,
+      1.522,
+      115.285
+    ]
+  },
+  "hashemBlueCar/Pillar at roof": {
+    "position": [
+      -464.038,
+      -858.602,
+      0.624
+    ],
+    "rmsPowerPx": 2.03,
+    "offsetsPx": [
+      [
+        -2.47,
+        -0.63
+      ],
+      [
+        -2.32,
+        0.77
+      ],
+      [
+        2.8,
+        -2.07
+      ],
+      [
+        2.27,
+        1.77
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      292.342,
+      1.794,
+      115.206
+    ]
+  },
+  "hashemBlueCar/Near side of glass divider at waist": {
+    "position": [
+      -464.109,
+      -859.09,
+      0.313
+    ],
+    "rmsPowerPx": 4.66,
+    "offsetsPx": [
+      [
+        0.82,
+        -6.0
+      ],
+      [
+        1.03,
+        5.49
+      ],
+      [
+        -0.98,
+        -7.08
+      ],
+      [
+        -1.1,
+        7.33
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      292.783,
+      1.488,
+      115.425
+    ]
+  },
+  "hashemBlueCar/Near side of glass divider at roof": {
+    "position": [
+      -463.951,
+      -859.126,
+      0.63
+    ],
+    "rmsPowerPx": 1.29,
+    "offsetsPx": [
+      [
+        -0.56,
+        -0.99
+      ],
+      [
+        0.58,
+        1.59
+      ],
+      [
+        0.61,
+        -2.42
+      ],
+      [
+        -0.59,
+        1.61
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      292.866,
+      1.807,
+      115.287
+    ]
+  },
+  "hashemBlueCar/Trailing edge of side window": {
+    "position": [
+      -463.692,
+      -859.843,
+      0.307
+    ],
+    "rmsPowerPx": 3.42,
+    "offsetsPx": [
+      [
+        0.54,
+        -6.17
+      ],
+      [
+        -1.15,
+        2.14
+      ],
+      [
+        -1.05,
+        -5.16
+      ],
+      [
+        3.16,
+        3.07
+      ],
+      [
+        -1.66,
+        4.76
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      293.629,
+      1.493,
+      115.265
+    ]
+  },
+  "hashemBlueCar/Quarter light point": {
+    "position": [
+      -463.521,
+      -860.051,
+      0.397
+    ],
+    "rmsPowerPx": 2.52,
+    "offsetsPx": [
+      [
+        0.56,
+        -3.96
+      ],
+      [
+        3.06,
+        1.25
+      ],
+      [
+        -1.45,
+        -2.6
+      ],
+      [
+        0.45,
+        2.24
+      ],
+      [
+        -3.61,
+        3.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.88,
+      1.585,
+      115.167
+    ]
+  },
+  "hashemBlueCar/Near corner of overhanging spoiler": {
+    "position": [
+      -463.702,
+      -860.747,
+      0.531
+    ],
+    "rmsPowerPx": 2.2,
+    "offsetsPx": [
+      [
+        2.29,
+        0.41
+      ],
+      [
+        0.21,
+        -3.92
+      ],
+      [
+        -0.13,
+        1.33
+      ],
+      [
+        -1.26,
+        1.48
+      ],
+      [
+        2.22,
+        1.4
+      ],
+      [
+        -5.03,
+        -0.93
+      ],
+      [
+        -0.74,
+        -2.73
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.484,
+      1.726,
+      115.557
+    ]
+  },
+  "hashemBlueCar/Offside corner of overhanging spoiler": {
+    "position": [
+      -462.649,
+      -860.352,
+      0.625
+    ],
+    "rmsPowerPx": 1.61,
+    "offsetsPx": [
+      [
+        -0.69,
+        -1.05
+      ],
+      [
+        0.53,
+        1.79
+      ],
+      [
+        -2.11,
+        -2.53
+      ],
+      [
+        1.03,
+        -1.49
+      ],
+      [
+        0.1,
+        2.96
+      ],
+      [
+        1.3,
+        1.34
+      ],
+      [
+        -2.65,
+        -0.06
+      ],
+      [
+        1.12,
+        -1.42
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.438,
+      1.819,
+      114.433
+    ]
+  },
+  "hashemBlueCar/Roof antenna": {
+    "position": [
+      -463.24,
+      -860.213,
+      0.726
+    ],
+    "rmsPowerPx": 1.85,
+    "offsetsPx": [
+      [
+        -2.59,
+        -2.32
+      ],
+      [
+        -0.07,
+        0.58
+      ],
+      [
+        -0.01,
+        -1.98
+      ],
+      [
+        1.22,
+        1.74
+      ],
+      [
+        0.4,
+        -0.42
+      ],
+      [
+        -0.66,
+        0.74
+      ],
+      [
+        5.48,
+        2.08
+      ],
+      [
+        -0.69,
+        0.31
+      ],
+      [
+        -0.88,
+        -1.83
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.121,
+      1.917,
+      114.951
+    ]
+  },
+  "hashemBlueCar/Red centre brake light": {
+    "position": [
+      -463.138,
+      -860.66,
+      0.592
+    ],
+    "rmsPowerPx": 3.41,
+    "offsetsPx": [
+      [
+        -10.18,
+        -0.25
+      ],
+      [
+        2.13,
+        2.57
+      ],
+      [
+        3.22,
+        -2.51
+      ],
+      [
+        0.8,
+        0.19
+      ],
+      [
+        -5.52,
+        -1.32
+      ],
+      [
+        -0.33,
+        1.71
+      ],
+      [
+        4.27,
+        0.74
+      ],
+      [
+        -1.27,
+        -0.83
+      ],
+      [
+        4.32,
+        -1.37
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.578,
+      1.788,
+      114.994
+    ]
+  },
+  "hashemBlueCar/Centre of hatch emblem": {
+    "position": [
+      -462.92,
+      -861.081,
+      0.267
+    ],
+    "rmsPowerPx": 3.19,
+    "offsetsPx": [
+      [
+        -7.74,
+        1.51
+      ],
+      [
+        2.01,
+        -1.85
+      ],
+      [
+        -0.74,
+        2.25
+      ],
+      [
+        1.64,
+        -2.1
+      ],
+      [
+        4.06,
+        -1.71
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      295.046,
+      1.468,
+      114.918
+    ]
+  },
+  "hashemBlueCar/Far rear lamp inner point": {
+    "position": [
+      -462.635,
+      -860.944,
+      0.282
+    ],
+    "rmsPowerPx": 2.68,
+    "offsetsPx": [
+      [
+        -1.94,
+        -1.78
+      ],
+      [
+        0.77,
+        -3.87
+      ],
+      [
+        -0.44,
+        5.37
+      ],
+      [
+        0.67,
+        1.37
+      ],
+      [
+        1.91,
+        -3.77
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      295.005,
+      1.482,
+      114.605
+    ]
+  },
+  "hashemBlueCar/Far side red reflector": {
+    "position": [
+      -462.323,
+      -860.642,
+      -0.385
+    ],
+    "rmsPowerPx": 1.56,
+    "offsetsPx": [
+      [
+        -2.19,
+        0.41
+      ],
+      [
+        1.69,
+        0.13
+      ],
+      [
+        -0.66,
+        0.59
+      ],
+      [
+        -0.68,
+        -0.76
+      ],
+      [
+        3.74,
+        -0.84
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.815,
+      0.814,
+      114.215
+    ]
+  },
+  "hashemBlueCar/Far side tyre to asphalt": {
+    "position": [
+      -462.36,
+      -860.711,
+      -0.685
+    ],
+    "rmsPowerPx": 1.35,
+    "offsetsPx": [
+      [
+        -0.86,
+        0.08
+      ],
+      [
+        -0.24,
+        1.55
+      ],
+      [
+        0.59,
+        -2.84
+      ],
+      [
+        0.71,
+        1.58
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.869,
+      0.514,
+      114.27
+    ]
+  },
+  "hashemBlueCar/Offside bumper corner": {
+    "position": [
+      -462.151,
+      -860.378,
+      -0.262
+    ],
+    "rmsPowerPx": 2.44,
+    "offsetsPx": [
+      [
+        -1.55,
+        0.14
+      ],
+      [
+        3.83,
+        -0.6
+      ],
+      [
+        -0.97,
+        2.02
+      ],
+      [
+        -2.7,
+        -2.11
+      ],
+      [
+        4.99,
+        -0.6
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.618,
+      0.935,
+      113.969
+    ]
+  },
+  "hashemBlueCar/Top of quarter light": {
+    "position": [
+      -463.638,
+      -859.925,
+      0.519
+    ],
+    "rmsPowerPx": 3.42,
+    "offsetsPx": [
+      [
+        0.44,
+        -4.49
+      ],
+      [
+        4.23,
+        2.01
+      ],
+      [
+        -1.52,
+        -5.04
+      ],
+      [
+        0.51,
+        3.04
+      ],
+      [
+        -5.0,
+        3.52
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.724,
+      1.706,
+      115.239
+    ]
+  },
+  "hashemBlueCar/Start of offside lamp": {
+    "position": [
+      -462.292,
+      -860.44,
+      0.316
+    ],
+    "rmsPowerPx": 2.95,
+    "offsetsPx": [
+      [
+        -2.89,
+        2.49
+      ],
+      [
+        4.29,
+        -3.36
+      ],
+      [
+        -1.04,
+        -0.87
+      ],
+      [
+        -1.84,
+        2.18
+      ],
+      [
+        5.56,
+        -1.3
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.633,
+      1.513,
+      114.121
+    ]
+  },
+  "hashemBlueCar/Lower tip of right stop lamp": {
+    "position": [
+      -462.354,
+      -860.806,
+      0.119
+    ],
+    "rmsPowerPx": 0.86,
+    "offsetsPx": [
+      [
+        -0.81,
+        1.28
+      ],
+      [
+        0.15,
+        -0.6
+      ],
+      [
+        -0.23,
+        0.52
+      ],
+      [
+        0.0,
+        -0.5
+      ],
+      [
+        1.34,
+        -1.55
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.962,
+      1.32,
+      114.295
+    ]
+  },
+  "hashemBlueCar/Far corner of rear glass": {
+    "position": [
+      -462.567,
+      -860.611,
+      0.341
+    ],
+    "rmsPowerPx": 1.71,
+    "offsetsPx": [
+      [
+        1.18,
+        -0.2
+      ],
+      [
+        -0.11,
+        1.5
+      ],
+      [
+        -2.61,
+        -2.2
+      ],
+      [
+        1.82,
+        -1.58
+      ],
+      [
+        1.55,
+        3.62
+      ],
+      [
+        -0.53,
+        0.24
+      ],
+      [
+        -2.38,
+        -0.81
+      ],
+      [
+        -1.43,
+        -1.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.71,
+      1.539,
+      114.437
+    ]
+  },
+  "hashemBlueCar/Left black roof rail front": {
+    "position": [
+      -463.849,
+      -858.948,
+      0.698
+    ],
+    "rmsPowerPx": 1.08,
+    "offsetsPx": [
+      [
+        1.11,
+        -0.72
+      ],
+      [
+        0.1,
+        1.64
+      ],
+      [
+        -1.26,
+        -1.68
+      ],
+      [
+        -0.1,
+        0.7
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      292.73,
+      1.874,
+      115.134
+    ]
+  },
+  "hashemBlueCar/End of near roof rail": {
+    "position": [
+      -463.157,
+      -859.647,
+      0.769
+    ],
+    "rmsPowerPx": 2.75,
+    "offsetsPx": [
+      [
+        -5.41,
+        -2.34
+      ],
+      [
+        2.4,
+        2.26
+      ],
+      [
+        2.69,
+        -1.82
+      ],
+      [
+        2.7,
+        2.42
+      ],
+      [
+        -1.25,
+        0.03
+      ],
+      [
+        -4.4,
+        -0.61
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.61,
+      1.954,
+      114.695
+    ]
+  },
+  "hashemBlueCar/Far rail end": {
+    "position": [
+      -462.735,
+      -859.863,
+      0.733
+    ],
+    "rmsPowerPx": 2.23,
+    "offsetsPx": [
+      [
+        0.16,
+        -2.2
+      ],
+      [
+        0.93,
+        1.83
+      ],
+      [
+        -0.87,
+        -0.46
+      ],
+      [
+        -0.61,
+        1.01
+      ],
+      [
+        3.95,
+        0.01
+      ],
+      [
+        -5.73,
+        -0.15
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.947,
+      1.922,
+      114.362
+    ]
+  },
+  "hashemBlueCar/Forward tip of near lamp": {
+    "position": [
+      -463.929,
+      -860.806,
+      0.176
+    ],
+    "rmsPowerPx": 2.62,
+    "offsetsPx": [
+      [
+        2.02,
+        -0.96
+      ],
+      [
+        -5.33,
+        -2.47
+      ],
+      [
+        2.69,
+        4.47
+      ],
+      [
+        2.52,
+        -0.04
+      ],
+      [
+        -0.75,
+        0.06
+      ],
+      [
+        0.22,
+        -1.48
+      ],
+      [
+        -4.36,
+        -1.19
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      294.469,
+      1.371,
+      115.791
+    ]
+  },
+  "hashemBlueCar/Inner edge of near lamp": {
+    "position": [
+      -463.35,
+      -861.0,
+      0.174
+    ],
+    "rmsPowerPx": 1.53,
+    "offsetsPx": [
+      [
+        0.83,
+        0.41
+      ],
+      [
+        -1.71,
+        -2.87
+      ],
+      [
+        1.3,
+        2.03
+      ],
+      [
+        0.49,
+        0.43
+      ],
+      [
+        -1.12,
+        0.53
+      ],
+      [
+        2.36,
+        -1.2
+      ],
+      [
+        -1.75,
+        -1.67
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.835,
+      1.373,
+      115.302
+    ]
+  },
+  "hashemBlueCar/Lowest point on near lamp": {
+    "position": [
+      -463.702,
+      -861.014,
+      -0.026
+    ],
+    "rmsPowerPx": 2.15,
+    "offsetsPx": [
+      [
+        3.36,
+        0.1
+      ],
+      [
+        -3.2,
+        -1.93
+      ],
+      [
+        2.04,
+        0.76
+      ],
+      [
+        2.02,
+        0.02
+      ],
+      [
+        -2.55,
+        1.58
+      ],
+      [
+        0.4,
+        0.26
+      ],
+      [
+        -4.3,
+        -1.65
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.738,
+      1.172,
+      115.641
+    ]
+  },
+  "hashemBlueCar/Upper corner of near rear light": {
+    "position": [
+      -463.632,
+      -860.932,
+      0.209
+    ],
+    "rmsPowerPx": 2.37,
+    "offsetsPx": [
+      [
+        3.16,
+        0.65
+      ],
+      [
+        -3.22,
+        -1.84
+      ],
+      [
+        2.4,
+        -0.08
+      ],
+      [
+        1.75,
+        0.63
+      ],
+      [
+        -1.8,
+        1.37
+      ],
+      [
+        0.59,
+        -0.79
+      ],
+      [
+        -6.26,
+        -0.61
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      294.682,
+      1.406,
+      115.549
+    ]
+  },
+  "hashemBlueCar/Lower edge of near back glass": {
+    "position": [
+      -463.611,
+      -860.991,
+      0.248
+    ],
+    "rmsPowerPx": 2.11,
+    "offsetsPx": [
+      [
+        2.88,
+        1.37
+      ],
+      [
+        -2.14,
+        -2.78
+      ],
+      [
+        1.15,
+        -2.64
+      ],
+      [
+        -0.53,
+        2.37
+      ],
+      [
+        1.6,
+        2.72
+      ],
+      [
+        -2.72,
+        0.98
+      ],
+      [
+        -2.17,
+        -1.55
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.745,
+      1.446,
+      115.547
+    ]
+  },
+  "hashemBlueCar/Near rear hub": {
+    "position": [
+      -463.929,
+      -860.377,
+      -0.512
+    ],
+    "rmsPowerPx": 0.96,
+    "offsetsPx": [
+      [
+        -0.43,
+        -0.09
+      ],
+      [
+        -0.02,
+        1.54
+      ],
+      [
+        0.37,
+        -1.67
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.062,
+      0.678,
+      115.657
+    ]
+  },
+  "hashemBlueCar/Near rear tyre at asphalt": {
+    "position": [
+      -463.828,
+      -860.595,
+      -0.885
+    ],
+    "rmsPowerPx": 0.43,
+    "offsetsPx": [
+      [
+        0.68,
+        0.06
+      ],
+      [
+        -0.02,
+        0.22
+      ],
+      [
+        -0.63,
+        -0.45
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.301,
+      0.308,
+      115.629
+    ]
+  },
+  "hashemBlueCar/Tip of raised insert at left": {
+    "position": [
+      -463.278,
+      -861.076,
+      0.073
+    ],
+    "rmsPowerPx": 1.49,
+    "offsetsPx": [
+      [
+        0.18,
+        -1.59
+      ],
+      [
+        -0.1,
+        2.23
+      ],
+      [
+        0.11,
+        -2.39
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.929,
+      1.273,
+      115.257
+    ]
+  },
+  "hashemBlueCar/Near bumper shoulder": {
+    "position": [
+      -463.763,
+      -861.07,
+      -0.275
+    ],
+    "rmsPowerPx": 1.9,
+    "offsetsPx": [
+      [
+        0.38,
+        1.22
+      ],
+      [
+        0.13,
+        -2.6
+      ],
+      [
+        -0.78,
+        3.56
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.772,
+      0.924,
+      115.716
+    ]
+  },
+  "hashemBlueCar/Near red reflector": {
+    "position": [
+      -463.575,
+      -861.06,
+      -0.49
+    ],
+    "rmsPowerPx": 1.52,
+    "offsetsPx": [
+      [
+        -0.18,
+        -1.68
+      ],
+      [
+        -0.13,
+        2.29
+      ],
+      [
+        0.59,
+        -2.34
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.822,
+      0.709,
+      115.534
+    ]
+  },
+  "hashemBlueCar/Back wiper": {
+    "position": [
+      -463.102,
+      -860.72,
+      0.365
+    ],
+    "rmsPowerPx": 2.2,
+    "offsetsPx": [
+      [
+        0.14,
+        -3.02
+      ],
+      [
+        -0.11,
+        3.4
+      ],
+      [
+        0.18,
+        -2.87
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.647,
+      1.562,
+      114.979
+    ]
+  },
+  "hashemBlueCar/Left end of bright bumper bar": {
+    "position": [
+      -463.714,
+      -861.082,
+      -0.379
+    ],
+    "rmsPowerPx": 0.21,
+    "offsetsPx": [
+      [
+        0.08,
+        0.44
+      ],
+      [
+        0.01,
+        -0.13
+      ],
+      [
+        -0.11,
+        -0.21
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.799,
+      0.82,
+      115.673
+    ]
+  },
   "hashemDisplay/Dark screw over the left ASICS emblem": {
     "position": [
       -461.677,
@@ -35097,6 +36353,1586 @@
       112.692
     ]
   },
+  "hashemSUV/Centre of driver front wheel": {
+    "position": [
+      -466.496,
+      -863.98,
+      -0.811
+    ],
+    "rmsPowerPx": 0.84,
+    "offsetsPx": [
+      [
+        -1.02,
+        0.15
+      ],
+      [
+        0.22,
+        -0.82
+      ],
+      [
+        1.21,
+        0.99
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      296.683,
+      0.409,
+      119.222
+    ]
+  },
+  "hashemSUV/Centre of driver rear wheel": {
+    "position": [
+      -465.809,
+      -866.833,
+      -0.826
+    ],
+    "rmsPowerPx": 1.38,
+    "offsetsPx": [
+      [
+        -1.23,
+        1.1
+      ],
+      [
+        0.36,
+        0.2
+      ],
+      [
+        0.01,
+        0.76
+      ],
+      [
+        1.23,
+        -3.19
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.607,
+      0.427,
+      119.461
+    ]
+  },
+  "hashemSUV/Lowest point of front tyre": {
+    "position": [
+      -466.465,
+      -863.932,
+      -1.144
+    ],
+    "rmsPowerPx": 1.17,
+    "offsetsPx": [
+      [
+        -1.48,
+        0.57
+      ],
+      [
+        0.37,
+        0.6
+      ],
+      [
+        1.47,
+        -1.74
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      296.646,
+      0.075,
+      119.177
+    ]
+  },
+  "hashemSUV/Lowest point of back tyre": {
+    "position": [
+      -465.771,
+      -866.829,
+      -1.18
+    ],
+    "rmsPowerPx": 1.55,
+    "offsetsPx": [
+      [
+        1.36,
+        -0.37
+      ],
+      [
+        0.81,
+        1.37
+      ],
+      [
+        -1.35,
+        0.86
+      ],
+      [
+        -2.2,
+        -2.69
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.615,
+      0.073,
+      119.423
+    ]
+  },
+  "hashemSUV/Front lower bumper by fog lamp": {
+    "position": [
+      -466.632,
+      -863.49,
+      -0.877
+    ],
+    "rmsPowerPx": 1.28,
+    "offsetsPx": [
+      [
+        0.04,
+        1.9
+      ],
+      [
+        0.06,
+        -1.73
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      296.174,
+      0.337,
+      119.197
+    ]
+  },
+  "hashemSUV/Left orange reflector": {
+    "position": [
+      -466.61,
+      -863.696,
+      -0.418
+    ],
+    "rmsPowerPx": 0.65,
+    "offsetsPx": [
+      [
+        -0.02,
+        -0.95
+      ],
+      [
+        -0.03,
+        0.88
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      296.377,
+      0.798,
+      119.241
+    ]
+  },
+  "hashemSUV/Tip of headlight by front wheel": {
+    "position": [
+      -466.587,
+      -863.794,
+      -0.124
+    ],
+    "rmsPowerPx": 3.79,
+    "offsetsPx": [
+      [
+        -0.03,
+        7.29
+      ],
+      [
+        0.2,
+        -0.73
+      ],
+      [
+        -0.01,
+        -5.69
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      296.478,
+      1.094,
+      119.25
+    ]
+  },
+  "hashemSUV/Mirror centre": {
+    "position": [
+      -466.402,
+      -864.89,
+      0.058
+    ],
+    "rmsPowerPx": 2.22,
+    "offsetsPx": [
+      [
+        0.16,
+        -0.29
+      ],
+      [
+        3.64,
+        2.21
+      ],
+      [
+        0.31,
+        2.29
+      ],
+      [
+        -2.69,
+        -2.2
+      ],
+      [
+        -2.89,
+        -1.56
+      ],
+      [
+        -2.29,
+        -2.73
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      297.576,
+      1.288,
+      119.416
+    ]
+  },
+  "hashemSUV/Beginning of windscreen": {
+    "position": [
+      -466.353,
+      -864.647,
+      0.066
+    ],
+    "rmsPowerPx": 3.14,
+    "offsetsPx": [
+      [
+        -1.39,
+        0.61
+      ],
+      [
+        2.72,
+        1.09
+      ],
+      [
+        0.56,
+        -1.47
+      ],
+      [
+        -8.01,
+        -1.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      297.36,
+      1.293,
+      119.293
+    ]
+  },
+  "hashemSUV/Front of glass at raised rail": {
+    "position": [
+      -465.958,
+      -865.252,
+      0.459
+    ],
+    "rmsPowerPx": 2.13,
+    "offsetsPx": [
+      [
+        -0.72,
+        -0.87
+      ],
+      [
+        0.11,
+        0.87
+      ],
+      [
+        4.62,
+        1.18
+      ],
+      [
+        -2.48,
+        -0.08
+      ],
+      [
+        -2.99,
+        -2.33
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      298.059,
+      1.694,
+      119.107
+    ]
+  },
+  "hashemSUV/Leading pillar on rear door": {
+    "position": [
+      -466.026,
+      -865.629,
+      0.037
+    ],
+    "rmsPowerPx": 1.65,
+    "offsetsPx": [
+      [
+        0.22,
+        -3.08
+      ],
+      [
+        -1.08,
+        1.17
+      ],
+      [
+        1.0,
+        1.82
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      298.395,
+      1.276,
+      119.29
+    ]
+  },
+  "hashemSUV/End of window above back wheel": {
+    "position": [
+      -465.701,
+      -866.516,
+      0.041
+    ],
+    "rmsPowerPx": 0.89,
+    "offsetsPx": [
+      [
+        -0.25,
+        -0.99
+      ],
+      [
+        1.18,
+        0.43
+      ],
+      [
+        -1.29,
+        0.66
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.339,
+      1.29,
+      119.258
+    ]
+  },
+  "hashemSUV/Tip of back side window": {
+    "position": [
+      -465.406,
+      -867.485,
+      0.054
+    ],
+    "rmsPowerPx": 0.18,
+    "offsetsPx": [
+      [
+        -0.05,
+        -0.07
+      ],
+      [
+        0.12,
+        -0.04
+      ],
+      [
+        0.11,
+        -0.08
+      ],
+      [
+        -0.33,
+        0.32
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      300.352,
+      1.315,
+      119.282
+    ]
+  },
+  "hashemSUV/Roof spoiler by driver window": {
+    "position": [
+      -465.381,
+      -867.585,
+      0.432
+    ],
+    "rmsPowerPx": 3.02,
+    "offsetsPx": [
+      [
+        -2.33,
+        2.25
+      ],
+      [
+        2.02,
+        0.21
+      ],
+      [
+        -0.45,
+        -0.76
+      ],
+      [
+        0.94,
+        -2.44
+      ],
+      [
+        1.48,
+        -5.53
+      ],
+      [
+        -1.32,
+        -0.13
+      ],
+      [
+        5.81,
+        6.09
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.455,
+      1.694,
+      119.288
+    ]
+  },
+  "hashemSUV/Far tip of spoiler": {
+    "position": [
+      -464.164,
+      -867.245,
+      0.47
+    ],
+    "rmsPowerPx": 3.95,
+    "offsetsPx": [
+      [
+        -0.04,
+        -2.06
+      ],
+      [
+        1.34,
+        1.02
+      ],
+      [
+        0.06,
+        1.76
+      ],
+      [
+        -5.95,
+        2.73
+      ],
+      [
+        2.59,
+        -3.6
+      ],
+      [
+        -6.53,
+        -1.46
+      ],
+      [
+        9.34,
+        3.77
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.512,
+      1.733,
+      118.027
+    ]
+  },
+  "hashemSUV/Top of near red lamp": {
+    "position": [
+      -465.467,
+      -867.746,
+      -0.023
+    ],
+    "rmsPowerPx": 3.52,
+    "offsetsPx": [
+      [
+        -3.39,
+        -1.8
+      ],
+      [
+        3.27,
+        -1.42
+      ],
+      [
+        5.81,
+        -1.03
+      ],
+      [
+        -3.41,
+        0.8
+      ],
+      [
+        -0.58,
+        -2.31
+      ],
+      [
+        0.73,
+        3.97
+      ],
+      [
+        6.44,
+        5.95
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.581,
+      1.241,
+      119.42
+    ]
+  },
+  "hashemSUV/Lower end of near red lamp": {
+    "position": [
+      -465.448,
+      -867.773,
+      -0.375
+    ],
+    "rmsPowerPx": 2.99,
+    "offsetsPx": [
+      [
+        -3.34,
+        -0.64
+      ],
+      [
+        3.2,
+        1.21
+      ],
+      [
+        4.23,
+        2.33
+      ],
+      [
+        -2.68,
+        1.83
+      ],
+      [
+        -1.5,
+        -2.74
+      ],
+      [
+        0.64,
+        -3.7
+      ],
+      [
+        6.21,
+        2.4
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.613,
+      0.889,
+      119.411
+    ]
+  },
+  "hashemSUV/Top of far red lamp": {
+    "position": [
+      -463.967,
+      -867.396,
+      0.035
+    ],
+    "rmsPowerPx": 2.87,
+    "offsetsPx": [
+      [
+        -2.49,
+        -3.59
+      ],
+      [
+        4.35,
+        1.0
+      ],
+      [
+        0.12,
+        2.31
+      ],
+      [
+        -0.5,
+        -1.75
+      ],
+      [
+        0.09,
+        -0.2
+      ],
+      [
+        4.47,
+        5.59
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.718,
+      1.3,
+      117.887
+    ]
+  },
+  "hashemSUV/Lower end of far red lamp": {
+    "position": [
+      -463.948,
+      -867.41,
+      -0.315
+    ],
+    "rmsPowerPx": 3.11,
+    "offsetsPx": [
+      [
+        -3.75,
+        -3.19
+      ],
+      [
+        4.13,
+        2.05
+      ],
+      [
+        0.19,
+        2.21
+      ],
+      [
+        0.68,
+        -3.88
+      ],
+      [
+        0.03,
+        -0.32
+      ],
+      [
+        3.95,
+        5.86
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.737,
+      0.95,
+      117.873
+    ]
+  },
+  "hashemSUV/Rear nameplate centre": {
+    "position": [
+      -464.687,
+      -867.693,
+      -0.013
+    ],
+    "rmsPowerPx": 2.82,
+    "offsetsPx": [
+      [
+        -3.6,
+        -2.93
+      ],
+      [
+        1.13,
+        -0.86
+      ],
+      [
+        0.86,
+        0.19
+      ],
+      [
+        3.96,
+        4.53
+      ],
+      [
+        0.56,
+        -1.67
+      ],
+      [
+        1.0,
+        0.39
+      ],
+      [
+        3.23,
+        6.02
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.775,
+      1.253,
+      118.663
+    ]
+  },
+  "hashemSUV/Left corner of triangular insert": {
+    "position": [
+      -465.353,
+      -867.728,
+      -0.777
+    ],
+    "rmsPowerPx": 4.43,
+    "offsetsPx": [
+      [
+        -1.41,
+        2.44
+      ],
+      [
+        2.75,
+        4.07
+      ],
+      [
+        2.02,
+        3.5
+      ],
+      [
+        -6.66,
+        -6.38
+      ],
+      [
+        0.46,
+        -4.17
+      ],
+      [
+        7.55,
+        -5.24
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.6,
+      0.487,
+      119.307
+    ]
+  },
+  "hashemSUV/Right corner of insert": {
+    "position": [
+      -464.064,
+      -867.502,
+      -0.697
+    ],
+    "rmsPowerPx": 4.56,
+    "offsetsPx": [
+      [
+        -9.69,
+        2.25
+      ],
+      [
+        1.18,
+        2.93
+      ],
+      [
+        2.25,
+        3.46
+      ],
+      [
+        4.35,
+        -4.42
+      ],
+      [
+        -1.88,
+        -4.29
+      ],
+      [
+        7.68,
+        -2.07
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.788,
+      0.569,
+      118.011
+    ]
+  },
+  "hashemSUV/Bottom reflector on left": {
+    "position": [
+      -465.43,
+      -867.756,
+      -0.623
+    ],
+    "rmsPowerPx": 1.93,
+    "offsetsPx": [
+      [
+        -2.81,
+        -0.51
+      ],
+      [
+        1.14,
+        -0.38
+      ],
+      [
+        3.97,
+        2.02
+      ],
+      [
+        -0.96,
+        1.51
+      ],
+      [
+        -1.16,
+        -0.86
+      ],
+      [
+        3.02,
+        -0.86
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.602,
+      0.641,
+      119.389
+    ]
+  },
+  "hashemSUV/Bottom reflector on right": {
+    "position": [
+      -463.912,
+      -867.409,
+      -0.562
+    ],
+    "rmsPowerPx": 2.58,
+    "offsetsPx": [
+      [
+        -0.47,
+        -1.39
+      ],
+      [
+        1.1,
+        -0.47
+      ],
+      [
+        1.15,
+        -3.84
+      ],
+      [
+        -0.97,
+        1.48
+      ],
+      [
+        2.44,
+        6.14
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.747,
+      0.703,
+      117.838
+    ]
+  },
+  "hashemSUV/Exhaust opening": {
+    "position": [
+      -464.17,
+      -867.56,
+      -0.774
+    ],
+    "rmsPowerPx": 3.39,
+    "offsetsPx": [
+      [
+        -6.12,
+        -3.15
+      ],
+      [
+        5.88,
+        0.52
+      ],
+      [
+        1.81,
+        -1.96
+      ],
+      [
+        0.44,
+        2.23
+      ],
+      [
+        3.41,
+        2.93
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.81,
+      0.492,
+      118.13
+    ]
+  },
+  "hashemSUV/Rear window wiper": {
+    "position": [
+      -464.626,
+      -867.607,
+      0.115
+    ],
+    "rmsPowerPx": 4.12,
+    "offsetsPx": [
+      [
+        -0.78,
+        -0.41
+      ],
+      [
+        -0.42,
+        -0.71
+      ],
+      [
+        -1.4,
+        0.37
+      ],
+      [
+        11.22,
+        -2.6
+      ],
+      [
+        -5.24,
+        0.34
+      ],
+      [
+        3.61,
+        5.23
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.712,
+      1.38,
+      118.579
+    ]
+  },
+  "hashemSUV/Lower corner of curved glass": {
+    "position": [
+      -465.457,
+      -867.714,
+      0.05
+    ],
+    "rmsPowerPx": 5.1,
+    "offsetsPx": [
+      [
+        -5.69,
+        -2.22
+      ],
+      [
+        6.91,
+        -1.93
+      ],
+      [
+        6.43,
+        -0.21
+      ],
+      [
+        -4.66,
+        -2.21
+      ],
+      [
+        4.61,
+        5.52
+      ],
+      [
+        8.22,
+        5.96
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.554,
+      1.313,
+      119.401
+    ]
+  },
+  "hashemSUV/Rear driver door handle": {
+    "position": [
+      -465.9,
+      -866.457,
+      -0.137
+    ],
+    "rmsPowerPx": 1.28,
+    "offsetsPx": [
+      [
+        -0.38,
+        -1.42
+      ],
+      [
+        1.72,
+        0.84
+      ],
+      [
+        -1.89,
+        0.65
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.222,
+      1.111,
+      119.43
+    ]
+  },
+  "hashemSUV/Front driver door handle": {
+    "position": [
+      -466.19,
+      -865.425,
+      -0.129
+    ],
+    "rmsPowerPx": 1.57,
+    "offsetsPx": [
+      [
+        -0.33,
+        -2.67
+      ],
+      [
+        1.34,
+        1.12
+      ],
+      [
+        -1.48,
+        1.49
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.151,
+      1.107,
+      119.383
+    ]
+  },
+  "hashemSUV/Silver trim by back wheel": {
+    "position": [
+      -465.972,
+      -866.393,
+      -0.789
+    ],
+    "rmsPowerPx": 1.55,
+    "offsetsPx": [
+      [
+        -0.45,
+        1.41
+      ],
+      [
+        2.32,
+        -0.47
+      ],
+      [
+        -2.32,
+        -1.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.139,
+      0.459,
+      119.478
+    ]
+  },
+  "hashemSUV/Leading edge of driver door trim": {
+    "position": [
+      -466.313,
+      -864.588,
+      -0.833
+    ],
+    "rmsPowerPx": 0.13,
+    "offsetsPx": [
+      [
+        0.0,
+        0.18
+      ],
+      [
+        0.01,
+        -0.17
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      297.317,
+      0.394,
+      119.237
+    ]
+  },
+  "hashemSUV/Corner of rear window on far side": {
+    "position": [
+      -463.996,
+      -867.337,
+      0.084
+    ],
+    "rmsPowerPx": 4.43,
+    "offsetsPx": [
+      [
+        -2.35,
+        -1.43
+      ],
+      [
+        0.48,
+        3.74
+      ],
+      [
+        6.73,
+        -3.26
+      ],
+      [
+        -4.24,
+        -1.0
+      ],
+      [
+        9.65,
+        2.59
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      300.653,
+      1.348,
+      117.895
+    ]
+  },
+  "hashemSUV/Fin above rear glass": {
+    "position": [
+      -464.845,
+      -867.139,
+      0.604
+    ],
+    "rmsPowerPx": 2.53,
+    "offsetsPx": [
+      [
+        -2.74,
+        -0.68
+      ],
+      [
+        0.21,
+        -1.32
+      ],
+      [
+        3.55,
+        0.02
+      ],
+      [
+        -2.07,
+        2.34
+      ],
+      [
+        1.79,
+        -5.23
+      ],
+      [
+        0.73,
+        1.4
+      ],
+      [
+        0.07,
+        4.92
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.199,
+      1.864,
+      118.64
+    ]
+  },
+  "hashemSUV/Front end of driver roof rail": {
+    "position": [
+      -465.72,
+      -865.76,
+      0.61
+    ],
+    "rmsPowerPx": 1.72,
+    "offsetsPx": [
+      [
+        0.56,
+        0.01
+      ],
+      [
+        -2.89,
+        -0.03
+      ],
+      [
+        3.02,
+        0.03
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.615,
+      1.851,
+      119.04
+    ]
+  },
+  "hashemSUV/Rear end of driver roof rail": {
+    "position": [
+      -464.957,
+      -866.886,
+      0.548
+    ],
+    "rmsPowerPx": 1.2,
+    "offsetsPx": [
+      [
+        0.22,
+        0.75
+      ],
+      [
+        -1.22,
+        0.75
+      ],
+      [
+        1.35,
+        -2.04
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.924,
+      1.804,
+      118.667
+    ]
+  },
+  "hashemSUV/Rear bumper corner": {
+    "position": [
+      -465.665,
+      -867.302,
+      -0.89
+    ],
+    "rmsPowerPx": 0.96,
+    "offsetsPx": [
+      [
+        0.44,
+        -0.63
+      ],
+      [
+        0.09,
+        1.69
+      ],
+      [
+        -0.26,
+        0.26
+      ],
+      [
+        -0.74,
+        -1.82
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.097,
+      0.368,
+      119.47
+    ]
+  },
+  "hashemSUV/Corner of tailgate by driver window": {
+    "position": [
+      -465.261,
+      -867.764,
+      -0.398
+    ],
+    "rmsPowerPx": 3.06,
+    "offsetsPx": [
+      [
+        -2.52,
+        -1.72
+      ],
+      [
+        0.36,
+        2.04
+      ],
+      [
+        1.99,
+        2.31
+      ],
+      [
+        -2.58,
+        1.98
+      ],
+      [
+        2.49,
+        -7.36
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      300.663,
+      0.867,
+      119.23
+    ]
+  },
+  "hashemSUV/Tailgate corner beside passenger window": {
+    "position": [
+      -464.072,
+      -867.471,
+      -0.331
+    ],
+    "rmsPowerPx": 4.95,
+    "offsetsPx": [
+      [
+        -3.76,
+        -0.37
+      ],
+      [
+        8.89,
+        5.61
+      ],
+      [
+        -1.07,
+        -6.12
+      ],
+      [
+        0.13,
+        -2.96
+      ],
+      [
+        7.31,
+        4.42
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.756,
+      0.935,
+      118.01
+    ]
+  },
+  "hashemSUV/End of far roof rail": {
+    "position": [
+      -464.399,
+      -867.028,
+      0.579
+    ],
+    "rmsPowerPx": 3.75,
+    "offsetsPx": [
+      [
+        -0.97,
+        0.41
+      ],
+      [
+        2.54,
+        -1.45
+      ],
+      [
+        -8.47,
+        1.69
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      300.233,
+      1.839,
+      118.182
+    ]
+  },
+  "hashemSUV/Front crease at hood": {
+    "position": [
+      -466.706,
+      -863.659,
+      -0.111
+    ],
+    "rmsPowerPx": 0.48,
+    "offsetsPx": [
+      [
+        -0.05,
+        0.6
+      ],
+      [
+        0.07,
+        -0.74
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      296.312,
+      1.105,
+      119.32
+    ]
+  },
+  "hashemSUV/Centre of passenger side rear rim": {
+    "position": [
+      -463.713,
+      -866.601,
+      -0.738
+    ],
+    "rmsPowerPx": 2.71,
+    "offsetsPx": [
+      [
+        -0.28,
+        -2.4
+      ],
+      [
+        0.61,
+        4.8
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.042,
+      0.52,
+      117.397
+    ]
+  },
+  "hashemSUV/Passenger mirror": {
+    "position": [
+      -464.318,
+      -864.537,
+      0.082
+    ],
+    "rmsPowerPx": 2.1,
+    "offsetsPx": [
+      [
+        -0.12,
+        -2.11
+      ],
+      [
+        0.25,
+        3.61
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      297.892,
+      1.315,
+      117.326
+    ]
+  },
+  "hashemSUV/End of passenger glazing": {
+    "position": [
+      -463.786,
+      -867.324,
+      0.148
+    ],
+    "rmsPowerPx": 2.62,
+    "offsetsPx": [
+      [
+        -0.16,
+        -2.29
+      ],
+      [
+        0.36,
+        4.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.706,
+      1.413,
+      117.692
+    ]
+  },
+  "hashemSUV/Top of passenger pillar": {
+    "position": [
+      -464.624,
+      -865.211,
+      0.495
+    ],
+    "rmsPowerPx": 2.42,
+    "offsetsPx": [
+      [
+        -0.09,
+        -2.32
+      ],
+      [
+        0.18,
+        4.23
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      298.436,
+      1.735,
+      117.828
+    ]
+  },
+  "hashemSUV/Second handle on passenger side": {
+    "position": [
+      -463.848,
+      -866.248,
+      -0.065
+    ],
+    "rmsPowerPx": 1.88,
+    "offsetsPx": [
+      [
+        -0.14,
+        -1.83
+      ],
+      [
+        0.3,
+        3.27
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      299.664,
+      1.188,
+      117.415
+    ]
+  },
+  "hashemSUV/Passenger side front wheel centre": {
+    "position": [
+      -464.5,
+      -863.769,
+      -0.706
+    ],
+    "rmsPowerPx": 1.3,
+    "offsetsPx": [
+      [
+        -0.13,
+        -1.41
+      ],
+      [
+        0.26,
+        2.17
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      297.105,
+      0.519,
+      117.259
+    ]
+  },
+  "hashemSUV/Rear quarter glass on passenger side": {
+    "position": [
+      -463.992,
+      -866.636,
+      0.133
+    ],
+    "rmsPowerPx": 2.27,
+    "offsetsPx": [
+      [
+        -0.14,
+        -2.11
+      ],
+      [
+        0.31,
+        4.0
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      299.988,
+      1.39,
+      117.672
+    ]
+  },
+  "hashemSUV/Upper edge of the roof break on left": {
+    "position": [
+      -464.615,
+      -865.344,
+      0.621
+    ],
+    "rmsPowerPx": 0.73,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.79
+      ],
+      [
+        0.06,
+        1.23
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.566,
+      1.862,
+      117.861
+    ]
+  },
+  "hashemSUV/Standing edge on silver liftgate bar": {
+    "position": [
+      -463.85,
+      -867.709,
+      -0.436
+    ],
+    "rmsPowerPx": 1.15,
+    "offsetsPx": [
+      [
+        -0.14,
+        -1.13
+      ],
+      [
+        0.3,
+        1.96
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      301.051,
+      0.833,
+      117.873
+    ]
+  },
   "hashemTerrace/Peak above the satellite dish": {
     "position": [
       -456.342,
@@ -35919,6 +38755,1258 @@
       286.642,
       4.425,
       102.854
+    ]
+  },
+  "hashemWhite/Near front hub": {
+    "position": [
+      -467.84,
+      -859.229,
+      -0.711
+    ],
+    "rmsPowerPx": 1.29,
+    "offsetsPx": [
+      [
+        0.41,
+        0.93
+      ],
+      [
+        -1.22,
+        -0.61
+      ],
+      [
+        1.03,
+        1.3
+      ],
+      [
+        0.86,
+        -3.03
+      ],
+      [
+        -0.88,
+        1.53
+      ],
+      [
+        0.28,
+        -1.07
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      291.749,
+      0.453,
+      119.014
+    ]
+  },
+  "hashemWhite/Near rear hub": {
+    "position": [
+      -467.091,
+      -861.548,
+      -0.764
+    ],
+    "rmsPowerPx": 2.03,
+    "offsetsPx": [
+      [
+        -3.1,
+        -0.13
+      ],
+      [
+        2.89,
+        0.36
+      ],
+      [
+        -4.71,
+        -0.84
+      ],
+      [
+        1.65,
+        -1.7
+      ],
+      [
+        -0.25,
+        0.93
+      ],
+      [
+        1.21,
+        0.46
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.186,
+      0.428,
+      119.027
+    ]
+  },
+  "hashemWhite/Near front contact": {
+    "position": [
+      -467.797,
+      -859.126,
+      -1.051
+    ],
+    "rmsPowerPx": 1.15,
+    "offsetsPx": [
+      [
+        0.88,
+        -0.16
+      ],
+      [
+        -0.18,
+        1.93
+      ],
+      [
+        -1.13,
+        -2.17
+      ],
+      [
+        -0.05,
+        -0.03
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      291.665,
+      0.112,
+      118.94
+    ]
+  },
+  "hashemWhite/Near rear contact": {
+    "position": [
+      -467.044,
+      -861.545,
+      -1.083
+    ],
+    "rmsPowerPx": 1.8,
+    "offsetsPx": [
+      [
+        -2.28,
+        0.17
+      ],
+      [
+        2.12,
+        -0.24
+      ],
+      [
+        -4.18,
+        0.19
+      ],
+      [
+        2.26,
+        -1.31
+      ],
+      [
+        -1.07,
+        0.87
+      ],
+      [
+        1.65,
+        -0.06
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.198,
+      0.109,
+      118.981
+    ]
+  },
+  "hashemWhite/Near front lower lip": {
+    "position": [
+      -467.96,
+      -858.689,
+      -0.649
+    ],
+    "rmsPowerPx": 2.83,
+    "offsetsPx": [
+      [
+        0.12,
+        -0.58
+      ],
+      [
+        -0.48,
+        0.6
+      ],
+      [
+        1.76,
+        4.92
+      ],
+      [
+        0.46,
+        -6.92
+      ],
+      [
+        -1.65,
+        0.93
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      291.198,
+      0.509,
+      118.959
+    ]
+  },
+  "hashemWhite/Near mirror": {
+    "position": [
+      -467.679,
+      -859.943,
+      0.051
+    ],
+    "rmsPowerPx": 0.94,
+    "offsetsPx": [
+      [
+        -0.27,
+        -0.89
+      ],
+      [
+        0.37,
+        -0.55
+      ],
+      [
+        -1.37,
+        2.28
+      ],
+      [
+        0.62,
+        0.02
+      ],
+      [
+        -0.63,
+        -0.07
+      ],
+      [
+        1.18,
+        -0.31
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      292.478,
+      1.224,
+      119.084
+    ]
+  },
+  "hashemWhite/Base of near A-pillar": {
+    "position": [
+      -467.594,
+      -859.883,
+      0.069
+    ],
+    "rmsPowerPx": 1.8,
+    "offsetsPx": [
+      [
+        -0.75,
+        -2.3
+      ],
+      [
+        0.36,
+        -0.8
+      ],
+      [
+        -1.96,
+        2.75
+      ],
+      [
+        2.49,
+        -1.96
+      ],
+      [
+        -1.86,
+        0.6
+      ],
+      [
+        2.22,
+        1.48
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      292.447,
+      1.241,
+      118.984
+    ]
+  },
+  "hashemWhite/Top of near A-pillar": {
+    "position": [
+      -467.327,
+      -860.161,
+      0.348
+    ],
+    "rmsPowerPx": 1.26,
+    "offsetsPx": [
+      [
+        -0.89,
+        -0.06
+      ],
+      [
+        0.21,
+        -0.75
+      ],
+      [
+        -0.04,
+        0.93
+      ],
+      [
+        3.34,
+        1.33
+      ],
+      [
+        -1.49,
+        0.35
+      ],
+      [
+        0.33,
+        -1.24
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      292.795,
+      1.524,
+      118.818
+    ]
+  },
+  "hashemWhite/Near window divider": {
+    "position": [
+      -467.247,
+      -860.511,
+      -0.003
+    ],
+    "rmsPowerPx": 2.0,
+    "offsetsPx": [
+      [
+        0.04,
+        -0.2
+      ],
+      [
+        1.9,
+        -0.05
+      ],
+      [
+        -5.27,
+        1.09
+      ],
+      [
+        -1.1,
+        -0.2
+      ],
+      [
+        2.42,
+        -0.46
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.152,
+      1.177,
+      118.85
+    ]
+  },
+  "hashemWhite/Top of divider": {
+    "position": [
+      -467.136,
+      -860.596,
+      0.336
+    ],
+    "rmsPowerPx": 1.88,
+    "offsetsPx": [
+      [
+        0.61,
+        -1.18
+      ],
+      [
+        0.71,
+        -0.57
+      ],
+      [
+        -3.92,
+        1.66
+      ],
+      [
+        -1.52,
+        1.29
+      ],
+      [
+        3.12,
+        -0.9
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.268,
+      1.518,
+      118.772
+    ]
+  },
+  "hashemWhite/Bottom of rear side glazing": {
+    "position": [
+      -467.092,
+      -861.293,
+      0.032
+    ],
+    "rmsPowerPx": 0.9,
+    "offsetsPx": [
+      [
+        -1.06,
+        0.36
+      ],
+      [
+        0.33,
+        -0.98
+      ],
+      [
+        1.37,
+        0.83
+      ],
+      [
+        -1.97,
+        0.63
+      ],
+      [
+        0.55,
+        -1.27
+      ],
+      [
+        0.17,
+        0.46
+      ],
+      [
+        0.1,
+        -0.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.944,
+      1.221,
+      118.948
+    ]
+  },
+  "hashemWhite/Top of pillar behind glazing": {
+    "position": [
+      -466.943,
+      -861.412,
+      0.26
+    ],
+    "rmsPowerPx": 1.17,
+    "offsetsPx": [
+      [
+        -0.08,
+        -0.81
+      ],
+      [
+        0.47,
+        1.19
+      ],
+      [
+        -1.66,
+        1.26
+      ],
+      [
+        0.51,
+        0.08
+      ],
+      [
+        1.78,
+        -1.97
+      ],
+      [
+        -1.68,
+        0.65
+      ],
+      [
+        1.13,
+        -0.87
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.103,
+      1.451,
+      118.844
+    ]
+  },
+  "hashemWhite/Leading edge of red boomerang": {
+    "position": [
+      -467.007,
+      -861.838,
+      -0.093
+    ],
+    "rmsPowerPx": 1.91,
+    "offsetsPx": [
+      [
+        -3.16,
+        0.69
+      ],
+      [
+        4.45,
+        -1.33
+      ],
+      [
+        -0.11,
+        0.78
+      ],
+      [
+        -3.02,
+        -0.24
+      ],
+      [
+        -0.88,
+        -1.25
+      ],
+      [
+        2.29,
+        0.46
+      ],
+      [
+        -1.62,
+        0.67
+      ],
+      [
+        2.35,
+        -0.19
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.488,
+      1.102,
+      119.037
+    ]
+  },
+  "hashemWhite/Outer edge of taillight": {
+    "position": [
+      -466.663,
+      -861.936,
+      -0.095
+    ],
+    "rmsPowerPx": 0.99,
+    "offsetsPx": [
+      [
+        -0.72,
+        0.04
+      ],
+      [
+        1.1,
+        -0.18
+      ],
+      [
+        -0.54,
+        -1.05
+      ],
+      [
+        2.49,
+        0.35
+      ],
+      [
+        -1.44,
+        0.31
+      ],
+      [
+        -0.09,
+        0.21
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.688,
+      1.102,
+      118.741
+    ]
+  },
+  "hashemWhite/Bottom of near red lamp": {
+    "position": [
+      -466.756,
+      -861.949,
+      -0.181
+    ],
+    "rmsPowerPx": 1.41,
+    "offsetsPx": [
+      [
+        -0.4,
+        -0.12
+      ],
+      [
+        0.96,
+        0.5
+      ],
+      [
+        -0.23,
+        0.47
+      ],
+      [
+        3.22,
+        -2.47
+      ],
+      [
+        -2.23,
+        -0.03
+      ],
+      [
+        -0.14,
+        0.87
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.672,
+      1.016,
+      118.833
+    ]
+  },
+  "hashemWhite/Upper corner of near red lamp": {
+    "position": [
+      -466.959,
+      -861.765,
+      0.081
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        -5.28,
+        -2.67
+      ],
+      [
+        5.03,
+        -1.62
+      ],
+      [
+        1.96,
+        4.62
+      ],
+      [
+        -0.06,
+        -0.27
+      ],
+      [
+        -0.72,
+        0.6
+      ],
+      [
+        3.21,
+        5.61
+      ],
+      [
+        -5.76,
+        -1.45
+      ],
+      [
+        3.82,
+        -1.53
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.433,
+      1.276,
+      118.969
+    ]
+  },
+  "hashemWhite/Spoiler behind near pillar": {
+    "position": [
+      -466.791,
+      -861.675,
+      0.365
+    ],
+    "rmsPowerPx": 1.97,
+    "offsetsPx": [
+      [
+        -1.53,
+        -2.11
+      ],
+      [
+        1.63,
+        0.16
+      ],
+      [
+        0.38,
+        3.65
+      ],
+      [
+        -1.55,
+        -1.71
+      ],
+      [
+        -3.77,
+        -2.49
+      ],
+      [
+        1.43,
+        2.31
+      ],
+      [
+        0.12,
+        0.54
+      ],
+      [
+        2.21,
+        -0.81
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.401,
+      1.559,
+      118.782
+    ]
+  },
+  "hashemWhite/Spoiler behind offside pillar": {
+    "position": [
+      -465.854,
+      -861.431,
+      0.4
+    ],
+    "rmsPowerPx": 2.11,
+    "offsetsPx": [
+      [
+        -2.97,
+        -0.6
+      ],
+      [
+        3.19,
+        -0.14
+      ],
+      [
+        5.15,
+        0.73
+      ],
+      [
+        2.06,
+        -1.18
+      ],
+      [
+        -0.36,
+        0.02
+      ],
+      [
+        -3.08,
+        0.56
+      ],
+      [
+        0.33,
+        0.14
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.461,
+      1.594,
+      117.815
+    ]
+  },
+  "hashemWhite/Rear antenna base": {
+    "position": [
+      -466.46,
+      -861.169,
+      0.469
+    ],
+    "rmsPowerPx": 2.57,
+    "offsetsPx": [
+      [
+        -4.51,
+        0.71
+      ],
+      [
+        1.15,
+        -0.72
+      ],
+      [
+        2.09,
+        1.75
+      ],
+      [
+        2.27,
+        -0.96
+      ],
+      [
+        6.84,
+        -3.27
+      ],
+      [
+        0.02,
+        0.12
+      ],
+      [
+        -3.39,
+        0.62
+      ],
+      [
+        0.63,
+        0.26
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.023,
+      1.659,
+      118.309
+    ]
+  },
+  "hashemWhite/Antenna tip": {
+    "position": [
+      -466.353,
+      -861.324,
+      0.742
+    ],
+    "rmsPowerPx": 1.67,
+    "offsetsPx": [
+      [
+        1.51,
+        -1.67
+      ],
+      [
+        -1.66,
+        3.19
+      ],
+      [
+        1.42,
+        -0.2
+      ],
+      [
+        -1.43,
+        -0.52
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.204,
+      1.934,
+      118.255
+    ]
+  },
+  "hashemWhite/Lower edge of back glass": {
+    "position": [
+      -466.778,
+      -861.896,
+      0.014
+    ],
+    "rmsPowerPx": 3.17,
+    "offsetsPx": [
+      [
+        -7.29,
+        -1.78
+      ],
+      [
+        5.28,
+        0.69
+      ],
+      [
+        1.87,
+        -0.02
+      ],
+      [
+        -0.95,
+        -0.63
+      ],
+      [
+        2.4,
+        -0.07
+      ],
+      [
+        -5.32,
+        0.5
+      ],
+      [
+        4.06,
+        0.94
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.615,
+      1.21,
+      118.838
+    ]
+  },
+  "hashemWhite/Near bumper tip": {
+    "position": [
+      -466.902,
+      -861.902,
+      -0.76
+    ],
+    "rmsPowerPx": 2.4,
+    "offsetsPx": [
+      [
+        -2.61,
+        -0.45
+      ],
+      [
+        2.31,
+        -1.1
+      ],
+      [
+        -6.11,
+        -0.97
+      ],
+      [
+        0.7,
+        0.82
+      ],
+      [
+        1.65,
+        1.35
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      294.581,
+      0.436,
+      118.958
+    ]
+  },
+  "hashemWhite/Near rear sill": {
+    "position": [
+      -467.219,
+      -861.168,
+      -0.778
+    ],
+    "rmsPowerPx": 1.01,
+    "offsetsPx": [
+      [
+        -0.24,
+        2.44
+      ],
+      [
+        -0.59,
+        -1.69
+      ],
+      [
+        -0.01,
+        -0.07
+      ],
+      [
+        0.27,
+        -0.63
+      ],
+      [
+        0.63,
+        0.11
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      293.785,
+      0.409,
+      119.03
+    ]
+  },
+  "hashemWhite/Near front sill": {
+    "position": [
+      -467.677,
+      -859.497,
+      -0.813
+    ],
+    "rmsPowerPx": 1.09,
+    "offsetsPx": [
+      [
+        -0.18,
+        1.82
+      ],
+      [
+        -0.68,
+        -1.4
+      ],
+      [
+        -0.54,
+        1.09
+      ],
+      [
+        0.08,
+        0.39
+      ],
+      [
+        1.31,
+        -1.69
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      292.055,
+      0.354,
+      118.943
+    ]
+  },
+  "hashemWhite/Near tip of red reflector": {
+    "position": [
+      -466.792,
+      -862.174,
+      -0.597
+    ],
+    "rmsPowerPx": 1.31,
+    "offsetsPx": [
+      [
+        -0.22,
+        0.02
+      ],
+      [
+        2.41,
+        -1.15
+      ],
+      [
+        0.23,
+        0.6
+      ],
+      [
+        -2.42,
+        0.49
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.875,
+      0.602,
+      118.938
+    ]
+  },
+  "hashemWhite/Front bonnet lamp": {
+    "position": [
+      -467.77,
+      -859.063,
+      -0.04
+    ],
+    "rmsPowerPx": 0.63,
+    "offsetsPx": [
+      [
+        0.46,
+        -0.49
+      ],
+      [
+        -0.07,
+        1.22
+      ],
+      [
+        -0.39,
+        -0.53
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      291.614,
+      1.123,
+      118.895
+    ]
+  },
+  "hashemWhite/Centre of hatch badge": {
+    "position": [
+      -466.127,
+      -861.933,
+      -0.036
+    ],
+    "rmsPowerPx": 1.89,
+    "offsetsPx": [
+      [
+        0.88,
+        0.81
+      ],
+      [
+        -3.47,
+        -2.37
+      ],
+      [
+        -2.54,
+        1.55
+      ],
+      [
+        2.06,
+        -1.17
+      ],
+      [
+        0.32,
+        1.46
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.853,
+      1.163,
+      118.231
+    ]
+  },
+  "hashemWhite/Base of hatch": {
+    "position": [
+      -466.177,
+      -861.686,
+      -0.425
+    ],
+    "rmsPowerPx": 1.92,
+    "offsetsPx": [
+      [
+        -1.0,
+        0.53
+      ],
+      [
+        -3.93,
+        -0.72
+      ],
+      [
+        2.95,
+        -1.1
+      ],
+      [
+        0.85,
+        1.31
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      294.603,
+      0.772,
+      118.202
+    ]
+  },
+  "hashemWhite/Far red lamp": {
+    "position": [
+      -465.708,
+      -861.697,
+      -0.03
+    ],
+    "rmsPowerPx": 0.69,
+    "offsetsPx": [
+      [
+        0.94,
+        -0.94
+      ],
+      [
+        -0.5,
+        0.79
+      ],
+      [
+        0.49,
+        0.37
+      ],
+      [
+        -0.88,
+        -0.17
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.759,
+      1.168,
+      117.76
+    ]
+  },
+  "hashemWhite/Offside bumper reflector": {
+    "position": [
+      -465.623,
+      -861.757,
+      -0.63
+    ],
+    "rmsPowerPx": 1.89,
+    "offsetsPx": [
+      [
+        -0.04,
+        -3.73
+      ],
+      [
+        -0.37,
+        2.01
+      ],
+      [
+        0.61,
+        2.84
+      ],
+      [
+        0.44,
+        -1.37
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.844,
+      0.569,
+      117.698
+    ]
+  },
+  "hashemWhite/Near front handle": {
+    "position": [
+      -467.497,
+      -860.583,
+      -0.191
+    ],
+    "rmsPowerPx": 0.47,
+    "offsetsPx": [
+      [
+        -0.21,
+        -0.6
+      ],
+      [
+        -0.07,
+        0.91
+      ],
+      [
+        0.26,
+        -0.16
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      293.143,
+      0.989,
+      119.111
+    ]
+  },
+  "hashemWhite/Offside bumper vent": {
+    "position": [
+      -465.479,
+      -861.571,
+      -0.749
+    ],
+    "rmsPowerPx": 3.92,
+    "offsetsPx": [
+      [
+        0.84,
+        4.45
+      ],
+      [
+        -1.28,
+        -3.7
+      ],
+      [
+        0.59,
+        -7.0
+      ],
+      [
+        -1.63,
+        5.92
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.711,
+      0.448,
+      117.502
+    ]
+  },
+  "hashemWhite/Far tail point": {
+    "position": [
+      -465.493,
+      -861.51,
+      -0.061
+    ],
+    "rmsPowerPx": 3.02,
+    "offsetsPx": [
+      [
+        0.73,
+        4.8
+      ],
+      [
+        0.23,
+        -3.88
+      ],
+      [
+        -0.49,
+        -4.43
+      ],
+      [
+        -1.18,
+        3.64
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      294.649,
+      1.136,
+      117.497
     ]
   },
   "hashemWing/Outer casing above grocery door left": {
