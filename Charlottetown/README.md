@@ -1,6 +1,6 @@
 # Charlottetown in Three.js
 
-[Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 angles for the next pass](continuation/Photos.md) · [Download 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 angles for the next pass](continuation/Photos.md) · [Download 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
 
 **Checkpoint 3.11.0** reaches the ADL office at Fitzroy and Weymouth. The [view of the receiving steps](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=274&pitch=-3.5&fov=51.3) shows the last completed entrance. Continue with the [first unbuilt window bank](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The [source index](Model-references.md) covers 515 location files. [Street-View.csv](Street-View.csv) has 17,132 rows and 3,848 distinct Google Maps URLs. Several observations can share the same view. The [tables by camera street](street-view/README.md) are easier to browse on GitHub.
 
@@ -268,6 +268,7 @@ probes.py samples the modeled scene for approximate local reflections. Each outp
 
 ## Checks
 
+- The [optional reading edition](HANDOFF.md#field-guide-and-offline-copies) bundles the four handoff chapters, rendered illustrations and source lookup. Rebuild it with `python3 guide/build.py` after installing Pandoc and the Node dependencies. `python3 qa/guide.py` checks it offline.
 - Run `python3 qa/handoff.py` to check Markdown links, internal headings, Street View citations and notebook camera jumps against the local registers and the viewer parser.
 - Run `python3 continuation/review.py --check` to check the next block’s local links and point lists or `--solve` to recompute its preliminary fits. `python3 qa/notebook.py` exercises the measurement interface on desktop and phone layouts without loading live imagery.
 - After `npm run offline`, run `python3 qa/portable.py`. It opens the HTML contents in a blank Chromium page with networking disabled, checks the release version, visits No. 26 and a second location, and verifies a Street View link. Add `--out qa/frames` to save both screenshots.

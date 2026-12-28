@@ -4,7 +4,9 @@ An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. Al
 
 ## The current model and where to resume
 
-[Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 photo links for the next pass](Charlottetown/continuation/Photos.md) · [Download version 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+[Download the field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 photo links for the next pass](Charlottetown/continuation/Photos.md) · [Download version 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+
+Open **Field-Guide.html** for the illustrated tour, agent instructions, next-block photographs linked on Google Maps and a searchable index of 17,132 observations. Open **Charlottetown.html** to walk or drive. [Download the whole project](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) for both HTML files, editable source and the original Maloney Drive build.
 
 The latest modeled section turns from Weymouth onto Fitzroy through the glass corner of the ADL office. It ends at the right edge of the stone veneer. Start the next pass with [the four tall windows in F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The [notebook](Charlottetown/continuation/README.md#open-the-notebook) preserves the camera settings, marked pixels and preliminary fits for the unfinished sections. The release remains a partial reconstruction of the city.
 
@@ -63,7 +65,7 @@ These are renders from the Three.js scene. Each caption opens the Street View an
 
 The JavaScript entry point in [src/main.js](Charlottetown/src/main.js) creates the Three.js renderer and camera. [scene.js](Charlottetown/scene.js) assembles the streets. Edit the JavaScript files to change the geometry. [index.html](Charlottetown/index.html) and [ui.css](Charlottetown/ui.css) provide the page controls and styles.
 
-The two self-contained HTML viewers are generated downloads. They bundle JavaScript, Three.js, textures and lighting for use offline. [Git attributes](.gitattributes) exclude those copies from the language statistics. The editable HTML pages are still counted.
+The two self-contained HTML viewers are generated downloads. They bundle JavaScript, Three.js, textures and lighting for use offline. [Git attributes](.gitattributes) exclude those copies and the generated [field guide](Charlottetown/guide/build.py) from the language statistics. The editable HTML pages are still counted.
 
 ## Project history
 

@@ -2,6 +2,8 @@
 # Count the editable sources, including index.html and template.html, once.
 Charlottetown/Charlottetown.html linguist-generated=true linguist-detectable=false
 maloney/Maloney-Drive.html linguist-generated=true linguist-detectable=false
+# This reading edition bundles the Markdown sources, illustrations and register.
+Charlottetown/Field-Guide.html linguist-generated=true linguist-detectable=false
 
 # Output from the lighting and measurement scripts.
 Charlottetown/*-report.json linguist-generated=true

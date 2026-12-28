@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     assert place and place != '26 Maloney Drive', 'Choose a second location away from the default view'
     assert page.locator('#distance').inner_text()
     snap('next')
-    print(f'{args.source} has {count} links. Opened {place} offline.')
+    print(f'{args.source} shows {count} links on its first page. Opened {place} offline.')
     browser.close()
 assert not errors, errors
 assert not requests, requests

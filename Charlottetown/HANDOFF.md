@@ -17,6 +17,26 @@
 
 *An existing render facing [the blue fascia](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=352&pitch=4.5&fov=81.13). The open ground beyond the right edge of the stone is where work stopped. Compare [F01](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=355&pitch=0.5&fov=94.76), [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) and [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78) to see what belongs there. The blank area in this render is not evidence of an empty lot.*
 
+## Start the next session
+
+A short brief to give the next agent is included below. The links point to the active branch. Compare its newest commits to this checkpoint before deciding where to begin.
+
+```text
+Continue the Charlottetown Three.js project in https://github.com/shahrdazri-ctrl/PEI
+Read https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/HANDOFF.md
+and https://github.com/shahrdazri-ctrl/PEI/tree/main/Charlottetown/continuation
+Check the newest commit and keep any later work. Version 3.11.0 ends at the
+stone edge beside the ADL receiving door on Fitzroy Street. If still open,
+start with the first tall bank of four windows. Compare F02, F01, F03 and C07.
+https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96
+Use direct Google Street View imagery only for location evidence. Work in the
+editable JavaScript, keep the photo links, check before and after from several
+angles, and commit and push each verified pass to this repository. Rebuild the
+portable HTML for a release. Identify the first unbuilt feature at the next stop.
+```
+
+**Jump to** [setup](#get-a-working-copy) · [first pass](#first-modeling-pass) · [photos and measurements](#how-to-find-and-record-a-photo) · [scene files](#editing-the-scene) · [release checks](#release-checklist) · [troubleshooting](#if-something-goes-wrong)
+
 ## Get a working copy
 
 Use the newest main branch. The commit above identifies the baseline for comparison. It predates these handoff notes. If working in an existing checkout, inspect `git status -sb`, `git remote -v`, `git fetch origin` and `git log --oneline --decorate -8` before editing. Preserve any local work. With a clean main and no divergent commits, `git pull --ff-only` brings in the latest version.
@@ -54,7 +74,7 @@ The QA render is in `qa/frames/`. Compare it with [the two baseline images and p
 * The goal is a detailed, continuous, explorable Charlottetown. Preserve the priority given to the light-blue house at [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01), the parking area and the full modeled stretch to Queen Street. Check this starting view after every systemic change. Leave the archive usable.
 * **Use direct Google Street View photographs for location evidence.** Use the camera positions shown by those same panoramas. Do not substitute map tiles, aerials, third-party footprints, elevation layers, other real-estate pictures, generic houses or generated streets. The quality reference is visual ambition. Build original Three.js geometry. Google displays the source photos online. Store links, your numerical observations, authored code and renders of the model.
 * Work from multiple viewpoints. A Google label belongs to a camera and can repeat along a block. Verify the subject by neighbouring buildings, entrances and pole locations. Note the capture date when visible. Preserve conflicting states separately. Leave blurs alone. Document occlusion and the limits of any side or roof closure. The metre scale and decimal fits are estimates.
-* Keep the editable project in JavaScript. [index.html](index.html) hosts the controls, [src/main.js](src/main.js) creates the actual Three.js scene, and [build.js](build.js) produces the single-file viewer. Edit source and regenerate that viewer. Only the two generated viewers are excluded from GitHub language detection by [.gitattributes](../.gitattributes).
+* Keep the editable project in JavaScript. [index.html](index.html) hosts the controls, [src/main.js](src/main.js) creates the actual Three.js scene, and [build.js](build.js) produces the single-file viewer. Edit source and regenerate that viewer. The generated viewers and the single-file field guide are excluded from GitHub language detection by [.gitattributes](../.gitattributes).
 * The owner wants incremental commits on [GitHub](https://github.com/shahrdazri-ctrl/PEI), a working downloadable HTML build and source links for every location. Keep the photographic trail with each change. A plausible silhouette with no source is unfinished work.
 
 ## First modeling pass
@@ -226,6 +246,22 @@ git diff --stat
 **5. Commit and verify on GitHub.** Use the GitHub connection for [this repository](https://github.com/shahrdazri-ctrl/PEI). Commit coherent passes as you go, keeping code, source observations and generated links together. Include rebuilt light files and `Charlottetown.html` for the release. Preserve [the licence](THREE-LICENSE.txt) and [material credits](README.md#credits). Exclude virtual environments, dependencies, caches, browser captures, QA builds, local ZIPs, secrets and Google imagery.
 
 Inspect `git diff --cached --stat` and `git diff --cached --check`. With the connector, base the tree on the current main tree, verify any uploaded binary bytes, create the commit against that parent, then advance `refs/heads/main` without force and verify the returned commit. If main moved, fetch it and reconcile before publishing. Confirm the final remote SHA with `git ls-remote origin refs/heads/main` and check the working tree. Give the owner a permalink with the actual SHA, using [this pinned download](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html) as the pattern. A link into a temporary workspace can expire.
+
+### Field guide and offline copies
+
+The [single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) contains the tour, this handoff, the next-block guide, 55 photo links and a searchable copy of the model register. The photos and code links open online. The [full repository ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) includes that file, the Three.js source, both walkthroughs and the original Maloney reference tables. The repository clone also provides the project history.
+
+For changes to any of the four written chapters, their illustrations, the register or the [reader](guide/reader.js), regenerate the reading copy with [guide/build.py](guide/build.py). It uses [Pandoc](https://pandoc.org/installing.html) for Markdown and the existing esbuild installation for the search code. You can run the model and open the bundled guide without Pandoc. Run these optional documentation commands before packaging when updating the guide.
+
+```sh
+python3 guide/build.py
+python3 guide/build.py --check
+python3 qa/guide.py
+```
+
+### Verified at this checkpoint
+
+A clean clone of the handoff revision reproduced the 3.11.0 HTML byte for byte with `npm ci` and `npm run release`. In a separate extracted copy, rebuilding the references, parking register, geometry, reflections and lighting with an empty cache reproduced the released files. The calibration checks and both numerical fits reproduced the stored reports. The browser tests covered file and feature search, multiple pages of results, a pasted model view, camera inspection from opposite sides of a building, walking, driving, both one-way starts, weather and narrow screens. [qa/guide.py](qa/guide.py) and [qa/notebook.py](qa/notebook.py) exercise the two documentation tools offline. The checks do not guarantee that Google will keep a particular image online.
 
 ## If something goes wrong
 
