@@ -8,25 +8,28 @@
  seed=232907
  function apron(x,z){
   const t=softstep(228.21,238,x),c=softstep(112.201,115.437,z)
-  const y=.849+.064*softstep(106,93,z)-.514*t+.215*softstep(238,250,x)
-  const roll=.024*Math.sin(1.247*x-.6*z)*Math.cos(z*1.76)
-  const edge=softstep(228.127,228.702,x)
-  return .009+edge*((y+roll)*(1-c)+c*(collegeWalk(x)[1]-.018))
+  const near=.849+.064*softstep(106,93,z)-.514*t+.215*softstep(238,250,x)
+  const far=softstep(89,71,z),y=near+(.817-near)*far
+  const roll=(1-far)*.024*Math.sin(1.247*x-.6*z)*Math.cos(z*1.76)
+  const edge=softstep(228.127,228.702,x)*(1-far)+far
+  const kerb=softstep(collegeLeft(z)-1.18,collegeLeft(z),x)
+  return kerb*collegeH(x,z)+(1-kerb)*(.009+edge*((y+roll)*(1-c)+c*(collegeWalk(x)[1]-.018)))
  }
- for(let j=0;j<85;j++){
+ for(let j=-78;j<85;j++){
   const loc=(k,t)=>{
    const z=76.812+k*.454
-   const x=228.104+(collegeLeft(z)-228.104)*t
+   const lo=228.104-9.15*softstep(90,76,z)
+   const x=lo+(collegeLeft(z)-lo)*t
    const a=z>112.45?112.45+(z-112.45)*(collegeWalk(x)[0]-112.45)/2.952:z
    return [x,apron(x,a),a]
   }
   for(let i=0;i<44;i++){
    const a=i/44,b=(i+1)/44
-   face(p,[loc(j,a),loc(j+1,a),loc(j+1,b),loc(j,b)],0x777475,'road')
+   face(p,[loc(j,a),loc(j+1,a),loc(j+1,b),loc(j,b)],0x96949a,'road')
   }
  }
  banks.push({X:p.localToWorld(v(0,0,0)).x,Z:p.localToWorld(v(0,0,0)).z,ca:p.matrixWorld.elements[0],sa:-p.matrixWorld.elements[2],
-  x1:228.57,x2:250.28,z1:76.812,z2:115.374,sample:(x,z)=>[apron(x,z)]})
+  x1:228.57,x2:250.28,z1:41.4,z2:115.374,sample:(x,z)=>[apron(x,z)]})
  function repair(a,b,u,t,tone){
   for(let j=0;j<21;j++){
    const l=a+(b-a)*j/21,h=a+(b-a)*(j+1)/21

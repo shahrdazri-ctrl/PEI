@@ -76,5 +76,7 @@
  // INCLUDE adlGate
  // INCLUDE adlTower
  // INCLUDE adlTanks
+ // INCLUDE adlDock
+ // INCLUDE adlTrucks
  seed=save
 }
