@@ -464,6 +464,17 @@ for(let x=314.52;x<326.064;x+=.109){
 for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
 }
+// The outer block on the flight at 50 is close to the asphalt. Walk
+// between the iron rails and test a glancing approach beside the stair.
+let last50=-Infinity
+for(let x=467;x<=472.32;x+=.021){
+ const pos=axis(euston,x,214.822),bank=localBank(...pos),y=terrain.at(...pos)+bank
+ if(!canVisit(...pos)||meets(...pos)||y-last50>.246&&Number.isFinite(last50))throw Error('Step on lane at 50 '+[x,bank,y-last50])
+ last50=y
+}
+if(localBank(...axis(euston,472.31,214.822))<.79)throw Error('Landing at 50')
+checkDrive('Rail at 50',469.104,216.033,Math.PI/2,false)
+checkDrive('Past rail at 50',469.104,216.358,Math.PI/2)
 // Curb transitions at the blue corner. Exercise the width available
 // to the player as well as the inner obstacles and reverse direction.
 // A starting position needs a direct sample, even on the unworn strip.

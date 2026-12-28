@@ -63,6 +63,10 @@ export function createRoadGrade(profile){
    // fall from the upper porch to the steps at the Kent corner.
    const yard=ramp((u-467)/4.36)*(1-ramp((u-488)/7))*ramp((v-202)/6)*(1-ramp((v-231.5)/6.43))
    lawn+=yard*(-4.352-.16*ramp((v-216)/14)-.14*ramp((u-480)/5)*ramp((v-225)/5)-lawn)
+   // The dark skirt of 50 clears the weeds on the high side of the
+   // lawn. Taper this rise before the stair and the lower driveway.
+   const bank50=ramp((u-467.3)/5.18)*(1-ramp((u-481.2)/5.3))*ramp((v-202.2)/5.14)*(1-ramp((v-211.01)/3.31))
+   lawn+=bank50*(-3.725-lawn)
    const south=ramp((u-449.611+.012*(v-257.237))/1.67)*(1-ramp((u-469)/14))*ramp((v-250)/14)*(1-ramp((v-355)/19))
    const along=Math.min(83,Math.max(0,v-265)),across=Math.min(11,Math.max(0,u-453))
    lawn+=south*(-4.974-.027*across-along*(.008-.00078*across)-lawn)
@@ -90,6 +94,7 @@ export function createRoadGrade(profile){
  for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  for(const file of ['kentScienceEast.js','kentHopper.js'])datum.set(file,height(end)-4.18)
  datum.set('kentResidence.js',height(end)-5.23)
+ for(const file of ['edward50.js','edward50Roof.js','edward50Door.js','edward50Utility.js','edward50Stair.js'])datum.set(file,height(end)-5.12)
  for(const file of ['edwardBlue.js','edwardBlueRoof.js','edwardBlueSash.js','edwardBlueEntry.js','edwardBluePlant.js','kentBlueDeck.js','kentBlueStair.js','kentBlueTrailer.js'])datum.set(file,height(end)-5.12)
  for(const file of ['edwardCedar.js','edwardCedarRoof.js','edwardCedarSash.js','edwardCedarDoors.js','edwardCedarSteps.js','edwardCedarPlant.js'])datum.set(file,height(end)-5.12)
  level(189.02,'adlWindows')

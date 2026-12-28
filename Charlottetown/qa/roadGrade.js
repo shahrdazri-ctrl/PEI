@@ -194,3 +194,9 @@ for(let [u,v,y] of [[472,216.64,-1.793],[473.1,230.3,-1.952],[485.93,230.9,-2.09
 }
 for(let f of ['edwardBlue','edwardBlueRoof','edwardBlueEntry','kentBlueDeck','kentBlueStair'])
  near(terrain.floor(f+'.js'),actual(end)-5.12)
+
+// The north wall and the high grass at 50 sit above the steps.
+for(let [u,v,y] of [[472.64,209.21,-1.165],[476.24,210.422,-1.165],[472.42,214.59,-1.792]]){
+ near(actual(u,v)-actual(end)+2.56,y,.006)
+}
+for(let f of ['','Door','Stair','Utility','Roof'])near(terrain.floor('edward50'+f+'.js'),actual(end)-5.12)

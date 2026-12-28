@@ -49,6 +49,8 @@ def campus_drop(u,v):
         lawn+=steps*(3.881-lawn)
         yard=ramp((u-467)/4.36)*(1-ramp((u-488)/7))*ramp((v-202)/6)*(1-ramp((v-231.5)/6.43))
         lawn+=yard*(4.352+.16*ramp((v-216)/14)+.14*ramp((u-480)/5)*ramp((v-225)/5)-lawn)
+        bank50=ramp((u-467.3)/5.18)*(1-ramp((u-481.2)/5.3))*ramp((v-202.2)/5.14)*(1-ramp((v-211.01)/3.31))
+        lawn+=bank50*(3.725-lawn)
         south=ramp((u-449.611+.012*(v-257.237))/1.67)*(1-ramp((u-469)/14))*ramp((v-250)/14)*(1-ramp((v-355)/19))
         along=min(83,max(0,v-265))
         across=min(11,max(0,u-453))
