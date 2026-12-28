@@ -63,13 +63,14 @@ function driveAt(exact=false){
  // with a driveway. Test for paving beyond the edge of the road.
  const yaw=heading*rad,dx=Math.sin(yaw),dz=-Math.cos(yaw)
  const across=dz*loc.tx-dx*loc.tz
+ const inYard=row.serviceEnd!==undefined&&loc.s<=row.serviceEnd
  const offLane=loc.distance>Math.min(3.5,loc.width+.3)
  let mouth=false
  if(!offLane&&Math.abs(across)>.64){
   const ahead=(loc.width+1.85-Math.sign(across)*loc.offset)/Math.abs(across)
   mouth=surfaceAt(x+ahead*dx,z+ahead*dz)>0
  }
- let found=(exact||offLane||mouth)&&surfaceAt(x,z)&&vehicleClear(x,z,yaw,true)
+ let found=(exact||inYard||offLane||mouth)&&surfaceAt(x,z)&&vehicleClear(x,z,yaw,true)
  if(exact&&!found){notifyUser('Find clear pavement with room for the car.');return}
  if(!found)for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
@@ -120,7 +121,8 @@ function updateDriver(dt,accel,lateral,braking){
  const b=driverState
  const sub=dt>0?Math.ceil(dt/.015):1,t=dt/sub
  let approach=nearestSegment(x,z,null,true)
- let top=approach.error>1?7.8:approach.road===routes.ee?6.412:approach.road===routes.m?6.13:approach.road===routes.y||approach.road===routes.sm?7.82:approach.road===routes.e?11.9:17.164
+ const inYard=approach.road.serviceEnd!==undefined&&approach.s<=approach.road.serviceEnd
+ let top=inYard||approach.error>1?7.8:approach.road===routes.ee?6.412:approach.road===routes.m?6.13:approach.road===routes.y||approach.road===routes.sm?7.82:approach.road===routes.e?11.9:17.164
  const before=b.v
  let hit=false
  for(let j=0;j<sub;j++){

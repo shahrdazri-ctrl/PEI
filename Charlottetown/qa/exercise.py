@@ -647,7 +647,7 @@ with sync_playwright() as pw:
             print('College service lane',offset,direction,result,flush=True)
             active,drift,distance,speed,retreat,reverse=result
             assert active and drift<.02 and lo<distance<hi
-            if lo>30:assert speed>7
+            if lo>30:assert 7<speed<=7.8
             else:assert speed==0 and reverse<0 and retreat<distance-1
     if 'sciencewalk' in args.test or 'walk' in args.test:
         # Climb between the hydrant and the first handrail to the

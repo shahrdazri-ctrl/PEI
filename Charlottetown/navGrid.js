@@ -329,6 +329,9 @@ function navigationRoute(){
   [318.86,-305.768,2.516],[335.921,-305.333,2.62],[346.54,-304.991,4.385],
   [355.641,-305.141,3.927],[366.52,-306.261,5.348],[374.78,-307.551,5.762],
   ...centre(southCumberlandCuts.slice(1))],5.74,30)
+ // The first two segments share the pickup apron and the service lane.
+ // Keep their yard behaviour even though the route now crosses Grafton.
+ cuSouth.serviceEnd=cuSouth.points[2][3]
  walkLot(euston,127.538,274.8,356.716,375.641)
  walkLot(euston,145.96,162.72,272.34,391.51)
  walkLot(euston,274.8,341.224,355.68,376.734)
