@@ -23,7 +23,7 @@ REQUIRED = {
     'measurements/fitzroy-grade.csv', 'measurements/cumberland-165-ground.csv',
     'README.md', 'PROJECT.md', 'HANDOFF.md', 'guide/home.jpg', 'guide/receiving.jpg',
     'guide/after-f02.jpg', 'guide/after-f03.jpg', 'guide/after-west.jpg', 'guide/after-y08.jpg',
-    'continuation/north.py', 'continuation/north-wall.json', 'Field-Guide.html',
+    'continuation/kent.py', 'continuation/kent-west.json', 'continuation/north.py', 'continuation/north-wall.json', 'Field-Guide.html',
     'guide/before-f02.jpg', 'guide/before-f03.jpg', 'guide/build.py', 'guide/reader.js',
     'guide/print.css', 'continuation/README.md', 'continuation/index.html', 'continuation/review.py',
     'continuation/Photos.md', 'continuation/Views.csv', 'continuation/Picks.csv',
@@ -39,6 +39,7 @@ def main():
     args = parser.parse_args()
     for script in ('coverage.py', 'continuation/review.py'):
         subprocess.run([sys.executable, ROOT / script, '--check'], check=True)
+    subprocess.run([sys.executable, ROOT / 'continuation/kent.py'], check=True)
     files = {p.relative_to(ROOT).as_posix() for pattern in PATTERNS
              for p in ROOT.glob(pattern) if p.is_file()} - SCRATCH
     missing = REQUIRED - files

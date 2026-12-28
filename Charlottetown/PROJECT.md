@@ -1,8 +1,8 @@
-# Charlottetown, from Maloney Drive to Fitzroy Street
+# Charlottetown, from Maloney Drive to Holland College
 
-**A field guide to the Three.js project at version 3.12.0**
+**A field guide to the Three.js project at version 3.13.0**
 
-[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/3169c38f2991ec1e50ad75be9e301354792b4cd8/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
+[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/2f8cf3c6c3e833042dadf545b18ac31a65b5e644/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
 
 ![The starting view toward the light-blue house on Maloney Drive in the Three.js scene](guide/home.jpg)
 
@@ -10,7 +10,7 @@
 
 This project began with a very specific request. Find the light-blue house near the parking area at the far end of Maloney Drive, reconstruct the street around it and make it possible to walk up to the house. That house still sets the opening camera. Press **H** from anywhere in the district to return to it.
 
-The scene now connects **5.216 km of road on 18 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, the approach north on Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. The latest work follows the wall from the ADL receiving steps into the loading yard and extends Weymouth toward Longworth Avenue.
+The scene now connects **5.390 km of road on 19 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, the approach north on Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. The newest section reaches Holland College on Kent Street by way of Cumberland.
 
 The longer-term aim is to build Charlottetown street by street with the visual detail and continuity expected of a high-end open-world environment. This release is a partial, metre-scale exterior model. Its most developed places reward a slow walk. Trees and parked cars can hide the very parts that took several camera positions to understand. Some streets still end at open ground. The [last section](#where-work-stopped) identifies the exact boundary of the latest work.
 
@@ -47,11 +47,12 @@ The first column links to the full table for that camera street. The last column
 | [Fitzroy Street](street-view/fitzroy-street.csv) | 368 m | 36 | 175 | 9,687 | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) |
 | [Ole King Square](street-view/ole-king-square.csv) | 158 m | 15 | 16 | 656 | [Yellow arch at 29](https://www.google.com/maps/@?api=1&map_action=pano&pano=sGkKqMvuksPUtTUhSES7zA&heading=336&pitch=2&fov=73.58) |
 | [Weymouth Street](street-view/weymouth-street.csv) | 166 m | 16 | 34 | 1,443 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
-| [Cumberland Street](street-view/cumberland-street.csv) | 64 m | 12 | 52 | 3,051 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
+| [Cumberland Street](street-view/cumberland-street.csv) | 148 m | 19 | 58 | 3,220 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
+| [Kent Street](street-view/kent-street.csv) | 90 m | 8 | 10 | 248 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
 
-[Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv), [Gay Avenue](street-view/gay-avenue.csv) and [Orlebar Street](street-view/orlebar-street.csv) supply 38 more camera positions and 13 more reference rows. They help check the ends and backs of nearby blocks. They are outside the 18 named routes in this build.
+[Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv), [Gay Avenue](street-view/gay-avenue.csv) and [Orlebar Street](street-view/orlebar-street.csv) supply 38 more camera positions and 13 more reference rows. They help check the ends and backs of nearby blocks. They are outside the 19 named routes in this build.
 
-Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 5,216 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
+Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 5,390 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
 
 ## A walk through the work
 
@@ -113,6 +114,24 @@ Across the block, the [Holland College lot](https://www.google.com/maps/@?api=1&
 
 ## Where work stopped
 
+### Holland College
+
+![Across the lawn and the intersection from Cumberland Street](guide/campus.jpg)
+
+From [Cumberland at Holland College](https://www.google.com/maps/@?api=1&map_action=pano&pano=KlGjQW30EZ8eEt5pNdHuRg&heading=54&pitch=9&fov=95.77), look past the campus sign. The brick piers on the left divide the front of [Montgomery Hall](montgomeryHall.js) into thirteen bays. On the right, the roof of [300 Kent](kentScience.js) rises to a gable above a tall arch. The road in the middle is [Kent Street](kentCampus.js). To drive there, select **Three-way stop at Kent** and turn left from Cumberland.
+
+| [Montgomery Hall front lawn](https://www.google.com/maps/@?api=1&map_action=pano&pano=zfC8rfmRvZkroP0brjY6qw&heading=331&pitch=6&fov=81.91) | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
+| --- | --- |
+| ![The flagpole and path on the lawn in front of Montgomery Hall](guide/montgomery.jpg) | ![The angled stone bay, arched glazing and lamps at 300 Kent](guide/applied.jpg) |
+
+Compare [the hall measurements](measurements/montgomery.json) and [the science building measurements](measurements/kentCollege.json). The same windows photographed from several positions help separate the slope of the road from the height of the building. The model uses 309 observations of 61 points here. Masonry colours, tree outlines, parked vehicles and surfaces behind the buildings still need refinement.
+
+![The walkway, stairs and short courtyard return beside the science building](guide/college-walk.jpg)
+
+Walk between the bollards to reach the [stairs](kentWalk.js). The next pass starts at [Prince of Wales Campus pedestrian entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=lhKy8q9p0mlKd9aFH4RgQQ&heading=137&pitch=0&fov=100). The opposite edge of the walk, the rear courtyard, several homes on Cumberland and the continuation of Kent remain incomplete. See [the campus notes](HANDOFF.md#holland-college-and-kent-street) for matching camera positions.
+
+### ADL and the Weymouth boundary
+
 | ![Two storeys of glazing divided into nine bays with a red band](guide/dairy.jpg) | ![Blue fascia and concrete receiving stairs with open terrain at the right](guide/receiving.jpg) |
 | --- | --- |
 | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) · [Glass corner](adlGlass.js) | [Blue fascia over receiving](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=352&pitch=4.5&fov=81.13) · [Front return](adlFrontSkin.js) |
@@ -144,16 +163,16 @@ The [ADL and Longworth notebook](continuation/README.md) preserves 55 camera set
 
 A useful test of the project is whether someone can ask “Why is that there?” and reach the right photograph. [Model-references.md](Model-references.md) starts from a JavaScript file. [Street-View.csv](Street-View.csv) starts from any observed subject. [Camera-positions.csv](Camera-positions.csv) preserves the sequence and local position of each panorama. The specific Street View links have a panorama ID, heading, pitch and horizontal field of view. An adjacent model link preserves the vertical angle used in 3D. Windows, wires, gutters and a vehicle roof may all be measured in a single photograph.
 
-| Record at 3.12.0 | What is counted |
+| Record at 3.13.0 | What is counted |
 | --- | --- |
-| 541 camera positions | Unique panorama IDs on 22 camera streets, including approaches beyond the visible road. |
-| 448 street-level presets | [places.json](places.json) has 449 entries including the overhead option `From above` at index 4. |
-| 17,850 directed reference rows | 15,061 recorded angles, 1,261 review angles, 1,065 additional angles, 448 named views and 15 level measurement frames. |
-| 3,896 distinct Maps URLs | A single URL can support many features. There are 3,957 distinct model view strings since wide Google links are capped at 100° horizontally. |
-| 530 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
+| 556 camera positions | Unique panorama IDs on 23 camera streets, including approaches beyond the visible road. |
+| 464 street-level presets | [places.json](places.json) has 465 entries including the overhead option `From above` at index 4. |
+| 18,267 directed reference rows | 15,370 recorded angles, 1,349 review angles, 1,069 additional angles, 464 named views and 15 level measurement frames. |
+| 3,985 distinct Maps URLs | A single URL can support many features. There are 4,048 distinct model view strings since wide Google links are capped at 100° horizontally. |
+| 540 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
 | 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
-| 1,495 fitted individual points | [49 measurement files](measurements/) with 10,458 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
-| 671 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
+| 1,556 fitted individual points | [51 measurement files](measurements/) with 10,767 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
+| 681 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 
 The grade and point fits describe consistency between views. Street View imagery can contain stitching errors, changing dates, moving objects and privacy blurs. Camera heights vary. An estimate with three decimal places carries that precision for repeatable joins, with no implication of millimetre accuracy. No measured property lines, floor plans or survey controls support the model. Interiors, inaccessible rear areas and hidden roof faces are outside the reliable coverage. The project cannot substantiate an inch-by-inch match.
 
@@ -161,9 +180,9 @@ The grade and point fits describe consistency between views. Street View imagery
 
 The [JavaScript entry point](src/main.js) creates a Three.js scene, perspective camera and WebGL renderer. The [scene assembly](scene.js) builds the district in shared street coordinates. Small [geometry helpers](geometry.js) create the posts, boards, faces, rails, panes and fittings. The [batching code](batches.js) groups these parts spatially to reduce draw calls and keeps enough ownership data to find the source of a selected surface.
 
-Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [541 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.12.0 light data covers 3,189 geometry cells and 12,244,760 vertex samples.
+Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [556 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.13.0 light data covers 3,283 geometry cells and 12,488,626 vertex samples.
 
-The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 27 crossings, 68 bends, 3,329 swept paths and 21,628 driving samples, with 565 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
+The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 28 crossings, 70 bends, 3,427 positions along turns, 27,416 lateral offsets, 22,344 driving samples and 1,432 access and boundary samples, with 571 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
 
 ## Project history
 
@@ -178,5 +197,7 @@ The [navigation grid](navGrid.js) describes walkable space and road connections 
 | [3.10.0](https://github.com/shahrdazri-ctrl/PEI/commit/b87529d3f5e19b131dbd7e23f16039a2116ec853) | 425 named views, the slope to Cumberland, the crossing, Hashem’s, the college lot and detailed vegetation. |
 | [3.11.0](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) | 436 named views, the ADL office, rebuilt lighting and links to the latest sources. [Download this exact HTML](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html). |
 | [3.12.0 geometry](https://github.com/shahrdazri-ctrl/PEI/commit/3ca9db3c5deccc7e7ac166015fe9afade8c9c53e) | Three ADL window banks, the loading yard, the stone return and another 41.5 m on Weymouth. |
+| [3.12.1 driving](https://github.com/shahrdazri-ctrl/PEI/commit/deeb160f2da88bc061fc049a4883ef55a38ebad3) | Parking aisles, drive cuts and junctions follow the modeled pavement. |
+| [3.13.0 campus](https://github.com/shahrdazri-ctrl/PEI/commit/2f8cf3c6c3e833042dadf545b18ac31a65b5e644) | Cumberland reaches Kent, with Montgomery Hall, the science building, the pedestrian entrance and broader lot access. |
 
 [Full commit history](https://github.com/shahrdazri-ctrl/PEI/commits/main/) · [Reference workflow](README.md#adding-a-location) · [Handoff and release checks](HANDOFF.md#release-checklist) · [Next view on Weymouth](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100)

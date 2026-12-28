@@ -68,8 +68,8 @@ def chapter(name, key):
                     '" tabindex="0">' + m[0] + '</div>', result, flags=re.S)
     # The regular chapter navigation already gives access to these shortcuts.
     if key == 'project':
-        result = result.replace('Maloney Drive to Fitzroy Street</h1>',
-                                'Maloney&nbsp;Drive to Fitzroy&nbsp;Street</h1>')
+        result = result.replace('Maloney Drive to Holland College</h1>',
+                                'Maloney&nbsp;Drive to Holland&nbsp;College</h1>')
         result = re.sub(r'<p><strong>A field guide .*?</strong></p>\n', '', result, count=1)
         result = re.sub(r'<p><a [^\n]+Download this viewer[^\n]+</p>\n', '', result, count=1)
     return result.replace('↗', '<span class="out" aria-hidden="true">→</span>')

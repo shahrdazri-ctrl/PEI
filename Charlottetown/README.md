@@ -1,6 +1,12 @@
 # Charlottetown in Three.js
 
-[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.12.0](https://github.com/shahrdazri-ctrl/PEI/raw/3169c38f2991ec1e50ad75be9e301354792b4cd8/Charlottetown/Charlottetown.html)
+[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.13.0](https://github.com/shahrdazri-ctrl/PEI/raw/2f8cf3c6c3e833042dadf545b18ac31a65b5e644/Charlottetown/Charlottetown.html)
+
+**Version 3.13.0** connects Cumberland Street to Kent Street at Holland College. Press **M** and search for **Cumberland at Holland College** to see Montgomery Hall and the Centre for Applied Science and Technology across the street from one another. Try **300 Kent Street entrance** to inspect the entrance.
+
+Press **C** to drive. You can now start in a clear parking aisle, turn across a junction and enter driveways, service yards, faded asphalt lots and wide concrete aprons. Allow room for the whole car to clear parked vehicles, gates and other obstacles.
+
+[Campus handoff](HANDOFF.md#holland-college-and-kent-street) · [Pavement and collisions](navGrid.js) · [Driving checks](qa/topology.js)
 
 **Version 3.12.0** adds all three ADL window banks, the industrial yard and the lower stone wall on Weymouth. In Places, choose **Four blue blinds at ADL** for [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), **Overhead door at the dairy** for [Y08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=273&pitch=3&fov=86.83) or **Lane split on Weymouth** for [W36](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100). The [new roadway](weymouthDairy.js) ends at the third broken white line before Longworth. Read the [current boundary notes](HANDOFF.md#current-boundary-on-weymouth) before adding the next section.
 
@@ -57,7 +63,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 5.216 km of connected routes on eighteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 5.390 km of connected routes on nineteen streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -69,11 +75,12 @@ The current build has 5.216 km of connected routes on eighteen streets. These ar
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
 | Euston Street | 108 m | Hillsborough Street | 208 m |
 | Fitzroy Street | 368 m | Ole King Square | 158 m |
-| Weymouth Street | 166 m | Cumberland Street | 64 m |
+| Weymouth Street | 166 m | Cumberland Street | 148 m |
+| Kent Street | 90 m | | |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 541 distinct Google Street View positions and 448 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 556 distinct Google Street View positions and 464 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 The [Pond Street photo table](street-view/pond-street.csv) follows the road on both sides of Queen. At the **Solar crossing at Queen and Pond**, turn toward **White garage and chain link** and **15 Pond Street**. Around the bend, try **Community mailboxes on Pond** and **Twin gables on Pond**. Turn to **Pond wing and wooden ramp** or **Black stairs on the gable end** to see the additions on opposite sides. Continue to **School zone on Pond** and the stop at Spring Park Road. The road is connected, with gaps still to fill in the surrounding buildings.
 
@@ -278,7 +285,7 @@ probes.py samples the modeled scene for approximate local reflections. Each outp
 - The offline light bake keeps samples in `.cache/` between edits. It retraces changed geometry and nearby surfaces within reach of the rays. The viewer needs only the files under `assets/`. Use `python3 bake.py --rays 64 --ground 32 --fresh` to rebuild the cache or add `--no-cache` to bypass it.
 - `python3 qa/light_cache.py` compares incremental and full lighting after geometry and foliage changes, including an atlas resize.
 - `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.
-- `npm test` checks Street View references, vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Add `--bounds` to inspect adjoining building volumes.
+- `npm test` checks Street View references, vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Each bend must have a continuous clear arc with a metre of steering room on either side. The test samples offsets at 25 cm intervals. Add `--bounds` to inspect adjoining building volumes.
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
 - With the development server running, `python3 qa/three.py` verifies the scene, renderer, camera and draw calls and captures wide and portrait overhead views. Use `--url` if Vite selected a port other than 5173.
 - With Playwright and Chromium installed, run `python3 qa/check.py 2 0 4 10 19 --smoke`. Add `--compare` to test the online comparison. Images go to qa/frames/.
