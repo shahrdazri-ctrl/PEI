@@ -4,6 +4,14 @@
 
 The 26,947,934-byte standalone SHA-256 is `44b108c8199091188036ee054aaf148bec2e0216b77e61f8fbf7447748c0ef60`. The network covers 6.046 km on 21 streets, excluding the 90 m roadwork on Edward and 47 m of campus service lane. The bake includes 3,676 cells, 15,194,168 vertex samples and 599 probes. The register covers 671 location files, 680 named street views and 30,307 records. All 3.20.0 direct links and model views remain in the register.
 
+## Behind the two benches on the Cumberland walk
+
+After 3.21.0 use the study build. Compare [Recessed service door behind the benches](https://www.google.com/maps/@?api=1&map_action=pano&pano=0aK0Ir1yn50yAQcqXTFU_w&heading=133&pitch=-2&fov=25.5) · [Model](http://localhost:5173/#sv=0aK0Ir1yn50yAQcqXTFU_w,133,-2,14.882) with [Green cabinets between masonry screens](https://www.google.com/maps/@?api=1&map_action=pano&pano=jPiu6yZEhD2mUnLiWZZVxQ&heading=162&pitch=-1&fov=26.45) · [Model](http://localhost:5173/#sv=jPiu6yZEhD2mUnLiWZZVxQ,162,-1,15.559). The three cap ends fit near X 295.45 m, Z 285.87, 288.98 and 291.25 m. The unequal gaps expose different amounts of each cabinet. The [survey](measurements/campusService.json) adds 23 landmarks from 134 observations with median RMS error 1.72 pixels. The cabinet depth, hidden back wall and shrubs are less certain than the coping.
+
+From [Brown double doors by the benches](https://www.google.com/maps/@?api=1&map_action=pano&pano=lhKy8q9p0mlKd9aFH4RgQQ&heading=150&pitch=-2&fov=25.7) · [Model](http://localhost:5173/#sv=lhKy8q9p0mlKd9aFH4RgQQ,150,-2,15.108), follow the walk past the corner to the dark door. The floor of the return shares the Montgomery datum. The path rises locally to meet the sill. Run `npm run test:grade` for both thresholds and `python3 qa/exercise.py --test mallwalk` for the round trip. Compare [Pair of fans on the high corner](https://www.google.com/maps/@?api=1&map_action=pano&pano=jPiu6yZEhD2mUnLiWZZVxQ&heading=168.5&pitch=8&fov=25.84) · [Model](http://localhost:5173/#sv=jPiu6yZEhD2mUnLiWZZVxQ,168.5,8,15.191) with the view from the opposite end of Kent. Only the tops of the cowls are visible. Their supports and the roof surface below them are estimates.
+
+Continue at the next brick corner beyond the cabinets. Look for the paired groups of windows and the garage facing the asphalt, then survey the trailer, the green stack and the edge of the pavement. Confirm the far drive from additional positions before joining it to another street.
+
 ## Turning room and access in 3.21.0
 
 At Orlebar and Gerald the default **C** start eases toward the centre in the final eight metres. The utility pole and hydrant guards still stop the vehicle on contact. Run `python3 qa/exercise.py --test geraldstart` for all four approaches, including **Shift+C** from the same positions. Run `npm run test:roads` for 870 powered turns, including early and late inputs. The turn sweep isolates steering from moving traffic. Run `npm run test:traffic` separately.
@@ -16,7 +24,7 @@ Compare [Parking restriction beside hydrant](https://www.google.com/maps/@?api=1
 
 Follow **Turn in the upper handrail** to the second flight and **Stone tiers at the maple** to see the two flights together. The intermediate joints, the number of risers and the planting behind the rail are estimates. Earlier views west of Cumberland expose the foot of the stairs. They put it about 0.4 m below the current mall paving. Keep a continuous grade here until the landing and lawn can be measured from the other side. The [survey](measurements/campusTerrace.json) retains those observations. The views west of Cumberland in the kentWalk source register help distinguish the tiers from the treads.
 
-After `npm run study`, use `python3 qa/exercise.py --test sciencewalk mallwalk collegeyard courtwalk` to check the approach to the upper door, descent to the mall, the service lane and the residence paths. Continue on the far side of the lane. The planted bed, low brick ends and trailer behind the maple need a wider baseline. Check the far end of the asphalt for through access from the next street. Keep both pairs of hoops in place.
+After `npm run study`, use `python3 qa/exercise.py --test sciencewalk mallwalk collegeyard courtwalk` to check the approach to the upper door, descent to the mall, the service lane and the residence paths. Check the far end of the asphalt for through access from the next street. Keep both pairs of hoops in place.
 
 ## Service lane behind the Cumberland crossing
 

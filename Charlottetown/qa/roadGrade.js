@@ -109,7 +109,14 @@ near(approach,actual(end)-2.279)
 near(terrain.floor('kentAdultEntry.js')+1.2+.4235-approach,.1425)
 // Match the unobstructed road and the walk-level entrance on west Kent.
 near(actual(248,249),gradient*(248-start)-.78)
-near(actual(290,281),gradient*(290-start)-3.148)
+// The back path climbs from the double doors to the service sill.
+// Include the height of the slab above the terrain in each check.
+const lowerDoor=terrain.floor('kentWalkDoor.js')+1.2-.126
+const serviceDoor=terrain.floor('kentReturn.js')+1.2-.079
+near(actual(290,281),gradient*(290-start)-2.848895497)
+near(actual(291.012,280.497)+.064,lowerDoor,.04)
+near(actual(291.621,285.303)+.079,serviceDoor,.02)
+near(terrain.floor('kentScreens.js'),terrain.floor('kentReturn.js'))
 for(let x=179;x<=303;x+=.1){
  for(let z of [240,249,258,267,281])assert.ok(Math.abs(actual(x,z)-actual(x-.1,z))<.025)
 }

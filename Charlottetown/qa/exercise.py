@@ -494,10 +494,12 @@ with sync_playwright() as pw:
         assert result<.023
     if 'mallwalk' in args.test or 'walk' in args.test:
         # Approach from Kent between the hoops, take the side path and
-        # return to the mall. Walk up to the brick wall under the sashes.
+        # check the double doors and the recessed service entrance before
+        # returning to the mall and the brick wall under the sashes.
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[308.16,255.5],[308.16,260.3],[307.62,269.52],[307.62,280.061],
-            [291.447,280.061],[307.62,280.061],[307.62,282.52],[308.13,293.6],
+            [291.447,280.061],[291.447,280.53],[292.034,280.53],[292.034,282.718],
+            [291.643,284.878],[292.034,282.718],[292.034,280.53],[307.62,280.061],[307.62,282.52],[308.13,293.6],
             [308.13,296.92],[308.288,299.36],[308.845,302.76],[308.845,311.23],[308.845,302.76],[308.288,299.36],[308.288,296.92],
             [314.403,296.92],[314.403,297.838]]
             .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
