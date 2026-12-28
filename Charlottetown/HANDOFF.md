@@ -1,8 +1,8 @@
-# Continuing Charlottetown from 3.18.0
+# Continuing Charlottetown from 3.19.0
 
-[Download 3.18.0](https://github.com/shahrdazri-ctrl/PEI/raw/b5c2e45f4d5463b5e6c53e8725606d7db8f29224/Charlottetown/Charlottetown.html) · [Kent parking](https://github.com/shahrdazri-ctrl/PEI/commit/86018192e20fbfcb8787a66a96ee2daed2026865) · [Glancing turns](https://github.com/shahrdazri-ctrl/PEI/commit/803630f13dd66d3e887a54fd0c5af66afa6b2684) · [College residence](https://github.com/shahrdazri-ctrl/PEI/commit/ea0c160200627932ab2299d33dfcd79eec406113) · [Previous viewer](https://github.com/shahrdazri-ctrl/PEI/raw/2e0d90adba0e101d7b214ec5abc5575705acce8c/Charlottetown/Charlottetown.html)
+[Download 3.19.0](https://github.com/shahrdazri-ctrl/PEI/raw/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926/Charlottetown/Charlottetown.html) · [Cedar duplex](https://github.com/shahrdazri-ctrl/PEI/commit/9701319bcfb64efabf170ed08d80298ac3868eb4) · [Ghiz Park](https://github.com/shahrdazri-ctrl/PEI/commit/b74039d2ae78edef7cd107edfc9db9c7fd0b378f) · [Edward roadwork](https://github.com/shahrdazri-ctrl/PEI/commit/9b3eb9d9f54e7e73f8183f43fc1c526a573369ad) · [Previous viewer](https://github.com/shahrdazri-ctrl/PEI/raw/b5c2e45f4d5463b5e6c53e8725606d7db8f29224/Charlottetown/Charlottetown.html)
 
-The 26,138,806-byte standalone SHA-256 is `7fb83f3204c8f1ad9913f1f7f51a2d4b483d92455fe0929b5496396c3e8e3e7b`. The network covers 6.032 km on 21 streets. The build uses 3,592 cells, 13,975,311 vertex samples and 599 probes. The register includes 618 location files, 578 named street views and 25,271 records. All 3.17.0 direct links and model views remain in the register.
+The 26,446,671-byte standalone SHA-256 is `8e3e4a1b7420dbd8c2bdfef3bd61b71219590e5c94c504136b72ba7747cdfc44`. The road network covers 6.032 km on 21 streets. The 90 m construction site is separate from the through routes. The bake includes 3,625 cells, 14,592,970 vertex samples and 599 probes. The register covers 636 location files, 616 named street views and 26,791 records. All 3.18.0 direct links and model views remain in the register.
 
 ## The cedar duplex at 47 and 49 Edward
 
@@ -22,7 +22,7 @@ The [park measurements](measurements/ghizGate.json) cover 53 details in 403 obse
 
 Run `python3 comparison_heights.py --check`, `npm run test:grade`, `node qa/topology.js --pavement`, `npm run study` and `python3 qa/exercise.py --test park works edward`. The walker must get from Kent to the second bend and back without slipping sideways. The gravel is pedestrian ground. Keep the crossing asphalt clear through all the tested headings and the park entrance posts solid. The large detached pavement component is the roadbed behind the photographed Edward closure. The remaining eight smaller patches reconnect when the test omits parked vehicles.
 
-## Edward Street roadwork after 3.18.0
+## Edward Street roadwork
 
 The source now includes 90 m of stripped roadbed south of Kent at the college residence. The [roadbed](edwardWorks.js) is a separate running surface behind the photographed closure. Leave the traffic routes at 6.032 km. The standalone and lighting still represent 3.18.0 until the next bake and export.
 
