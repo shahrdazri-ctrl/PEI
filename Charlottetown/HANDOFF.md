@@ -1,8 +1,14 @@
-# Continuing Charlottetown from 3.20.0
+# Continuing Charlottetown from 3.21.0
 
-[Download 3.20.0](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html) · [Blue corner](https://github.com/shahrdazri-ctrl/PEI/commit/21e6cbb4b57e317697d11b8fdcc0dcc06e5ce0df) · [50 Edward](https://github.com/shahrdazri-ctrl/PEI/commit/2c0e8ac3a7b9479af0b421e7ac0aa3f5c78de08f) · [52 Edward](https://github.com/shahrdazri-ctrl/PEI/commit/fd4ba1e1f592392875f7c5e937a23fb0b034bbb9) · [Parking](https://github.com/shahrdazri-ctrl/PEI/commit/f5a79a916598978cf9099cfb04a77df1698d2c50) · [Previous viewer](https://github.com/shahrdazri-ctrl/PEI/raw/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926/Charlottetown/Charlottetown.html)
+[Download 3.21.0](https://github.com/shahrdazri-ctrl/PEI/raw/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc/Charlottetown/Charlottetown.html) · [Gerald turns](https://github.com/shahrdazri-ctrl/PEI/commit/bd0939d33716628dfd18328f0a1c0baecc1495b7) · [Terrace](https://github.com/shahrdazri-ctrl/PEI/commit/71f0d090c92d1875a908a9d1dfdbd8eb30a0f00a) · [Lane](https://github.com/shahrdazri-ctrl/PEI/commit/95379120cdcf4029971d630ec9ddd627a2a20f4d) · [Mall](https://github.com/shahrdazri-ctrl/PEI/commit/189d7e0bd857aeddf7c99921062c078ef2dd5ff8) · [Court](https://github.com/shahrdazri-ctrl/PEI/commit/f5b2afb2c3633a83e9138e749890f0365759c29a) · [Previous viewer](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html)
 
-The 26,788,577-byte standalone SHA-256 is `af2ef69d2760c36ef058bfe9e16e35e45692bd025a5237934e9f2dc0c7d1fb21`. The network covers 6.046 km on 21 streets, excluding the 90 m roadwork on Edward. The bake includes 3,657 cells, 15,104,145 vertex samples and 599 probes. The register covers 664 location files, 654 named street views and 28,934 records. All 3.19.0 direct links and model views remain in the register.
+The 26,947,934-byte standalone SHA-256 is `44b108c8199091188036ee054aaf148bec2e0216b77e61f8fbf7447748c0ef60`. The network covers 6.046 km on 21 streets, excluding the 90 m roadwork on Edward and 47 m of campus service lane. The bake includes 3,676 cells, 15,194,168 vertex samples and 599 probes. The register covers 671 location files, 680 named street views and 30,307 records. All 3.20.0 direct links and model views remain in the register.
+
+## Turning room and access in 3.21.0
+
+At Orlebar and Gerald the default **C** start eases toward the centre in the final eight metres. The utility pole and hydrant guards still stop the vehicle on contact. Run `python3 qa/exercise.py --test geraldstart` for all four approaches, including **Shift+C** from the same positions. Run `npm run test:roads` for 870 powered turns, including early and late inputs. The turn sweep isolates steering from moving traffic. Run `npm run test:traffic` separately.
+
+Run `node qa/topology.js --pavement` for the 20 cm scan. Two substantial surfaces remain separate. The 215 m² campus lane is behind the hoops. The 1,061 m² roadbed on Edward is behind the construction blocks. The other eight pockets larger than 5 m² reconnect when parked cars are omitted. Check the actual obstacle before changing the drivable surface or a vehicle placement.
 
 ## Upper science entrance at 300 Kent
 
@@ -34,7 +40,7 @@ The development source continues behind the service yard. Start at [Look through
 
 Open [Utility housings below the service yard](https://www.google.com/maps/@?api=1&map_action=pano&pano=zXGVABQhmIwYsnHM2-CAOQ&heading=173.5&pitch=-3.5&fov=29.91) · [Model](http://localhost:5173/#sv=zXGVABQhmIwYsnHM2-CAOQ,173.5,-3.5,17.657) and [Three posts beside the residence walk](https://www.google.com/maps/@?api=1&map_action=pano&pano=zXGVABQhmIwYsnHM2-CAOQ&heading=168&pitch=-4&fov=35.59) · [Model](http://localhost:5173/#sv=zXGVABQhmIwYsnHM2-CAOQ,168,-4,21.143). The two housings stand between groups of shrubs. The [local grade](src/roadGrade.js) follows the three measured post bases at X 413 m. The [roof cap](kentResidence.js) visible in [Brick stack over the back door](https://www.google.com/maps/@?api=1&map_action=pano&pano=neweqfcJcWUE4CFy0Y1RJA&heading=147&pitch=7&fov=34.34) · [Model](http://localhost:5173/#sv=neweqfcJcWUE4CFy0Y1RJA,147,7,20.369) appears clearly from just one station. The assumed depth of the stack is Z 320.8 m. Check [Roof over the inner court](https://www.google.com/maps/@?api=1&map_action=pano&pano=g0WZlDWuHw2jodmGtx2vNQ&heading=140&pitch=7&fov=30.51) · [Model](http://localhost:5173/#sv=g0WZlDWuHw2jodmGtx2vNQ,140,7,18.022) for the dark vent on the farther slope. Trees and the distant tower still need a baseline.
 
-After `npm run study`, run `python3 qa/exercise.py --test courtwalk service` to enter from Kent, pass the cart, walk under the canopy and across the grass to the rear door, return, and test the two drives into the adjoining yard. Check the new work in the study build until the next lighting bake and release. The next section is described above.
+After `npm run study`, run `python3 qa/exercise.py --test courtwalk service` to enter from Kent, pass the cart, walk under the canopy and across the grass to the rear door, return, and test the two drives into the adjoining yard. The next section is described above.
 
 ## North Edward parking and access
 
