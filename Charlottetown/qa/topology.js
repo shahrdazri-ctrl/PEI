@@ -245,6 +245,20 @@ for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
 }
 // Reach the glazed doors from Kent and climb the eastern platform.
+// Approach both doors without crossing the rail. Reach the dock from
+// the short concrete flight on its west end.
+for(let [x,end] of [[401.536,234.071],[403.941,234.071],[412.841,232.253]]){
+ let h=0
+ for(let z=239.603;z>end;z-=.046){
+  const pt=axis(euston,x,z),y=localBank(...pt)
+  if(meets(...pt)||!canVisit(...pt)||Math.abs(y-h)>.249)throw Error('Kent service approach '+[x,z,y,h])
+  h=y
+ }
+ if(h<.343)throw Error('Missing landing at '+x)
+}
+for(let [x,z] of [[402.704,234.16],[405.04,233.51],[407.41,234.84],[421.12,231.79],[418.12,233.31]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing obstruction at 317 '+[x,z])
+}
 for(let [x,end] of [[374.45,213.956],[392.611,227.839]]){
  let height=0
  for(let z=240.116;z>end;z-=.047){

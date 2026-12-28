@@ -32,7 +32,15 @@ export function createRoadGrade(profile){
   const well=.46*ramp((u-180)/8)*(1-ramp((u-205)/11))*ramp((v-203)/14)*ramp((240-v)/5.75)
   // The Adult Education steps land below the connector terrace.
   const entry=.216*ramp((u-365)/7)*(1-ramp((u-378)/8))*ramp((v-208)/5)*(1-ramp((v-217)/9))
-  const lawn=-old-(west-old)*weight+bank-well-entry
+  let lawn=-old-(west-old)*weight+bank-well-entry
+  // The eastward descent slows near Edward. Hold the lawn by the two
+  // doors and ease to the dock without changing the earlier deck at 305.
+  if(u>377.42){
+   const descent=.026*Math.min(u-377.42,54)+.014*Math.max(0,Math.min(u-431.42,29))+.006*Math.max(0,Math.min(u-460.42,31))
+   const apron=ramp((u-392)/9)*(1-ramp((u-421)/17))*ramp((v-198)/20)*(1-ramp((v-235)/6))
+   lawn-=descent*Math.max(ramp((u-392)/9),ramp((v-233)/7))*ramp((v-181)/19)
+   lawn-=apron*(lawn+3.672+.021*Math.max(0,u-410))
+  }
   return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
  function at(x,z){
@@ -49,7 +57,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js','cumberland154.js','cumberland154Door.js','cumberland154Balconies.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -95,7 +103,7 @@ export function createRoadGrade(profile){
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
   const hi=height(u-r)*ramp((v-r-15)/69)
-  const extra=u+r>145&&v+r>181?3.86:0
+  const extra=u+r>145&&v+r>181?(u+r>377?5.86:3.86):0
   return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+extra+.231]
  }
  const glsl=`
@@ -117,7 +125,14 @@ export function createRoadGrade(profile){
    float datum=${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
    float well=.46*smoothstep(180.,188.,u)*(1.-smoothstep(205.,216.,u))*smoothstep(203.,217.,v)*(1.-smoothstep(234.25,240.,v));
    float entry=.216*smoothstep(365.,372.,u)*(1.-smoothstep(378.,386.,u))*smoothstep(208.,213.,v)*(1.-smoothstep(217.,226.,v));
-   return mix(-mix(old,west,weight)+bank-well-entry+datum,${(height(end)+1.786).toFixed(8)},terrace);
+   float lawn=-mix(old,west,weight)+bank-well-entry;
+   if(u>377.42){
+    float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
+    float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));
+    lawn-=descent*max(smoothstep(392.,401.,u),smoothstep(233.,240.,v))*smoothstep(181.,200.,v);
+    lawn-=apron*(lawn+3.672+.021*max(0.,u-410.));
+   }
+   return mix(lawn+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }
  `
  function place(object){

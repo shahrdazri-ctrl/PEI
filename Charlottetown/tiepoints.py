@@ -33,6 +33,11 @@ def campus_drop(u,v):
     well=.46*ramp((u-180)/8)*(1-ramp((u-205)/11))*ramp((v-203)/14)*ramp((240-v)/5.75)
     entry=.216*ramp((u-365)/7)*(1-ramp((u-378)/8))*ramp((v-208)/5)*(1-ramp((v-217)/9))
     lawn=old+(west-old)*weight-bank+well+entry
+    if u>377.42:
+        descent=.026*min(u-377.42,54)+.014*min(rise(431.42),29)+.006*min(rise(460.42),31)
+        apron=ramp((u-392)/9)*(1-ramp((u-421)/17))*ramp((v-198)/20)*(1-ramp((v-235)/6))
+        lawn+=descent*max(ramp((u-392)/9),ramp((v-233)/7))*ramp((v-181)/19)
+        lawn+=apron*(3.672+.021*rise(410)-lawn)
     terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
     if not terrace:
         return lawn

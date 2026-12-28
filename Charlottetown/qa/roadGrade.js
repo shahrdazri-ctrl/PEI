@@ -133,3 +133,13 @@ for(let [u,v,level] of [[202,231,4.33],[199,235,4.0],[208,234,4.06],[214,231,4.5
 for(let name of ['kentAdult','kentAdultEnd','kentAdultEntry','kentAdultDeck','kentAdultPost','kent277','kentWellness','kentRamp','kentWhite','kentSideDoor','weymouth158','weymouth158Porch','weymouth158Stair','weymouth164','weymouth164Entry','weymouth166','cumberland151','cumberland151Steps','cumberland161','cumberlandShed']){
  near(terrain.floor(name+'.js'),actual(end)-3.76)
 }
+
+// Street View features shared between the riser, gable and cold room
+// constrain the eastward change relative to the first Kent camera.
+for(const [x,z,eye] of [[377.422,246.54,1.74],[387.579,246.544,1.47],[397.651,246.583,1.226],
+ [407.644,246.512,.94],[417.275,246.354,.701],[430.888,245.968,.369],[457.522,241.581,.12]]){
+ near(actual(x,z)-actual(end)+5.11,eye,.045)
+}
+for(let x=378;x<512;x+=.125)near(actual(x,246),actual(x+.125,246),.0034)
+near(actual(402,234),actual(end)-3.672)
+for(let file of ['kent317','kent317Door','kent317Dock'])near(terrain.floor(file+'.js'),actual(end)-3.76)

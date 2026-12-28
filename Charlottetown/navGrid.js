@@ -298,6 +298,7 @@ function navigationRoute(){
  const ed=corridor('Edward Street',edward,centre(edwardCuts),4.936,40)
  walkLot(euston,379.9,514,237.4,257.05)
  walkLot(euston,396.23,411.23,254,272.36)
+ walkLot(euston,391.53,421.87,229.62,240.18)
  walkLot(euston,408.82,442.18,233.76,242.4)
  walkLot(euston,422.04,437.03,227.36,234.06)
  walkLot(euston,431.19,436.48,218.25,228.18)
