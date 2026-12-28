@@ -1,7 +1,7 @@
 // Street View source: The balcony above the garage (see Street-View.csv)
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=u02XmDigVDjAihl4_MDQAQ&heading=3&pitch=5&fov=43.35
 // This dormer extends beyond the main wall, with its door above
-// the sliding garage door. Work in the west elevation, looking east.
+// the paired hinged garage doors. Work in the west elevation, looking east.
 const terrace=group(-5.818,0,-6.534,-pi/2,q)
 function shopLattice(owner,start,end,y,height,z,colour,step=.168){
  // Clip both sets of boards against the four edges of a panel.

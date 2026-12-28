@@ -37,6 +37,8 @@ export function createRoadGrade(profile){
  level(279.921,'fitzroyLaneShed')
  level(292.064,'fitzroyCorner fitzroyCornerPower fitzroyCornerRoof fitzroyCornerStairs fitzroyCornerPump fitzroyCornerSashes cumberland165Windows cumberland165Porch cumberland165Doors cumberland165Pumps')
  level(294.359,'hashem hashemRoof hashemRear hashemWindows hashemDormer hashemBalcony hashemGlass hashemDisplay hashemSign hashemPump hashemPower hashemService hashemSteps hashemPorch hashemDoor hashemWing hashemGrocery hashemBillboard hashemRamp hashemHose hashemConduit hashemStair hashemLanding')
+ level(286.778,'hashemGarage hashemGarageRoof hashemGarageDoors')
+ level(289.326,'hashemPassage')
  function offset(x,y,z,floor){
   const ground=at(x,z)
   if(floor===undefined)return ground
