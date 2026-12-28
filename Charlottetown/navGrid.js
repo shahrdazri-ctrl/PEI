@@ -337,6 +337,8 @@ function navigationRoute(){
  walkLot(fitzroy,-33.619,-9.37,-16.593,-7.735)
  walkLot(fitzroy,24.345,31.76,-23.02,-4.023)
  walkLot(fitzroy,7.964,28.886,4.406,9.551)
+ walkLot(root,-418.11,-391.14,606.82,627.43)
+ walkLot(root,-408.15,-375.04,594.72,597.6)
  walkLot(euston,-50.322,91.06,-5.078,9.29)
  walkLot(euston,-12.011,10.836,-8.731,10.411)
  walkLot(euston,-6.835,8.937,-12.821,-4.793)

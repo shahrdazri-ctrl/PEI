@@ -29,7 +29,7 @@ const orlebarCuts=[[-427.85,599.073,607.346],[-422.15,598.986,607.174],[-419.33,
  // Carry the asphalt beneath the concrete panels at the curb cuts.
  // The second and third share a drop but have a strip of turf between.
  for(const [l,u,z,end,c] of [[-403.881,-400.527,596.337,598.273,0x8f7e72],
-  [-388.437,-383.619,596.077,597.989,0x83726b],[-383.322,-379.708,587.28,597.34,0xa89b93]]){
+  [-388.437,-383.619,596.077,597.989,0x83726b],[-383.322,-379.708,589.71,597.34,0xa89b93]]){
   apronLot(root,l,u,z,end,c,'road',.0373)
   ribbon(root,l+.053,z,l+.067,end,.094,0x847669,'lot',.0387)
  }

@@ -4,7 +4,10 @@
 // than the pale facade seen from the adjoining lane. The narrow entrance
 // faces Euston. Its white corner panel wraps around the return window.
 {
- const p=euston,q=group(52.397,0,-6.587,0,p)
+ // Hold the Euston corner while turning the return to follow the
+ // Orlebar sill and shortening it to the gate. Keep all assemblies.
+ const p=euston,q=group(52.554,0,-7.791,-.257,p)
+ q.scale.z=.779
  const w=9.483,d=16.612,h=7.303,rise=4.671
  const warm=0xefece5,pale=0xe3ded2,ink=0x353339,slate=0x4a4947,black=0x23242b
  const saved=seed
@@ -98,7 +101,7 @@
   for(let j=0;j<4;j++)box(q,u,.668+.028*j,.291,.149,.012,.027,0x777775)
  }
  for(let j=0;j<3;j++)box(q,0,.293-.096*j,.286+j*.311,1.193+j*.294,.583-.191*j,.403,0xb89981,'cement')
- borderPath(q,.038,.933,.029,2.196,1.481,0xd6c5af,.041)
+ borderPath(q,.038,.933,.029,4.39,1.481,0xd6c5af,.041)
  apronLot(q,-1.12,4.797,.197,2.227,0xa88d73,'lot',.0231)
  for(let i=0;i<132;i++){
   let x=range(1.226,4.68),z=range(.379,2.079)
@@ -119,6 +122,11 @@
  // Orlebar side, with a board return, paired lights and a high dormer.
  boards(east,-8.27,-5.754,.677,7.23)
  boards(east,1.378,3.228,1.618,6.524)
+ boards(east,6.322,8.234,1.522,6.487)
+ const paneSeed=seed
+ light(east,7.295,2.396,.855)
+ light(east,7.295,5.745,.855)
+ seed=paneSeed
  box(east,-7.014,4.152,.127,2.537,.092,.118,warm)
  for(let y of [2.396,5.745]){
   light(east,-7.186,y,.932)
@@ -126,8 +134,8 @@
  }
  wallLamp(east,-3.219,4.151)
  wallLamp(east,5.994,4.068)
- entryGlass(east,5.173,.626,.065,warm)
- steps(east,5.173,.153,.584,1.219,3,.241,null)
+ entryGlass(east,4.137,.626,.065,warm)
+ steps(east,4.137,.153,.584,1.219,3,.241,null)
  const loft=group(-1.884,0,.071,0,east)
  box(loft,0,8.139,-1.854,3.335,1.957,3.916,warm,'side')
  gable(loft,3.326,3.681,9.057,1.286,warm,slate,null,'tin')

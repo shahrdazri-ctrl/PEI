@@ -67,7 +67,19 @@
  apronLot(p,-346.294,-340.973,40.941,62.002,0x8f7e72,'road')
  park(p,-343.514,45.924,.038,0xe8e7dc)
  apronLot(p,-329.027,-324.159,41.474,62.19,0x83726b,'road')
- park(p,-326.875,47.426,pi-.078,0x2e333b,1)
+ park(p,-326.875,47.426,-.078,0x2e333b,1)
  gardenPickets(p,-324.677,45.408,-324.471,57.534,1.27,wood,.124)
+ // The white wagon stands at the curb beyond the west drive.
+ park(root,-396.53,599.169,-pi*.5-.035,0xe6e8e7,1)
+ // The garage front is visible above the white sedan from the gate.
+ // Its hidden rear depth is estimated from the drive.
+ const garage=group(-402.65,0,578.412,-.013)
+ house(garage,3.731,5.172,2.518,1.279,0x71818d,false,0x464449)
+ box(garage,0,1.195,.063,3.118,2.427,.132,white)
+ box(garage,0,1.162,.142,2.869,2.288,.047,0x56565a)
+ for(let j=1;j<7;j++)box(garage,0,.32*j,.171,2.871,.024,.021,0x3e4147)
+ box(garage,0,1.937,.175,2.849,.379,.047,0x373941,'glass')
+ for(let k=-2;k<=2;k++)box(garage,k*.548,1.934,.204,.031,.376,.024,0x6c7072)
+ gableVent(garage,0,2.901,.266)
  shade(p,-336.747,57.616,19.013,15.812)
 }

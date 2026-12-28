@@ -111,9 +111,17 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
-for(const [x,end] of [[-402.24,587],[-386.21,587],[-381.648,589]]){
+for(const [x,end] of [[-402.24,587],[-386.21,587],[-381.648,592]]){
  for(let z=601;z>=end;z-=.25)checkDrive('Orlebar dropped curb',x,z,0,true,root)
 }
+// The green house's raised porch ends this apron. The full length
+// of the parking space is usable up to the projecting lattice.
+checkDrive('Green porch',-381.648,591.75,0,false,root)
+for(let z=601;z>=592;z-=.25)checkDrive('Green west tyre track',-382.021,z,0,true,root)
+checkDrive('Wagon beside 9',-396.53,599.169,Math.PI/2,false,root)
+checkDrive('Orlebar double gate',-405.3,596.43,0,false,root)
+checkDrive('Along angled mesh',-403.11,593.127,-.018,true,root)
+checkDrive('Into angled mesh',-403.32,593.127,-.018,false,root)
 for(const x of [-389,-388,-387])for(let z=601;z<622;z+=.25)checkDrive('Orlebar apartment lot',x,z,Math.PI,true,root)
 // The end bin occupies the back of the swing into the last stall.
 for(let z=612;z<=623;z+=2.7)for(let x=-388;x<-380;x+=.25){
