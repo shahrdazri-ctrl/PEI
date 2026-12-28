@@ -16,7 +16,9 @@
   let steps=softstep(.646,.405,Math.abs(x-99.212))*softstep(4.308,3.987,z)
   let h=(green+(road-green)*drive)*fade*(1-steps*.91)
   let u=x-109.441+.064*Math.sin(z*1.26),split=softstep(10.611,13.268,z)
-  let faded=softstep(3.238,2.863,Math.abs(u))*Math.max(softstep(.461,.641,Math.abs(u)),split)
+  // End both surface materials under the closed doors. Extending
+  // them to the back of the lawn painted a second driveway behind the garage.
+  let faded=softstep(14.76,14.144,z)*softstep(3.238,2.863,Math.abs(u))*Math.max(softstep(.461,.641,Math.abs(u)),split)
   let aged=u<.2?.958:.776
   return [h,(u<.29&&u> -3.056?.958:0)*faded,faded*aged,fade*.91]
  }

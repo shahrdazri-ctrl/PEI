@@ -94,6 +94,26 @@ with sync_playwright() as pw:
             assert trial[0] and trial[1]<.02 and trial[2]>9 and trial[3]<-2 and trial[4]>4
         snap('InsideYard',True)
         run('st.exitCar()')
+    if 'summer' in args.test or 'drive' in args.test:
+        # Facing the two garage doors from the bottom of the slope.
+        # One approach has no gravel under its asphalt layer.
+        for X,Z in [(148.74935,360.28116),(148.76722,363.36411)]:
+            result=run("""const [X,Z]=arg
+              st.lookAt(X,Z,154.667895)
+              st.enterCar()
+              const a=st.status()
+              for(let i=0;i<30;i++)st.step(.05,1,0,false)
+              const b=st.status()
+              for(let i=0;i<25;i++)st.step(.05,1,0,false)
+              const c=st.status()
+              for(let i=0;i<32;i++)st.step(.05,-1,0,false)
+              const d=st.status()
+              st.exitCar()
+              return [a.driving,Math.hypot(a.x-X,a.z-Z),X-b.x,b.speed,
+                      X-c.x,c.speed,d.x-c.x,d.speed]""",[X,Z])
+            print("Summer slope, garage stop and reverse",result,flush=True)
+            assert result[0] and result[1]<.02 and 4<result[2]<5.6 and result[3]>5
+            assert 6.5<result[4]<7.2 and result[5]==0 and result[6]>3 and result[7]<-3
     if 'kent' in args.test or 'drive' in args.test:
         # A drive apron and a parking space can be inside the corridor's
         # nominal width. Preserve the selected position and direction.

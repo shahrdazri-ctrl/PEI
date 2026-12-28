@@ -428,7 +428,7 @@
       "summer": ["Summer Street","Upper Prince crossing","Summer at University","summer/SummerOffice"],
       "summerNorth": ["The white porch","summer/WhiteDouble","summer/HipPorch"],
       "summerEast": ["summer/PaleGreenEnd","Upper Prince crossing"],
-      "summerDormers": ["Raised garden","summer/BlueDormers","summer/FlatGarage"],
+      "summerDormers": ["Raised garden","summer/BlueDormers","summer/FlatGarage","Twin drive at 48 Summer",{"label":"Grassy seam below the two garage doors","pano":"V3xumdwWweMrIRQGHSJc9Q","heading":116,"pitch":-4,"zoom":1.23},{"label":"Raised bank beside the smooth strip","pano":"V3xumdwWweMrIRQGHSJc9Q","heading":154,"pitch":3,"zoom":0.87}],
       "summerSouth": ["Clipped gables","Double dormer","summer/NavyPorch","summer/ClippedBlue","summer/ClippedSlate"],
       "summerWest": ["The corner shops","summer/NailShop","university/Nails and grocery","university/Green stairs",{"label":"Row of vehicles behind the concrete barriers","pano":"5p93csbw8GNPGyARkyrXgQ","heading":337,"pitch":-12,"zoom":0.736},{"label":"Cars near the stacked blue pallets","pano":"YU1ZqmUrXE8P9fzecY5eYg","heading":316,"pitch":-5,"zoom":2.06},{"label":"Crossover and pickup beside the gate","pano":"lsW6hug21viJttZxj3CyPw","heading":157,"pitch":-3,"zoom":2.511}],
       "summerOuter": ["Summer at University","Summer and University","Buen Amigo","Mint dormer"],

@@ -46,7 +46,12 @@ function capturePaving(o,geo,m){
  const a=v(),b=v(),c=v()
  for(let n=0;n<(idx?idx.length:pos.count);n+=3){
   const i=idx?idx[n]:n,j=idx?idx[n+1]:n+1,k=idx?idx[n+2]:n+2
-  if(fields&&fields.getX(i)+fields.getX(j)+fields.getX(k)<1.5)continue
+  // yardShader mixes gravel (red) and tarmac (green) independently.
+  // Keep the existing gravel coverage. Sample the smooth asphalt layer
+  // at each cell centre, including strips with no gravel underneath.
+  const checkAsphalt=fields&&fields.getX(i)+fields.getX(j)+fields.getX(k)<1.5
+  const ta=checkAsphalt?fields.getY(i):0,tb=checkAsphalt?fields.getY(j):0,tc=checkAsphalt?fields.getY(k):0
+  if(checkAsphalt&&Math.max(ta,tb,tc)<.571)continue
   a.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
   b.fromBufferAttribute(pos,j).applyMatrix4(o.matrixWorld)
   c.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld)
@@ -60,6 +65,7 @@ function capturePaving(o,geo,m){
    const dx=(i+.5)/pitchCells-a.x,dz=(j+.5)/pitchCells-a.z
    const f=(dx*s-dz*r)/d,g=(dz*u-dx*w)/d
    if(f< -1e-6||g< -1e-6||f+g>1.000001)continue
+   if(checkAsphalt&&ta*(1-f-g)+tb*f+tc*g<.571)continue
    const key=surfaceTile(i,j),index=surfaceIndex(i,j)
    let tile=paving.get(key)
    if(!tile)paving.set(key,tile=new Uint16Array(tileWidth*tileWidth))

@@ -26,8 +26,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -221,6 +221,21 @@ for(let i=0;i<=50;i++){
  checkDrive('Cumberland to Kent',313.5-5.5*Math.cos(a),242.4+5.5*Math.sin(a),Math.PI-a)
 }
 // Faded asphalt was originally missing from the pavement raster.
+// The garage at 48 Summer has a cracked strip, a grass seam and a
+// smoother strip. Both approaches must carry a car all the way up.
+for(let x of [108.218,111.301]){
+ for(let z=3.4;z<11.78;z+=.12){
+  if(!surfaceAt(...axis(summer,x,z))){
+   console.error('Missing Summer Street pavement',x,z)
+   bad++
+  }
+  for(let offset of [-.31,0,.31])checkDrive('Summer garage strip',x+offset,z,Math.PI,true,summer)
+ }
+ checkDrive('Summer garage door',x,13.624,Math.PI,false,summer)
+}
+for(let [x,z] of [[109.441,6.5],[109.441,8],[104.19,7],[101.4,5.7]]){
+ if(surfaceAt(...axis(summer,x,z)))throw Error('Drove on unpaved lawn '+[x,z])
+}
 for(let z=-11;z>=-54;z-=.25)checkDrive('Dairy Queen aisle',-55.33,z,0,true,university)
 for(let z=-34;z>=-60;z-=.25)checkDrive('Royal Bank lot',-224,z,0,true,university)
 for(let x=168;x<180;x+=.25)checkDrive('Auto Electric apron',x,20.97,Math.PI/2,true,eden)
