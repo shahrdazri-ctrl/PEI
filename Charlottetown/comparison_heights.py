@@ -107,6 +107,51 @@ def extend(heights, file, first, count):
         heights[pid]=round(float(np.median(samples)),3)
     return heights
 
+def campus(heights):
+    # The long brick elevation is visible from both streets. Intersect
+    # horizontal bearings first, independently of camera elevation. Fit
+    # one shared height per repeated feature with the first new eye fixed.
+    from math import radians, sin, cos, atan, tan
+    from tiepoints import campus_drop
+    d=read('measurements/montgomery.json')
+    x0,z0,angle=read('assets/fitzroy-grade.json')['origin']
+    def local(x,z,pid):
+        return [(x-x0)*cos(angle)-(z-z0)*sin(angle),
+                (x-x0)*sin(angle)+(z-z0)*cos(angle)]
+    stations=d['stations']
+    coords=list(map(lambda row:local(*row),stations))
+    samples=[]
+    for n,name in enumerate(d['controls']):
+        obs=d['points'][name]
+        normals=[]
+        for i,h,x,y,z,p in obs:
+            a=radians(h-245)+angle
+            b=radians(p)
+            depth=264.63*2**(z-.4)*cos(b)-(242.5-y)*sin(b)
+            normals.append([cos(a)*depth-sin(a)*(x-410),sin(a)*depth+cos(a)*(x-410)])
+        rhs=np.sum(np.multiply([coords[o[0]] for o in obs],normals),axis=1)
+        X,Z=np.linalg.lstsq(normals,rhs,rcond=None)[0]
+        for i,h,x,y,z,p in obs:
+            r,s=coords[i]
+            a=radians(h-245)+angle
+            depth=(X-r)*sin(a)-(Z-s)*cos(a)
+            Y=depth*tan(radians(p)+atan((242.5-y)/(264.63*2**(z-.4))))
+            samples.append((i,n,Y))
+    used=sorted(set(i for i,n,y in samples))
+    anchor=used[0]
+    def cost(q):
+        return [q[used.index(i)]+y-q[len(used)+n] for i,n,y in samples]+[(q[0]-2.55)*10]
+    init=np.full(len(used)+len(d['controls']),2.55)
+    result=least_squares(cost,init,loss='soft_l1',f_scale=.055)
+    assert result.success and np.linalg.matrix_rank(result.jac)==len(init)
+    assert anchor==3 and np.median(abs(result.fun))<.10
+    for j,i in enumerate(used):
+        eye=round(float(result.x[j]+campus_drop(*coords[i])),3)
+        assert 2.1<eye<2.9
+        heights[stations[i][2]]=eye
+    print(len(used),'campus eyes, median height residual',round(float(np.median(abs(result.fun))),3))
+    return heights
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
@@ -121,7 +166,7 @@ if __name__ == '__main__':
     glass=extend(transformer,'adlGlass',29,4)
     bands=extend(glass,'adlBands',33,3)
     # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
-    text=json.dumps(extend(bands,'adlWestWing',4,1),indent=1)+'\n'
+    text=json.dumps(campus(extend(bands,'adlWestWing',4,1)),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

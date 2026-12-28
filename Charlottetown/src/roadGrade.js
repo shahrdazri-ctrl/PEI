@@ -9,12 +9,20 @@ export function createRoadGrade(profile){
  const height=u=>gradient*(Math.max(start,Math.min(end,u))-start)
  const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
  // Blend back to the earlier Euston datum well outside the block.
- // At Cumberland keep the end height until the next measured run.
+ // Repeated details on Montgomery Hall constrain the descent to Kent.
+ // Hold a lower terrace under the entrance. All distances are local.
+ function campus(u,v){
+  if(v<=181||u<=278)return 0
+  const drop=.019*Math.min(80,v-181)+.013*Math.max(0,Math.min(45,v-216))
+  const street=drop+.027*Math.max(0,Math.min(64,u-307))*ramp((v-203)/38)
+  const pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
+  return -ramp((u-278)/23)*(street+(2.13-street)*pad)
+ }
  function at(x,z){
   const u=along(x,z)
   if(u<=start)return 0
   const v=across(x,z)
-  return v>=84?height(u):v<=15?0:height(u)*ramp((v-15)/69)
+  return v>=84?height(u)+campus(u,v):v<=15?0:height(u)*ramp((v-15)/69)
  }
  // Keep each house rigid from the top of its foundation up. Only the
  // bottom of the foundation follows the surface. Driveways, paving,
@@ -23,6 +31,7 @@ export function createRoadGrade(profile){
  function level(station,files){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
+ for(const file of ['montgomeryHall.js','montgomeryDoors.js'])datum.set(file,height(end)-2.56)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -68,14 +77,18 @@ export function createRoadGrade(profile){
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
   const hi=height(u-r)*ramp((v-r-15)/69)
-  return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+.231]
+  const extra=u+r>278&&v+r>181?3.86:0
+  return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+extra+.231]
  }
  const glsl=`
   float roadDatum(vec2 p){
    vec2 d=p-vec2(${x0.toFixed(5)},${z0.toFixed(5)});
    float u=dot(d,vec2(${c.toFixed(10)},${(-s).toFixed(10)}));
    float v=dot(d,vec2(${s.toFixed(10)},${c.toFixed(10)}));
-   return ${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
+   float drop=.019*clamp(v-181.,0.,80.)+.013*clamp(v-216.,0.,45.);
+   float street=drop+.027*clamp(u-307.,0.,64.)*smoothstep(203.,241.,v);
+   float pad=smoothstep(312.,334.,u)*smoothstep(190.,207.,v)*(1.-smoothstep(219.,241.,v));
+   return -smoothstep(278.,301.,u)*mix(street,2.13,pad)+${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
   }
  `
  function place(object){

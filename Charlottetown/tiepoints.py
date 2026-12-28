@@ -12,6 +12,17 @@ import json
 root=Path(__file__).resolve().parent
 
 
+def campus_drop(u,v):
+    # Match the local terrace and two street approaches in roadGrade.js.
+    def ramp(t):
+        t=min(1.,max(0.,t))
+        return t*t*(3-2*t)
+    drop=.019*min(80,max(0,v-181))+.013*min(45,max(0,v-216))
+    street=drop+.027*min(64,max(0,u-307))*ramp((v-203)/38)
+    pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
+    return ramp((u-278)/23)*(street+(2.13-street)*pad)
+
+
 def solve(data, obs, heights=None):
     profile = data.get('profile')
     if profile and profile != 'fitzroy':
@@ -30,7 +41,10 @@ def solve(data, obs, heights=None):
             return u,v,elevation*t*t*(3-2*t)
         def pose(row):
             x,z,pid = data['stations'][row[0]]
-            return [x,z,heights.get(pid,2.55)+local(x,z)[2]]
+            u,v,h=local(x,z)
+            if data.get('campus'):
+                h-=campus_drop(u,v)
+            return [x,z,heights.get(pid,2.55)+h]
         pos = np.asarray([pose(row) for row in obs])
     else:
         pos = np.asarray([data["stations"][o[0]][:2]+[2.55] for o in obs])
@@ -63,6 +77,8 @@ def solve(data, obs, heights=None):
     record=dict(position=np.round(q,3).tolist(),rmsPowerPx=round(float(np.mean(result.fun**2)**.5),2),offsetsPx=result.fun.round(2).reshape(-1,2).tolist(),evaluations=result.nfev)
     if profile:
         u,v,h=local(q[0],-q[1])
+        if data.get('campus'):
+            h-=2.56  # Rigid building datum in src/roadGrade.js
         record['fitzroy']=np.round([u,q[2]-h,v],3).tolist()
     return record
 

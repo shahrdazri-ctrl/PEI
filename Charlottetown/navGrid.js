@@ -266,8 +266,14 @@ function navigationRoute(){
  // continue to use the exact sections that define the surfaces.
  const east=fitzroyAfter.slice(1).map(([x,l,r])=>[x,l-120.5,r-120.5])
  const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1),...east]),4.406,40)
- const arm=centre([...cumberlandNorth,...cumberlandSouth]).map(([z,x,w])=>[x,z,w])
+ const arm=centre([...cumberlandNorth,...cumberlandSouth,...campusCuts.slice(1)]).map(([z,x,w])=>[x,z,w])
  const cu=corridor('Cumberland Street',euston,arm,4.596,40)
+ const kent=corridor('Kent Street',euston,centre(kentCuts),6.4,40)
+ kent.oneWay=1
+ walkLot(euston,301,315,157.3,242)
+ walkLot(euston,290,380,239,257)
+ walkLot(euston,313,374,180,242)
+ walkLot(euston,304,312,255,263)
  walkLot(euston,302.925,331.178,116.019,130.391)
  walkLot(euston,303.193,316.224,93.348,157.328)
  fz.oneWay=-1
@@ -336,7 +342,7 @@ function navigationRoute(){
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null

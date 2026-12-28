@@ -117,6 +117,16 @@ for(const [name,x,end] of [['Holland west',259,53],['Holland east',275.7,53],['A
   checkDrive(name,x+5-5*Math.sin(t),117+5*Math.cos(t),t-Math.PI/2)
  }
 }
+for(let x=308;x<=332;x+=.25){
+ checkDrive('College side drive',x,190.12+.07*(x-314),Math.PI/2)
+ checkDrive('Between the maples',x,180.34+.03*(x-314),Math.PI/2)
+}
+checkDrive('Kent bollards',306.601,259.05,0,false)
+checkDrive('Montgomery Hall',325,201,0,false)
+for(let i=0;i<=50;i++){
+ const a=i*Math.PI/100
+ checkDrive('Cumberland to Kent',313.5-5.5*Math.cos(a),242.4+5.5*Math.sin(a),Math.PI-a)
+}
 checkDrive('Weymouth parking',169,74,0)
 checkDrive('College fence',250.5,90,0,false)
 checkDrive('Beyond the district',1000,800,0,false)

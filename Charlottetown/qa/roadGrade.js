@@ -89,3 +89,17 @@ for(const file of ['adlYard.js','adlGate.js','adlTanks.js']){
   near(6.09+terrain.offset(x,6.09,z,datum),step,.004)
  }
 }
+
+// Cumberland to Kent. Sample the centre, west end and connector against
+// the shared floor while the street and wheel contacts continue downhill.
+near(actual(307,181),actual(end))
+near(actual(307,249),actual(end)-1.721)
+near(actual(357,249),actual(end)-3.071)
+for(const file of ['montgomeryHall.js','montgomeryDoors.js']){
+ const level=terrain.floor(file)
+ for(const u of [319.82,339,367.53,373.94]){
+  const [x,z]=world(u,208.1)
+  near(terrain.offset(x,12.24,z,level),actual(end)-2.56)
+  near(terrain.offset(x,0,z,level),terrain.at(x,z))
+ }
+}
