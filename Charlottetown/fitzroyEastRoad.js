@@ -12,11 +12,14 @@ const fitzroyEastCuts=[
  [278.052,-3.41,8.079],[284.021,-3.434,8.113],[289.145,-3.538,8.164],
  [294.062,-3.49,8.238],[298.175,-3.368,8.357],[302.974,-3.112,8.552]
 ]
+// INCLUDE hollandLot
+// INCLUDE hollandNotice
+// INCLUDE hollandLighting
 {
  const p=fitzroy,save=seed
  seed=24661
  const side=curvingRoad(p,fitzroyEastCuts,0xb4acaa,.0339,[false,false])
- side.walk(0,207.994,302.974,1.321,[[237.438,249.794],[251.075,262.304],[268.225,278.39],[301.64,302.974]],[[279.229,302.974]])
+ side.walk(0,207.994,302.974,1.321,collegeDrives,[[279.229,302.974]])
  side.walk(1,207.994,302.974,1.321,[[215.811,219.085],[228.476,232.987],[234.94,243.408],[251.672,264.72],[276.964,280.615],[301.663,302.974]])
  const white=0xdfded8,ochre=0xe2be61
  function paint(x,z,u,t,w,color=white){
@@ -41,7 +44,7 @@ const fitzroyEastCuts=[
   paint(x,z,x-.061,e,.102,ochre)
   paint(x-.441,e,x+.337,e+.02,.099,ochre)
  }
- for(let [x,z] of [[233.388,-2.167],[244.348,-1.983],[258.421,-2.035],[254.461,7.171],[261.211,7.122]])noParkingRoundel(p,x,z,z<0?0:pi)
+ for(let [x,z] of [[233.388,-2.167],[244.348,-1.983],[258.61,-2.046],[254.461,7.171],[261.211,7.122]])noParkingRoundel(p,x,z,z<0?0:pi)
  // The lettering is read along the direction of the traffic. ZONE
  // sits across the last letter, where the colour of the asphalt changes.
  const bay=group(256.162,.047,7.173,pi*.5+.005,p)
