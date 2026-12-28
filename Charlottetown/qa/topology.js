@@ -144,6 +144,14 @@ for(let x=454.34;x<466;x+=.227){
  checkDrive('Before construction',x,253.468,Math.PI)
  checkDrive('Edward closure',x,257.332,Math.PI,false)
 }
+// Beside the refrigerated trucks the lane opens in front of a second
+// loading door. Drive across the pad and back up the far side.
+for(let x=426.211;x<433.8;x+=.112){
+ for(let yaw of [-Math.PI/2,Math.PI/2])checkDrive('Loading pad',x,226.361,yaw)
+}
+for(let [x,z] of [[423.922,236.996],[427.961,235.824],[428.232,222.269],[425.562,226.361]]){
+ checkDrive('Truck or closed bay',x,z,x===425.562?Math.PI/2:0,false)
+}
 // The lane at 14 Upper Hillsborough has very little lateral clearance.
 // Check both travel directions and the two actual side walls.
 for(const bearing of [Math.PI,0]){

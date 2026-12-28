@@ -17,7 +17,7 @@ A camera can look towards another street. For all angles of a building, includin
 | [Gerald Street](gerald-street.csv) | 191 | 30 |
 | [Hillcrest Avenue](hillcrest-avenue.csv) | 57 | 10 |
 | [Hillsborough Street](hillsborough-street.csv) | 396 | 19 |
-| [Kent Street](kent-street.csv) | 3,226 | 35 |
+| [Kent Street](kent-street.csv) | 3,412 | 35 |
 | [Maloney Drive](maloney-drive.csv) | 500 | 18 |
 | [Ole King Square](ole-king-square.csv) | 664 | 15 |
 | [Orlebar Street](orlebar-street.csv) | 507 | 24 |
@@ -31,4 +31,4 @@ A camera can look towards another street. For all angles of a building, includin
 | [Weymouth Street](weymouth-street.csv) | 2,122 | 17 |
 | [Young Street](young-street.csv) | 72 | 13 |
 
-[All 23,956 views in one CSV](../Street-View.csv) · [All 599 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 24,142 views in one CSV](../Street-View.csv) · [All 599 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
