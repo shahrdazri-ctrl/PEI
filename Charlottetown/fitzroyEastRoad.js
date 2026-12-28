@@ -15,6 +15,7 @@ const fitzroyEastCuts=[
 // INCLUDE hollandLot
 // INCLUDE hollandNotice
 // INCLUDE hollandLighting
+// INCLUDE hollandChain
 {
  const p=fitzroy,save=seed
  seed=24661
