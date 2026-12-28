@@ -30,7 +30,7 @@ const weKentCuts=[[-272.34,-6.114,7.366],[-261.54,-6.027,7.279],[-257.4,-5.891,7
  paint(176.13,256.193,174.915,251.114)
  paint(179.418,256.319,178.53,251.26)
  paint(183.722,256.396,181.864,251.353,.129,0xe7b453)
- paint(181.864,251.353,184.584,251.37,.126,0xe7b453)
+ paint(181.864,251.353,183.75,251.34,.126,0xe7b453)
  // Short gravel drive alongside the white dormer house.
  const apron=[[182.275,186.423,240.183],[182.694,186.134,238.68],[182.446,185.743,236.358],
   [182.18,185.446,233.687],[182.062,185.174,231.91]]
@@ -80,8 +80,16 @@ const weKentCuts=[[-272.34,-6.114,7.366],[-261.54,-6.027,7.279],[-257.4,-5.891,7
  k.walk(0,163.224,180.5,1.321,[[163.19,164.04]])
  k.walk(1,129.84,146.624,1.379,[[145.459,146.65]])
  k.walk(1,175.69,180.5,1.472)
- for(const [q,i,a,b] of [[k,1,163.49,175.69],[k,0,129.84,148.09],[w,0,-239.17,-215.127]])
+ for(const [q,i,a,b] of [[k,0,129.84,148.09],[w,0,-239.17,-215.127]])
   q.walk(i,a,b,.174,[],[],.126)
+ // End each curb panel at a change of direction so it cannot cut
+ // across the corner and leave an exposed strip of grass on the road.
+ let last=163.49
+ for(let [x] of sections){
+  if(x<=last||x>175.69)continue
+  k.walk(1,last,x,.174,[],[],.126)
+  last=x
+ }
  function walk(A){
   for(let i=1;i<A.length;i++){
    const [a,b]=A[i-1],[c,d]=A[i],n=Math.ceil(Math.hypot(c-a,d-b)/1.51)
