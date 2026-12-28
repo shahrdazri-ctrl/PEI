@@ -79,7 +79,7 @@ const campusCuts=[cumberlandSouth.at(-1),[166.4,304.49,313.34],[176,304.36,313.2
   patch(p,x,z,w,z<237?.274:.113,0xe6dfd1,'mark',.042)
  }
  // Parked row facing back towards Fitzroy, interrupted at the side door.
- for(let [x,z,c,k] of [[312.13,159.8,0x484f58,2],[312.08,169.8,0x37373b,0],
+ for(let [x,z,c,k] of [[312.315,162.794,0x27272d,2],[312.287,173.672,0x24252d,0],
   [312.245,198.184,0xeceeea,3],[312.24,203.032,0xd1d2d0,1],[312.283,209.791,0x303438,0],
   [312.077,216.492,0xbfc5c4,8],[312.246,222.849,0x65756e,0]])
   car(x,-z,pi-.015,c,k,p)

@@ -95,7 +95,7 @@ for(const file of ['adlYard.js','adlGate.js','adlTanks.js']){
 near(actual(307,181),actual(end))
 near(actual(307,249),actual(end)-1.721)
 near(actual(357,249),actual(end)-3.071)
-for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js']){
+for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js','cumberland154.js','cumberland154Door.js','cumberland154Balconies.js']){
  const level=terrain.floor(file)
  for(const u of [319.82,339,367.53,373.94]){
   const [x,z]=world(u,208.1)

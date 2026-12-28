@@ -203,6 +203,14 @@ for(let z=190.3;z<=195.65;z+=.08){
  const pos=axis(euston,322.24,z)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked hall approach at '+z)
 }
+// The walkway bends to the porch. Neither brick pier should seal it.
+for(let x=314.52;x<326.064;x+=.109){
+ const pos=axis(euston,x,169.84+.429*Math.min(1,(x-314.52)/9.5))
+ if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk at 154 Cumberland '+x)
+}
+for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
+}
 // Sweep both approaches to the two sloping drives across from the hall.
 // Check actual wheel locations, not only the centre of the body.
 const courtCars=cars.filter(car=>car.modelFile==='cumberlandCourt.js')
