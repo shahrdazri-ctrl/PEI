@@ -302,7 +302,11 @@ with sync_playwright() as pw:
             cases.extend(junction)
         for X,Z,h,turn,span,first,steps,bounds in cases:
             trials=run('''const [x,z,h,turn,span,first,steps]=arg
-              return [first,first+4,first+8].map(tick=>{
+              const ticks=[first,first+4,first+8]
+              // At this driveway an extra 50 ms puts the front corner
+              // inside the house. It must stop despite the bumper taper.
+              if(x===-417.3)ticks.push(55)
+              return ticks.map(tick=>{
                 st.lookAt(x,z,h)
                 st.enterCar()
                 let low=Infinity
@@ -315,7 +319,10 @@ with sync_playwright() as pw:
                 st.exitCar()
                 return [end.driving,end.x,end.z,low]
               })''',[X,Z,h,turn,span,first,steps])
-            print('Orlebar steering',X,Z,h,turn,trials,flush=True)
+            print('Orlebar steering' if X < -100 else 'Gerald steering',X,Z,h,turn,trials,flush=True)
+            if X==-417.3:
+                moving,x,z,low=trials.pop()
+                assert moving and low==0 and -401.6<x<-401 and 597.5<z<598.1
             for moving,x,z,low in trials:
                 assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3]
     if 'service' in args.test or 'drive' in args.test:

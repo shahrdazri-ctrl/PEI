@@ -110,19 +110,28 @@ function captureDistrict(){
   recordParcel(o.q,0,0,r*1.878,len*.963,false,3)
  }
 }
-// The three overlapping squares form one 4.312 x 1.574 m rectangle.
-// Keep them aligned with the driver, even at a skewed driveway. Testing
-// only the obstacle axes adds invisible corners to angled posts and bins.
-// Each square fits in the 1.2 m margin used when indexing the obstacles.
+// Match the crossover's tapered bumper ends in coachwork.js. Three
+// 1.574 m probes overlap by .205 m, more than twice the .098 m end
+// cut, so their union has full-width sides and no gaps. The diagonal
+// axes separate a glancing bumper from a pole or a building corner.
 function driverHits(X,Z,fx,fz){
- const bin=obstacles.get(gridKey(X,Z)),r=.787
+ const bin=obstacles.get(gridKey(X,Z)),r=.787,end=.098,side=.147
  if(!bin)return false
  for(const {x,z,a,b,ca,sa} of bin){
   const dx=X-x,dz=Z-z
-  const u=Math.abs(fx*ca-fz*sa),v=Math.abs(fx*sa+fz*ca)
-  const extent=r*(u+v)
-  if(Math.abs(dx*ca-dz*sa)>=a+extent||Math.abs(dx*sa+dz*ca)>=b+extent)continue
-  if(Math.abs(dx*fx+dz*fz)<r+u*a+v*b&&Math.abs(dz*fx-dx*fz)<r+v*a+u*b)return true
+  const forward=fx*ca-fz*sa,cross=fx*sa+fz*ca
+  const u=Math.abs(forward),v=Math.abs(cross),extent=r*(u+v)
+  // On each obstacle axis take the farther of the two bevel vertices.
+  if(Math.abs(dx*ca-dz*sa)>=a+extent-Math.min(end*u,side*v)||
+     Math.abs(dx*sa+dz*ca)>=b+extent-Math.min(end*v,side*u))continue
+  const along=dx*fx+dz*fz,across=dz*fx-dx*fz
+  if(Math.abs(along)>=r+u*a+v*b||Math.abs(across)>=r+v*a+u*b)continue
+  // Project on both bumper normals in the car frame. No normalization
+  // is needed when the lengths on both sides use the same scale.
+  const m=end/side,limit=r-end+m*r
+  if(Math.abs(along+m*across)>=limit+a*Math.abs(forward-m*cross)+b*Math.abs(cross+m*forward))continue
+  if(Math.abs(along-m*across)>=limit+a*Math.abs(forward+m*cross)+b*Math.abs(cross-m*forward))continue
+  return true
  }
  return false
 }

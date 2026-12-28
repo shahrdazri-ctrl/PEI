@@ -111,8 +111,30 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
-// Sweep the angled skip. Independently compare the three indexed probes
-// with the whole car rectangle over a range of approaches on the asphalt.
+// Independent polygon check using actual vertices and edge normals.
+// Keep this separate from the three short probes in navGrid.js.
+function driverOverlap(car,obstacle){
+ const points=(q,list)=>list.map(([x,z])=>[q.x+q.ca*x+q.sa*z,q.z-q.sa*x+q.ca*z])
+ const a=points(car,[[.64,2.156],[.787,2.058],[.787,-2.058],[.64,-2.156],
+  [-.64,-2.156],[-.787,-2.058],[-.787,2.058],[-.64,2.156]])
+ const {a:w,b:h}=obstacle,b=points(obstacle,[[w,h],[w,-h],[-w,-h],[-w,h]])
+ for(let poly of [a,b])for(let i=0;i<poly.length/2;i++){
+  const [x,z]=poly[i],[u,v]=poly[i+1]
+  const project=([X,Z])=>(X-x)*(v-z)-(Z-z)*(u-x)
+  const m=a.map(project),n=b.map(project)
+  if(Math.max(...m)<=Math.min(...n)||Math.max(...n)<=Math.min(...m))return false
+ }
+ return true
+}
+// At Orlebar, a square bumper clipped the house by 7 mm on one step
+// of the late turn. The bevel clears it. A slightly later turn hits it.
+for(const [x,z,deg,clear] of [[-401.428811,597.88011,7.000189,true],[-401.208603,597.717665,5.595524,false]]){
+ const yaw=deg*Math.PI/180,car={x,z,ca:Math.cos(yaw),sa:-Math.sin(yaw)}
+ const nearby=all.filter(q=>Math.hypot(q.x-x,q.z-z)<q.a+q.b+3)
+ if(nearby.some(q=>driverOverlap(car,q))===clear||vehicleClear(x,z,yaw,false)!==clear)
+  throw Error('Orlebar bumper at '+[x,z])
+}
+// Sweep the angled skip and compare every pose with the full polygon.
 {
  const [X,Z]=axis(euston,407.33,257.44)
  const nearby=all.filter(q=>Math.hypot(q.x-X,q.z-Z)<q.a+q.b+7)
@@ -121,7 +143,7 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
   const yaw=i*Math.PI/36-euston.rotation.y
   const [x,z]=axis(euston,405.854+j*.055,257.32+.39*Math.sin(i*.531))
   const car={x,z,ca:Math.cos(yaw),sa:-Math.sin(yaw),a:.787,b:2.156}
-  const open=!nearby.some(q=>penetration(car,q)>0)
+  const open=!nearby.some(q=>driverOverlap(car,q))
   if(vehicleClear(x,z,yaw,false)!==open)throw Error('Angled bin clearance '+[i,j])
   if(open)clear++
   else blocked++
