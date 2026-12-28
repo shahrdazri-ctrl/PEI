@@ -168,7 +168,8 @@ with sync_playwright() as pw:
         # Take the clear path behind 151, returning around the bins.
         # At 161 the white car occupies the rest of the gravel strip.
         for X,Z,frames,lane in [(-521.62491,888.23867,91,'court'),
-                                (-522.907315,888.660516,91,'van'),
+                                (-522.907315,888.660516,91,'corner'),
+                                (-523.334782,888.801129,91,'van'),
                                 (-511.914768,885.044566,46,'gravel')]:
             result=run("""const [X,Z,n]=arg
               st.lookAt(X,Z,226.791612)
@@ -187,10 +188,10 @@ with sync_playwright() as pw:
             assert result[0] and result[1]<.02 and result[5]==0
             if lane!='gravel':
                 assert result[2]>28 and result[3]>7 and result[6]>26 and result[7]<-5
-                # The same braking run alongside the van and directly
-                # into its rear corner must produce different stops.
-                if lane=='court': assert 30<result[4]<32
-                else: assert 28.85<result[4]<29.4
+                # At local z=180.52 the front corner just clears the
+                # rotated van. Move 45 cm toward it for a real impact.
+                if lane=='van': assert 28.85<result[4]<29.4
+                else: assert 30<result[4]<32
             else:
                 assert 2.93<result[2]<3.51 and result[3]==0 and result[6]>3 and result[7]<-4
     if 'montgomery' in args.test or 'drive' in args.test:

@@ -331,7 +331,11 @@ for(const z of [168.53,168.946,169.289,178.52,179.21,180.52,181.63,182.09]){
   for(let dir of [-1,1])checkDrive('Cumberland sloped drive',x,z,dir*Math.PI/2)
  }
 }
-for(let x=275;x>268.45;x-=.13)checkDrive('Back court',x,179.17,-Math.PI/2)
+for(let x=275;x>268.45;x-=.13){
+ checkDrive('Back court',x,179.17,-Math.PI/2)
+ checkDrive('Yellow van corner',x,180.52,-Math.PI/2)
+}
+checkDrive('Yellow van contact',273.24,180.97,-Math.PI/2,false)
 for(let [x,z] of [[302.398,170.611],[299.2,176.11],[293.05,169.21],[282.74,173.54],[292.03,184.638],[290,157.901]]){
  checkDrive('Cumberland obstacle',x,z,-Math.PI/2,false)
 }
