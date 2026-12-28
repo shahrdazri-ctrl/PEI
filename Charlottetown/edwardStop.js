@@ -37,45 +37,56 @@
   hydrant(p,x,z)
   recordParcel(p,x,z,.417,.342,false,2)
  }
- for(let [x,z,w] of [[455.593,258.387,2.751],[462.845,258.356,2.125],[465.024,258.334,2.149]]){
+ // The western block stands on the higher shoulder. The other two
+ // have a narrow join short of the edge of the park.
+ for(let [x,z,w] of [[455.474,258.387,2.513],[462.496,258.51,2.342],[464.946,258.442,2.405]]){
   const q=group(x,0,z,.017,p)
-  box(q,0,.148,0,w,.251,.714,0x8e877a,'cement')
-  box(q,0,.554,0,w-.042,.661,.356,0xb1a595,'cement')
+  box(q,0,.147,0,w,.217,.691,0xa4988b,'cement')
+  box(q,0,.525,0,w-.042,.653,.35,0xbcb2a8,'cement')
   for(let s of [-1,1]){
-   face(q,[[-w/2,.266,s*.358],[w/2,.266,s*.358],[w/2,.566,s*.168],[-w/2,.566,s*.168]],0xb9aa9b,'cement')
-   box(q,s*.62,.109,0,.223,.139,.726,0x4d483d)
+   face(q,[[-w/2,.248,s*.348],[w/2,.248,s*.348],[w/2,.476,s*.171],[-w/2,.476,s*.171]],0xb9aa9b,'cement')
+   box(q,s*.62,.096,0,.185,.117,.693,0x615850)
+   post(q,s*.62,.551,0,.027,.356,0x423c39).rotation.x=pi/2
+   post(q,s*.62,.848,0,.076,.009,0x756f68)
   }
   recordParcel(q,0,0,w,.697,false,2)
  }
- for(let x of [456.214,456.749,461.282,462.424]){
-  const z=x>461?257.746:257.961
-  post(p,x,.567,z,.049,1.043,0xdf4b29)
-  for(let h of [.861,1.016])post(p,x,h,z,.051,.054,0xe5dfd6)
-  post(p,x,.087,z,.156,.097,iron)
+ for(let [x,z,lean] of [[456.246,257.937,.211],[456.478,257.882,.041],[461.662,258.024,-.079],[462.365,258.067,.036]]){
+  const bollard=group(x,.069,z,0,p)
+  bollard.rotation.z=lean
+  post(bollard,0,.5,0,.046,1.017,0xda4927)
+  for(let h of [.805,.959])post(bollard,0,h,0,.048,.056,0xeae1d7)
+  post(bollard,0,1.022,0,.052,.036,0xe16b33)
+  post(p,x,.071,z,.146,.079,iron)
   recordParcel(p,x,z,.171,.171,false,2)
  }
- const q=group(460.351,0,256.802,pi+.273,p)
- for(let i=0;i<3;i++)beam(q,[0,.305,0],[.586*Math.cos(i*tau/3),.049,.586*Math.sin(i*tau/3)],.029,iron)
- post(q,0,.621,0,.04,1.159,iron)
- box(q,0,1.225,0,1.021,1.021,.048,0x2b2723).rotation.z=pi/4
- box(q,0,1.225,.031,.994,.994,.025,0xdc6328).rotation.z=pi/4
- for(let t of [-1,1]){
-  const b=group(0,1.225,t*.055,t>0?0:pi,q)
-  decal(b,0,.094,0,.577,.163,'ROAD','#dc6328','#191914')
-  decal(b,0,-.112,0,.743,.186,'CLOSED','#dc6328','#191914')
+ const q=group(460.349,0,256.754,pi-.213,p)
+ for(let i=0;i<4;i++)beam(q,[0,.186,0],[.674*Math.cos(i*pi/2+.43),.048,.664*Math.sin(i*pi/2+.43)],.022,iron)
+ post(q,0,.31,0,.061,.507,iron)
+ post(q,0,1.246,0,.021,2.264,0x65605d)
+ box(q,0,1.337,0,.837,.837,.048,0x312c2c).rotation.z=pi/4
+ box(q,0,1.337,.031,.802,.802,.025,0xef6b2c).rotation.z=pi/4
+ for(let [y,label,w] of [[1.431,'ROAD',.415],[1.238,'CLOSED',.58]]){
+  decal(q,0,y,.056,w,.186,label,'rgba(0,0,0,0)','#272324')
  }
- recordParcel(q,0,0,1.233,.314,false,2)
+ for(let h of [.834,1.84])post(q,0,h,.059,.017,.011,0xa79a85).rotation.x=pi/2
+ recordParcel(q,0,0,1.164,.228,false,2)
  for(let x of [457.952,459.681]){
-  beam(p,[x,.034,257.687],[x,.821,258.19],.034,0x8f887c)
-  beam(p,[x,.034,258.667],[x,.821,258.19],.034,0xa8a091)
+  for(let s of [-1,1]){
+   beam(p,[x,.036,258.355+s*.491],[x,.839,258.355],.033,0xa59b8c)
+   box(p,x,.05,258.355+s*.487,.121,.039,.177,0x8e857d)
+  }
  }
- box(p,458.832,.769,258.139,2.296,.121,.071,white)
- for(let j=0;j<4;j++)box(p,457.848+.534*j,.767,258.094,.233,.102,.026,0xb14837)
- recordParcel(p,458.832,258.165,2.29,.883,false,2)
- utility(p,453.078,260.766,10.52)
+ box(p,458.832,.79,258.304,2.296,.121,.071,white)
+ for(let j of [-.678,-.328,.328,.678])box(p,458.832+j,.793,258.258,.208,.068,.019,0xb24030)
+ decal(p,458.832,.796,258.253,.289,.115,'CITY','rgba(0,0,0,0)','#4b4641',pi)
+ recordParcel(p,458.832,258.355,2.29,.932,false,2)
+ utility(p,453.078,260.766,12.42)
+ recordParcel(p,453.078,260.766,.282,.282,false,2)
  utility(p,454.647,220.59,10.321)
+ recordParcel(p,454.647,220.59,.28,.28,false,2)
  for(let a of [-1,0,1]){
-  serviceLine(p,[454.647,9.834,220.59+a*.623],[453.078,10.094,260.766+a*.623],.59)
+  serviceLine(p,[454.647,9.834,220.59+a*.623],[453.472,11.155+a*.98,260.766],.59)
   const y=7.974+.451*a
   post(p,454.647+a*.602,8.552,220.34,.224,.742,0xb2b1a7)
   post(p,454.647+a*.602,8.934,220.34,.247,.058,0xd0cdc1)

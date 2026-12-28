@@ -349,6 +349,31 @@ with sync_playwright() as pw:
             assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
             assert b[1]>6 and b[2]>6 and 11<end[1]<13 and end[2]==0
             assert back[1]<end[1]-8 and back[2]<-5
+    if 'works' in args.test or 'drive' in args.test:
+        # Start on the roadbed itself. Drive the space between the heaps,
+        # then test contact from the back of the closure and at both toes.
+        for u,v,h,lo,hi in [(458.21,262,136.791612,73,83),
+                            (462.19,262,136.791612,5,8),
+                            (454.39,325,136.791612,14,16),
+                            (455.58,271,316.791612,9,11)]:
+            result=run("""const [u,v,h]=arg
+              const c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+              st.lookAt(x,z,h)
+              st.enterCar()
+              const start=st.status()
+              for(let j=0;j<220;j++)st.step(.05,1,0,false)
+              const end=st.status()
+              for(let j=0;j<32;j++)st.step(.05,-1,0,false)
+              const back=st.status()
+              st.exitCar()
+              const travel=p=>Math.hypot(p.x-x,p.z-z)
+              return [end.driving,travel(start),travel(end),end.speed,travel(back),back.speed]""",[u,v,h])
+            print('Edward roadbed',u,v,result,flush=True)
+            active,offset,distance,speed,retreat,reverse=result
+            assert active and offset<.02 and lo<distance<hi
+            if lo>70:assert speed>7
+            else:assert speed==0 and retreat<distance-1 and reverse<0
     if 'edward' in args.test or 'drive' in args.test:
         # Approach the north turn on the one-way and two-way portions
         # independently. Change the steering onset by 1.6 m overall.

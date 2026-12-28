@@ -47,6 +47,16 @@ export function createRoadGrade(profile){
    // rising lawn. Start the blend beyond the edge of the loading yard.
    const hall=ramp((u-410)/9.7)*(1-ramp((u-451)/13))*ramp((v-255.44)/7.5)*(1-ramp((v-345)/15))
    lawn+=hall*(-4.568+.0013*Math.min(72,Math.max(0,v-266))-lawn)
+   // Sight lines from Edward to the same two piles constrain the
+   // north approach. Match Kent before reaching its centre. South of
+   // the barrier the bank rolls down to the kerb, then flattens on
+   // the stripped road. The far end is inferred from the spoil toe.
+   const north=ramp((u-438)/13)*(1-ramp((u-470)/17))*ramp((v-181)/7)*(1-ramp((v-237.3)/4.2))
+   const t=Math.max(0,241.58-v)
+   lawn+=north*(-5.008+.0025*t+.00047*t*t-.009*(u-459)-lawn)
+   const south=ramp((u-449.611+.012*(v-257.237))/1.67)*(1-ramp((u-469)/14))*ramp((v-250)/14)*(1-ramp((v-355)/19))
+   const along=Math.min(83,Math.max(0,v-265)),across=Math.min(11,Math.max(0,u-453))
+   lawn+=south*(-4.974-.027*across-along*(.008-.00078*across)-lawn)
   }
   return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
@@ -144,6 +154,12 @@ export function createRoadGrade(profile){
     lawn=mix(lawn,-3.61+.014*clamp(v-262.,0.,10.),court);
     float hall=smoothstep(410.,419.7,u)*(1.-smoothstep(451.,464.,u))*smoothstep(255.44,262.94,v)*(1.-smoothstep(345.,360.,v));
     lawn=mix(lawn,-4.568+.0013*clamp(v-266.,0.,72.),hall);
+    float north=smoothstep(438.,451.,u)*(1.-smoothstep(470.,487.,u))*smoothstep(181.,188.,v)*(1.-smoothstep(237.3,241.5,v));
+    float tail=max(0.,241.58-v);
+    lawn=mix(lawn,-5.008+.0025*tail+.00047*tail*tail-.009*(u-459.),north);
+    float south=smoothstep(449.611,451.281,u+.012*(v-257.237))*(1.-smoothstep(469.,483.,u))*smoothstep(250.,264.,v)*(1.-smoothstep(355.,374.,v));
+    float span=clamp(u-453.,0.,11.);
+    lawn=mix(lawn,-4.974-.027*span-clamp(v-265.,0.,83.)*(.008-.00078*span),south);
    }
    return mix(lawn+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }

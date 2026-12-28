@@ -159,3 +159,15 @@ near(actual(400.014,261.615)+.053,actual(end)-2.56-1.13,.06)
 near(terrain.floor('kentResidence.js'),actual(end)-5.23)
 for(let [u,v,y] of [[419.89,265.486,-1.977],[449.514,263.478,-1.977],[448.512,333.942,-1.831]])
  near(actual(u,v)-actual(end)+2.56+.048,y,.046)
+
+// Shared sight lines to the closed section from six camera stops on
+// Edward. Sample the crossfall as well as the rise towards the north.
+for(let [x,z,y] of [[459.109,237.492,-2.43],[460.203,227.735,-2.334],[460.861,218.151,-2.148],
+ [460.966,208.869,-1.881],[461.092,199.078,-1.512],[461.089,188.813,-1.026],
+ [462.199,272.934,-2.661],[454.389,344.571,-3.002]]){
+ near(actual(x,z)-actual(end)+2.56,y,.009)
+}
+for(let z=264;z<341;z+=.25){
+ const x=452.187-.012*(z-257.237)
+ near(actual(x-.807,z),actual(x+.807,z),.03)
+}

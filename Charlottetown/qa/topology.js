@@ -193,35 +193,57 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
 // spanning both curbs can cover the paint where the loading drive rises.
 {
  const grade=createRoadGrade(JSON.parse(fs.readFileSync('assets/fitzroy-grade.json')))
- const road=[],paint=[]
+ const road=[],paint=[],crossing=[],grass=[]
  root.traverse(o=>{
   const {geo,m,modelFile}=o.userData
-  if(modelFile!=='kentEast.js'||!geo||!['road','mark'].includes(m))return
+  if(!geo)return
+  const ground=modelFile==='maloney.js'&&m==='grass'&&geo.type==='PlaneGeometry'
+  if(ground){
+   const [x,z]=axis(euston,450.53,255.34)
+   if(Math.abs(o.position.x-x)>69||Math.abs(o.position.z-z)>69)return
+  }else if(!['kentEast.js','edward.js'].includes(modelFile)||!['road','mark'].includes(m))return
   const vertices=Array.from({length:geo.attributes.position.count},(_,i)=>{
    const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
    q.y+=grade.at(q.x,q.z)
    return q
   })
   const ix=geo.index.array
+  const target=ground?grass:m==='road'?road:paint
+  if(m==='mark'&&modelFile==='edward.js'&&o.position.y<.1)
+   crossing.push(vertices.reduce((sum,v)=>sum.add(v),new T.Vector3()).multiplyScalar(1/vertices.length))
   for(let i=0;i<ix.length;i+=3)
-   (m==='road'?road:paint).push([vertices[ix[i]],vertices[ix[i+1]],vertices[ix[i+2]]])
+   target.push([vertices[ix[i]],vertices[ix[i+1]],vertices[ix[i+2]]])
  })
+ function top(triangles,x,z){
+  const ray=new T.Ray(new T.Vector3(x,3,z),new T.Vector3(0,-1,0)),hit=new T.Vector3()
+  let y=-Infinity
+  for(const [a,b,c] of triangles)if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y)
+  if(!Number.isFinite(y))throw Error('No graded surface at '+[x,z])
+  return y
+ }
  let minimum=Infinity
  for(let [u,v] of [[396.187,251.611],[411.274,252.546]]){
   for(let dx of [-.051,.051])for(let j=0;j<=15;j++){
    const [x,z]=axis(euston,u+dx,v+j*.113)
-   const ray=new T.Ray(new T.Vector3(x,3,z),new T.Vector3(0,-1,0)),hit=new T.Vector3()
-   function top(triangles){
-    let y=-Infinity
-    for(const [a,b,c] of triangles)if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y)
-    if(!Number.isFinite(y))throw Error('No Kent surface at '+[u+dx,v+j*.113])
-    return y
-   }
-   minimum=Math.min(minimum,top(paint)-top(road))
+   minimum=Math.min(minimum,top(paint,x,z)-top(road,x,z))
   }
  }
  if(minimum<=0)throw Error('Kent parking lines below asphalt '+minimum)
  console.log('Kent parking paint minimum clearance',minimum)
+ if(crossing.length<200)throw Error('Missing Edward bars or crosswalks')
+ let low=Infinity,high=-Infinity
+ for(let {x,z} of crossing){
+  const gap=top(paint,x,z)-top(road,x,z)
+  low=Math.min(low,gap)
+  high=Math.max(high,gap)
+ }
+ if(low<.002||high>.027)throw Error('Edward paint clearance '+[low,high])
+ console.log('Edward paint clearance',crossing.length,low,high)
+ // At lower terrain density a triangle hid the asphalt at the turn.
+ for(let u of [450.36,450.53,450.67]){
+  const pos=axis(euston,u,255.29)
+  if(top(road,...pos)<=top(grass,...pos))throw Error('Lawn through Kent at '+u)
+ }
 }
 // Follow both sides of the pickup and stop at the actual door and bins.
 for(let [x,z] of [[397.79,268.313],[400.02,261.616],[403.868,263.662],[408.919,257.615],[406.351,269.047]]){
@@ -234,6 +256,27 @@ for(let [x,z] of [[450.147,242.777],[453.116,255.701],[454.539,235.364],[472.86,
 for(let x=454.34;x<466;x+=.227){
  checkDrive('Before construction',x,253.468,Math.PI)
  checkDrive('Edward closure',x,257.332,Math.PI,false)
+}
+// The closure is physical. Approach from either side on foot and use
+// all of the unobstructed ground inside it, including both outer strips.
+for(let x of [453.644,466.704]){
+ for(let z=256.57;z<262;z+=.055){
+  const pos=axis(euston,x,z)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked path past Edward barrier '+[x,z])
+ }
+}
+for(let [x,start,end] of [[454.19,261.15,340.31],[458.21,261.15,345.31],
+ [461.71,277.41,345.19],[462.93,277.41,345.19]]){
+ for(let z=start;z<end;z+=.081){
+  if(!surfaceAt(...axis(euston,x,z)))throw Error('Edward roadbed seam '+[x,z])
+  for(let a of [0,Math.PI])checkDrive('Edward works',x,z,a)
+ }
+}
+checkDrive("Near face of far pile",454.19,340.49,Math.PI,false)
+for(let [x,z] of [[453.078,260.766],[467.455,271.368],[466.665,304.328],[465.571,337.425],
+ [462.199,272.934],[454.389,344.571],[450.995,344.776]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing obstacle at the site '+[x,z])
+ checkDrive('Edward spoil or equipment',x,z,Math.PI,false)
 }
 // Walk the whole way from Kent past the corner and through the
 // portico. The pier and both faces of the corner still block entry.
