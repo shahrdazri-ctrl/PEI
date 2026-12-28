@@ -391,8 +391,8 @@ with sync_playwright() as pw:
               return Math.hypot(b.x-x,b.z-z)
             })
           })""",paths)
-        for (start,end),residuals in zip(paths,distances,strict=True):
-            print('Blue house stair',start,residuals,flush=True)
+        for (stair,landing),residuals in zip(paths,distances,strict=True):
+            print('Blue house stair',stair,residuals,flush=True)
             assert max(residuals)<.023
     if 'cedar' in args.test or 'drive' in args.test:
         # Take both paved branches. Check actual impact and reverse,
@@ -430,6 +430,25 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'mallwalk' in args.test or 'walk' in args.test:
+        # Approach from Kent between the hoops, take the side path and
+        # return to the mall. Walk up to the brick wall under the sashes.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[308.16,255.5],[308.16,260.3],[307.62,269.52],[307.62,280.061],
+            [291.447,280.061],[307.62,280.061],[307.62,282.52],[308.13,293.6],
+            [308.13,296.92],[314.403,296.92],[314.403,297.838]]
+            .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Cumberland pedestrian mall, max offset',result,flush=True)
+        assert result<.023
     if 'courtwalk' in args.test or 'walk' in args.test:
         # Enter from Kent, go around the cart, through the portico and
         # across the grass to the far door. Reverse through the same gap.

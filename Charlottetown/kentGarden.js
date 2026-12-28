@@ -8,15 +8,19 @@
  const sat=t=>Math.min(1,Math.max(0,t))
  const herb=(x,z)=>{
   const west=sat((338-x)/4)*sat((x-314)/7)
-  const terrace=.094+sat((z-254.6)/6.6)*(.968+west*sat((z-256)/14)*1.55)
-  const treads=.132+.375*(x-315.22)
-  const landing=Math.min(1.633,Math.max(.049,treads))
-  const cut=sat((1.87-Math.abs(z-266.09))/.52)*sat((322.52-x)/1.21)
-  const bank=terrace+(landing-terrace)*cut
+  // The ridge follows the upper landing down toward the lamp. Keep
+  // the brown door visible across the top from the east on Kent.
+  const terrace=.094+sat((z-254.6)/7.3)*(.809+west*sat((z-256)/10)*(.984-.67*sat((z-266)/8)))
+  // Use the same rotated landing for the soil and the camera.
+  const u=(x-315.519)*Math.cos(1.177)-(z-266.858)*Math.sin(1.177)
+  const t=(x-315.519)*Math.sin(1.177)+(z-266.858)*Math.cos(1.177)
+  const landing=Math.min(1.44,Math.max(.046,.055+.274*u))
+  const cut=sat((1.97-Math.abs(t-.657))/1.098)*sat((8-u)/1.36)*sat((u+.96)/.87)
+  const bank=terrace*(.035+.965*sat((x-314)/3.24))
   // Drop the end of the old terrace into the loading drive. The
   // pavement and the grass now follow the same grade at the edge.
   const end=sat((x-386)/10)
-  return (.049*end+bank*(1-end))*(.035+.965*sat((x-314)/3.24))*(.05+.95*sat((282.71-z)/5.2))
+  return (.049*end+(bank+(landing-bank)*cut)*(1-end))*(.05+.95*sat((282.71-z)/5.2))
  }
  gardenSurface(p,314,336.57,255.67,282.71,(x,z)=>[herb(x,z)],.375)
  gardenSurface(p,336.56,396.18,254.99,266.07,(x,z)=>[herb(x,z)],.447)

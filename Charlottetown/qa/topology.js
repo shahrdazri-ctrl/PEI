@@ -663,6 +663,26 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// Both routes share the two loops at the crossing and the opening
+// beside the WELCOME post. Continue around the last patch of lawn.
+{
+ const paths=[[[308.16,255.5],[308.16,260.3],[307.62,269.52],[307.62,282.52],
+   [308.13,293.6],[308.13,296.92],[314.403,296.92],[314.403,297.838]],
+  [[307.62,280.061],[291.447,280.061]]]
+ for(const path of paths)for(let j=1;j<path.length;j++){
+  const [x,z]=path[j-1],[u,t]=path[j],d=Math.hypot(x-u,z-t)
+  for(let i=0;i<=d;i+=.06)for(let side of [-.208,0,.208]){
+   const pos=axis(euston,x+((u-x)*i+(z-t)*side)/d,z+((t-z)*i+(u-x)*side)/d)
+   if(!canVisit(...pos)||meets(...pos))throw Error('Blocked campus walk '+[x,z,i,side])
+   if(z>260&&surfaceAt(...pos))throw Error('Car surface inside the pedestrian mall')
+  }
+ }
+ for(const [x,z] of [[308.85,274.284],[313.612,276.407],[304.087,276.284],
+  [312.443,287.717],[313.086,264.555],[315.377,284.356],[312.797,266.20],
+  [314.442,298.673],[311.19,331.67],[307.349,259.05],[309,259.05]]){
+  if(!meets(...axis(euston,x,z)))throw Error('Missing campus obstacle '+[x,z])
+ }
+}
 checkDrive('Kent bollards',306.601,259.05,0,false)
 for(let x=275;x<=287.5;x+=.25)checkDrive('Garage apron',x,216.63,Math.PI/2)
 for(let x of [276.2,285.14,291.53])checkDrive('Garage wall',x,212.61,0,false)
