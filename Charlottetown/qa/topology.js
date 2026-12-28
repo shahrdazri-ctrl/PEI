@@ -111,6 +111,24 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
+// Sweep the angled skip. Independently compare the three indexed probes
+// with the whole car rectangle over a range of approaches on the asphalt.
+{
+ const [X,Z]=axis(euston,407.33,257.44)
+ const nearby=all.filter(q=>Math.hypot(q.x-X,q.z-Z)<q.a+q.b+7)
+ let clear=0,blocked=0
+ for(let i=0;i<72;i++)for(let j=0;j<39;j++){
+  const yaw=i*Math.PI/36-euston.rotation.y
+  const [x,z]=axis(euston,405.854+j*.055,257.32+.39*Math.sin(i*.531))
+  const car={x,z,ca:Math.cos(yaw),sa:-Math.sin(yaw),a:.787,b:2.156}
+  const open=!nearby.some(q=>penetration(car,q)>0)
+  if(vehicleClear(x,z,yaw,false)!==open)throw Error('Angled bin clearance '+[i,j])
+  if(open)clear++
+  else blocked++
+ }
+ if(!clear||!blocked)throw Error('Incomplete angled bin sweep')
+ console.log('Angled bin',clear,'clear poses and',blocked,'actual contacts')
+}
 // Use both halves of Kent, including the change from one-way to
 // two-way. Follow the actual pavement into each working yard.
 for(let [a,b] of [[routes.kent,routes.parkKent],[routes.ed,routes.parkKent]]){
@@ -122,7 +140,7 @@ for(let x=379.6;x<512.26;x+=.164){
  const z=x<449?246.78+.024*(x-380):248.436-.056*(x-449)
  for(let dz of [-1.4,0,1.4])checkDrive('Through Kent',x,z+dz,Math.PI/2)
 }
-for(let [x,curb,end,side] of [[398.058,254.27,269.14,1],[415.55,241.44,236.252,-1],
+for(let [x,curb,end,side] of [[397.79,254.27,267.918,1],[406.351,254.27,267.91,1],[415.55,241.44,236.252,-1],
  [431.991,241.79,220.43,-1],[440.206,242.06,235.938,-1]]){
  const wide=x!==440.206
  for(let dx of wide?[-.324,0,.324]:[-.091,0,.091]){
@@ -135,6 +153,10 @@ for(let [x,curb,end,side] of [[398.058,254.27,269.14,1],[415.55,241.44,236.252,-
    checkDrive('Kent lot turn',x+dx-r+r*Math.sin(t),curb-side*r*Math.cos(t),Math.PI/2+side*t)
   }
  }
+}
+// Follow both sides of the pickup and stop at the actual door and bins.
+for(let [x,z] of [[397.79,268.313],[400.02,261.616],[403.868,263.662],[408.919,257.615],[406.351,269.047]]){
+ for(let yaw of [0,Math.PI])checkDrive("Science wing obstacle",x,z,yaw,false)
 }
 for(let [x,z] of [[450.147,242.777],[453.116,255.701],[454.539,235.364],[472.86,237.422],
  [408.802,239.95],[398.105,237.164],[469.853,234.707],[453.019,257.477]]){

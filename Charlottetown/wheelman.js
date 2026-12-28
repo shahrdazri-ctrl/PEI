@@ -80,7 +80,7 @@ function vehicleClear(X,Z,angle,active=true){
  for(let off of [-1.369,0,1.369]){
   const a=X+cx*off,b=Z+cz*off
   if(!onPaving(a,b)&&nearestSegment(a,b,null,true).error>.25)return false
-  if(meets(a,b,.787))return false
+  if(driverHits(a,b,cx,cz))return false
   if(active&&typeof traffic!=='undefined'){
    for(let obj of traffic){
     let model=obj.model

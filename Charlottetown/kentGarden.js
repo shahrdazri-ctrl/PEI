@@ -13,7 +13,10 @@
   const landing=Math.min(1.633,Math.max(.049,treads))
   const cut=sat((1.87-Math.abs(z-266.09))/.52)*sat((322.52-x)/1.21)
   const bank=terrace+(landing-terrace)*cut
-  return bank*(.035+.965*sat((x-314)/3.24))*(.05+.95*sat((282.71-z)/5.2))
+  // Drop the end of the old terrace into the loading drive. The
+  // pavement and the grass now follow the same grade at the edge.
+  const end=sat((x-386)/10)
+  return (.049*end+bank*(1-end))*(.035+.965*sat((x-314)/3.24))*(.05+.95*sat((282.71-z)/5.2))
  }
  gardenSurface(p,314,336.57,255.67,282.71,(x,z)=>[herb(x,z)],.375)
  gardenSurface(p,336.56,396.18,254.99,266.07,(x,z)=>[herb(x,z)],.447)

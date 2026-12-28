@@ -110,6 +110,22 @@ function captureDistrict(){
   recordParcel(o.q,0,0,r*1.878,len*.963,false,3)
  }
 }
+// The three overlapping squares form one 4.312 x 1.574 m rectangle.
+// Keep them aligned with the driver, even at a skewed driveway. Testing
+// only the obstacle axes adds invisible corners to angled posts and bins.
+// Each square fits in the 1.2 m margin used when indexing the obstacles.
+function driverHits(X,Z,fx,fz){
+ const bin=obstacles.get(gridKey(X,Z)),r=.787
+ if(!bin)return false
+ for(const {x,z,a,b,ca,sa} of bin){
+  const dx=X-x,dz=Z-z
+  const u=Math.abs(fx*ca-fz*sa),v=Math.abs(fx*sa+fz*ca)
+  const extent=r*(u+v)
+  if(Math.abs(dx*ca-dz*sa)>=a+extent||Math.abs(dx*sa+dz*ca)>=b+extent)continue
+  if(Math.abs(dx*fx+dz*fz)<r+u*a+v*b&&Math.abs(dz*fx-dx*fz)<r+v*a+u*b)return true
+ }
+ return false
+}
 function meets(X,Z,r=.322){
  let bin=obstacles.get(gridKey(X,Z))
  if(!bin)return false

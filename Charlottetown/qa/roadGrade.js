@@ -143,3 +143,13 @@ for(const [x,z,eye] of [[377.422,246.54,1.74],[387.579,246.544,1.47],[397.651,24
 for(let x=378;x<512;x+=.125)near(actual(x,246),actual(x+.125,246),.0034)
 near(actual(402,234),actual(end)-3.672)
 for(let file of ['kent317','kent317Door','kent317Dock'])near(terrain.floor(file+'.js'),actual(end)-3.76)
+
+// East return shares a fixed cap with the academic wing. The wheels
+// and the drawbar stand on a shallower surface below the doors.
+for(let file of ['kentScienceEast','kentHopper'])near(terrain.floor(file+'.js'),actual(end)-4.18)
+for(let x of [397.61,400.25,404.01,409.25]){
+ near(actual(x,270.25),actual(end)-3.61+.014*8.25)
+ for(let z=250;z<=274;z+=.1)near(actual(x,z),actual(x,z+.1),.0095)
+}
+near(actual(408.634,256.339)+.069,actual(end)-2.56-1.467,.11)
+near(actual(400.014,261.615)+.053,actual(end)-2.56-1.13,.06)
