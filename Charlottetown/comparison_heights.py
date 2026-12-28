@@ -119,7 +119,9 @@ if __name__ == '__main__':
     # The north end is then constrained by the double stripe and ADL sign.
     # Never use an uncalibrated camera to infer its own correction.
     glass=extend(transformer,'adlGlass',29,4)
-    text=json.dumps(extend(glass,'adlBands',33,3),indent=1)+'\n'
+    bands=extend(glass,'adlBands',33,3)
+    # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
+    text=json.dumps(extend(bands,'adlWestWing',4,1),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

@@ -180,6 +180,7 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE weymouth178Yard
 // INCLUDE weymouthIronclad
 // INCLUDE weymouthFitzroy
+// INCLUDE weymouthDairy
 // INCLUDE weymouthCrosswalks
 // INCLUDE weymouthStop
 // INCLUDE fitzroyLoading
@@ -198,6 +199,10 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE adlWindows
 // INCLUDE adlYard
 // INCLUDE adlApron
+// INCLUDE adlWestStone
+// INCLUDE adlWestWing
+// INCLUDE adlMail
+// INCLUDE adlWestParking
 // INCLUDE fitzroyBlueRow
 // INCLUDE fitzroyRedDoors
 // INCLUDE fitzroyShutters

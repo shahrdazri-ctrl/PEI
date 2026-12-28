@@ -1,6 +1,24 @@
-# Continuing Charlottetown from 3.11.0
+# Continuing Charlottetown from 3.12.0
 
-> **Development after 3.11.0** · The [first four bays](adlWindows.js), plinth grilles, wall vent, condenser, camera and high parapet are in the source scene through Euston X 198.96. The [lower windows](adlLower.js) and [last bank](adlBrick.js) now extend to X 228.18. The section through the meter enclosure, gate, tanks and upper service rooms is in place. The two custom trucks, dock, roof equipment, pallets and skips complete the view through the gate. Next work from C08 and C09 on the lower Weymouth wall and mailboxes. Recheck truck alignment at [Y07](https://www.google.com/maps/@?api=1&map_action=pano&pano=59NQFZG2xJ5vxw5N-veIdg&heading=294.5&pitch=3.5&fov=87.38). Check the parapet in [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) and compare F04 and C07. The release notes and original drafts below describe the 3.11.0 baseline. The [active measurements](measurements/adlWindows.json) preserve 13 draft points and add nine features measured in the notebook. The four horizontal divisions fit F02–F04 to 0.58–1.05 px RMS. The blind depth, unseen volume behind the glass and conduit bends are estimates. The first floor datum is at X 189.02.
+## Current boundary on Weymouth
+
+Continue from **the tall white rib by the blue stripe**, facing the last six cars in the ADL row. Compare [W35](https://www.google.com/maps/@?api=1&map_action=pano&pano=f-HhWOM8hKaeHT7Pol0sIw&heading=317&pitch=-3&fov=100) and [W36](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100) from the registered cameras. Open the [notebook](http://localhost:5173/continuation/#W36) and choose **Load Street View**. Use **Lane split on Weymouth** in Places. The left edge of the second striped wall, the enclosed equipment below it, the next high vents and the white pickup still need a pass. The neighbouring lot and opposite storefront are open work.
+
+The [last cut](weymouthDairy.js) is Weymouth X −49.337 m (Euston Z 49.337 m), at the end of the third broken white stripe. The new section shares its first cut with [the previous route](weymouthFitzroy.js). It adds about 41.5 m and takes the route network to 5.216 km. The curb positions, driveway transitions and lane flare are estimated from W33–W36. Keep the road level until its slope can be established independently. The raised parking surface approximates the change in height visible behind the walk.
+
+The [western measurements](measurements/adlWestWing.json) use a local list of five stations, W32–W36 in order. The [comparison fit](comparison_heights.py) uses nine shared features to extend the eye correction to W36 at 3.608 m. This is a relative camera height. It does not establish road elevation. Leave the last station out of the baseline when recalibrating it. Check the wall, then [the parked row](adlWestParking.js) from both directions. The ends of cars are less certain than the building corners.
+
+Register [W37](https://www.google.com/maps/@?api=1&map_action=pano&pano=2-w2-uQ2iFDtob0iOfezyw&heading=317&pitch=-3&fov=100) through [W42](https://www.google.com/maps/@?api=1&map_action=pano&pano=CTCnSet_h8pOV_RqTV3AHg&heading=317&pitch=-3&fov=100) with repeated features before extending the road through the signals. These six panoramic viewpoints are still outside the active camera register. Start with the high rib, the cabinet and the western curb. Preserve the separate survey drafts for the obscured roofs and distant trees.
+
+## Fitzroy and the loading lane
+
+* From [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), open **Four blue blinds at ADL** and press **I**. The [high bank](adlWindows.js) starts at Euston X 189.02. Its four newly measured horizontal divisions fit F02–F04 to 0.58–1.05 px RMS. The [lower bank](adlLower.js) and [final bank](adlBrick.js) continue to X 228.18. Recheck the step in [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) and [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78). The three rigid floor stations across the frontage keep the top of each parapet level.
+* From [Y07](https://www.google.com/maps/@?api=1&map_action=pano&pano=59NQFZG2xJ5vxw5N-veIdg&heading=294.5&pitch=3.5&fov=87.38) and [Y08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=273&pitch=3&fov=86.83), compare [the light sectional door and red siding](adlYard.js), [gate](adlGate.js), [radio equipment](adlTower.js) and [three cylinders](adlTanks.js). The third cylinder is partly hidden even in [Y11](https://www.google.com/maps/@?api=1&map_action=pano&pano=ab5YCdIfTj5fdgIRdaAy9Q&heading=254.5&pitch=2.5&fov=77.59). Its diameter and service runs are approximate. The two full-size trucks use [custom geometry](adlTrucks.js) and have separate source entries. The dock’s hidden return was shortened to clear the trailer. Rear roof depths, parts of the graphics, gate hardware and interior detail behind the glass remain estimates.
+* Measurements in the [active directory](measurements/) include the verified subset of the original notebook and additional observations. The original 257 picks and 47 draft fits remain available for comparison. Check each new point against the photographs. Use the [release checklist](HANDOFF.md#release-checklist) after changing the mesh.
+
+## Archived 3.11.0 starting point
+
+The following field notes describe the original baseline. Use the current boundary above to resume.
 
 **Resume on Fitzroy Street, immediately to the right of the blue ADL fascia.** Open [the first photo, F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The last modeled detail on this face is the trim beside the stone veneer. The first unbuilt section is the tall bank of four windows. Further along are the two lower window banks, the end of the white brick and the service yard. Keep the glass corner, existing entrance, lawn, lettering, diagonal path and steps.
 
@@ -27,10 +45,11 @@ A short brief to give the next agent is included below. The links point to the a
 Continue the Charlottetown Three.js project in https://github.com/shahrdazri-ctrl/PEI
 Read https://github.com/shahrdazri-ctrl/PEI/blob/main/Charlottetown/HANDOFF.md
 and https://github.com/shahrdazri-ctrl/PEI/tree/main/Charlottetown/continuation
-Check the newest commit and keep any later work. Version 3.11.0 ends at the
-stone edge beside the ADL receiving door on Fitzroy Street. If still open,
-start with the first tall bank of four windows. Compare F02, F01, F03 and C07.
-https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96
+Check the newest commit and keep any later work. Version 3.12.0 reaches
+the tall white rib on Weymouth by the six parked cars. Compare W35 and W36.
+Start with the equipment enclosure, then the vents and parking to the north.
+Use W37–W42 to extend the route after registering their cameras.
+https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100
 Use direct Google Street View imagery only for location evidence. Work in the
 editable JavaScript, keep the photo links, check before and after from several
 angles, and commit and push each verified pass to this repository. Rebuild the
@@ -80,6 +99,8 @@ The QA render is in `qa/frames/`. Compare it with [the two baseline images and p
 * The owner wants incremental commits on [GitHub](https://github.com/shahrdazri-ctrl/PEI), a working downloadable HTML build and source links for every location. Keep the photographic trail with each change. A plausible silhouette with no source is unfinished work.
 
 ## First modeling pass
+
+This archived procedure records the F02 work completed in 3.12.0. Adapt it to the [current boundary](#current-boundary-on-weymouth).
 
 1. **Open the photos.** In the notebook select **Load Street View**. Check the blue band against the trim and the white brick in [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). Select each point in the right column. Reset after panning or changing zoom. Switch off the dots to inspect the dark base and the colours of the glazing. [F01](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=355&pitch=0.5&fov=94.76) looks past the steps. [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) separates the two banks and shows the step in the parapet. [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78) is a useful check looking back.
 2. **Measure before adding mass.** Reconfirm at least the two outer jambs, the sill and the tall header. Use the [next block guide](continuation/README.md#1-the-three-window-banks) for ranges. Begin near Euston X 189.03, Z 111.55, with a first span of about 4.64 m. Recheck each height independently. At the west edge, compare against the last rib of [the existing front](adlFrontSkin.js), the narrow [fascia return](adlFascia.js) and [stone edge](adlVeneer.js).
@@ -289,7 +310,7 @@ python3 guide/build.py --check
 python3 qa/guide.py
 ```
 
-### Verified at this checkpoint
+### Verified at the 3.11.0 checkpoint
 
 A clean clone of the handoff revision reproduced the 3.11.0 HTML byte for byte with `npm ci` and `npm run release`. In a separate extracted copy, rebuilding the references, parking register, geometry, reflections and lighting with an empty cache reproduced the released files. The calibration checks and both numerical fits reproduced the stored reports. The browser tests covered file and feature search, multiple pages of results, a pasted model view, camera inspection from opposite sides of a building, walking, driving, both one-way starts, weather and narrow screens. [qa/guide.py](qa/guide.py) and [qa/notebook.py](qa/notebook.py) exercise the two documentation tools offline. The checks do not guarantee that Google will keep a particular image online.
 

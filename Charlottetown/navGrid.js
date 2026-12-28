@@ -211,8 +211,9 @@ function navigationRoute(){
  fz.oneWay=-1
  const ok=corridor('Ole King Square',euston,[[-2.07,192.727,4.333],...centre(oleKingCuts),[155.542,192.009,3.757]],4.39,30)
  ok.oneWay=1
- const we=corridor('Weymouth Street',weymouth,centre([...weymouthCuts,...weToFitzroy.slice(1)]),5.977,40)
- walkLot(weymouth,-215.123,-90.831,-5.914,9.751)
+ const we=corridor('Weymouth Street',weymouth,centre([...weymouthCuts,...weToFitzroy.slice(1),...wePastDairy.slice(1)]),5.977,40)
+ walkLot(weymouth,-215.123,-49.337,-5.914,10.923)
+ walkLot(euston,163.71,168.3,77.99,90.833)
  walkLot(weymouth,-171.072,-156.071,9.213,18.336)
  walkLot(weymouth,-145.93,-143.343,14.581,24.582)
  walkLot(weymouth,-156.23,-143.268,9.419,14.894)

@@ -13,7 +13,8 @@
   const roll=(1-far)*.024*Math.sin(1.247*x-.6*z)*Math.cos(z*1.76)
   const edge=softstep(228.127,228.702,x)*(1-far)+far
   const kerb=softstep(collegeLeft(z)-1.18,collegeLeft(z),x)
-  return kerb*collegeH(x,z)+(1-kerb)*(.009+edge*((y+roll)*(1-c)+c*(collegeWalk(x)[1]-.018)))
+  const inner=.009+edge*((y+roll)*(1-c)+c*(collegeWalk(x)[1]-.018))
+  return inner+(collegeH(x,z)-inner)*kerb
  }
  for(let j=-78;j<85;j++){
   const loc=(k,t)=>{

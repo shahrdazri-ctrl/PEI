@@ -39,7 +39,7 @@
  box(wall,w*.5,10.689,-.117,w+.044,.051,.317,lip)
  box(wall,w*.5,10.245,-7.948,w-.11,.147,15.394,0x818389,'roof')
  // End face of the tall red metal wall visible above the lower wing.
- const returnWall=group(184.037,0,92.324,pi-.014,p)
+ const returnWall=group(184.037,0,92.191,pi-.014,p)
  skin(returnWall,0,15.604,6.542,10.314,red,false)
  box(returnWall,7.829,10.343,.042,15.727,.182,.18,0xb8bcc2)
  box(wall,5.371,9.514,.071,.184,.082,.169,steel)

@@ -10775,6 +10775,1394 @@
       41.498
     ]
   },
+  "adlWestWing/Junction with higher wall": {
+    "position": [
+      -480.897,
+      -733.527,
+      6.537
+    ],
+    "rmsPowerPx": 1.0,
+    "offsetsPx": [
+      [
+        0.32,
+        -1.51
+      ],
+      [
+        -0.43,
+        -1.32
+      ],
+      [
+        -0.31,
+        0.6
+      ],
+      [
+        0.64,
+        -0.1
+      ],
+      [
+        -0.7,
+        2.24
+      ],
+      [
+        0.79,
+        -0.83
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      168.262,
+      6.537,
+      92.138
+    ]
+  },
+  "adlWestWing/Small black wall vent": {
+    "position": [
+      -473.43,
+      -731.139,
+      5.848
+    ],
+    "rmsPowerPx": 2.04,
+    "offsetsPx": [
+      [
+        4.59,
+        -1.19
+      ],
+      [
+        1.54,
+        1.11
+      ],
+      [
+        -0.59,
+        -0.96
+      ],
+      [
+        -3.53,
+        1.03
+      ],
+      [
+        0.36,
+        -0.71
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      168.326,
+      5.848,
+      84.299
+    ]
+  },
+  "adlWestWing/Flue above low section": {
+    "position": [
+      -478.148,
+      -734.0,
+      7.404
+    ],
+    "rmsPowerPx": 1.37,
+    "offsetsPx": [
+      [
+        0.46,
+        0.72
+      ],
+      [
+        -1.64,
+        -0.77
+      ],
+      [
+        1.14,
+        1.55
+      ],
+      [
+        -2.29,
+        -0.16
+      ],
+      [
+        2.33,
+        -0.66
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      169.57,
+      7.404,
+      89.674
+    ]
+  },
+  "adlWestWing/North edge of stone cap": {
+    "position": [
+      -467.429,
+      -729.26,
+      6.525
+    ],
+    "rmsPowerPx": 1.38,
+    "offsetsPx": [
+      [
+        0.54,
+        -1.77
+      ],
+      [
+        0.78,
+        -1.48
+      ],
+      [
+        -1.85,
+        2.87
+      ],
+      [
+        1.34,
+        -0.49
+      ],
+      [
+        0.2,
+        -0.71
+      ],
+      [
+        1.17,
+        1.0
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      168.417,
+      6.525,
+      78.011
+    ]
+  },
+  "adlWestWing/Foot of stone corner": {
+    "position": [
+      -467.492,
+      -729.288,
+      1.023
+    ],
+    "rmsPowerPx": 2.09,
+    "offsetsPx": [
+      [
+        0.47,
+        0.48
+      ],
+      [
+        -3.69,
+        -3.92
+      ],
+      [
+        1.64,
+        1.18
+      ],
+      [
+        1.85,
+        1.71
+      ],
+      [
+        1.73,
+        0.88
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      168.423,
+      1.023,
+      78.08
+    ]
+  },
+  "adlWestWing/Top of dock seal at left": {
+    "position": [
+      -465.596,
+      -734.813,
+      4.893
+    ],
+    "rmsPowerPx": 0.38,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.54
+      ],
+      [
+        0.26,
+        0.69
+      ],
+      [
+        -0.18,
+        -0.03
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      174.265,
+      4.893,
+      78.006
+    ]
+  },
+  "adlWestWing/Top of dock seal at right": {
+    "position": [
+      -466.722,
+      -731.847,
+      4.927
+    ],
+    "rmsPowerPx": 0.35,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.44
+      ],
+      [
+        0.25,
+        0.68
+      ],
+      [
+        -0.17,
+        -0.09
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      171.096,
+      4.927,
+      78.148
+    ]
+  },
+  "adlWestWing/Upper flashing at service corner": {
+    "position": [
+      -464.662,
+      -738.153,
+      6.563
+    ],
+    "rmsPowerPx": 2.44,
+    "offsetsPx": [
+      [
+        -0.63,
+        -0.23
+      ],
+      [
+        3.52,
+        1.34
+      ],
+      [
+        0.46,
+        0.1
+      ],
+      [
+        1.66,
+        1.61
+      ],
+      [
+        -5.77,
+        -2.4
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      177.729,
+      6.563,
+      78.162
+    ]
+  },
+  "adlWestWing/Foot of service corner": {
+    "position": [
+      -464.728,
+      -738.125,
+      0.99
+    ],
+    "rmsPowerPx": 3.81,
+    "offsetsPx": [
+      [
+        -3.24,
+        -3.22
+      ],
+      [
+        2.91,
+        -0.17
+      ],
+      [
+        2.36,
+        -1.35
+      ],
+      [
+        3.14,
+        4.47
+      ],
+      [
+        -8.63,
+        1.95
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      177.682,
+      0.99,
+      78.215
+    ]
+  },
+  "adlWestWing/Garage door header at left": {
+    "position": [
+      -460.415,
+      -737.756,
+      4.939
+    ],
+    "rmsPowerPx": 0.65,
+    "offsetsPx": [
+      [
+        -0.43,
+        -0.44
+      ],
+      [
+        -0.04,
+        1.34
+      ],
+      [
+        0.47,
+        -0.97
+      ],
+      [
+        0.16,
+        0.24
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      178.679,
+      4.939,
+      74.003
+    ]
+  },
+  "adlWestWing/Garage door header at right": {
+    "position": [
+      -463.908,
+      -738.603,
+      4.912
+    ],
+    "rmsPowerPx": 0.46,
+    "offsetsPx": [
+      [
+        -0.08,
+        0.26
+      ],
+      [
+        -0.42,
+        0.81
+      ],
+      [
+        0.08,
+        -0.71
+      ],
+      [
+        0.49,
+        -0.21
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      178.392,
+      4.912,
+      77.586
+    ]
+  },
+  "adlWestWing/Glazed centre panel": {
+    "position": [
+      -462.116,
+      -738.102,
+      2.309
+    ],
+    "rmsPowerPx": 0.64,
+    "offsetsPx": [
+      [
+        0.8,
+        -0.13
+      ],
+      [
+        0.26,
+        0.91
+      ],
+      [
+        -0.81,
+        -0.94
+      ],
+      [
+        -0.33,
+        0.27
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      178.477,
+      2.309,
+      75.727
+    ]
+  },
+  "adlWestWing/Blue ribbed band at door": {
+    "position": [
+      -459.364,
+      -737.405,
+      7.494
+    ],
+    "rmsPowerPx": 0.88,
+    "offsetsPx": [
+      [
+        0.72,
+        -0.09
+      ],
+      [
+        0.93,
+        1.32
+      ],
+      [
+        -0.89,
+        -0.51
+      ],
+      [
+        -1.05,
+        -0.95
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      178.674,
+      7.494,
+      72.895
+    ]
+  },
+  "adlWestWing/Lamp below stripe": {
+    "position": [
+      -449.901,
+      -733.502,
+      5.744
+    ],
+    "rmsPowerPx": 1.98,
+    "offsetsPx": [
+      [
+        -0.2,
+        -2.3
+      ],
+      [
+        -3.02,
+        -0.07
+      ],
+      [
+        5.01,
+        -0.78
+      ],
+      [
+        0.9,
+        -0.19
+      ],
+      [
+        1.0,
+        1.36
+      ],
+      [
+        1.15,
+        0.24
+      ],
+      [
+        -3.11,
+        0.04
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      177.923,
+      5.744,
+      62.686
+    ]
+  },
+  "adlWestWing/Red label below stripe": {
+    "position": [
+      -447.682,
+      -732.914,
+      4.557
+    ],
+    "rmsPowerPx": 2.18,
+    "offsetsPx": [
+      [
+        -3.13,
+        -0.06
+      ],
+      [
+        5.12,
+        -0.37
+      ],
+      [
+        0.7,
+        -0.3
+      ],
+      [
+        1.16,
+        0.43
+      ],
+      [
+        1.32,
+        0.34
+      ],
+      [
+        -4.08,
+        -0.35
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      178.058,
+      4.557,
+      60.394
+    ]
+  },
+  "adlWestWing/Top edge by high rib": {
+    "position": [
+      -437.233,
+      -729.312,
+      8.723
+    ],
+    "rmsPowerPx": 2.13,
+    "offsetsPx": [
+      [
+        1.27,
+        -0.4
+      ],
+      [
+        -4.04,
+        0.26
+      ],
+      [
+        2.82,
+        0.44
+      ],
+      [
+        0.85,
+        0.58
+      ],
+      [
+        0.61,
+        -0.53
+      ],
+      [
+        1.71,
+        0.04
+      ],
+      [
+        -5.72,
+        -0.19
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      177.901,
+      8.723,
+      49.343
+    ]
+  },
+  "adlWestWing/Pickup near front wheel": {
+    "position": [
+      -472.342,
+      -727.495,
+      1.276
+    ],
+    "rmsPowerPx": 1.14,
+    "offsetsPx": [
+      [
+        1.13,
+        0.21
+      ],
+      [
+        -0.38,
+        1.98
+      ],
+      [
+        0.6,
+        -2.06
+      ],
+      [
+        -0.41,
+        -0.44
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      165.205,
+      1.276,
+      82.127
+    ]
+  },
+  "adlWestWing/Pickup near rear wheel": {
+    "position": [
+      -476.219,
+      -728.614,
+      1.2
+    ],
+    "rmsPowerPx": 2.3,
+    "offsetsPx": [
+      [
+        2.31,
+        0.18
+      ],
+      [
+        -1.06,
+        -0.79
+      ],
+      [
+        5.55,
+        -2.85
+      ],
+      [
+        -1.74,
+        -1.5
+      ],
+      [
+        -0.84,
+        2.05
+      ],
+      [
+        2.02,
+        1.83
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      165.056,
+      1.2,
+      86.159
+    ]
+  },
+  "adlWestWing/Pickup rear lamp": {
+    "position": [
+      -477.146,
+      -728.884,
+      1.908
+    ],
+    "rmsPowerPx": 1.34,
+    "offsetsPx": [
+      [
+        -0.28,
+        -2.11
+      ],
+      [
+        -1.44,
+        0.26
+      ],
+      [
+        1.13,
+        2.12
+      ],
+      [
+        0.03,
+        -1.4
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      165.023,
+      1.908,
+      87.124
+    ]
+  },
+  "adlWestWing/Pickup roof": {
+    "position": [
+      -474.47,
+      -728.444,
+      2.847
+    ],
+    "rmsPowerPx": 0.9,
+    "offsetsPx": [
+      [
+        0.03,
+        0.81
+      ],
+      [
+        1.23,
+        0.54
+      ],
+      [
+        -1.06,
+        -1.12
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      165.442,
+      2.847,
+      84.445
+    ]
+  },
+  "adlWestWing/Black crossover": {
+    "position": [
+      -443.119,
+      -726.978,
+      2.332
+    ],
+    "rmsPowerPx": 4.46,
+    "offsetsPx": [
+      [
+        -10.92,
+        0.99
+      ],
+      [
+        4.44,
+        -0.06
+      ],
+      [
+        -2.91,
+        -2.15
+      ],
+      [
+        3.91,
+        0.8
+      ],
+      [
+        3.06,
+        0.87
+      ],
+      [
+        -7.55,
+        -1.54
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      173.846,
+      2.332,
+      54.205
+    ]
+  },
+  "adlWestWing/Burgundy sedan": {
+    "position": [
+      -446.513,
+      -727.657,
+      2.137
+    ],
+    "rmsPowerPx": 5.21,
+    "offsetsPx": [
+      [
+        -9.89,
+        -0.52
+      ],
+      [
+        8.7,
+        -0.03
+      ],
+      [
+        -1.74,
+        -1.39
+      ],
+      [
+        1.53,
+        1.44
+      ],
+      [
+        5.59,
+        -1.71
+      ],
+      [
+        -10.31,
+        1.53
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      173.429,
+      2.137,
+      57.641
+    ]
+  },
+  "adlWestWing/Silver hatchback": {
+    "position": [
+      -449.83,
+      -728.515,
+      2.035
+    ],
+    "rmsPowerPx": 3.7,
+    "offsetsPx": [
+      [
+        -4.15,
+        0.36
+      ],
+      [
+        8.6,
+        0.57
+      ],
+      [
+        -0.36,
+        -0.83
+      ],
+      [
+        0.48,
+        -0.45
+      ],
+      [
+        4.62,
+        0.51
+      ],
+      [
+        -7.06,
+        -0.48
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      173.209,
+      2.035,
+      61.06
+    ]
+  },
+  "adlWestWing/Black SUV": {
+    "position": [
+      -452.394,
+      -729.815,
+      1.967
+    ],
+    "rmsPowerPx": 4.4,
+    "offsetsPx": [
+      [
+        -3.63,
+        -1.25
+      ],
+      [
+        12.83,
+        1.28
+      ],
+      [
+        -2.79,
+        1.31
+      ],
+      [
+        0.94,
+        -0.27
+      ],
+      [
+        4.5,
+        -1.23
+      ],
+      [
+        -4.32,
+        0.78
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      173.642,
+      1.967,
+      63.903
+    ]
+  },
+  "adlWestWing/Dark estate": {
+    "position": [
+      -454.969,
+      -731.268,
+      1.806
+    ],
+    "rmsPowerPx": 3.02,
+    "offsetsPx": [
+      [
+        -0.32,
+        -1.05
+      ],
+      [
+        7.28,
+        1.2
+      ],
+      [
+        -3.5,
+        1.85
+      ],
+      [
+        2.42,
+        -0.38
+      ],
+      [
+        1.82,
+        -1.47
+      ],
+      [
+        -5.07,
+        0.83
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      174.217,
+      1.806,
+      66.803
+    ]
+  },
+  "adlWestWing/Amber crossover": {
+    "position": [
+      -457.286,
+      -732.712,
+      1.714
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        -7.28,
+        -0.14
+      ],
+      [
+        3.08,
+        -1.11
+      ],
+      [
+        -3.16,
+        1.29
+      ],
+      [
+        4.02,
+        0.21
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      174.865,
+      1.714,
+      69.455
+    ]
+  },
+  "adlWestWing/First mailbox top left": {
+    "position": [
+      -479.171,
+      -728.198,
+      2.356
+    ],
+    "rmsPowerPx": 1.01,
+    "offsetsPx": [
+      [
+        0.77,
+        -0.98
+      ],
+      [
+        0.06,
+        1.89
+      ],
+      [
+        -0.68,
+        -0.71
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      163.739,
+      2.356,
+      88.833
+    ]
+  },
+  "adlWestWing/Mailbox bank top right": {
+    "position": [
+      -481.598,
+      -728.941,
+      2.316
+    ],
+    "rmsPowerPx": 0.75,
+    "offsetsPx": [
+      [
+        -0.49,
+        1.35
+      ],
+      [
+        0.41,
+        0.1
+      ],
+      [
+        0.48,
+        0.31
+      ],
+      [
+        -0.3,
+        -1.34
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      163.686,
+      2.316,
+      91.371
+    ]
+  },
+  "adlWestWing/Concrete base near pickup": {
+    "position": [
+      -479.207,
+      -728.246,
+      0.84
+    ],
+    "rmsPowerPx": 0.85,
+    "offsetsPx": [
+      [
+        -0.23,
+        -0.18
+      ],
+      [
+        0.1,
+        1.66
+      ],
+      [
+        0.31,
+        -1.16
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      163.773,
+      0.84,
+      88.883
+    ]
+  },
+  "adlWestWing/Right mailbox footing": {
+    "position": [
+      -481.562,
+      -729.022,
+      0.862
+    ],
+    "rmsPowerPx": 2.37,
+    "offsetsPx": [
+      [
+        3.62,
+        1.22
+      ],
+      [
+        -0.1,
+        -0.02
+      ],
+      [
+        -3.31,
+        2.27
+      ],
+      [
+        0.25,
+        -3.75
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      163.775,
+      0.862,
+      91.362
+    ]
+  },
+  "adlWestWing/Top of shrub": {
+    "position": [
+      -487.733,
+      -731.574,
+      3.493
+    ],
+    "rmsPowerPx": 1.96,
+    "offsetsPx": [
+      [
+        -2.5,
+        1.9
+      ],
+      [
+        1.99,
+        3.17
+      ],
+      [
+        1.32,
+        -1.25
+      ],
+      [
+        -1.03,
+        -1.62
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      164.271,
+      3.493,
+      98.022
+    ]
+  },
+  "adlWestWing/Shrub base": {
+    "position": [
+      -487.538,
+      -731.582,
+      0.605
+    ],
+    "rmsPowerPx": 4.51,
+    "offsetsPx": [
+      [
+        -2.99,
+        -4.03
+      ],
+      [
+        -8.91,
+        6.72
+      ],
+      [
+        1.36,
+        0.98
+      ],
+      [
+        2.65,
+        -1.81
+      ]
+    ],
+    "evaluations": 7,
+    "fitzroy": [
+      164.339,
+      0.605,
+      97.839
+    ]
+  },
+  "adlWestWing/Timber pole top": {
+    "position": [
+      -485.01,
+      -727.983,
+      9.425
+    ],
+    "rmsPowerPx": 0.38,
+    "offsetsPx": [
+      [
+        -0.03,
+        0.78
+      ],
+      [
+        -0.27,
+        -0.38
+      ],
+      [
+        0.19,
+        -0.05
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      161.71,
+      9.425,
+      94.313
+    ]
+  },
+  "adlWestWing/Timber pole foot": {
+    "position": [
+      -485.047,
+      -728.254,
+      0.523
+    ],
+    "rmsPowerPx": 1.57,
+    "offsetsPx": [
+      [
+        -0.19,
+        -0.21
+      ],
+      [
+        -0.61,
+        3.47
+      ],
+      [
+        0.04,
+        -1.54
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      161.956,
+      0.523,
+      94.432
+    ]
+  },
+  "adlWestWing/Upper yellow sleeve": {
+    "position": [
+      -481.644,
+      -726.937,
+      2.85
+    ],
+    "rmsPowerPx": 0.4,
+    "offsetsPx": [
+      [
+        0.48,
+        0.19
+      ],
+      [
+        -0.34,
+        0.23
+      ],
+      [
+        -0.53,
+        0.3
+      ],
+      [
+        0.24,
+        -0.62
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      161.769,
+      2.85,
+      90.788
+    ]
+  },
+  "adlWestWing/Lower yellow sleeve": {
+    "position": [
+      -480.552,
+      -726.637,
+      1.048
+    ],
+    "rmsPowerPx": 1.02,
+    "offsetsPx": [
+      [
+        0.68,
+        0.01
+      ],
+      [
+        -0.12,
+        -1.81
+      ],
+      [
+        -0.68,
+        1.44
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      161.824,
+      1.048,
+      89.657
+    ]
+  },
+  "adlWestWing/First white dash starts": {
+    "position": [
+      -459.694,
+      -714.473,
+      1.338
+    ],
+    "rmsPowerPx": 3.29,
+    "offsetsPx": [
+      [
+        5.53,
+        2.9
+      ],
+      [
+        -1.73,
+        -1.12
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      156.788,
+      1.338,
+      66.043
+    ]
+  },
+  "adlWestWing/First white dash ends": {
+    "position": [
+      -457.527,
+      -714.041,
+      1.397
+    ],
+    "rmsPowerPx": 2.7,
+    "offsetsPx": [
+      [
+        4.13,
+        2.77
+      ],
+      [
+        -1.71,
+        -1.26
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      157.054,
+      1.397,
+      63.849
+    ]
+  },
+  "adlWestWing/Second white dash starts": {
+    "position": [
+      -452.969,
+      -712.99,
+      1.112
+    ],
+    "rmsPowerPx": 4.46,
+    "offsetsPx": [
+      [
+        1.32,
+        -2.94
+      ],
+      [
+        -10.02,
+        -2.04
+      ],
+      [
+        1.49,
+        1.45
+      ]
+    ],
+    "evaluations": 7,
+    "fitzroy": [
+      157.48,
+      1.112,
+      59.191
+    ]
+  },
+  "adlWestWing/Second white dash ends": {
+    "position": [
+      -449.774,
+      -712.408,
+      1.168
+    ],
+    "rmsPowerPx": 3.58,
+    "offsetsPx": [
+      [
+        2.07,
+        -2.73
+      ],
+      [
+        -7.69,
+        -1.14
+      ],
+      [
+        1.55,
+        1.5
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      157.925,
+      1.168,
+      55.974
+    ]
+  },
+  "adlWestWing/Third dash starts": {
+    "position": [
+      -446.229,
+      -711.888,
+      1.079
+    ],
+    "rmsPowerPx": 2.16,
+    "offsetsPx": [
+      [
+        -2.03,
+        -3.19
+      ],
+      [
+        1.15,
+        1.76
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      158.539,
+      1.079,
+      52.445
+    ]
+  },
+  "adlWestWing/Third dash ends": {
+    "position": [
+      -443.16,
+      -711.283,
+      1.131
+    ],
+    "rmsPowerPx": 1.78,
+    "offsetsPx": [
+      [
+        -1.52,
+        -2.59
+      ],
+      [
+        0.97,
+        1.64
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      158.923,
+      1.131,
+      49.34
+    ]
+  },
   "adlWindows/Right jamb at first bay top": {
     "position": [
       -491.456,
