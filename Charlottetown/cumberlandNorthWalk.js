@@ -62,21 +62,16 @@ const lipGrade=z=>westGrade(z)-.03-.108*softstep(99.887,98.291,z)
  // Paving between the lower stair, plywood ramp, timber box and the
  // two walks. The central asphalt is newer than the patch at the door.
  const kerb=x=>.363-.24*softstep(300.233,303.416,x)
- const fore=(x,z)=>kerb(x)+(.119*softstep(116,109.49,z))*(.14+.86*softstep(300.81,303.34,x))
+ const fore=(x,z)=>shopWalkJoin(x,z,kerb(x)+(.119*softstep(116,109.49,z))*(.14+.86*softstep(300.81,303.34,x)))
  let previous
  for(let j=0;j<=33;j++){
-  const z=109.471+6.536*j/33,w=westWall(z),line=[]
+  const w=westWall(109.471+6.536*j/33),line=[]
   for(let k=0;k<=19;k++){
-   const x=298.67+(w-298.67)*k/19
+   const x=298.672+(w-298.672)*k/19,z=109.471+(shopWalkFoot(x)+.004-109.471)*j/33
    line.push([x,fore(x,z),z])
    if(previous&&k>0)face(p,[previous[k-1],line[k-1],line[k],previous[k]],0x8c827e,'road')
   }
   previous=line
- }
- // The forecourt meets the walk along Fitzroy.
- for(let j=0;j<15;j++){
-  const x=298.684+(303.409-298.684)*j/15,t=298.684+(303.409-298.684)*(j+1)/15
-  face(p,[[x,fore(x,116),116],[x,.066,116.191],[t,.067,116.19],[t,fore(t,116),116]],0x8a7f76,'lot')
  }
  seed=save
 }
