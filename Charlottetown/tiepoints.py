@@ -42,6 +42,8 @@ def campus_drop(u,v):
         lawn+=court*(3.61-.014*min(10,max(0,v-262))-lawn)
         hall=ramp((u-410)/9.7)*(1-ramp((u-451)/13))*ramp((v-255.44)/7.5)*(1-ramp((v-345)/15))
         lawn+=hall*(4.568-.0013*min(72,max(0,v-266))-lawn)
+        bed=ramp((u-410.45)/1.55)*(1-ramp((u-413.2)/2.87))*ramp((v-261)/6)*(1-ramp((v-273)/6))
+        lawn+=bed*(4.226-.074*ramp((270.27-v)/1.92)-.071*ramp((412.98-u)/.98)-lawn)
         north=ramp((u-438)/13)*(1-ramp((u-470)/17))*ramp((v-165)/9)*(1-ramp((v-237.3)/4.2))
         t=min(52.767,max(0,241.58-v))
         lawn+=north*(5.008-.0025*t-.00047*t*t-.012*max(0,188.813-v)+.009*(u-459)-lawn)

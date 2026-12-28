@@ -430,6 +430,24 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'courtwalk' in args.test or 'walk' in args.test:
+        # Enter from Kent, go around the cart, through the portico and
+        # across the grass to the far door. Reverse through the same gap.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[416.65,256.58],[416.65,271.64],[415.81,290.33],[416.356,291.287],
+            [416.356,296.546],[417.367,297.525],[417.367,305.45],[408.278,305.45],[408.278,317.62]]
+            .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Residence court, max offset',result,flush=True)
+        assert result<.023
     if 'park' in args.test or 'walk' in args.test:
         # Move from the asphalt through both sets of posts using the
         # player controller. Walk the same path back to the crossing.

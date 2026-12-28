@@ -55,12 +55,14 @@
  // Seen through the residence walk, the fence turns away at the
  // fitted eastern pier. Its return runs behind the hedge toward the court.
  const turn=group(4.053,0,0,-pi/2,gate)
- for(let [q,x] of [[gate,-4.068],[gate,4.053],[turn,4.136],[turn,8.311]]){
-  box(q,x,.177,0,.588,2.894,.539,0x996259,'redBlock')
-  box(q,x,1.589,0,.673,.117,.642,0xac9076,'cement')
+ for(let [q,x] of [[gate,-4.068],[gate,4.053],[turn,4.849],[turn,7.465]]){
+  const dy=q===turn?-.018*x:0
+  box(q,x,.177+dy,0,.588,2.894,.539,0x996259,'redBlock')
+  box(q,x,1.493+dy,0,.628,.069,.588,0x946f58,'cement')
+  box(q,x,1.589+dy,0,.673,.117,.642,0xac9076,'cement')
   recordParcel(q,x,0,.588,.539,false,2)
  }
- for(let [q,x,w] of [[gate,0,8.02],[turn,2.071,4.07],[turn,6.23,4.126]]){
+ for(let [q,x,w] of [[gate,0,8.02],[turn,2.425,4.85],[turn,6.157,2.616]]){
   for(let i=-1;i<=1;i++)box(q,x,.314+i*1.177,0,w,.065,.085,black)
   const n=Math.ceil(w/.135)
   for(let k=0;k<n;k++)box(q,x+(k+.5)*w/n-w/2,.31,0,.024,2.387,.027,black)

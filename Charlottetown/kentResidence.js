@@ -223,26 +223,32 @@
  const flank=group(418.02,0,298.37,-pi/2-.012,p)
  fascia(flank,11.861,6.694)
  for(let j=1;j<=2;j++)for(let x of [-2.252,-.331])sash(flank,x,j,.812,1,j===1?.21:.62)
- box(flank,-3.69,2.872,.078,.152,.247,.124,iron)
+ box(flank,-4.044,2.946,.078,.152,.247,.124,iron)
  const inner=kent(434.914,294.048)
  mainWall(inner,6.473,10.318,-1.91)
  hip(inner,6.471,10.318,6.887,1.367)
  for(let j=0;j<3;j++)for(let k of [1.59,2.741])sash(inner,k,j,.805,1,[.24,.181,.412][j])
  // Open portico. The canopy and outer pier can be separated from both
  // ends of the Kent loading apron. Leave the passage under it clear.
- const hood=group(416.847,0,298.222,pi-.012,p)
+ const hood=group(416.847,0,297.804,pi-.012,p)
  box(hood,0,1.065,-1.949,2.626,.551,3.926,0xa56e60,'sheet')
  box(hood,0,1.393,-1.947,2.692,.139,3.967,0x99877a,'sheet')
  box(hood,0,.755,-1.944,2.584,.073,3.899,0xc3ae94,'side')
- for(let z of [-.34,-3.442]){
+ for(let z of [-.39,-3.588]){
   box(hood,.412,-.897,z,.397,3.531,.397,red,'faceBrick')
   box(hood,.412,-1.911,z,.506,.206,.506,0x9a8876,'cement')
   recordParcel(hood,.412,z,.428,.428,false,2)
   post(hood,-.356,.716,z,.171,.043,0xf8e3bb,'lamp')
   luminaire(hood,-.356,.653,z)
  }
+ for(let s of [-1,1]){
+  box(hood,s*1.299,.952,-1.958,.039,.394,3.916,0x9d6c5b,'sheet')
+  for(let j=0;j<6;j++)box(hood,s*1.326,1.046,-.235-j*.681,.014,.526,.019,0x734e43)
+ }
+ box(hood,0,1.403,.053,2.742,.121,.04,0xb5a592)
+ box(hood,0,.779,.034,2.672,.057,.063,0x926850)
  // Red markings are visible at the edge but the wording is unreadable.
- for(let j=0;j<4;j++)box(hood,1.025+.058*j,1.122,.027,.034,.155,.029,0x914534)
+ for(let j=0;j<4;j++)box(hood,1.004+.053*j,1.144,.064,.033,.157,.029,0x914534)
  // The end of the sightline from Kent. The two panes above the back
  // door and the break in the gutter constrain this wall. Only the
  // visible return is built here. Its depth behind the ridge is unknown.
@@ -251,26 +257,53 @@
  const shoulder=kent(419.483,318.483)
  for(let [a,w,d] of [[back,8.154,4.632],[recess,6.225,3.439],[shoulder,5.132,4.56]]){
   mainWall(a,w,d,-1.925)
-  const r=w*.5+.276
-  face(a,[[-r,6.858,.274],[r,6.858,.274],[.013,8.266,-d]],0x6a635d,'roof')
+  const r=w*.5+.276,crown=a===back?8.266:a===recess?7.738:7.977
+  face(a,[[-r,6.858,.274],[r,6.858,.274],[.013,crown,-d]],0xa19787,'roof')
   for(let s of [-1,1]){
-   face(a,[[s*r,6.858,.274],[s*r,6.858,-d],[.013,8.266,-d]],0x6a635d,'roof')
-   beam(a,[s*r,6.858,.274],[.013,8.266,-d],.061,0x716860)
+   face(a,[[s*r,6.858,.274],[s*r,6.858,-d],[.013,crown,-d]],0xa19787,'roof')
+   beam(a,[s*r,6.858,.274],[.013,crown,-d],.061,0x716860)
   }
  }
  drain(back,-4.033)
  for(let j=0;j<3;j++){
-  for(let u of [-3.117,-1.446])if(j||u< -2.1)sash(back,u,j,.926,1,[.29,.56,.711][j])
+  for(let u of [-3.081,-1.487])if(j||u< -2.1)sash(back,u,j,.926,1,[.293,.106,.493][j])
   sash(recess,-2.82,j,.787,1,[.08,.31,.66][j])
   sash(shoulder,-.438,j,.842,1,[.364,.597,.099][j])
  }
- const door=group(-1.446,-.799,.055,0,back)
+ const door=group(-1.487,-.799,.055,0,back)
  box(door,0,0,0,1.174,2.201,.088,cream)
  box(door,0,0,.057,.96,2.007,.046,0xab9f89)
  for(let y of [-.447,.414])box(door,0,y,.092,.793,.746,.023,0x546165,'glass')
  box(door,0,1.284,.131,.213,.203,.216,iron)
+ for(let s of [-1,1])box(door,s*.471,0,.101,.059,2.103,.069,whiteMetal)
+ box(door,.324,-.069,.141,.035,.259,.07,iron)
+ box(door,0,-1.083,.139,1.164,.074,.191,0xab9d87,'cement')
  post(door,0,1.235,.239,.101,.037,0xeeddc3,'lamp').rotation.x=pi/2
  for(let u of [-2.981,-1.479])box(back,u,.673,.103,.213,.157,.164,0xa49887)
- post(recess,2.082,7.448,-.816,.139,1.313,iron)
- post(recess,2.082,8.09,-.816,.208,.138,0x504c43)
+ // The apparent vent is on the higher roof beyond the nearer hips.
+ // The silhouette between the two peaks is visible through the gap.
+ // The far slope is constrained only as far as the vent.
+ const peak=[409.624,9.953,328.454],valley=[413.064,9.149,328.474],endRidge=[423.774,9.15,328.557]
+ const eave=[422.114,6.921,318.331],westEdge=[402.907,6.916,318.285]
+ const joint=[413.207,6.924,318.312]
+ face(p,[westEdge,joint,valley,peak],0xa69e8e,'roof')
+ face(p,[joint,eave,endRidge,valley],0x9f978e,'roof')
+ beam(p,peak,valley,.056,0x756c62)
+ beam(p,valley,endRidge,.056,0x746960)
+ beam(p,joint,valley,.038,0x827863)
+ beam(p,peak,westEdge,.05,0x5d5653)
+ const roofVent=group(417.252,0,336.402,0,p)
+ post(roofVent,0,9.396,0,.152,1.544,iron)
+ post(roofVent,0,10.145,0,.216,.14,0x524f4a)
+ post(roofVent,0,9.756,0,.165,.073,0x807a73)
+ const bend=[413.072,8.655,336.714]
+ face(p,[peak,valley,bend,[409.618,8.613,336.711]],0x847d72,'roof')
+ face(p,[valley,endRidge,[423.649,8.627,336.743],bend],0x787064,'roof')
+ // Only the station past the gate sees the brick chimney. Its depth
+ // on the outer hip is inferred from the eave below it.
+ const stack=group(403.089,0,320.8,-.012,p)
+ box(stack,0,8.441,0,.591,3.096,.611,0x855846,'faceBrick')
+ for(let [y,w,h] of [[7.46,.737,.186],[9.878,.648,.079],[9.968,.724,.103],[10.052,.428,.082]])
+  box(stack,0,y,0,w,h,w+.034,0x766963,'cement')
+
 }

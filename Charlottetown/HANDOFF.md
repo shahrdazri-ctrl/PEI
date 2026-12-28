@@ -4,6 +4,14 @@
 
 The 26,788,577-byte standalone SHA-256 is `af2ef69d2760c36ef058bfe9e16e35e45692bd025a5237934e9f2dc0c7d1fb21`. The network covers 6.046 km on 21 streets, excluding the 90 m roadwork on Edward. The bake includes 3,657 cells, 15,104,145 vertex samples and 599 probes. The register covers 664 location files, 654 named street views and 28,934 records. All 3.19.0 direct links and model views remain in the register.
 
+## Holland College residence court
+
+The development source continues behind the service yard. Start at [Look through to the courtyard door](https://www.google.com/maps/@?api=1&map_action=pano&pano=neweqfcJcWUE4CFy0Y1RJA&heading=143&pitch=-1&fov=43.54) · [Model](http://localhost:5173/#sv=neweqfcJcWUE4CFy0Y1RJA,143,-1,26.142). Compare [Entrance at the brick return](https://www.google.com/maps/@?api=1&map_action=pano&pano=g0WZlDWuHw2jodmGtx2vNQ&heading=126&pitch=-2&fov=31.12) · [Model](http://localhost:5173/#sv=g0WZlDWuHw2jodmGtx2vNQ,126,-2,18.394) against [White cart beside the canopy](https://www.google.com/maps/@?api=1&map_action=pano&pano=neweqfcJcWUE4CFy0Y1RJA&heading=141&pitch=-2&fov=34.45) · [Model](http://localhost:5173/#sv=neweqfcJcWUE4CFy0Y1RJA,141,-2,20.438). The [court measurements](measurements/residenceCourt.json) cover 30 features in 359 observations. The median RMS image error of 1.39 pixels describes agreement between views. The cart depth, partly concealed entry hardware, back slope of the roof and far edge of the concrete are estimates. Only red strokes are visible on the portico. Leave the wording unresolved.
+
+Open [Utility housings below the service yard](https://www.google.com/maps/@?api=1&map_action=pano&pano=zXGVABQhmIwYsnHM2-CAOQ&heading=173.5&pitch=-3.5&fov=29.91) · [Model](http://localhost:5173/#sv=zXGVABQhmIwYsnHM2-CAOQ,173.5,-3.5,17.657) and [Three posts beside the residence walk](https://www.google.com/maps/@?api=1&map_action=pano&pano=zXGVABQhmIwYsnHM2-CAOQ&heading=168&pitch=-4&fov=35.59) · [Model](http://localhost:5173/#sv=zXGVABQhmIwYsnHM2-CAOQ,168,-4,21.143). The two housings stand between groups of shrubs. The [local grade](src/roadGrade.js) follows the three measured post bases at X 413 m. The [roof cap](kentResidence.js) visible in [Brick stack over the back door](https://www.google.com/maps/@?api=1&map_action=pano&pano=neweqfcJcWUE4CFy0Y1RJA&heading=147&pitch=7&fov=34.34) · [Model](http://localhost:5173/#sv=neweqfcJcWUE4CFy0Y1RJA,147,7,20.369) appears clearly from just one station. The assumed depth of the stack is Z 320.8 m. Check [Roof over the inner court](https://www.google.com/maps/@?api=1&map_action=pano&pano=g0WZlDWuHw2jodmGtx2vNQ&heading=140&pitch=7&fov=30.51) · [Model](http://localhost:5173/#sv=g0WZlDWuHw2jodmGtx2vNQ,140,7,18.022) for the dark vent on the farther slope. Trees and the distant tower still need a baseline.
+
+After `npm run study`, run `python3 qa/exercise.py --test courtwalk service` to enter from Kent, pass the cart, walk under the canopy and across the grass to the rear door, return, and test the two drives into the adjoining yard. Check the new work in the study build until the next lighting bake and release. Continue at the brick wing and banner poles behind the Cumberland pedestrian crossing.
+
 ## North Edward parking and access
 
 Test **C** at Euston (463.41,194.953) facing 46.792° between the parked cars. The car should hold the selected heading, stop on the hatch and reverse through the same gap. Before this change the car moved 1.15 m sideways and aimed along Edward. **Shift+C** requests an exact start on any clear paved surface. Try it beside the grey sedan facing into its door. The car should stay hidden until the driver chooses a clear spot or presses **C** for a lane start.
@@ -66,7 +74,7 @@ Sight lines to both crests and the closure from the north constrain the revised 
 
 Run `npm run study`, `python3 qa/exercise.py --test works edward` and `node qa/topology.js --pavement`. Walk through either side gap beside the blocks and start the car on clear roadbed. The centre path at X 458.21 from Z 262 ran 78.95 m. Approaches to the two piles and the rear of the barriers stopped at 6.45, 15.42 and 10.10 m, with a clear reverse in all three cases. The mesh test checks the actual road under the crossing stripes and samples the new grass grid at the west turn.
 
-Continue with the college court off Kent, then register cameras beyond the far pile. The distant excavator and truck need views from the far side. The apparent arm and cab pairs disagree in depth by over 30 m.
+After the campus work, register cameras beyond the far pile. The distant excavator and truck need views from the far side. The apparent arm and cab pairs disagree in depth by over 30 m.
 
 ## Parking on both sides of Kent
 

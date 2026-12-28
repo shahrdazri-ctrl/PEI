@@ -343,6 +343,8 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE kentBins
 // INCLUDE kentResidence
 // INCLUDE kentResidenceWalk
+// INCLUDE kentResidencePlant
+// INCLUDE kentResidenceDoor
 // INCLUDE kentWorkTruck
 // INCLUDE kentCurb
 // INCLUDE kentCold

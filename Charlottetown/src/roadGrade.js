@@ -47,6 +47,10 @@ export function createRoadGrade(profile){
    // rising lawn. Start the blend beyond the edge of the loading yard.
    const hall=ramp((u-410)/9.7)*(1-ramp((u-451)/13))*ramp((v-255.44)/7.5)*(1-ramp((v-345)/15))
    lawn+=hall*(-4.568+.0013*Math.min(72,Math.max(0,v-266))-lawn)
+   // The three post feet stand below the service drive. Hold a narrow
+   // terrace for the two housings, then ease down to the concrete walk.
+   const bed=ramp((u-410.45)/1.55)*(1-ramp((u-413.2)/2.87))*ramp((v-261)/6)*(1-ramp((v-273)/6))
+   lawn+=bed*(-4.226+.074*ramp((270.27-v)/1.92)+.071*ramp((412.98-u)/.98)-lawn)
    // Sight lines from Edward to the same two piles constrain the
    // north approach. Match Kent before reaching its centre. South of
    // the barrier the bank rolls down to the kerb, then flattens on
@@ -98,6 +102,7 @@ export function createRoadGrade(profile){
  for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  for(const file of ['kentScienceEast.js','kentHopper.js'])datum.set(file,height(end)-4.18)
  datum.set('kentResidence.js',height(end)-5.23)
+ datum.set('kentResidenceDoor.js',height(end)-5.23)
  for(const file of ['edward52.js','edward52Roof.js','edward52Sash.js','edward52Porch.js','edward52Side.js'])datum.set(file,height(end)-5.12)
  for(const file of ['edward50.js','edward50Roof.js','edward50Door.js','edward50Utility.js','edward50Stair.js'])datum.set(file,height(end)-5.12)
  for(const file of ['edwardBlue.js','edwardBlueRoof.js','edwardBlueSash.js','edwardBlueEntry.js','edwardBluePlant.js','kentBlueDeck.js','kentBlueStair.js','kentBlueTrailer.js'])datum.set(file,height(end)-5.12)
@@ -179,6 +184,8 @@ export function createRoadGrade(profile){
     lawn=mix(lawn,-3.61+.014*clamp(v-262.,0.,10.),court);
     float hall=smoothstep(410.,419.7,u)*(1.-smoothstep(451.,464.,u))*smoothstep(255.44,262.94,v)*(1.-smoothstep(345.,360.,v));
     lawn=mix(lawn,-4.568+.0013*clamp(v-266.,0.,72.),hall);
+    float bed=smoothstep(410.45,412.,u)*(1.-smoothstep(413.2,416.07,u))*smoothstep(261.,267.,v)*(1.-smoothstep(273.,279.,v));
+    lawn=mix(lawn,-4.226+.074*(1.-smoothstep(268.35,270.27,v))+.071*(1.-smoothstep(412.,412.98,u)),bed);
     float north=smoothstep(438.,451.,u)*(1.-smoothstep(470.,487.,u))*smoothstep(165.,174.,v)*(1.-smoothstep(237.3,241.5,v));
     float tail=clamp(241.58-v,0.,52.767);
     lawn=mix(lawn,-5.008+.0025*tail+.00047*tail*tail+.012*max(0.,188.813-v)-.009*(u-459.),north);
