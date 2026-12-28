@@ -114,6 +114,25 @@ with sync_playwright() as pw:
             print("Summer slope, garage stop and reverse",result,flush=True)
             assert result[0] and result[1]<.02 and 4<result[2]<5.6 and result[3]>5
             assert 6.5<result[4]<7.2 and result[5]==0 and result[6]>3 and result[7]<-3
+    if 'weymouth' in args.test or 'drive' in args.test:
+        # Between the porch and the hedge at 158. The sedan occupies
+        # the right track. Advance to the car at the garage and back out.
+        result=run("""const X=-602.6851,Z=765.3862,h=46.791612
+          st.lookAt(X,Z,h)
+          st.enterCar()
+          const a=st.status()
+          for(let i=0;i<29;i++)st.step(.05,1,0,false)
+          const b=st.status()
+          for(let i=0;i<34;i++)st.step(.05,1,0,false)
+          const c=st.status()
+          for(let i=0;i<42;i++)st.step(.05,-1,0,false)
+          const d=st.status()
+          st.exitCar()
+          return [a.driving,Math.hypot(a.x-X,a.z-Z),Math.hypot(b.x-X,b.z-Z),
+            b.speed,Math.hypot(c.x-X,c.z-Z),c.speed,Math.hypot(c.x-d.x,c.z-d.z),d.speed]""")
+        print('158 Weymouth drive, parked car and reverse',result,flush=True)
+        assert result[0] and result[1]<.02 and result[2]>4 and result[3]>5
+        assert 8.1<result[4]<8.9 and result[5]==0 and result[6]>5 and result[7]<-4
     if 'kent' in args.test or 'drive' in args.test:
         # A drive apron and a parking space can be inside the corridor's
         # nominal width. Preserve the selected position and direction.

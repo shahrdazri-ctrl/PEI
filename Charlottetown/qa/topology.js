@@ -188,10 +188,32 @@ for(let z=248;z<=255.5;z+=.16){
  checkDrive('Kent end bay',177.5+(z-256)*.211,z,Math.PI-.209)
  checkDrive('Kent end bay',181.5+(z-256)*.279,z,Math.PI-.273)
 }
+// The left track beside 158 leads up to the dark car. Both turning
+// directions should clear the dropped sidewalk and the blue sedan.
+for(const z of [217.33,217.831,218.37]){
+ for(let x=156;x<=168.69;x+=.13)checkDrive('158 Weymouth entrance',x,z,Math.PI/2)
+ for(let sign of [-1,1])for(let j=0;j<=40;j++){
+  const a=Math.PI*j/80
+  checkDrive('Turn at 158',161.8-5.4*Math.cos(a),z+sign*5.4*(1-Math.sin(a)),Math.PI/2-sign*(Math.PI/2-a))
+ }
+}
+for(let [x,z] of [[170,217.78],[164.7,220.891],[173.4,220.83],[178.4,219],[179.46,227.37]]){
+ checkDrive('158 garage and vehicles',x,z,Math.PI/2,false)
+}
+// Two bins sit at the head of the drive by 271. Keep the centre and
+// both approaches open up to the measured front edge of the first bin.
+for(let x of [183.58,184.03,184.48]){
+ for(let z=234.5;z>=233.58;z-=.05)checkDrive('271 bin clearance',x,z,0,x>184.44)
+}
+checkDrive('Green bin at 271',184.48,233.41,0,false)
+for(let x=163;x<166.28;x+=.05){
+ const pos=axis(euston,x,226.354)
+ if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
+}
 checkDrive('Kent bollards',306.601,259.05,0,false)
 for(let x=275;x<=287.5;x+=.25)checkDrive('Garage apron',x,216.63,Math.PI/2)
 for(let x of [276.2,285.14,291.53])checkDrive('Garage wall',x,212.61,0,false)
-for(let [x,end] of [[184.03,233.6],[281.71,215],[243.84,224],[221.26,224.7]]){
+for(let [x,end] of [[184.03,234.6],[281.71,215],[243.84,224],[221.26,224.7]]){
  for(let offset of [-.45,0,.45]){
   for(let z=242;z>=end;z-=.25)checkDrive('North Kent driveway',x+offset,z,0)
   for(let j=0;j<=48;j++){
