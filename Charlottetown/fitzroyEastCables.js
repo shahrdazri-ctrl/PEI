@@ -76,7 +76,11 @@
  capsule(284.512,5.912,116.72,.036,-.026,.706,.087)
  capsule(281.527,5.976,116.752,-.047,.071,.612,.076)
  capsule(313.936,5.95,114.947,pi*.5,-.068,.663,.063)
- // The visible west span ends at the last measured closure.
+ // Carry the incoming wires all the way from the driveway pole to
+ // the slanting rack, including the splice barrel at the low point.
+ const rack=[[281.173,5.97,116.757],west(6.171),west(6.667),west(6.966),west(7.301)]
+ const levels=[6.277,6.417,7.05,7.226,8.519]
+ for(let i=0;i<5;i++)join([251.318,levels[i],115.806],rack[i],i===0?.027:.014,.375+i*.034)
  join([281.173,5.97,116.757],west(6.252),.027,.064)
  join(west(6.252),[284.512,5.912,116.72],.019,.065)
  join(west(6.252),bend,.028,.636)
