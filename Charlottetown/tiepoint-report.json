@@ -8051,6 +8051,786 @@
       92.108
     ]
   },
+  "adlWindows/Right jamb at first bay top": {
+    "position": [
+      -491.456,
+      -763.743,
+      6.46
+    ],
+    "rmsPowerPx": 1.12,
+    "offsetsPx": [
+      [
+        -2.03,
+        0.32
+      ],
+      [
+        1.94,
+        -1.56
+      ],
+      [
+        0.4,
+        -0.87
+      ],
+      [
+        -0.94,
+        0.88
+      ],
+      [
+        0.61,
+        1.82
+      ],
+      [
+        0.69,
+        -0.15
+      ],
+      [
+        0.13,
+        -1.26
+      ],
+      [
+        0.55,
+        -0.93
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      193.665,
+      6.522,
+      111.61
+    ]
+  },
+  "adlWindows/Right jamb at first bay sill": {
+    "position": [
+      -491.454,
+      -763.713,
+      1.09
+    ],
+    "rmsPowerPx": 1.46,
+    "offsetsPx": [
+      [
+        -1.55,
+        2.44
+      ],
+      [
+        1.9,
+        2.52
+      ],
+      [
+        0.42,
+        0.01
+      ],
+      [
+        -0.71,
+        -0.31
+      ],
+      [
+        0.06,
+        -0.79
+      ],
+      [
+        0.36,
+        -1.45
+      ],
+      [
+        1.63,
+        -2.33
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      193.637,
+      1.152,
+      111.599
+    ]
+  },
+  "adlWindows/Outer corner of blue awning": {
+    "position": [
+      -492.959,
+      -759.342,
+      3.518
+    ],
+    "rmsPowerPx": 1.31,
+    "offsetsPx": [
+      [
+        -2.56,
+        1.61
+      ],
+      [
+        0.61,
+        0.93
+      ],
+      [
+        0.52,
+        -1.58
+      ],
+      [
+        -1.91,
+        0.54
+      ],
+      [
+        -0.07,
+        0.05
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      189.015,
+      3.528,
+      111.663
+    ]
+  },
+  "adlWindows/End of stone under windows": {
+    "position": [
+      -492.958,
+      -759.143,
+      1.05
+    ],
+    "rmsPowerPx": 1.56,
+    "offsetsPx": [
+      [
+        -0.71,
+        2.53
+      ],
+      [
+        0.1,
+        2.57
+      ],
+      [
+        0.07,
+        -2.3
+      ],
+      [
+        -0.24,
+        -0.79
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      188.827,
+      1.058,
+      111.6
+    ]
+  },
+  "adlWindows/Top left of front bank": {
+    "position": [
+      -492.898,
+      -759.35,
+      6.422
+    ],
+    "rmsPowerPx": 1.98,
+    "offsetsPx": [
+      [
+        -3.8,
+        2.82
+      ],
+      [
+        0.67,
+        2.42
+      ],
+      [
+        1.48,
+        -0.19
+      ],
+      [
+        -1.04,
+        -0.75
+      ],
+      [
+        -0.49,
+        -2.23
+      ],
+      [
+        0.61,
+        -2.96
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      189.042,
+      6.433,
+      111.607
+    ]
+  },
+  "adlWindows/Sill at left of front bank": {
+    "position": [
+      -492.848,
+      -759.321,
+      1.073
+    ],
+    "rmsPowerPx": 1.36,
+    "offsetsPx": [
+      [
+        -1.09,
+        0.14
+      ],
+      [
+        1.75,
+        2.43
+      ],
+      [
+        -0.5,
+        -0.93
+      ],
+      [
+        -0.28,
+        0.51
+      ],
+      [
+        1.47,
+        -2.2
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      189.03,
+      1.084,
+      111.551
+    ]
+  },
+  "adlWindows/Air vent top left": {
+    "position": [
+      -490.829,
+      -765.721,
+      5.957
+    ],
+    "rmsPowerPx": 0.72,
+    "offsetsPx": [
+      [
+        0.43,
+        0.96
+      ],
+      [
+        0.3,
+        -0.85
+      ],
+      [
+        -0.77,
+        -0.3
+      ],
+      [
+        0.86,
+        1.18
+      ],
+      [
+        -0.28,
+        -0.65
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      195.74,
+      6.042,
+      111.633
+    ]
+  },
+  "adlWindows/Air vent lower right": {
+    "position": [
+      -490.517,
+      -766.847,
+      5.331
+    ],
+    "rmsPowerPx": 0.9,
+    "offsetsPx": [
+      [
+        1.69,
+        -0.75
+      ],
+      [
+        0.09,
+        0.26
+      ],
+      [
+        -1.09,
+        -1.0
+      ],
+      [
+        0.58,
+        0.92
+      ],
+      [
+        0.89,
+        0.72
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      196.907,
+      5.429,
+      111.689
+    ]
+  },
+  "adlWindows/Wall camera above large vent": {
+    "position": [
+      -490.286,
+      -767.674,
+      6.088
+    ],
+    "rmsPowerPx": 1.58,
+    "offsetsPx": [
+      [
+        -1.19,
+        4.63
+      ],
+      [
+        -0.33,
+        0.9
+      ],
+      [
+        1.5,
+        -1.61
+      ],
+      [
+        -0.77,
+        -0.32
+      ],
+      [
+        -0.08,
+        0.37
+      ],
+      [
+        0.3,
+        -0.58
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      197.765,
+      6.196,
+      111.727
+    ]
+  },
+  "adlWindows/Air-conditioning unit near high vents": {
+    "position": [
+      -491.032,
+      -766.159,
+      1.525
+    ],
+    "rmsPowerPx": 2.14,
+    "offsetsPx": [
+      [
+        2.37,
+        4.88
+      ],
+      [
+        0.78,
+        1.95
+      ],
+      [
+        -1.04,
+        0.34
+      ],
+      [
+        -0.86,
+        0.42
+      ],
+      [
+        2.63,
+        -3.68
+      ],
+      [
+        0.0,
+        0.96
+      ],
+      [
+        -3.53,
+        -1.04
+      ],
+      [
+        0.29,
+        -1.53
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      196.092,
+      1.614,
+      111.962
+    ]
+  },
+  "adlWindows/Upper west border at brick step": {
+    "position": [
+      -489.937,
+      -768.824,
+      6.633
+    ],
+    "rmsPowerPx": 0.92,
+    "offsetsPx": [
+      [
+        0.52,
+        1.63
+      ],
+      [
+        1.5,
+        0.87
+      ],
+      [
+        -0.88,
+        -1.57
+      ],
+      [
+        0.51,
+        1.38
+      ],
+      [
+        -0.2,
+        0.04
+      ],
+      [
+        -0.05,
+        -0.16
+      ],
+      [
+        0.28,
+        -0.1
+      ],
+      [
+        1.0,
+        -1.34
+      ],
+      [
+        0.25,
+        -0.94
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      198.966,
+      6.755,
+      111.755
+    ]
+  },
+  "adlWindows/Bottom corner at parapet step": {
+    "position": [
+      -489.928,
+      -768.802,
+      5.616
+    ],
+    "rmsPowerPx": 1.11,
+    "offsetsPx": [
+      [
+        -0.64,
+        1.99
+      ],
+      [
+        1.19,
+        1.3
+      ],
+      [
+        -0.37,
+        -0.5
+      ],
+      [
+        0.72,
+        1.0
+      ],
+      [
+        -0.72,
+        0.3
+      ],
+      [
+        -0.03,
+        -0.32
+      ],
+      [
+        0.46,
+        -0.42
+      ],
+      [
+        1.18,
+        -2.63
+      ],
+      [
+        0.43,
+        -1.84
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      198.949,
+      5.738,
+      111.739
+    ]
+  },
+  "adlWindows/Ground on west edge of low roof section": {
+    "position": [
+      -489.891,
+      -768.778,
+      0.439
+    ],
+    "rmsPowerPx": 1.46,
+    "offsetsPx": [
+      [
+        -0.56,
+        3.32
+      ],
+      [
+        1.8,
+        1.82
+      ],
+      [
+        0.23,
+        -0.58
+      ],
+      [
+        -0.2,
+        0.73
+      ],
+      [
+        -1.07,
+        -0.32
+      ],
+      [
+        0.18,
+        -0.06
+      ],
+      [
+        1.24,
+        -1.98
+      ],
+      [
+        1.82,
+        -2.29
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      198.937,
+      0.56,
+      111.697
+    ]
+  },
+  "adlWindows/High bank centre rail above vents": {
+    "position": [
+      -492.077,
+      -761.534,
+      4.789
+    ],
+    "rmsPowerPx": 1.05,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.95
+      ],
+      [
+        0.06,
+        1.82
+      ],
+      [
+        0.11,
+        -1.53
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      191.372,
+      4.826,
+      111.51
+    ]
+  },
+  "adlWindows/High bank centre rail below vents": {
+    "position": [
+      -492.088,
+      -761.535,
+      4.054
+    ],
+    "rmsPowerPx": 0.91,
+    "offsetsPx": [
+      [
+        0.08,
+        -1.75
+      ],
+      [
+        -0.15,
+        1.32
+      ],
+      [
+        0.24,
+        0.11
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      191.37,
+      4.091,
+      111.521
+    ]
+  },
+  "adlWindows/High bank centre rail below blue blinds": {
+    "position": [
+      -492.101,
+      -761.545,
+      2.678
+    ],
+    "rmsPowerPx": 0.67,
+    "offsetsPx": [
+      [
+        0.57,
+        -0.36
+      ],
+      [
+        -0.77,
+        -0.21
+      ],
+      [
+        0.98,
+        0.8
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      191.376,
+      2.715,
+      111.536
+    ]
+  },
+  "adlWindows/High bank centre rail above pink sill panel": {
+    "position": [
+      -492.106,
+      -761.531,
+      2.043
+    ],
+    "rmsPowerPx": 0.58,
+    "offsetsPx": [
+      [
+        0.14,
+        -0.91
+      ],
+      [
+        -0.18,
+        0.09
+      ],
+      [
+        0.26,
+        1.03
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      191.361,
+      2.079,
+      111.537
+    ]
+  },
+  "adlWindows/First pipe cap": {
+    "position": [
+      -490.547,
+      -766.611,
+      3.481
+    ],
+    "rmsPowerPx": 0.41,
+    "offsetsPx": [
+      [
+        -0.02,
+        -0.63
+      ],
+      [
+        0.01,
+        0.52
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      196.673,
+      3.577,
+      111.642
+    ]
+  },
+  "adlWindows/Wide foundation grille below right jamb": {
+    "position": [
+      -491.557,
+      -763.51,
+      0.858
+    ],
+    "rmsPowerPx": 0.26,
+    "offsetsPx": [
+      [
+        0.01,
+        -0.4
+      ],
+      [
+        -0.01,
+        0.33
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      193.413,
+      0.917,
+      111.633
+    ]
+  },
+  "adlWindows/Foundation grille west of condenser": {
+    "position": [
+      -490.972,
+      -765.248,
+      0.85
+    ],
+    "rmsPowerPx": 0.45,
+    "offsetsPx": [
+      [
+        0.01,
+        -0.69
+      ],
+      [
+        -0.01,
+        0.56
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      195.246,
+      0.93,
+      111.621
+    ]
+  },
+  "adlWindows/Foundation grille behind pipe": {
+    "position": [
+      -490.375,
+      -767.01,
+      0.845
+    ],
+    "rmsPowerPx": 0.63,
+    "offsetsPx": [
+      [
+        0.02,
+        -0.97
+      ],
+      [
+        -0.01,
+        0.79
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      197.106,
+      0.946,
+      111.604
+    ]
+  },
+  "adlWindows/Small foundation grille under mullion": {
+    "position": [
+      -492.287,
+      -761.193,
+      0.819
+    ],
+    "rmsPowerPx": 0.22,
+    "offsetsPx": [
+      [
+        0.01,
+        -0.34
+      ],
+      [
+        -0.01,
+        0.28
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      190.983,
+      0.851,
+      111.602
+    ]
+  },
   "blue/Gutter west": {
     "position": [
       14.645,

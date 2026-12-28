@@ -11,7 +11,7 @@
  const faceZ=x=>111.519+.0115*(x-174.2)
  function height(x,z){
   const wx=x-left(z),fz=curb(x)-z
-  const rise=.753+.168*softstep(102,92,z)-.057*softstep(169,177,x)-.177*softstep(180,189,x)
+  const rise=.753+.168*softstep(102,92,z)-.057*softstep(169,177,x)-.177*softstep(180,189,x)+.039*softstep(189,199,x)
   const u=softstep(-.16,4.613,wx),v=softstep(-.198,3.884,fz)
   const verge=.099+.017*softstep(164,171,x)
   const edge=softstep(-.122,.227,wx)*softstep(-.081,.1,fz)
@@ -28,9 +28,9 @@
   const grass=softstep(.26,1.37,Math.abs(x-180.086)-1.093)
   y+=.033*Math.sin(x*3.4-z*1.7)*Math.sin(z*2.873)*edge*grass*(1-path)
   // Fade only beyond the last observed piece of grass at each end.
-  return .006+(y-.006)*edge*softstep(90.92,92.08,z)*softstep(190.016,188.9,x)
+  return .006+(y-.006)*edge*softstep(90.92,92.08,z)*softstep(200.116,198.96,x)
  }
- gardenSurface(p,163.383,190.016,90.92,115.627,(x,z)=>{
+ gardenSurface(p,163.383,200.116,90.92,115.627,(x,z)=>{
   const path=Math.abs(x-180.088)-1.119
   const wallDistance=Math.abs(faceZ(x)-z)
   const gravel=softstep(.48,.058,wallDistance)*softstep(180.671,181.613,x)

@@ -64,3 +64,10 @@ for(let u=176;u<330;u+=5){
  }
 }
 console.log('Checked ground continuity, level foundations, culling bounds and',contacts,'tyre positions')
+
+// The ADL header stays level across the transition to the downhill run.
+for(const u of [189.02,193.65,198.96]){
+ const [x,z]=world(u,111.63),datum=terrain.floor('adlWindows.js')
+ near(terrain.offset(x,6.45,z,datum),actual(189.02))
+ near(terrain.offset(x,0,z,datum),actual(u))
+}
