@@ -43,7 +43,7 @@ function kentArchLight(p,x,y,z,r,h,colour){
   for(let upper of [false,true]){
    const y=upper?8.861:5.642,h=upper?1.406:1.736
    kentLight(q,x,y,y+h,.921,1,2,0x484948)
-   const drop=upper?(s<0?1.259:.712):(s<0?1.511:j<0?.397:.18)
+   const drop=upper?(s<0?1.259:.944):(s<0?1.511:j<0?.397:.18)
    box(q,x,y+h-.061-drop/2,.111,.773,drop,.014,upper?0xd5cfbd:0xede7d8)
    for(let i=.064;i<drop;i+=.067)box(q,x,y+h-.061-i,.123,.766,.012,.015,0xbeb8ab)
    box(q,x,y+h/2,.137,.857,.049,.024,paint)
@@ -64,7 +64,16 @@ function kentArchLight(p,x,y,z,r,h,colour){
  post(door,.015,1.612,.21,.068,.077,0xb79861).rotation.x=pi/2
  for(let j=0;j<3;j++)box(door,0,1.333-j*.138,.195,.119,.037,.04,0xb19364)
  const east=group(width/2,0,0,pi/2,q)
- kentLight(east,5.141,5.316,6.884,.583,1,2)
+ kentLight(east,6.694,5.541,7.082,.619,1,2)
+ box(east,.913,5.493,.097,.328,.412,.252,0x7e7368)
+ post(east,.91,5.542,.263,.131,.144,0xa8a29c).rotation.x=pi/2
+ for(let i=0;i<=1;i++){
+  post(east,.834+i*.123,7.308,.094,.028,3.582,0x574f47)
+  serviceLine(east,[.834+i*.123,9.044,.104],[.04,9.456,.101],.229)
+ }
+ post(east,4.117,5.178,.103,.061,1.166,0x514941)
+ beam(east,[4.117,5.679,.105],[4.117,5.741,.291],.072,iron)
+ box(east,4.11,4.742,.141,.145,.217,.192,0x443a33)
  box(q,5.147,5.608,.146,.281,.484,.19,0xc5c1b6)
  post(q,5.145,7.431,.143,.027,3.907,0x68645a)
  for(let j=0;j<2;j++)serviceLine(q,[5.147,9.326+j*.108,.154],[5.817,9.739,.182],.336)

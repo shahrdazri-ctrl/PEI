@@ -73401,6 +73401,150 @@
       232.226
     ]
   },
+  "kentWellness/277 return sash bottom": {
+    "position": [
+      -590.426,
+      -823.336,
+      1.717
+    ],
+    "rmsPowerPx": 0.92,
+    "offsetsPx": [
+      [
+        0.52,
+        0.32
+      ],
+      [
+        0.01,
+        0.3
+      ],
+      [
+        -1.51,
+        0.5
+      ],
+      [
+        0.77,
+        -1.81
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      219.348,
+      5.567,
+      224.246
+    ]
+  },
+  "kentWellness/277 return meter": {
+    "position": [
+      -595.982,
+      -825.376,
+      1.646
+    ],
+    "rmsPowerPx": 1.74,
+    "offsetsPx": [
+      [
+        0.44,
+        2.22
+      ],
+      [
+        -0.06,
+        -2.78
+      ],
+      [
+        -1.56,
+        -1.89
+      ],
+      [
+        1.14,
+        2.05
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      219.55,
+      5.496,
+      230.161
+    ]
+  },
+  "kentWellness/277 lower conduit": {
+    "position": [
+      -592.938,
+      -824.069,
+      0.746
+    ],
+    "rmsPowerPx": 1.47,
+    "offsetsPx": [
+      [
+        0.36,
+        -0.61
+      ],
+      [
+        0.12,
+        3.09
+      ],
+      [
+        -1.08,
+        -0.55
+      ],
+      [
+        0.43,
+        -2.37
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      219.26,
+      4.597,
+      226.861
+    ]
+  },
+  "kentWellness/281 hood by western door": {
+    "position": [
+      -588.496,
+      -828.674,
+      3.364
+    ],
+    "rmsPowerPx": 0.29,
+    "offsetsPx": [
+      [
+        0.01,
+        0.29
+      ],
+      [
+        -0.03,
+        -0.5
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      225.022,
+      7.214,
+      224.08
+    ]
+  },
+  "kentWellness/281 second step": {
+    "position": [
+      -589.029,
+      -828.68,
+      0.569
+    ],
+    "rmsPowerPx": 0.01,
+    "offsetsPx": [
+      [
+        -0.0,
+        -0.01
+      ],
+      [
+        -0.0,
+        0.02
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      224.862,
+      4.419,
+      224.588
+    ]
+  },
   "kentWest/High parapet by the walk": {
     "position": [
       -614.136,

@@ -176,7 +176,7 @@ for(let z=248;z<=255.5;z+=.16){
 checkDrive('Kent bollards',306.601,259.05,0,false)
 for(let x=275;x<=287.5;x+=.25)checkDrive('Garage apron',x,216.63,Math.PI/2)
 for(let x of [276.2,285.14,291.53])checkDrive('Garage wall',x,212.61,0,false)
-for(let [x,end] of [[184.03,233.6],[281.71,215],[243.84,224],[221.26,226]]){
+for(let [x,end] of [[184.03,233.6],[281.71,215],[243.84,224],[221.26,224.7]]){
  for(let offset of [-.45,0,.45]){
   for(let z=242;z>=end;z-=.25)checkDrive('North Kent driveway',x+offset,z,0)
   for(let j=0;j<=48;j++){
@@ -190,6 +190,7 @@ for(let x of [290.12,286.86,269,256.74,249.75,242.76,232.49,218.53,211.69,207.81
 }
 for(let [x,z] of [[262.7,254.76],[224.84,254.19],[278.84,254.53],[204.11,242.45]])checkDrive('Kent occupied',x,z,0,false)
 checkDrive('Montgomery Hall',325,201,0,false)
+checkDrive("Brick return at 281",225.18,223.53,0,false)
 // From the Kent sidewalk above the SUV, up the return ramp and across
 // its narrow turning landing to the door. Check both sides of centre.
 function kentWalk(x,z,lo=0,hi=.8){
