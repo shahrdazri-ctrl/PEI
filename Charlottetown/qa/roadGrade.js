@@ -153,3 +153,9 @@ for(let x of [397.61,400.25,404.01,409.25]){
 }
 near(actual(408.634,256.339)+.069,actual(end)-2.56-1.467,.11)
 near(actual(400.014,261.615)+.053,actual(end)-2.56-1.13,.06)
+
+// Compare the level residence floor to the brick base at both ends
+// of Kent and the last downspout on Edward.
+near(terrain.floor('kentResidence.js'),actual(end)-5.23)
+for(let [u,v,y] of [[419.89,265.486,-1.977],[449.514,263.478,-1.977],[448.512,333.942,-1.831]])
+ near(actual(u,v)-actual(end)+2.56+.048,y,.046)

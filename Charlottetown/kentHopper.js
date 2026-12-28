@@ -52,15 +52,19 @@
  for(let j=1;j<duct.length;j++)beam(p,duct[j-1],duct[j],.244,0xb7afa6)
  for(let y of [2.039,3.867])post(p,-1.747,y,-.701,.257,.086,0x968875)
  const gate=group(406.47,1.62,274.058,.015,euston)
- for(let x of [-4.068,4.053,7.108]){
-  box(gate,x,.227,0,.588,2.994,.539,0x996259,'redBlock')
-  box(gate,x,1.689,0,.673,.117,.642,0xac9076,'cement')
+ // Seen through the residence walk, the fence turns away at the
+ // fitted eastern pier. Its return runs behind the hedge toward the court.
+ const turn=group(4.053,0,0,-pi/2,gate)
+ for(let [q,x] of [[gate,-4.068],[gate,4.053],[turn,4.136],[turn,8.311]]){
+  box(q,x,.177,0,.588,2.894,.539,0x996259,'redBlock')
+  box(q,x,1.589,0,.673,.117,.642,0xac9076,'cement')
+  recordParcel(q,x,0,.588,.539,false,2)
  }
- for(let [x,w] of [[0,8.02],[5.619,2.714]]){
-  for(let i=-1;i<=1;i++)box(gate,x,.344+i*1.243,0,w,.065,.085,black)
+ for(let [q,x,w] of [[gate,0,8.02],[turn,2.071,4.07],[turn,6.23,4.126]]){
+  for(let i=-1;i<=1;i++)box(q,x,.314+i*1.177,0,w,.065,.085,black)
   const n=Math.ceil(w/.135)
-  for(let k=0;k<n;k++)box(gate,x+(k+.5)*w/n-w/2,.341,0,.024,2.517,.027,black)
-  for(let s of [-1,1])beam(gate,[x,-.913,-.029],[x+w*s*.5,1.586,-.029],.032,black)
-  recordParcel(gate,x,0,w,.137,false,2)
+  for(let k=0;k<n;k++)box(q,x+(k+.5)*w/n-w/2,.31,0,.024,2.387,.027,black)
+  if(q===gate)for(let s of [-1,1])beam(q,[x,-.864,-.029],[x+w*s*.5,1.491,-.029],.032,black)
+  recordParcel(q,x,0,w,.137,false,2)
  }
 }

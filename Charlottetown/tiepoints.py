@@ -40,6 +40,8 @@ def campus_drop(u,v):
         lawn+=apron*(3.672+.021*rise(410)-lawn)
         court=ramp((u-386)/10)*(1-ramp((u-412)/8))*ramp((v-250.5)/14.18)*(1-ramp((v-280)/12))
         lawn+=court*(3.61-.014*min(10,max(0,v-262))-lawn)
+        hall=ramp((u-410)/9.7)*(1-ramp((u-451)/13))*ramp((v-255.44)/7.5)*(1-ramp((v-345)/15))
+        lawn+=hall*(4.568-.0013*min(72,max(0,v-266))-lawn)
     terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
     if not terrace:
         return lawn

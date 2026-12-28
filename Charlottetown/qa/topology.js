@@ -166,6 +166,20 @@ for(let x=454.34;x<466;x+=.227){
  checkDrive('Before construction',x,253.468,Math.PI)
  checkDrive('Edward closure',x,257.332,Math.PI,false)
 }
+// Walk the whole way from Kent past the corner and through the
+// portico. The pier and both faces of the corner still block entry.
+for(let [x,z,u,v] of [[416.65,256.58,416.65,271.64],[416.65,271.64,415.81,290.33],
+ [415.81,290.33,415.41,297.245],[415.41,297.245,417.367,297.525],
+ [417.367,297.525,417.367,301.764],[452.136,257.28,451.148,340.45]]){
+ const n=Math.ceil(Math.hypot(u-x,v-z)/.1)
+ for(let i=0;i<=n;i++){
+  const pos=axis(euston,x+(u-x)*i/n,z+(v-z)*i/n)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked residence walk '+[x,z,i])
+ }
+}
+for(let [x,z] of [[449.151,263.862],[449.13,279.12],[448.38,328.62],[416.451,298.581],[421.452,279.919]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing residence obstacle at '+[x,z])
+}
 // Beside the refrigerated trucks the lane opens in front of a second
 // loading door. Drive across the pad and back up the far side.
 for(let x=426.211;x<433.8;x+=.112){
