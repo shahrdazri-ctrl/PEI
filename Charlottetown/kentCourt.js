@@ -6,11 +6,14 @@
 {
  const p=group(312.154,1.2,298.428,-.029,euston)
  const brick=0x8d554b,stone=0xefe5d6,al=0xb8b5ad,seal=0x494446
- const side=group(0,0,0,-pi/2,p),front=group(0,0,0,pi,p)
- const width=30.689,depth=48.405
+ // Hold the measured mall corner. The Grafton sight lines fix the
+ // other end of the side wall independently from the front windows.
+ const wall=group(0,0,0,.0174,p)
+ const side=group(0,0,0,-pi/2,wall),front=group(0,0,0,pi,p)
+ const width=30.689,depth=51.123
  box(p,width/2,3.946,1.795,width,12.816,3.59,brick,'faceBrick')
- box(p,.169,3.946,depth/2,.338,12.816,depth,brick,'faceBrick')
- recordParcel(p,.169,depth/2,.338,depth)
+ box(wall,.169,3.946,depth/2,.338,12.816,depth,brick,'faceBrick')
+ recordParcel(wall,.169,depth/2,.338,depth)
  function belt(q,u,n){
   box(q,u,.015,-.029,n,3.672,.053,0x7b443d,'faceBrick')
   box(q,u,-1.615,-.029,n,2.064,.081,0x82493f,'faceBrick')

@@ -445,6 +445,31 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'grafton' in args.test or 'drive' in args.test:
+        # Start under power in the court, cross both shoulders and keep
+        # going over the two white lines. Return past the same crossing.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const rows=[]
+          for(let d of [1,-1])for(let margin of [-.59,.49]){
+            const v=d>0?329:390,u=304.875+margin+.047*(v-329)
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,(d>0?136.791612:316.791612)-Math.atan(.047)*180/Math.PI)
+            st.enterCar(true)
+            const start=st.status()
+            let slow=8
+            for(let j=0;j<310;j++){
+              st.step(.05,st.status().speed<4.11?1:0,0,false)
+              if(j>24)slow=Math.min(slow,st.status().speed)
+            }
+            const end=st.status()
+            st.exitCar()
+            rows.push([start.driving,Math.hypot(start.x-x,start.z-z),slow,
+                       d*(s*(end.x-x)+c*(end.z-z))])
+          }
+          return rows""")
+        print('Service lane across Grafton and back',result,flush=True)
+        for active,drift,slow,travel in result:
+            assert active and drift<.02 and slow>3.8 and 57<travel<65
     if 'learning' in args.test or 'drive' in args.test:
         # Drive into the recess from three starts in the service lane.
         # Turn in both directions and continue beyond the parking paint.

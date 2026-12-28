@@ -240,3 +240,11 @@ for(let f of ['','Door','Stair','Utility','Roof'])near(terrain.floor('edward50'+
 for(let [u,v] of [[470.847,202.314],[476.242,204.958],[480.214,205.288]])
  near(actual(u,v)-actual(end)+2.56,-1.178,.006)
 for(let f of ['','Roof','Sash','Porch','Side'])near(terrain.floor('edward52'+f+'.js'),actual(end)-5.12)
+
+// Match the Grafton crossfall and the slope across both offset mouths.
+// The lane must not acquire a vertical step where the survey changes.
+for(let [u,v,y] of [[302.45,360,-1.449],[316.658,357.29,-1.741],[310.824,380.603,-1.845]]){
+ near(actual(u,v)-actual(end)+2.56,y,.004)
+}
+for(let x of [300.5,304,308.5])for(let z=344;z<392;z+=.075)
+ near(actual(x,z),actual(x,z+.075),.011)

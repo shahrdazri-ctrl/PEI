@@ -48,6 +48,11 @@ export function createRoadGrade(profile){
   // Fall along Cumberland and the level landing at Early Learning.
   lawn-=(3.78+.199*ramp((v-336)/10)-.099*ramp((v-346)/14)+lawn)*ramp((u-276)/8)*(1-ramp((u-314)/10))*ramp((v-327)/8)*(1-ramp((v-363)/20))
   lawn-=(3.51+lawn)*ramp((u-276)/8)*(1-ramp((u-294.42)/6.79))*ramp((v-318)/10)*(1-ramp((v-342)/13))
+  // At Grafton use the crosswalk, drain and near kerb to set
+  // the street fall. Ease onto it after the service entrance.
+  const grafton=4.015+.022*(u-302.45)+.01*(v-360)
+  const approach=ramp((u-245)/26)*(1-ramp((u-346)/27))*ramp((v-346.1)/10.9)*(1-ramp((v-412)/24))
+  lawn-=(grafton+lawn)*approach
   // The eastward descent slows near Edward. Hold the lawn by the two
   // doors and ease to the dock without changing the earlier deck at 305.
   if(u>377.42){
@@ -198,6 +203,9 @@ export function createRoadGrade(profile){
    // Fall along Cumberland and the level landing at Early Learning.
    lawn-=(3.78+.199*smoothstep(336.,346.,v)-.099*smoothstep(346.,360.,v)+lawn)*smoothstep(276.,284.,u)*(1.-smoothstep(314.,324.,u))*smoothstep(327.,335.,v)*(1.-smoothstep(363.,383.,v));
    lawn-=(3.51+lawn)*smoothstep(276.,284.,u)*(1.-smoothstep(294.42,301.21,u))*smoothstep(318.,328.,v)*(1.-smoothstep(342.,355.,v));
+   float grafton=4.015+.022*(u-302.45)+.01*(v-360.);
+   float approach=smoothstep(245.,271.,u)*(1.-smoothstep(346.,373.,u))*smoothstep(346.1,357.,v)*(1.-smoothstep(412.,436.,v));
+   lawn-=(grafton+lawn)*approach;
    if(u>377.42){
     float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
     float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));

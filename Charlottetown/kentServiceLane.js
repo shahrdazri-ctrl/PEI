@@ -9,18 +9,22 @@
  const run=47.26
  // Short panels keep the seam flush beside the lighter parking apron.
  for(let k=0;k<32;k++)for(let j=0;j<5;j++)
-  patch(lane,-(j+.5)*1.0064,(k+.5)*run/32,1.007,run/32+.001,0xb2a9a6,'lot',.034)
- // The concrete and gutter get narrower in the view past the car.
+  patch(lane,-(j+.5)*1.0064,(k+.5)*run/32,1.007,run/32+.001,0xb2a9a6,'washed',.034)
+ // The Grafton sight line puts the last curb east of the initial
+ // extrapolation. Keep the old asphalt beneath the full tapered strip.
+ const curb=z=>1.521*softstep(20.72,run,z),wall=z=>2.801+.0174*z
  for(let i=0;i<32;i++){
-  const z=run/32*(i+.5)
-  patch(lane,1.406,z,2.793,run/32-.009,i%3===2?0xcbbca9:0xcebfad,'cement',.112)
-  box(lane,.047,.051,z,.123,.12,run/32-.011,0xb1a593,'cement')
-  patch(lane,-.083,z,.149,run/32-.003,0x746760,'cement',.041)
+  const a=run/32*i,b=run/32*(i+1),d=b-.009
+  const edge=(z,h,x=0)=>[curb(z)+x,h,z]
+  if(b>20.72)face(lane,[[-.012,.034,a],edge(a,.034),edge(b,.034),[-.012,.034,b]],0xb2a9a6,'washed')
+  face(lane,[edge(a,.112),[wall(a),.112,a],[wall(d),.112,d],edge(d,.112)],i%3===2?0xcbbca9:0xcebfad,'cement')
+  face(lane,[edge(a,.112),edge(d,.112),edge(d,.003),edge(a,.003)],0xb1a593,'cement')
+  face(lane,[edge(a,.042),edge(a,.042,-.149),edge(d,.042,-.149),edge(d,.042)],0x746760,'cement')
  }
- for(let z of [4.726,14.178,23.63,33.082,42.534]){
-  box(lane,2.746,.164,z,.132,.231,9.447,0xb9aa99,'cement')
- }
- walkLot(lane,-5.041,2.781,-.209,run)
+ const plinth=group(2.746,0,0,.0174,lane)
+ for(let z of [4.726,14.178,23.63,33.082,42.534])
+  box(plinth,0,.164,z,.132,.231,9.447,0xb9aa99,'cement')
+ walkLot(lane,-5.041,3.625,-.209,run)
  // Keep the short end of the walk flush with the lowered asphalt.
  for(let j=0;j<6;j++)for(let k=0;k<6;k++){
   const x=-4.644+k*1.213

@@ -222,6 +222,35 @@ def campus(heights,west=False):
     print(len(used),'campus eyes, median height residual',round(float(np.median(abs(result.fun))),3))
     return heights
 
+
+def grafton(heights):
+    # The lane imagery and the Grafton passes have different eye
+    # heights. Constrain shared features in the rigid campus frame.
+    # Keep both previously calibrated lane positions fixed.
+    from tiepoints import campus_drop
+    d=read('measurements/grafton.json')
+    stations,coords,samples=height_samples(d)
+    grade=read('assets/fitzroy-grade.json')
+    base=np.array([2.56+grade['gradient']*min(u-grade['end'],0)-campus_drop(u,v)
+                   for u,v in coords])
+    anchor=[base[i]+heights.get(pid,2.55) for i,(_,_,pid) in enumerate(stations[:2])]
+    i,j,y=np.array(samples).T
+    i,j=i.astype(int),j.astype(int)
+    n=len(stations)
+    def cost(w):
+        return np.r_[w[i]+y-w[n+j],(w[:2]-anchor)*10]
+    init=np.r_[base+2.55,np.zeros(len(d['controls']))]
+    fit=least_squares(cost,init,loss='soft_l1',f_scale=.055)
+    err=np.median(abs(fit.fun))
+    assert fit.success and np.linalg.matrix_rank(fit.jac)==len(init) and err<.10
+    for k,(_,_,pid) in enumerate(stations[2:],2):
+        eye=round(float(fit.x[k]-base[k]),3)
+        if not 1.82<eye<2.93 or sum(i==k)<6:
+            raise ValueError(f'Check Grafton comparison at {pid} ({eye})')
+        heights[pid]=eye
+    print(n-2,'Grafton eyes, median height residual',round(float(err),3))
+    return heights
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
@@ -237,7 +266,7 @@ if __name__ == '__main__':
     bands=extend(glass,'adlBands',33,3)
     # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
     west=campus(campus(extend(bands,'adlWestWing',4,1)),west=True)
-    text=json.dumps(edward(west),indent=1)+'\n'
+    text=json.dumps(grafton(edward(west)),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

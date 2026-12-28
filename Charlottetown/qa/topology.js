@@ -155,6 +155,37 @@ for(const [x,z,deg,clear] of [[-401.428811,597.88011,7.000189,true],[-401.208603
  if(!clear||!blocked)throw Error('Incomplete angled bin sweep')
  console.log('Angled bin',clear,'clear poses and',blocked,'actual contacts')
 }
+// Cross the offset entrance on either wheel track. These samples
+// include the road and parking strips, beyond the centre-line turns.
+{
+ const before=access
+ for(let x=277.1;x<338.96;x+=.13){
+  // Keep the car body inside the edge where the sidewalk bends
+  // around the timber pole. Test contact with that pole separately.
+  const south=373.18+.52*Math.min(1,Math.max(0,(x-296.14)/4))
+  for(let z of [360.966,362.007,364.456,366.241,368.183,370.133,372.72,south])
+   for(let s of [-1,1])checkDrive('Grafton across the lane',x,z,s*Math.PI/2)
+ }
+ for(let z=343;z<393.21;z+=.117){
+  const shift=Math.min(1,Math.max(0,(z-355)/21))
+  for(let gap of [-3.16,-2.16,-.63,0,.37,2.314,3.03]){
+   const x=304.033+3.632*shift+gap
+   for(let yaw of [0,Math.PI])checkDrive('Cumberland offset crossing',x,z,yaw-.169)
+  }
+ }
+ // The standing post by the service wires remains solid.
+ for(let s of [-1,1]){
+  checkDrive('Crossing pole',295.963,373.7,s*Math.PI/2,false)
+  checkDrive('Beside crossing pole',295.963,373.46,s*Math.PI/2)
+ }
+ for(let z=338.8;z<353;z+=.11)for(let a of [0,Math.PI]){
+  const x=307.84+.364*Math.min(1,(z-338.8)/6)
+  if(!surfaceAt(...axis(euston,x+.786,z)))throw Error('Missing Grafton lane surface at '+z)
+  checkDrive('Widening at wall',x,z,a)
+ }
+ checkDrive('Pole at lawn',298.837,357.236,0,false)
+ console.log(access-before,'Grafton and Cumberland approach checks')
+}
 // Use both halves of Kent, including the change from one-way to
 // two-way. Follow the actual pavement into each working yard.
 for(let [a,b] of [[routes.kent,routes.parkKent],[routes.ed,routes.parkKent]]){
@@ -681,7 +712,7 @@ for(let x=163;x<166.28;x+=.05){
  }
  for(const [x,z] of [[308.85,274.284],[313.612,276.407],[304.087,276.284],
   [312.443,287.717],[313.086,264.555],[315.377,284.356],[312.797,266.20],
-  [314.442,298.673],[311.19,331.67],[307.349,259.05],[309,259.05]]){
+  [314.442,298.673],[311.87,331.67],[311.712,349.36],[307.349,259.05],[309,259.05]]){
   if(!meets(...axis(euston,x,z)))throw Error('Missing campus obstacle '+[x,z])
  }
 }

@@ -322,6 +322,15 @@ function navigationRoute(){
  const kent=corridor('Kent Street',euston,centre([...kentLoopCuts.slice(0,-1),...kentWestCuts.slice(0,-1),...kentCuts,...kentEastCuts.slice(1)]),6.4,40)
  kent.oneWay=1
  const parkKent=corridor('Kent Street',euston,centre(kentParkCuts),5.88,40)
+ const grafton=corridor('Grafton Street',euston,centre(graftonCuts),7.688,40)
+ // From the pickup aisle into the offset south leg of Cumberland.
+ // The kerb cuts are wider than the line taken through the crossing.
+ const cuSouth=corridor('Cumberland Street',southCumberland,[
+  [318.86,-305.768,2.516],[335.921,-305.333,2.62],[346.54,-304.991,4.385],
+  [355.641,-305.141,3.927],[366.52,-306.261,5.348],[374.78,-307.551,5.762],
+  ...centre(southCumberlandCuts.slice(1))],5.74,30)
+ walkLot(euston,274.8,341.224,355.68,376.734)
+ walkLot(euston,298.226,315.209,346.11,395.506)
  const ed=corridor('Edward Street',edward,centre(edwardCuts),4.936,40)
  walkLot(euston,379.9,514,237.4,257.05)
  walkLot(euston,396.23,411.23,254,272.36)
@@ -405,7 +414,7 @@ function navigationRoute(){
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,parkKent,ed,or,orG}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,parkKent,ed,or,orG,grafton,cuSouth}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null
