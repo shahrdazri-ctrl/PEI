@@ -19,12 +19,22 @@
  wall(west+.023,east-.015,-depth,-1.743,-.13,1.044,0x646566,'cement')
  wall(west+.021,cut-.021,-1.748,-.009,-.126,1.036,blue,'cement')
  wall(west,east,-depth,-1.746,1.024,3.587)
- wall(west,cut,-1.746,-.22,1.026,3.586)
- wall(west,-2.949,-.221,0,1.025,3.592)
- wall(2.766,cut,-.221,0,1.026,3.595)
- wall(-2.95,2.767,-.222,0,1.027,1.658)
- wall(-2.95,2.767,-.222,0,3.226,3.582)
- wall(west,east,-depth,0,3.58,5.519)
+ wall(west,cut,-1.746,-.382,1.026,3.586)
+ wall(west,-2.949,-.383,-.038,1.025,3.592)
+ wall(2.766,cut,-.383,-.038,1.026,3.595)
+ wall(-2.95,2.767,-.382,-.039,1.027,1.658)
+ wall(-2.95,2.767,-.382,-.039,3.226,3.582)
+ wall(west,east,-depth,-.039,3.58,5.519)
+ // Continuous courses above and below the windows. Share edge
+ // positions across the bay breaks for a continuous lighting gradient.
+ const edges=[west,-3.922,-3.409,-2.949,-2.374,-1.603,-.98,-.334,.168,.891,1.397,2.142,2.767,cut,3.86,east]
+ const heights=[1.031,1.222,1.448,1.658,2.126,2.658,3.226,3.382,3.582,3.851,4.188,4.685,5.242,5.527]
+ for(let i=1;i<edges.length;i++)for(let j=1;j<heights.length;j++){
+  const a=edges[i-1],b=edges[i],c=heights[j-1],d=heights[j]
+  if(c>=1.658&&d<=3.226&&a>=-2.949&&b<=2.767)continue
+  if(c<3.582&&a>=cut)continue
+  face(q,[[a,c,0],[b,c,0],[b,d,0],[a,d,0]],siding,'side')
+ }
  wall(cut,east,-1.745,-1.657,1.028,3.579,0x35322e,'wood')
  wall(cut-.022,cut+.044,-1.658,0,1.028,3.579,0x6f6c67,'wood')
  wall(west+.03,cut,-.038,.014,1.016,1.062,aluminium,'plain')
@@ -61,6 +71,12 @@
  // INCLUDE hashemRear
  // INCLUDE hashemWindows
  // INCLUDE hashemDormer
+ // INCLUDE hashemGlass
+ // INCLUDE hashemDisplay
+ // INCLUDE hashemSign
+ // INCLUDE hashemPump
+ // INCLUDE hashemPower
+ // INCLUDE hashemService
  recordParcel(q,(west+cut)/2,-.876,cut-west,1.752,false,1)
  shade(q,0,-6.99,10.653,16.118)
  seed=initial

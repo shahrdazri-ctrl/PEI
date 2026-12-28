@@ -59,7 +59,7 @@ function shopLattice(owner,start,end,y,height,z,colour,step=.168){
  hashemSash(glassEnd,-10.502,4.827,1.198,1.239,5)
  // Oval satellite dish, central swivel, receiver arm and slack coax.
  const dish=group(1.053,5.64,.387,.236,terrace)
- dish.rotation.x=-.181
+ dish.rotation.x=-.085
  part(dish,new T.SphereGeometry(1,22,12),0,0,0,.377,.456,.044,0x354155)
  part(dish,new T.SphereGeometry(1,18,10),0,0,-.024,.311,.362,.052,0x272f3b)
  post(dish,0,0,-.113,.086,.166,iron).rotation.x=pi*.5
