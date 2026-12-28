@@ -46253,6 +46253,1370 @@
       99.877
     ]
   },
+  "hollandFence/Far fence in line with divider": {
+    "position": [
+      -407.958,
+      -814.419,
+      -0.143
+    ],
+    "rmsPowerPx": 5.47,
+    "offsetsPx": [
+      [
+        0.46,
+        1.9
+      ],
+      [
+        0.64,
+        -0.95
+      ],
+      [
+        -12.35,
+        0.79
+      ],
+      [
+        -12.48,
+        -0.1
+      ],
+      [
+        3.63,
+        1.23
+      ],
+      [
+        5.14,
+        -1.84
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      267.895,
+      0.279,
+      48.128
+    ]
+  },
+  "hollandFence/Top of board in rear corner": {
+    "position": [
+      -399.224,
+      -829.123,
+      1.673
+    ],
+    "rmsPowerPx": 3.62,
+    "offsetsPx": [
+      [
+        -1.51,
+        -3.81
+      ],
+      [
+        -0.17,
+        2.5
+      ],
+      [
+        -3.01,
+        5.58
+      ],
+      [
+        3.54,
+        -1.27
+      ],
+      [
+        8.34,
+        0.07
+      ],
+      [
+        -3.12,
+        3.62
+      ],
+      [
+        6.6,
+        -2.0
+      ],
+      [
+        -2.63,
+        -1.31
+      ],
+      [
+        -3.01,
+        -0.51
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      284.592,
+      2.097,
+      44.426
+    ]
+  },
+  "hollandFence/Back fence meets ivy under tree": {
+    "position": [
+      -399.302,
+      -829.157,
+      -0.302
+    ],
+    "rmsPowerPx": 3.76,
+    "offsetsPx": [
+      [
+        -0.2,
+        3.02
+      ],
+      [
+        -0.9,
+        5.02
+      ],
+      [
+        -2.82,
+        3.53
+      ],
+      [
+        3.05,
+        -2.83
+      ],
+      [
+        9.19,
+        -3.08
+      ],
+      [
+        -3.5,
+        1.35
+      ],
+      [
+        6.91,
+        1.79
+      ],
+      [
+        -2.15,
+        -1.32
+      ],
+      [
+        -3.33,
+        -2.16
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      284.599,
+      0.124,
+      44.511
+    ]
+  },
+  "hollandFence/First light post at concrete shoulder": {
+    "position": [
+      -448.46,
+      -844.438,
+      0.446
+    ],
+    "rmsPowerPx": 1.19,
+    "offsetsPx": [
+      [
+        -0.67,
+        1.13
+      ],
+      [
+        0.66,
+        -0.47
+      ],
+      [
+        0.84,
+        1.3
+      ],
+      [
+        -1.37,
+        1.64
+      ],
+      [
+        2.52,
+        -0.71
+      ],
+      [
+        0.13,
+        -1.36
+      ],
+      [
+        -1.21,
+        -0.21
+      ],
+      [
+        -0.74,
+        -1.56
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.754,
+      1.521,
+      95.982
+    ]
+  },
+  "hollandFence/Bottom corner of base by ivy": {
+    "position": [
+      -448.4,
+      -844.097,
+      -0.478
+    ],
+    "rmsPowerPx": 2.17,
+    "offsetsPx": [
+      [
+        -1.77,
+        0.13
+      ],
+      [
+        -0.26,
+        -1.41
+      ],
+      [
+        1.29,
+        -1.73
+      ],
+      [
+        1.88,
+        3.44
+      ],
+      [
+        -6.23,
+        3.25
+      ],
+      [
+        0.61,
+        -2.43
+      ],
+      [
+        1.0,
+        -0.26
+      ],
+      [
+        1.37,
+        -0.62
+      ],
+      [
+        -0.08,
+        -0.87
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.449,
+      0.593,
+      95.818
+    ]
+  },
+  "hollandFence/Metal lamp standard above second footing": {
+    "position": [
+      -416.532,
+      -834.024,
+      0.558
+    ],
+    "rmsPowerPx": 2.87,
+    "offsetsPx": [
+      [
+        -0.76,
+        -2.06
+      ],
+      [
+        -0.79,
+        -2.12
+      ],
+      [
+        -0.97,
+        -1.2
+      ],
+      [
+        4.92,
+        0.37
+      ],
+      [
+        0.46,
+        3.82
+      ],
+      [
+        -0.55,
+        -1.17
+      ],
+      [
+        -0.99,
+        -1.03
+      ],
+      [
+        4.87,
+        -2.09
+      ],
+      [
+        -4.94,
+        6.36
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.839,
+      1.383,
+      62.399
+    ]
+  },
+  "hollandFence/Base of second tall post in far row": {
+    "position": [
+      -416.598,
+      -834.02,
+      -0.453
+    ],
+    "rmsPowerPx": 3.18,
+    "offsetsPx": [
+      [
+        -2.5,
+        -1.83
+      ],
+      [
+        -0.72,
+        -2.71
+      ],
+      [
+        0.0,
+        -0.65
+      ],
+      [
+        4.1,
+        -0.12
+      ],
+      [
+        -5.14,
+        3.45
+      ],
+      [
+        -1.53,
+        0.51
+      ],
+      [
+        -0.16,
+        -1.01
+      ],
+      [
+        7.93,
+        -3.08
+      ],
+      [
+        -0.65,
+        5.72
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.815,
+      0.373,
+      62.461
+    ]
+  },
+  "hollandFence/Outer end of return lattice near vines": {
+    "position": [
+      -444.028,
+      -843.398,
+      3.171
+    ],
+    "rmsPowerPx": 2.86,
+    "offsetsPx": [
+      [
+        -2.7,
+        -2.01
+      ],
+      [
+        0.33,
+        -1.48
+      ],
+      [
+        -0.8,
+        -3.85
+      ],
+      [
+        1.79,
+        0.22
+      ],
+      [
+        0.31,
+        1.26
+      ],
+      [
+        -9.38,
+        1.49
+      ],
+      [
+        2.24,
+        -0.56
+      ],
+      [
+        3.22,
+        0.55
+      ],
+      [
+        0.05,
+        2.6
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      284.152,
+      4.25,
+      91.447
+    ]
+  },
+  "hollandFence/High corner of vertical back boards": {
+    "position": [
+      -443.938,
+      -843.344,
+      2.516
+    ],
+    "rmsPowerPx": 3.05,
+    "offsetsPx": [
+      [
+        -1.0,
+        1.06
+      ],
+      [
+        2.98,
+        -2.33
+      ],
+      [
+        0.14,
+        1.17
+      ],
+      [
+        1.29,
+        -0.43
+      ],
+      [
+        -0.65,
+        3.2
+      ],
+      [
+        -11.02,
+        -0.47
+      ],
+      [
+        1.94,
+        1.26
+      ],
+      [
+        0.74,
+        -2.88
+      ],
+      [
+        -0.41,
+        -0.68
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      284.128,
+      3.595,
+      91.345
+    ]
+  },
+  "hollandFence/Fence jog by first tree": {
+    "position": [
+      -444.431,
+      -843.09,
+      -0.383
+    ],
+    "rmsPowerPx": 3.66,
+    "offsetsPx": [
+      [
+        -1.83,
+        1.31
+      ],
+      [
+        2.97,
+        -2.41
+      ],
+      [
+        -1.83,
+        4.49
+      ],
+      [
+        -4.19,
+        -6.01
+      ],
+      [
+        -5.58,
+        1.17
+      ],
+      [
+        1.11,
+        -3.38
+      ],
+      [
+        2.77,
+        -3.18
+      ],
+      [
+        3.28,
+        6.65
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.733,
+      0.692,
+      91.734
+    ]
+  },
+  "hollandFence/North foot of tall shrub": {
+    "position": [
+      -443.204,
+      -842.588,
+      -0.416
+    ],
+    "rmsPowerPx": 3.43,
+    "offsetsPx": [
+      [
+        3.39,
+        0.86
+      ],
+      [
+        3.2,
+        -2.35
+      ],
+      [
+        4.36,
+        -0.65
+      ],
+      [
+        1.5,
+        2.5
+      ],
+      [
+        0.84,
+        -4.99
+      ],
+      [
+        -5.22,
+        -0.78
+      ],
+      [
+        -5.65,
+        1.93
+      ],
+      [
+        -3.3,
+        -5.15
+      ],
+      [
+        0.27,
+        5.45
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.64,
+      0.657,
+      90.411
+    ]
+  },
+  "hollandFence/Bare corner after long run of vines": {
+    "position": [
+      -456.892,
+      -848.19,
+      -0.474
+    ],
+    "rmsPowerPx": 2.2,
+    "offsetsPx": [
+      [
+        -3.63,
+        3.17
+      ],
+      [
+        1.94,
+        -1.22
+      ],
+      [
+        0.05,
+        -0.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      284.684,
+      0.611,
+      105.165
+    ]
+  },
+  "hollandFence/End of thick canopy over tall fence": {
+    "position": [
+      -454.19,
+      -847.992,
+      2.609
+    ],
+    "rmsPowerPx": 3.44,
+    "offsetsPx": [
+      [
+        5.36,
+        0.33
+      ],
+      [
+        -1.64,
+        -4.28
+      ],
+      [
+        -0.74,
+        1.78
+      ],
+      [
+        1.03,
+        -6.28
+      ],
+      [
+        -1.58,
+        4.67
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      285.34,
+      3.702,
+      102.535
+    ]
+  },
+  "hollandFence/Top of yellow plate on rear fence": {
+    "position": [
+      -400.582,
+      -826.601,
+      1.716
+    ],
+    "rmsPowerPx": 2.09,
+    "offsetsPx": [
+      [
+        0.1,
+        7.05
+      ],
+      [
+        0.6,
+        -0.75
+      ],
+      [
+        0.63,
+        -0.32
+      ],
+      [
+        -0.59,
+        -0.28
+      ],
+      [
+        -0.37,
+        -0.53
+      ],
+      [
+        -0.07,
+        -0.72
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      281.772,
+      2.138,
+      44.928
+    ]
+  },
+  "hollandFence/Flat diffuser at tip of west arm": {
+    "position": [
+      -448.735,
+      -843.717,
+      9.526
+    ],
+    "rmsPowerPx": 1.2,
+    "offsetsPx": [
+      [
+        0.48,
+        1.23
+      ],
+      [
+        -0.42,
+        0.34
+      ],
+      [
+        -0.44,
+        0.5
+      ],
+      [
+        0.14,
+        -2.99
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      282.984,
+      10.592,
+      96.018
+    ]
+  },
+  "hollandFence/East standard at lamp head": {
+    "position": [
+      -448.597,
+      -844.471,
+      9.709
+    ],
+    "rmsPowerPx": 1.05,
+    "offsetsPx": [
+      [
+        0.53,
+        1.56
+      ],
+      [
+        -0.76,
+        -0.14
+      ],
+      [
+        0.03,
+        -1.83
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.743,
+      10.783,
+      96.123
+    ]
+  },
+  "hollandFence/Top of far lamp post": {
+    "position": [
+      -415.103,
+      -833.913,
+      9.795
+    ],
+    "rmsPowerPx": 0.98,
+    "offsetsPx": [
+      [
+        0.49,
+        0.33
+      ],
+      [
+        -0.83,
+        1.4
+      ],
+      [
+        0.33,
+        -1.61
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      284.18,
+      10.594,
+      61.007
+    ]
+  },
+  "hollandFence/Tip of diffuser on second pole": {
+    "position": [
+      -414.976,
+      -833.199,
+      9.774
+    ],
+    "rmsPowerPx": 1.25,
+    "offsetsPx": [
+      [
+        0.78,
+        1.44
+      ],
+      [
+        -1.35,
+        0.75
+      ],
+      [
+        0.52,
+        -2.01
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.542,
+      10.561,
+      60.663
+    ]
+  },
+  "hollandFence/Base of small tree near leaning section": {
+    "position": [
+      -433.83,
+      -840.149,
+      -0.356
+    ],
+    "rmsPowerPx": 3.68,
+    "offsetsPx": [
+      [
+        1.83,
+        4.27
+      ],
+      [
+        -5.26,
+        0.56
+      ],
+      [
+        2.25,
+        -5.18
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      284.252,
+      0.717,
+      80.745
+    ]
+  },
+  "hollandLattice/Near top of plain wood behind leaning boards": {
+    "position": [
+      -441.34,
+      -841.912,
+      2.25
+    ],
+    "rmsPowerPx": 3.6,
+    "offsetsPx": [
+      [
+        0.6,
+        3.7
+      ],
+      [
+        2.1,
+        -7.08
+      ],
+      [
+        -1.75,
+        0.47
+      ],
+      [
+        -4.03,
+        2.46
+      ],
+      [
+        5.85,
+        -4.82
+      ],
+      [
+        -1.86,
+        0.7
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.58,
+      3.322,
+      88.429
+    ]
+  },
+  "hollandLattice/Right edge of hanging vine": {
+    "position": [
+      -455.633,
+      -847.667,
+      1.563
+    ],
+    "rmsPowerPx": 1.0,
+    "offsetsPx": [
+      [
+        -0.02,
+        -1.61
+      ],
+      [
+        0.01,
+        1.18
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      284.58,
+      2.647,
+      103.804
+    ]
+  },
+  "hollandLattice/Foot of vine by second parking stripe": {
+    "position": [
+      -456.7,
+      -847.015,
+      -0.219
+    ],
+    "rmsPowerPx": 1.27,
+    "offsetsPx": [
+      [
+        0.13,
+        -2.06
+      ],
+      [
+        -0.07,
+        1.47
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.628,
+      0.854,
+      104.615
+    ]
+  },
+  "hollandLattice/Vine stem beside third stripe": {
+    "position": [
+      -455.802,
+      -846.228,
+      -0.236
+    ],
+    "rmsPowerPx": 0.33,
+    "offsetsPx": [
+      [
+        0.03,
+        -0.53
+      ],
+      [
+        -0.02,
+        0.4
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      283.161,
+      0.831,
+      103.516
+    ]
+  },
+  "hollandLattice/Small gable above dark screen": {
+    "position": [
+      -454.128,
+      -849.305,
+      3.308
+    ],
+    "rmsPowerPx": 0.64,
+    "offsetsPx": [
+      [
+        -0.93,
+        0.78
+      ],
+      [
+        0.25,
+        -0.53
+      ],
+      [
+        0.79,
+        -0.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      286.607,
+      4.415,
+      102.887
+    ]
+  },
+  "hollandLattice/Base of the lattice post at lower crown": {
+    "position": [
+      -446.283,
+      -844.173,
+      2.487
+    ],
+    "rmsPowerPx": 1.45,
+    "offsetsPx": [
+      [
+        -0.32,
+        0.65
+      ],
+      [
+        2.31,
+        -1.29
+      ],
+      [
+        -2.2,
+        0.38
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      284.183,
+      3.566,
+      93.831
+    ]
+  },
+  "hollandLattice/Left post in line of leaning boards": {
+    "position": [
+      -419.186,
+      -836.313,
+      1.984
+    ],
+    "rmsPowerPx": 1.36,
+    "offsetsPx": [
+      [
+        0.02,
+        1.86
+      ],
+      [
+        -0.03,
+        -2.0
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      285.184,
+      2.884,
+      65.635
+    ]
+  },
+  "hollandLattice/Foot of fence at mature tree": {
+    "position": [
+      -434.018,
+      -840.268,
+      -0.492
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        1.25,
+        1.6
+      ],
+      [
+        -3.78,
+        1.94
+      ],
+      [
+        2.17,
+        -6.46
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      284.307,
+      0.583,
+      80.96
+    ]
+  },
+  "hollandLattice/Lone ochre fence board": {
+    "position": [
+      -400.359,
+      -826.697,
+      1.73
+    ],
+    "rmsPowerPx": 0.76,
+    "offsetsPx": [
+      [
+        0.54,
+        1.63
+      ],
+      [
+        -0.51,
+        0.05
+      ],
+      [
+        -0.46,
+        0.04
+      ],
+      [
+        -0.07,
+        -1.37
+      ],
+      [
+        0.54,
+        -0.34
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      281.933,
+      2.148,
+      44.746
+    ]
+  },
+  "hollandLattice/Top of far garden shed": {
+    "position": [
+      -399.508,
+      -824.872,
+      2.497
+    ],
+    "rmsPowerPx": 1.23,
+    "offsetsPx": [
+      [
+        0.38,
+        -0.21
+      ],
+      [
+        -1.22,
+        -1.06
+      ],
+      [
+        -0.02,
+        -0.27
+      ],
+      [
+        0.0,
+        -1.23
+      ],
+      [
+        0.15,
+        3.63
+      ],
+      [
+        0.74,
+        -0.32
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      280.465,
+      2.879,
+      43.368
+    ]
+  },
+  "hollandLattice/Bottom of vertical slat corner": {
+    "position": [
+      -418.978,
+      -837.278,
+      -0.572
+    ],
+    "rmsPowerPx": 0.36,
+    "offsetsPx": [
+      [
+        -0.0,
+        0.49
+      ],
+      [
+        0.0,
+        -0.53
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      286.166,
+      0.339,
+      65.739
+    ]
+  },
+  "hollandLattice/End of long patch of brush at the base of fence": {
+    "position": [
+      -440.991,
+      -841.892,
+      -0.464
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        0.41,
+        -0.71
+      ],
+      [
+        -1.14,
+        6.1
+      ],
+      [
+        0.81,
+        -5.07
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      283.67,
+      0.61,
+      88.092
+    ]
+  },
+  "hollandLattice/Left end of honey coloured boards": {
+    "position": [
+      -435.907,
+      -841.264,
+      2.272
+    ],
+    "rmsPowerPx": 3.85,
+    "offsetsPx": [
+      [
+        -1.43,
+        2.02
+      ],
+      [
+        3.26,
+        -6.33
+      ],
+      [
+        -5.37,
+        0.67
+      ],
+      [
+        -0.86,
+        3.12
+      ],
+      [
+        1.98,
+        0.97
+      ],
+      [
+        5.81,
+        -7.34
+      ],
+      [
+        -4.18,
+        0.74
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      284.662,
+      3.357,
+      83.066
+    ]
+  },
+  "hollandLattice/White cap beside ochre fence plank": {
+    "position": [
+      -399.219,
+      -826.379,
+      1.939
+    ],
+    "rmsPowerPx": 0.69,
+    "offsetsPx": [
+      [
+        -1.01,
+        0.6
+      ],
+      [
+        0.47,
+        0.3
+      ],
+      [
+        0.53,
+        -0.96
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      281.987,
+      2.332,
+      43.564
+    ]
+  },
+  "hollandLattice/Seam in boards at back of divider": {
+    "position": [
+      -406.893,
+      -813.917,
+      -0.051
+    ],
+    "rmsPowerPx": 2.15,
+    "offsetsPx": [
+      [
+        1.48,
+        -1.79
+      ],
+      [
+        -2.76,
+        -0.48
+      ],
+      [
+        1.24,
+        4.55
+      ],
+      [
+        -0.15,
+        -1.27
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      267.751,
+      0.347,
+      46.96
+    ]
+  },
+  "hollandLattice/Footer below young tree": {
+    "position": [
+      -401.404,
+      -823.702,
+      -0.043
+    ],
+    "rmsPowerPx": 1.86,
+    "offsetsPx": [
+      [
+        0.26,
+        -1.31
+      ],
+      [
+        2.44,
+        0.21
+      ],
+      [
+        -1.55,
+        3.44
+      ],
+      [
+        -1.06,
+        -2.15
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      278.761,
+      0.363,
+      44.803
+    ]
+  },
+  "hollandLattice/Top of young tree in front of shed": {
+    "position": [
+      -401.076,
+      -823.243,
+      5.335
+    ],
+    "rmsPowerPx": 2.78,
+    "offsetsPx": [
+      [
+        1.57,
+        -4.27
+      ],
+      [
+        2.61,
+        -0.56
+      ],
+      [
+        -2.15,
+        4.94
+      ],
+      [
+        -2.2,
+        0.17
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      278.427,
+      5.729,
+      44.348
+    ]
+  },
+  "hollandLattice/Dense shrub beside yellow building": {
+    "position": [
+      -402.558,
+      -807.157,
+      8.144
+    ],
+    "rmsPowerPx": 4.03,
+    "offsetsPx": [
+      [
+        0.02,
+        5.7
+      ],
+      [
+        -0.14,
+        -5.69
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      262.683,
+      8.407,
+      40.729
+    ]
+  },
+  "hollandLattice/Upper tip of shrub at lattice": {
+    "position": [
+      -445.272,
+      -842.507,
+      4.135
+    ],
+    "rmsPowerPx": 2.93,
+    "offsetsPx": [
+      [
+        0.15,
+        2.92
+      ],
+      [
+        -0.3,
+        -5.06
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      282.917,
+      5.2,
+      92.35
+    ]
+  },
   "hollandLot/Concrete foot by the chain link side": {
     "position": [
       -458.913,
@@ -49343,6 +50707,402 @@
       267.182,
       0.731,
       111.746
+    ]
+  },
+  "hollandPine/Highest twig on left of two leaders": {
+    "position": [
+      -403.29,
+      -816.024,
+      12.295
+    ],
+    "rmsPowerPx": 2.23,
+    "offsetsPx": [
+      [
+        -0.23,
+        -1.9
+      ],
+      [
+        0.04,
+        -2.0
+      ],
+      [
+        -0.03,
+        4.7
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      270.878,
+      12.653,
+      44.195
+    ]
+  },
+  "hollandPine/Fork at the right of the crown": {
+    "position": [
+      -403.321,
+      -818.818,
+      11.966
+    ],
+    "rmsPowerPx": 3.23,
+    "offsetsPx": [
+      [
+        -1.94,
+        -2.22
+      ],
+      [
+        0.23,
+        -1.83
+      ],
+      [
+        2.69,
+        -0.77
+      ],
+      [
+        -1.26,
+        7.88
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      273.522,
+      12.354,
+      45.098
+    ]
+  },
+  "hollandPine/Break in leader at first tier of branches": {
+    "position": [
+      -403.143,
+      -817.539,
+      10.125
+    ],
+    "rmsPowerPx": 2.96,
+    "offsetsPx": [
+      [
+        -0.46,
+        -4.04
+      ],
+      [
+        1.71,
+        -1.79
+      ],
+      [
+        -2.03,
+        0.52
+      ],
+      [
+        0.55,
+        6.52
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      272.363,
+      10.497,
+      44.53
+    ]
+  },
+  "hollandPine/Tip of curling branch on the left": {
+    "position": [
+      -403.154,
+      -812.543,
+      6.109
+    ],
+    "rmsPowerPx": 2.06,
+    "offsetsPx": [
+      [
+        -2.03,
+        -2.25
+      ],
+      [
+        1.55,
+        -0.47
+      ],
+      [
+        2.45,
+        -0.32
+      ],
+      [
+        -2.15,
+        3.38
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      267.613,
+      6.43,
+      42.979
+    ]
+  },
+  "hollandPine/Right end of lowest long tier": {
+    "position": [
+      -402.471,
+      -821.58,
+      3.754
+    ],
+    "rmsPowerPx": 2.52,
+    "offsetsPx": [
+      [
+        0.14,
+        0.38
+      ],
+      [
+        3.61,
+        -3.31
+      ],
+      [
+        -3.72,
+        -0.17
+      ],
+      [
+        -3.09,
+        0.32
+      ],
+      [
+        3.24,
+        2.31
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      276.411,
+      4.157,
+      45.153
+    ]
+  },
+  "hollandPine/Left end of lowest long tier": {
+    "position": [
+      -403.893,
+      -813.471,
+      4.214
+    ],
+    "rmsPowerPx": 1.72,
+    "offsetsPx": [
+      [
+        1.56,
+        -2.04
+      ],
+      [
+        -2.06,
+        -1.63
+      ],
+      [
+        0.58,
+        -0.72
+      ],
+      [
+        -1.19,
+        1.21
+      ],
+      [
+        1.09,
+        3.36
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      268.265,
+      4.557,
+      43.971
+    ]
+  },
+  "hollandPine/Dark leader where the fence crosses": {
+    "position": [
+      -401.64,
+      -816.685,
+      1.857
+    ],
+    "rmsPowerPx": 3.01,
+    "offsetsPx": [
+      [
+        -3.88,
+        -3.37
+      ],
+      [
+        0.92,
+        -1.06
+      ],
+      [
+        2.88,
+        0.45
+      ],
+      [
+        3.36,
+        -0.18
+      ],
+      [
+        -4.84,
+        4.37
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      272.021,
+      2.194,
+      42.835
+    ]
+  },
+  "hollandPine/Branch below the tight upper cluster": {
+    "position": [
+      -404.266,
+      -818.537,
+      9.184
+    ],
+    "rmsPowerPx": 1.75,
+    "offsetsPx": [
+      [
+        -0.3,
+        -2.53
+      ],
+      [
+        0.31,
+        -0.74
+      ],
+      [
+        -0.07,
+        3.36
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      272.961,
+      9.587,
+      45.908
+    ]
+  },
+  "hollandPine/Top of the upright garden tree": {
+    "position": [
+      -404.687,
+      -807.866,
+      7.937
+    ],
+    "rmsPowerPx": 4.28,
+    "offsetsPx": [
+      [
+        -0.17,
+        -6.28
+      ],
+      [
+        0.02,
+        5.81
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      262.691,
+      8.239,
+      42.973
+    ]
+  },
+  "hollandPine/Top of the dark green tree between chimney and far shed": {
+    "position": [
+      -395.372,
+      -825.768,
+      11.065
+    ],
+    "rmsPowerPx": 1.92,
+    "offsetsPx": [
+      [
+        -0.87,
+        2.11
+      ],
+      [
+        2.9,
+        -0.72
+      ],
+      [
+        -2.5,
+        1.33
+      ],
+      [
+        0.66,
+        -2.61
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      282.608,
+      11.376,
+      39.719
+    ]
+  },
+  "hollandPine/Top of the leafier tree by rear garage": {
+    "position": [
+      -394.353,
+      -833.66,
+      17.61
+    ],
+    "rmsPowerPx": 1.18,
+    "offsetsPx": [
+      [
+        0.45,
+        -1.91
+      ],
+      [
+        -1.11,
+        -0.05
+      ],
+      [
+        0.57,
+        1.74
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      290.424,
+      17.982,
+      41.216
+    ]
+  },
+  "hollandPine/Leafy crown beyond far house": {
+    "position": [
+      -389.426,
+      -837.263,
+      17.403
+    ],
+    "rmsPowerPx": 1.12,
+    "offsetsPx": [
+      [
+        0.14,
+        1.62
+      ],
+      [
+        -0.1,
+        -1.52
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      295.386,
+      17.708,
+      37.662
+    ]
+  },
+  "hollandPine/End of deep red crown at yellow gable": {
+    "position": [
+      -393.64,
+      -800.317,
+      14.534
+    ],
+    "rmsPowerPx": 3.39,
+    "offsetsPx": [
+      [
+        -1.34,
+        0.77
+      ],
+      [
+        3.07,
+        -6.18
+      ],
+      [
+        -1.46,
+        4.11
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.973,
+      14.632,
+      30.12
     ]
   },
   "hollandVerge/Timber pole foot in grass": {
