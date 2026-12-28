@@ -114,6 +114,31 @@ with sync_playwright() as pw:
             print('Kent entry and departure',result,flush=True)
             assert result[0] and result[1]<.02 and abs(result[2])<.01
             assert result[3]>3 and result[4]>3
+        # Drive through the whole sloped entrance, coast up to the garage,
+        # then turn across the parking surface. Stop short of the doors.
+        trial=run("""st.lookAt(-586.5033,887.5995,316.7916)
+          st.enterCar()
+          const start=st.status()
+          let low=Infinity
+          for(let i=0;i<146;i++){
+            st.step(.05,st.status().speed<3.96?1:.027,i>=89&&i<139?-.77:0,false)
+            if(i>24)low=Math.min(low,st.status().speed)
+          }
+          const end=st.status()
+          const dx=end.x-start.x,dz=end.z-start.z
+          for(let i=0;i<24;i++)st.step(.05,1,0,false)
+          const stopped=st.status()
+          for(let i=0;i<30;i++)st.step(.05,-1,0,false)
+          const reversed=st.status()
+          return [end.driving,.31247*dx+.94993*dz,-.94993*dx+.31247*dz,low,(end.h+605)%360,
+            Math.hypot(end.x-stopped.x,end.z-stopped.z),stopped.speed,reversed.speed]""")
+        print('Turn inside Kent garage lot',trial[:5],flush=True)
+        assert trial[0] and trial[1]<-6 and -26<trial[2]<-21 and trial[3]>3 and 217<trial[4]<239
+        limit=trial[5:]
+        print('Garage lawn edge and reverse',limit,flush=True)
+        assert .2<limit[0]<3.5 and limit[1]==0 and limit[2]<-2
+        snap('GarageTurn',True)
+        run('st.exitCar()')
     if 'campus' in args.test or 'drive' in args.test:
         # Drive into the junction on Cumberland. Apply steering at walking
         # speed, release it, then follow Kent past the accessible bay.
