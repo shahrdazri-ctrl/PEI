@@ -7,7 +7,7 @@ export default function turns(routes,vehicleClear,verbose=false){
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],det=(a,b)=>a[0]*b[1]-a[1]*b[0]
  const unit=a=>{let n=Math.hypot(...a);return a.map(x=>x/n)}
  const length=(a,b)=>Math.hypot(...add(a,b,-1))
- let count=0,connections=0,checks=0,errors=0
+ let count=0,connections=0,checks=0,lateralChecks=0,errors=0
  const result={}
  const names=Object.keys(routes)
  function sample(P,A,B,R){
@@ -21,7 +21,15 @@ export default function turns(routes,vehicleClear,verbose=false){
    const t=start-s*(Math.PI-theta)*j/n
    let x=center[0]+R*Math.cos(t),z=center[1]+R*Math.sin(t)
    checks++
-   if(!vehicleClear(x,z,Math.atan2(s*Math.sin(t),s*Math.cos(t)),false))return false
+   // Check a corridor around the same arc. The driver should be able to
+   // steer a little early or late without hitting an invisible road edge.
+   const yaw=Math.atan2(s*Math.sin(t),s*Math.cos(t))
+   if(!vehicleClear(x,z,yaw,false))return false
+   for(let i=-4;i<=4;i++){
+    if(!i)continue
+    lateralChecks++
+    if(!vehicleClear(x+.25*i*Math.cos(t),z+.25*i*Math.sin(t),yaw,false))return false
+   }
   }
   return true
  }
@@ -51,7 +59,7 @@ export default function turns(routes,vehicleClear,verbose=false){
      count++
      list.push(radius||'✗')
      if(!radius){
-      console.log('No clear centre approach',name,p,other,q,'at',P.map(i=>i.toFixed(2)))
+      console.log('No clear turn with 1 m lateral allowance',name,p,other,q,'at',P.map(i=>i.toFixed(2)))
       errors++
      }
     }
@@ -73,6 +81,6 @@ export default function turns(routes,vehicleClear,verbose=false){
    console.log('Missing intersection',a,b);errors++
   }
  }
- console.log(connections,'crossings,',count,'physical bends,',checks,'swept-path checks,',errors,'turn issues')
+ console.log(connections,'crossings,',count,'physical bends,',checks,'swept-path checks,',lateralChecks,'lateral checks,',errors,'turn issues')
  return errors
 }
