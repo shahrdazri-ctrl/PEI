@@ -6729,6 +6729,598 @@
       103.332
     ]
   },
+  "cumberlandShopLane/Left bin near front corner of lid": {
+    "position": [
+      -444.959,
+      -860.409,
+      0.426
+    ],
+    "rmsPowerPx": 3.44,
+    "offsetsPx": [
+      [
+        0.96,
+        -0.62
+      ],
+      [
+        1.64,
+        -1.69
+      ],
+      [
+        -3.04,
+        -2.4
+      ],
+      [
+        -2.24,
+        -0.95
+      ],
+      [
+        3.25,
+        3.4
+      ],
+      [
+        2.13,
+        -3.73
+      ],
+      [
+        -2.87,
+        10.23
+      ],
+      [
+        -1.54,
+        -2.45
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      300.02,
+      1.684,
+      97.646
+    ]
+  },
+  "cumberlandShopLane/Left bin front rim right end": {
+    "position": [
+      -444.718,
+      -859.864,
+      0.423
+    ],
+    "rmsPowerPx": 3.49,
+    "offsetsPx": [
+      [
+        2.14,
+        0.93
+      ],
+      [
+        -1.12,
+        -4.01
+      ],
+      [
+        -1.13,
+        -3.01
+      ],
+      [
+        -0.24,
+        -2.22
+      ],
+      [
+        1.22,
+        4.53
+      ],
+      [
+        0.44,
+        -1.8
+      ],
+      [
+        -1.06,
+        11.22
+      ],
+      [
+        0.56,
+        -2.14
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.577,
+      1.675,
+      97.248
+    ]
+  },
+  "cumberlandShopLane/Left bin handle by corner": {
+    "position": [
+      -445.14,
+      -860.134,
+      0.569
+    ],
+    "rmsPowerPx": 3.15,
+    "offsetsPx": [
+      [
+        -0.08,
+        -2.12
+      ],
+      [
+        0.17,
+        -0.55
+      ],
+      [
+        -1.59,
+        -0.5
+      ],
+      [
+        0.55,
+        2.26
+      ],
+      [
+        4.65,
+        -3.87
+      ],
+      [
+        -0.64,
+        6.43
+      ],
+      [
+        -6.63,
+        -1.96
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.702,
+      1.823,
+      97.733
+    ]
+  },
+  "cumberlandShopLane/Centre bin near corner": {
+    "position": [
+      -445.532,
+      -859.56,
+      0.434
+    ],
+    "rmsPowerPx": 2.21,
+    "offsetsPx": [
+      [
+        2.81,
+        -3.41
+      ],
+      [
+        -0.9,
+        -1.66
+      ],
+      [
+        1.72,
+        1.27
+      ],
+      [
+        0.63,
+        2.2
+      ],
+      [
+        -2.17,
+        0.87
+      ],
+      [
+        -1.64,
+        -1.43
+      ],
+      [
+        1.54,
+        3.7
+      ],
+      [
+        -0.76,
+        -4.32
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      299.035,
+      1.68,
+      97.926
+    ]
+  },
+  "cumberlandShopLane/Centre bin outside corner": {
+    "position": [
+      -445.185,
+      -859.074,
+      0.465
+    ],
+    "rmsPowerPx": 4.19,
+    "offsetsPx": [
+      [
+        1.21,
+        -1.61
+      ],
+      [
+        1.82,
+        -1.13
+      ],
+      [
+        -4.09,
+        -0.18
+      ],
+      [
+        0.93,
+        -2.66
+      ],
+      [
+        -0.94,
+        12.89
+      ],
+      [
+        -0.94,
+        -3.02
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      298.681,
+      1.707,
+      97.444
+    ]
+  },
+  "cumberlandShopLane/Centre bin handle": {
+    "position": [
+      -445.555,
+      -859.454,
+      0.617
+    ],
+    "rmsPowerPx": 1.98,
+    "offsetsPx": [
+      [
+        -1.15,
+        -1.48
+      ],
+      [
+        -0.91,
+        -0.01
+      ],
+      [
+        0.53,
+        -0.95
+      ],
+      [
+        1.19,
+        -3.01
+      ],
+      [
+        -0.19,
+        5.52
+      ],
+      [
+        0.32,
+        -0.68
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.926,
+      1.861,
+      97.915
+    ]
+  },
+  "cumberlandShopLane/Far bin near corner": {
+    "position": [
+      -446.105,
+      -858.767,
+      0.518
+    ],
+    "rmsPowerPx": 2.04,
+    "offsetsPx": [
+      [
+        4.65,
+        -2.22
+      ],
+      [
+        -2.29,
+        -0.81
+      ],
+      [
+        0.1,
+        2.1
+      ],
+      [
+        1.47,
+        0.69
+      ],
+      [
+        -1.36,
+        -0.43
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.102,
+      1.753,
+      98.223
+    ]
+  },
+  "cumberlandShopLane/Far bin right edge": {
+    "position": [
+      -445.679,
+      -858.217,
+      0.566
+    ],
+    "rmsPowerPx": 1.11,
+    "offsetsPx": [
+      [
+        0.85,
+        0.18
+      ],
+      [
+        0.12,
+        -0.87
+      ],
+      [
+        -0.62,
+        0.7
+      ],
+      [
+        0.92,
+        2.59
+      ],
+      [
+        0.63,
+        -0.14
+      ],
+      [
+        -1.79,
+        -1.14
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      297.712,
+      1.797,
+      97.646
+    ]
+  },
+  "cumberlandShopLane/Far bin handle": {
+    "position": [
+      -446.361,
+      -858.423,
+      0.676
+    ],
+    "rmsPowerPx": 1.26,
+    "offsetsPx": [
+      [
+        0.11,
+        -0.68
+      ],
+      [
+        1.62,
+        -1.52
+      ],
+      [
+        -2.2,
+        0.16
+      ],
+      [
+        1.01,
+        1.04
+      ],
+      [
+        -1.66,
+        0.81
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      297.695,
+      1.908,
+      98.358
+    ]
+  },
+  "cumberlandShopLane/Left wheel on left bin": {
+    "position": [
+      -444.947,
+      -860.348,
+      -0.555
+    ],
+    "rmsPowerPx": 4.61,
+    "offsetsPx": [
+      [
+        1.07,
+        -9.47
+      ],
+      [
+        -0.09,
+        4.02
+      ],
+      [
+        -1.32,
+        -4.31
+      ]
+    ],
+    "evaluations": 6,
+    "fitzroy": [
+      299.966,
+      0.701,
+      97.616
+    ]
+  },
+  "cumberlandShopLane/Change of pavement by shop": {
+    "position": [
+      -445.192,
+      -862.501,
+      -0.409
+    ],
+    "rmsPowerPx": 0.84,
+    "offsetsPx": [
+      [
+        -0.08,
+        -1.5
+      ],
+      [
+        -0.2,
+        1.18
+      ],
+      [
+        -0.17,
+        -0.46
+      ],
+      [
+        1.25,
+        0.37
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      301.934,
+      0.87,
+      98.522
+    ]
+  },
+  "cumberlandShopLane/Boundary of dark asphalt near last bin": {
+    "position": [
+      -444.93,
+      -862.594,
+      -0.403
+    ],
+    "rmsPowerPx": 1.38,
+    "offsetsPx": [
+      [
+        1.27,
+        0.55
+      ],
+      [
+        -2.94,
+        -0.84
+      ],
+      [
+        -0.08,
+        -0.47
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      302.105,
+      0.878,
+      98.302
+    ]
+  },
+  "cumberlandShopLane/End of stripe by driveway cut": {
+    "position": [
+      -441.471,
+      -862.141,
+      -0.787
+    ],
+    "rmsPowerPx": 2.09,
+    "offsetsPx": [
+      [
+        0.69,
+        1.16
+      ],
+      [
+        -1.52,
+        -2.79
+      ],
+      [
+        1.92,
+        -0.71
+      ],
+      [
+        -0.49,
+        -2.83
+      ],
+      [
+        -3.48,
+        2.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      302.755,
+      0.501,
+      94.875
+    ]
+  },
+  "cumberlandShopLane/White paint elbow near house": {
+    "position": [
+      -442.588,
+      -858.401,
+      -0.551
+    ],
+    "rmsPowerPx": 4.14,
+    "offsetsPx": [
+      [
+        -0.39,
+        -7.37
+      ],
+      [
+        0.35,
+        6.38
+      ],
+      [
+        -0.8,
+        2.59
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      298.854,
+      0.693,
+      94.767
+    ]
+  },
+  "cumberlandShopLane/Dark triangle by the walk": {
+    "position": [
+      -436.921,
+      -861.884,
+      -0.878
+    ],
+    "rmsPowerPx": 2.0,
+    "offsetsPx": [
+      [
+        2.74,
+        -0.64
+      ],
+      [
+        0.53,
+        1.92
+      ],
+      [
+        -3.35,
+        -0.92
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.933,
+      0.413,
+      90.472
+    ]
+  },
+  "cumberlandShopLane/Edge of walk meeting lane": {
+    "position": [
+      -444.683,
+      -864.282,
+      -0.805
+    ],
+    "rmsPowerPx": 1.54,
+    "offsetsPx": [
+      [
+        1.84,
+        -2.36
+      ],
+      [
+        -0.44,
+        -1.77
+      ],
+      [
+        -0.96,
+        2.3
+      ],
+      [
+        -0.18,
+        0.64
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      303.785,
+      0.485,
+      98.595
+    ]
+  },
   "cumberlandSouth/Four rings in middle of Cumberland": {
     "position": [
       -496.159,

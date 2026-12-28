@@ -32,7 +32,7 @@ function wheeledCart(p,x,grade,z,angle,paint,h,lift=0){
  box(lid,0,.024,.717,.289,.041,.047,lip)
  for(let k of [-1,0,1])box(lid,k*.172,.038,.329,.052,.015,.576,paint)
  for(let j=0;j<5;j++)box(cart,-.168+.025*j,h-.221,.354,.017,range(.015,.031),.007,0xa9aca4)
- if(lift>0){
+ if(lift>.15){
   for(let [x,z,size] of [[.066,.178,.118],[-.056,.136,.136]]){
    part(cart,new T.DodecahedronGeometry(size,0),x,h+.002,z,.996,.918,.998,0x847974)
   }
