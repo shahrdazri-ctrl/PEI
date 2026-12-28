@@ -80,6 +80,13 @@
  // INCLUDE hashemSteps
  // INCLUDE hashemPorch
  // INCLUDE hashemDoor
+ // INCLUDE hashemWing
+ // INCLUDE hashemGrocery
+ // INCLUDE hashemBillboard
+ // INCLUDE hashemRamp
+ // INCLUDE hashemHose
+ // INCLUDE hashemPaving
+ // INCLUDE hashemConduit
  recordParcel(q,(west+cut)/2,-.876,cut-west,1.752,false,1)
  shade(q,0,-6.99,10.653,16.118)
  seed=initial
