@@ -75,5 +75,9 @@ const cumberlandSouth=[
  // INCLUDE cumberlandWorkRails
  // INCLUDE cumberlandWorkTools
  // INCLUDE cumberlandWorkSign
+ // INCLUDE fitzroyEastStops
+ // INCLUDE fitzroyEastHydrant
+ // INCLUDE fitzroyEastCables
+ // INCLUDE fitzroyPoleBed
  seed=save
 }

@@ -10,7 +10,7 @@ function cornerFittings(p){
   for(let [r,z,c] of [[.403,0,dull],[.39,.019,silver],[.369,.035,red]]){
    part(pole,new T.CylinderGeometry(r,r,.018,8,1,false,pi/8),0,y,d+z,1,1,1,c).rotation.x=pi*.5
   }
-  sign(pole,0,y,d+.046,.559,.324,'#b52727',(g,t)=>t('STOP',.28,.174,.327,.536,'#f2f1e9'))
+  sign(pole,0,y,d+.046,.559,.324,'rgba(0,0,0,0)',(g,t)=>t('STOP',.28,.174,.327,.536,'#f2f1e9'))
   for(let s of [-1,1]){
    post(pole,0,y+s*.297,d+.05,.012,.017,dull).rotation.x=pi*.5
    box(pole,0,y+s*.272,.013,.057,.044,back?.185:.081,dull)
