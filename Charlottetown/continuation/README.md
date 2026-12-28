@@ -6,7 +6,7 @@
 
 ## Open the notebook
 
-From the active `Charlottetown` directory, run `npm ci` and `npm run dev`. Open **`/continuation/#F02`** at the local address Vite prints. Alternatively, with the committed HTML in place, run `python3 -m http.server 8011 --bind 127.0.0.1` in this directory’s **parent** and visit [the notebook](http://127.0.0.1:8011/continuation/#F02). Files are read over HTTP, so opening `index.html` directly from a file manager will fail.
+From the active `Charlottetown` directory, run `npm ci` and `npm run dev`. Open **`/continuation/#F02`** at the local address Vite prints. Alternatively, with the committed HTML in place, run `python3 -m http.server 8011 --bind 127.0.0.1` from `Charlottetown/` and visit [the notebook](http://127.0.0.1:8011/continuation/#F02). Files are read over HTTP, so opening `index.html` directly from a file manager will fail.
 
 1. The blank grid shows the recorded points before any request to Google. Choose **Load Street View** to place the original framing underneath. **Google Maps** opens the corresponding panorama separately. The Maps share URL caps wide views. Use the embedded framing for measurements.
 2. Pick a feature from the list. The matching dot is highlighted and the exact six numbers appear beside **Copy row**. Hide the dots to see small details. A phone scales the view, so use a desktop at native resolution when checking fine edges.
@@ -33,6 +33,31 @@ python3 qa/check.py --file qa/test.html --size 800x465 --clean --hour 13.77 '!-5
 ```
 
 The output is a **model render** under `qa/frames/`. The six numbers of a pick are `[station, heading, pixelX, pixelY, zoom, pitch]`. For example, `[2, 328, 692, 178, 0.871, 1]` in [adl-windows.json](adl-windows.json) marks the upper left of the **middle** bank in F02. The 800 × 465 photo occupies pixels (10, 10) through (810, 475) in the 820 × 485 capture. Subtract 10 on each axis only when plotting on a borderless image. The viewer command instead takes `!X,Z,heading,pitch,verticalFov`. Quote it to protect the exclamation mark from the shell.
+
+## The exact views before editing
+
+Both figures below were rendered from a clean 3.11.0 build, using the command above. Open the linked photos to see the missing section. Save new renders under a different tag and use these originals as a permanent comparison.
+
+| [F02 · 15 marked points](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96) | [F03 · 16 marked points](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) |
+| --- | --- |
+| [![Baseline at the end of the ADL stone veneer](../guide/before-f02.jpg)](../guide/before-f02.jpg) | [![Baseline at the missing vents and middle window bank](../guide/before-f03.jpg)](../guide/before-f03.jpg) |
+
+### Pixel checks for the first pass
+
+The coordinates here refer to the **borderless 800 × 465 renders**. Each pair already has 10 subtracted from both notebook coordinates. Origin is top left. The targets are approximate visual checks. They are useful even before the final materials and lighting are in place.
+
+| Detail | F02 target in pixels | F03 target in pixels |
+| --- | --- | --- |
+| Outer corner of existing blue fascia | (367, 201) | Outside this set of picks |
+| Tall bank, left header and sill | (367, 95) and (368, 293) | Use F02 |
+| Tall bank, right header and sill | (525, 105) and (525, 289) | (164, 77) and (159, 299) |
+| Vent, upper left to lower right | (588, 126) to (623, 149) | (254, 102) to (302, 128) |
+| High and low corners of parapet step | (681, 109) and (680, 142) | (381, 85) and (380, 123) |
+| Middle bank, left header and sill | (682, 168) and (682, 300) | (381, 153) and (381, 314) |
+
+In [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96) select points **12, 8, 9 and 13** to go round the first bank in clockwise order. Point **10** checks the old fascia. Point **1** belongs to the middle bank. The two darker openings above the first pair of blue panes and the horizontal slats above the second pair help distinguish glazing from vents. Check the red-pink panels above and below the blue band from [F01](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=355&pitch=0.5&fov=94.76) and [F06](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=259&pitch=-0.5&fov=81.1). Keep the car and parking sign in place when evaluating the sightline. They are part of the existing scene.
+
+The far fence and trees visible through the empty area in the F03 render are distant context. The flat grey return at the left of the render is the current closure of the office model. Replace or hide the exposed portion as the windows and brick return take shape. Do not read it as a photographed blank wall.
 
 ## Where the numbers come from
 

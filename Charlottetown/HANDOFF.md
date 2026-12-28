@@ -47,7 +47,7 @@ npm run study
 python3 qa/check.py --file qa/test.html --size 800x465 --clean --hour 13.77 --tag before '!-502.54,761.39,328,1,64.739' '!-499.69,770.6,327.5,1.5,63.027'
 ```
 
-The QA render is in `qa/frames/`. Use the same viewport, time and pose with `--tag after`. Allow a slow software WebGL renderer time to start. [requirements.txt](requirements.txt) includes NumPy, SciPy, Pillow, OpenCV, Embreex and Playwright. The bake uses CPU memory and disk. The repository ignores `.venv/`. No credentials or prior workspace files are needed for these steps.
+The QA render is in `qa/frames/`. Compare it with [the two baseline images and pixel targets](continuation/README.md#the-exact-views-before-editing). Use the same viewport, time and pose with `--tag after`. Allow a slow software WebGL renderer time to start. [requirements.txt](requirements.txt) includes NumPy, SciPy, Pillow, OpenCV, Embreex and Playwright. The bake uses CPU memory and disk. The repository ignores `.venv/`. No credentials or prior workspace files are needed for these steps.
 
 ## What to preserve
 
@@ -153,7 +153,7 @@ The individual street files are JavaScript fragments with shared enclosing scope
 The existing [glass](adlGlass.js) and [bands](adlBands.js) are siblings. The latter contains [the oval](adlOval.js) and [the front return](adlFrontSkin.js), which defines `south` and includes [the fascia](adlFascia.js), [veneer](adlVeneer.js), [letters](adlLetters.js), [receiving door](adlReceiving.js), [landing](adlLanding.js) and [grass bank](adlBank.js). The bank includes [the old diagonal path](adlDiagonal.js). Names like `p`, `south` and `skin` inside that block are local. Check nested includes before borrowing a helper.
 
 * Keep procedural detail deterministic. Save `const old = seed` before a local seed change and restore `seed = old` at the end. Inspect the release diff if an unrelated street starts changing. Sign drawing can run later than geometry creation.
-* Register physical walls in the collision system with `recordParcel(owner, x, z, width, depth, …)`. Check existing boxes and openings first. A rendered wall alone does not block a pedestrian. Verify foot clearance, below-grade closures, curb cuts, loading access and the overhead map. Use [qa/topology.js](qa/topology.js) with `--bounds` to investigate overlapping volumes.
+* Check `captureDistrict()` in [navGrid.js](navGrid.js) first. It registers large building boxes, certain vertical cylinders and parked vehicles automatically. For a thin wall or custom face outside that coverage, use `recordParcel(owner, x, z, width, depth, …)` where needed. Avoid duplicate obstructions and preserve openings. Verify foot clearance, below-grade closures, curb cuts, loading access and the overhead map. Use [qa/topology.js](qa/topology.js) with `--bounds` to investigate overlapping volumes.
 * Before extending asphalt, inspect [Weymouth at Fitzroy](weymouthFitzroy.js), [east Fitzroy](fitzroyEastRoad.js), [the loading markings](fitzroyLoading.js), [cables](fitzroyEastCables.js), [college lot](hollandLot.js) and [gate](hollandChain.js). Match road cuts to `navigationRoute()`, extend the walking surfaces, check turns and direction, and only then update lengths. A new camera or a visible road surface does not connect a route.
 
 ### Register a change

@@ -219,12 +219,29 @@ with sync_playwright() as pw:
         p.locator('#openMap').click()
         p.locator('#sourceToggle').click()
         assert links.count()==40
-        expected=[r for r in observations if 'blueHouse.js' in r['Model files']]
-        assert len(expected)>80
-        find.fill('blueHouse.js')
-        p.locator('.sourceMore').click()
-        assert links.count()==80
-        assert [r['Street View link'] for r in expected[:80]]==links.evaluate_all('all=>all.map(x=>x.href)')
+        # Match the exact file tokens used by the viewer. The home and the
+        # ADL entrance have different numbers of pages. Compare every result,
+        # including a partial final page, with the CSV in its original order.
+        def file_rows(name):
+            return [r for r in observations if name in r['Model files'].split(', ')]
+        def check_pages(name):
+            entries=file_rows(name)
+            assert entries, name
+            find.fill(name)
+            more=p.locator('.sourceMore')
+            shown=0
+            while shown<len(entries):
+                if shown:
+                    more.click()
+                shown=min(shown+40,len(entries))
+                assert links.count()==shown, (name,shown,links.count())
+                assert [r['Street View link'] for r in entries[:shown]]==links.evaluate_all('all=>all.map(x=>x.href)')
+                assert more.count()==int(shown<len(entries)), (name,shown,len(entries))
+            print('Checked source pages',name,shown,flush=True)
+            return entries
+        entry=check_pages('adlReceiving.js')
+        expected=check_pages('blueHouse.js')
+        assert max(len(entry),len(expected))>80, 'Exercise at least three pages of links'
         find.fill('gutter west')
         p.locator('.sourceChoice').first.hover()
         gutter_rows=[r for r in expected if r['Subject']=='Gutter west']
@@ -244,7 +261,7 @@ with sync_playwright() as pw:
         assert p.locator('#indexHeading').inner_text()=='Places'
         find.fill('Charlottetown/fitzroyLace.js')
         assert p.locator('#indexHeading').inner_text()=='Sources'
-        assert links.count()==len([r for r in observations if 'fitzroyLace.js' in r['Model files']])
+        assert links.count()==min(40,len(file_rows('fitzroyLace.js')))
         p.set_viewport_size({'width':390,'height':844})
         assert p.locator('#list').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
         snap('SourceMobile')
