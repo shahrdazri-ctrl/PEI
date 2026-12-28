@@ -1,4 +1,4 @@
-"""Recover relative capture heights from 165 Cumberland, the crossing, shop and transformer.
+"""Recover relative capture heights from repeated architectural and utility details.
 
 Only adjusts the eye used for comparison frames. No absolute elevations or
 camera metadata are available. The two ends of the same ridge are assumed
@@ -114,7 +114,12 @@ if __name__ == '__main__':
     path=ROOT/'assets/comparison-heights.json'
     crossing=extend(solve(),'fitzroyJunction',21,3)
     northern=extend(crossing,'hashem',24,2)
-    text=json.dumps(extend(northern,'cumberlandTransformer',26,3),indent=1)+'\n'
+    transformer=extend(northern,'cumberlandTransformer',26,3)
+    # The glass corner ties the first four Weymouth stations to Fitzroy.
+    # The north end is then constrained by the double stripe and ADL sign.
+    # Never use an uncalibrated camera to infer its own correction.
+    glass=extend(transformer,'adlGlass',29,4)
+    text=json.dumps(extend(glass,'adlBands',33,3),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')
