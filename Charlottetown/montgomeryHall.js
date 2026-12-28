@@ -8,7 +8,7 @@
  const brick=0x984b39,frame=0xf9f6e8,trim=0xdddeda,seal=0x494d49
  const left=319.82,right=367.53,bay=(right-left)/13
  const core=group(left,0,208.045,-.0012,p)
- box(core,23.855,6.074,-5.904,47.71,12.122,11.522,brick,'redBlock')
+ box(core,23.855,6.074,-5.904,47.71,12.122,11.522,0x74392f,'redBlock')
  box(core,23.85,12.145,-5.867,47.92,.222,11.877,0xd8d8d1,'sheet')
  box(core,23.85,12.05,.043,47.93,.033,.09,seal)
  box(core,23.85,12.252,-5.86,47.98,.052,11.94,0xf5f4ef)
@@ -79,29 +79,52 @@
   box(west,x,3.562,.157,.339,.201,.078,white).rotation.x=-.54
  }
  for(let i=0;i<5;i++)box(west,1.31+i*2.33,2.89,.052,.265,.087,.047,0x544438)
- // Narrow stair light and the return visible up the side drive.
- const rear=group(320.024,0,196.37,pi,p)
+ // Running bond on the exposed end. Use one strip per bed and
+ // short alternating head joints so the colour of the brick shows through.
+ const joint=0xa57864
+ for(let j=0;j<122;j++){
+  const y=2.476+j*.078
+  face(west,[[.003,y,0],[11.477,y,0],[11.477,y+.006,0],[.003,y+.006,0]],joint)
+  for(let x=.083+j%2*.108;x<11.463;x+=.216)
+   face(west,[[x,y,.001],[x+.005,y,.001],[x+.005,y+.078,.001],[x,y+.078,.001]],joint)
+ }
+ // Return facing the fire lane. Its brick ribs follow the room
+ // spacing. The glass at the stair runs unbroken past both landings.
+ const rear=group(319.977,0,196.291,pi,p)
  for(let i=0;i<11;i++){
-  const x=-(i+.5)*2.284
-  box(rear,x,7.21,.044,2.267,9.53,.139,0x41515a)
-  for(let y of [3.68,6.21,8.937,11.414]){
-   part(rear,plane,x,y,.134,2.147,1.206,1,0x70818a,'displayGlass')
-   box(rear,x,y-.622,.139,2.18,.065,.127,frame)
-   for(let dx of [-1.098,0,1.098])box(rear,x+dx,y,.172,.069,1.24,.138,trim)
-   if(y<11)box(rear,x,y+1.238,.116,2.18,1.152,.09,0xc9ccc5,'sheet')
+  const x=-(i+.5)*bay,w=bay-.242
+  box(rear,x,6.824,-.17,w+.049,10.521,.024,0x273038)
+  for(let [j,[a,b]] of [[1.706,3.942],[5.235,6.611],[7.932,9.307],[10.636,11.964]].entries()){
+   if(!i&&!j)continue
+   const h=b-a
+   if(i){
+    // The upper panes reflect the sky. The lower sashes face the trees.
+    const frame=group(x,0,.018,0,rear)
+    lights(frame,0,w,a,h,j,i)
+    if(j===3||j===1&&i<5)for(let dx of [-.351,0,.351]){
+     const span=dx?w*.302:w*.39
+     part(frame,plane,dx*w,(a+b)/2,-.022,span-.061,h-.083,1,j===3?0x536b83:0x32453f,'glass')
+    }
+   }
+   else{
+    const m=w/4
+    for(let k=0;k<4;k++){
+     const u=x+(k-1.5)*m
+     part(rear,plane,u,(a+b)/2,.017,m-.047,h-.048,1,0x516678,'glass')
+     box(rear,u,a,.032,m,.061,.074,trim)
+     if(j<3)part(rear,plane,u,b+.651,.017,m-.047,1.267,1,0x455e72,'glass')
+    }
+   }
+   if(i&&j<3){
+    box(rear,x,b+.641,-.014,w,1.291,.096,0xc4c7bd,'sheet')
+    box(rear,x,b+.062,.031,w,.074,.107,trim)
+    for(let v of [-.7,.7])box(rear,x+v,b+.647,.057,.045,1.242,.036,frame)
+   }
   }
-  box(rear,x-1.101,7.258,.182,.094,9.79,.197,0x879197)
+  box(rear,x-bay/2,6.731,.012,.234,10.502,.245,brick,'redBlock')
+  box(rear,x,12.011,0,w,.12,.147,frame)
  }
- box(rear,-2.264,3.77,.654,4.553,2.39,.971,brick,'redBlock')
- box(rear,-2.272,5.002,.644,4.749,.188,1.444,trim)
- for(let x of [-.562,-1.425]){
-  box(rear,x,3.731,1.184,.855,2.28,.09,0xb6b4a6)
-  part(rear,plane,x,3.899,1.237,.736,1.797,1,0x34434b,'glass')
-  box(rear,x,3.741,1.267,.817,.054,.067,trim)
- }
- box(west,.746,4.416,.049,.563,.411,.028,white)
- decal(west,.746,4.463,.073,.42,.114,'NO PARKING','#f1ede4','#953627')
- decal(west,.746,4.335,.073,.43,.091,'FIRE LANE','#f1ede4','#953627')
- box(rear,-3.793,2.841,1.756,1.395,.693,.989,brick,'redBlock')
+ for(let k=0;k<=4;k++)box(rear,-.121-k*(bay-.242)/4,8.553,.051,.071,6.954,.101,trim)
+ box(rear,-20.071,1.094,-.007,40.227,1.181,.195,0xd8d3c6)
  seed=save
 }

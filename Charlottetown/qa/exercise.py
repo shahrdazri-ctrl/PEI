@@ -193,6 +193,39 @@ with sync_playwright() as pw:
                 else: assert 28.85<result[4]<29.4
             else:
                 assert 2.93<result[2]<3.51 and result[3]==0 and result[6]>3 and result[7]<-4
+    if 'montgomery' in args.test or 'drive' in args.test:
+        # A powered run down the service lane and a two-way steering
+        # correction through the curved driveway north of the divider.
+        for X,Z,curve in [(-528.629643,903.491222,False),(-518.987891,900.319611,True)]:
+            result=run("""const [X,Z,curve]=arg
+              st.lookAt(X,Z,curve?52.791612:47.291612)
+              st.enterCar()
+              const a=st.status(),c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const pos=()=>{const {x,z}=st.status()
+                return [(x-X)*c-(z-Z)*s,(x-X)*s+(z-Z)*c]}
+              let peak=0
+              for(let i=0;i<111;i++){
+                const [x,z]=pos()
+                peak=Math.max(peak,z)
+                let steer=0
+                if(curve){
+                  const target=x<13?Math.min(2.75,.213*(x+5)):x<19?2.75:Math.max(-.19,2.75-.198*(x-14))
+                  const yaw=(st.status().h+198.208388)*Math.PI/180
+                  steer=Math.max(-.7,Math.min(.7,1.88*Math.sin(Math.atan2(target-z,5)-yaw)))
+                }
+                st.step(.05,1,steer,false)
+              }
+              const b=st.status()
+              for(let i=0;i<18;i++)st.step(.05,0,0,true)
+              const [x,z]=pos(),v=st.status().speed
+              for(let i=0;i<38;i++)st.step(.05,-1,0,false)
+              const [u,w]=pos()
+              st.exitCar()
+              return [a.driving,Math.hypot(a.x-X,a.z-Z),peak,b.speed,x,z,v,x-u]""",[X,Z,curve])
+            print('Montgomery', 'curve' if curve else 'fire lane',result,flush=True)
+            assert result[0] and result[1]<.02 and result[3]>7 and result[6]==0
+            assert 37<result[4]<39 and abs(result[5])<1.15 and result[7]>4.5
+            if curve: assert 2.27<result[2]<3.45
     if 'kent' in args.test or 'drive' in args.test:
         # A drive apron and a parking space can be inside the corridor's
         # nominal width. Preserve the selected position and direction.

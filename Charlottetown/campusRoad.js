@@ -16,11 +16,7 @@ const campusCuts=[cumberlandSouth.at(-1),[166.4,304.49,313.34],[176,304.36,313.2
   patch(p,a+s*w*.51,z,w,.248,pick([0xaeaaa7,0xbdb6b0,0xb7b0ac]),'lot',.0343)
   for(let j=0;j<2;j++)patch(p,a+s*range(.01,.95),z+r()*.21,range(.021,.14),range(.024,.091),pick([0x68615b,0xc8b7a4,0x847166]),'lot',.0356)
  }
- for(let [z,l] of [[178.4,3.88],[188.18,4.38]]){
-  const x=-road.edge(z,1)+1.24
-  const end=z<184?335.5:339.31
-  for(let i=0;i<23;i++)patch(p,x+(i+.5)*(end-x)/23,z+l/2+(z<184?.033:.075)*i,(end-x)/23+.01,l,0xa89e96,'lot',.105)
- }
+ // East cuts continue over the bank in montgomeryDrive.
  // The two sloping entrances now share the fitted surface in cumberlandCourt.
  for(let [x,z] of [[301.888,202.633],[302.02,231.3],[313.66,187],[312.947,234.277]]){
   utility(p,x,z,x>310?8.41:10.78,false,z===202.633)
@@ -84,14 +80,9 @@ const campusCuts=[cumberlandSouth.at(-1),[166.4,304.49,313.34],[176,304.36,313.2
  }
  // Parked row facing back towards Fitzroy, interrupted at the side door.
  for(let [x,z,c,k] of [[312.13,159.8,0x484f58,2],[312.08,169.8,0x37373b,0],
-  [311.87,195.21,0xe4e4e0,3],[311.78,201.22,0xcfcecb,1],[311.72,207.12,0x494e51,0],
-  [311.61,212.51,0x30343d,0],[311.52,219.19,0xc4c6c4,8],[311.42,225.35,0x51625c,0]])
+  [312.245,198.184,0xeceeea,3],[312.24,203.032,0xd1d2d0,1],[312.283,209.791,0x303438,0],
+  [312.077,216.492,0xbfc5c4,8],[312.246,222.849,0x65756e,0]])
   car(x,-z,pi-.015,c,k,p)
- // Apron up to the stair door. Keep the low side on the lane.
- for(let i=0;i<15;i++){
-  const edge=(k,t)=>[314.26+k*.662,.102+(.248+.082*k/15)*t,192.13+k*.061+t*3.58]
-  face(p,[edge(i,0),edge(i,1),edge(i+1,1),edge(i+1,0)],i<6?0xbeb2a5:0xa19688,'lot')
- }
  const plate=group(312.83,2.21,234.277,-1.28,p)
  box(plate,0,0,.028,.342,.729,.03,white)
  decal(plate,0,.164,.048,.314,.188,'NO PARKING','#f6f2ec','#91251b')

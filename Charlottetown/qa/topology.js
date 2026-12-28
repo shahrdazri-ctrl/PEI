@@ -175,6 +175,34 @@ for(let x=308;x<=332;x+=.25){
  checkDrive('College side drive',x,190.12+.07*(x-314),Math.PI/2)
  checkDrive('Between the maples',x,180.34+.03*(x-314),Math.PI/2)
 }
+// Enter both Cumberland cuts from either direction. Sweep the fire
+// lane and the S bend independently of the terrain samplers.
+for(let z of [179.95,180.34,180.74,189.86,190.46,191.027]){
+ for(let sign of [-1,1])for(let j=0;j<=64;j++){
+  const t=Math.PI*j/128
+  checkDrive('Montgomery curb return',314.17-5.52*Math.cos(t),z+sign*5.52*(1-Math.sin(t)),Math.PI/2-sign*(Math.PI/2-t))
+ }
+}
+for(let [name,points] of [
+ ['154 Cumberland',[[313.3,180.31],[317,180.47],[321,181.12],[328,182.75],[333,183.18],[338,183.15],[343,182.43],[351,180.68],[356,180.37]]],
+ ['Montgomery service',[[313.29,190.37],[320.21,190.92],[331,191.12],[351.01,190.845],[357.03,190.236]]]
+]){
+ for(let i=1;i<points.length;i++){
+  const [x,z]=points[i-1],[a,b]=points[i]
+  const yaw=Math.atan2(a-x,z-b)
+  for(let n=0;n<=Math.ceil((a-x)*8);n++){
+   const t=n/Math.ceil((a-x)*8)
+   for(let offset of [-.65,0,.65])for(let dir of [0,Math.PI])
+    checkDrive(name,x+(a-x)*t,z+(b-z)*t+offset,yaw+dir)
+  }
+ }
+}
+for(let [x,z] of [[320.92,186.85],[321.06,193.58],[323.89,194.21],[324.6,193.62],[356.47,175.895],[316.31,184.48]])
+ checkDrive('Montgomery obstacle',x,z,Math.PI/2,false)
+for(let z=190.3;z<=195.65;z+=.08){
+ const pos=axis(euston,322.24,z)
+ if(!canVisit(...pos)||meets(...pos))throw Error('Blocked hall approach at '+z)
+}
 // Sweep both approaches to the two sloping drives across from the hall.
 // Check actual wheel locations, not only the centre of the body.
 const courtCars=cars.filter(car=>car.modelFile==='cumberlandCourt.js')
