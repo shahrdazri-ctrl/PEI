@@ -40,6 +40,17 @@ function unseat(dismount=false){
  heading=body.yaw/rad;pitch=-1;fov=68
  dirty=true
 }
+// Standard C starts follow the lane. At Gerald and Orlebar the wood
+// pole sits on the crossing itself, opposite the two hydrant guards.
+// Give both turns a wider approach over the last two car lengths.
+// Shift+C and starts facing into drives retain the chosen position.
+function startOffset(row,X,Z){
+ if(row===routes.geL||row===routes.orG){
+  const d=Math.hypot(X-3.461,Z-587.494)
+  if(d<9)return .32+.74*Math.max(0,d-8)
+ }
+ return row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06
+}
 function driveAt(exact=false){
  if(driving){swapView();return}
  if(bird)jump(1)
@@ -47,7 +58,7 @@ function driveAt(exact=false){
  const loc=nearestSegment(x,z)
  const along=Math.cos((heading-loc.angle)*rad)
  const direction=loc.road.oneWay||(loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1)
- const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06)
+ const row=loc.road
  // A driver facing out across the lane may already be lined up
  // with a driveway. Test for paving beyond the edge of the road.
  const yaw=heading*rad,dx=Math.sin(yaw),dz=-Math.cos(yaw)
@@ -62,6 +73,8 @@ function driveAt(exact=false){
  if(exact&&!found){notifyUser('Find clear pavement with room for the car.');return}
  if(!found)for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
+  const center=followLane(row,s)
+  const offset=direction*startOffset(row,center[0],center[1])
   let [X,Z,a]=followLane(row,s,offset)
   let rot=a+(direction<0?pi:0)
   if(vehicleClear(X,Z,rot,true)){

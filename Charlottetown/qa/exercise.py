@@ -272,6 +272,21 @@ with sync_playwright() as pw:
         assert .2<limit[0]<3.5 and limit[1]==0 and limit[2]<-2
         snap('GarageTurn',True)
         run('st.exitCar()')
+    if {'geraldstart','gerald','drive'}.intersection(args.test):
+        # Approach the actual pole and guard pipes from all four arms.
+        # Seven metres before the stop, C leaves more corner clearance.
+        # Shift+C still uses the exact position and angle.
+        for X,Z,h in [(3.43,580.49,65),(3.59,594.49,245),(-3.54,587.82,335),(10.46,587.26,155)]:
+            offsets=run("""const [x,z,h]=arg
+              return [false,true].map(exact=>{
+                st.lookAt(x,z,h)
+                st.enterCar(exact)
+                const trial=st.status()
+                st.exitCar()
+                return trial.driving?Math.hypot(trial.x-x,trial.z-z):-1
+              })""",[X,Z,h])
+            print('Gerald start',X,Z,h,offsets,flush=True)
+            assert .23<offsets[0]<.42 and 0<=offsets[1]<.001
     if {'orlebar','gerald','drive'}.intersection(args.test):
         # Test both skew approaches, then steer across the dropped
         # sidewalk and through the broken lip into the apartment lot.

@@ -1,7 +1,7 @@
 // Test low-speed bends against the exact collision query in wheelman.js.
 // Crossing centres are recovered from the navigation polylines. A segment
 // that terminates just inside the other road is prolonged to its centre.
-export default function turns(routes,vehicleClear,verbose=false){
+export default function turns(routes,vehicleClear,verbose=false,drive){
  const arcCandidates=[5.7,5.4,5.1,4.8,4.5,4.21,6.2,6.8,7.5]
  const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k]
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1],det=(a,b)=>a[0]*b[1]-a[1]*b[0]
@@ -57,6 +57,7 @@ export default function turns(routes,vehicleClear,verbose=false){
      if((p<0?a[3]+s:m.distance-a[3]-s)<3.7||(q<0?b[3]+t:n.distance-b[3]-t)<3.7)continue
      let radius=arcCandidates.find(r=>sample(P,T.map(f=>p*f),U.map(f=>q*f),r))
      count++
+     if(radius&&drive)drive(P,T.map(v=>v*p),U.map(v=>v*q),m,n,p,q,radius)
      list.push(radius||'✗')
      if(!radius){
       console.log('No clear turn with 1 m lateral allowance',name,p,other,q,'at',P.map(i=>i.toFixed(2)))

@@ -2,6 +2,7 @@
 // vehicles and the drivable centre line. No imagery or network is required.
 import {parkingIndex} from '../parkingIndex.js'
 import turns from './turns.js'
+import {steeringTest} from './steering.js'
 import {createRoadGrade} from '../src/roadGrade.js'
 import pavement from './pavement.js'
 import fs from 'node:fs'
@@ -27,9 +28,10 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
   return sign(p,x,y,z,w,h,bg,null,angle)
  }\n`+
  include(geometrySection(content('scene')))+
+ content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -797,7 +799,9 @@ checkDrive('Weymouth parking',169,74,0)
 checkDrive('College fence',250.5,90,0,false)
 checkDrive('Beyond the district',1000,800,0,false)
 console.log(access,'apron, aisle, turn and boundary checks')
-bad+=turns(routes,vehicleClear,process.argv.includes('--turns'))
+const steering=steeringTest(content('wheelman'),{vehicleClear,nearestSegment,followLane,pavingHeight,terrain,routes,designs,startOffset})
+bad+=turns(routes,vehicleClear,process.argv.includes('--turns'),steering.check)
+console.log(steering.count(),'powered turns from lane and centre starts with early, normal and late steering')
 if(process.argv.includes('--bounds')){
  const envelopes=parcels.filter(a=>a.a>2.11&&a.b>2.11)
  for(let [i,a] of envelopes.entries())for(let b of envelopes.slice(i+1)){
