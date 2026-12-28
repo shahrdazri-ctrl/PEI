@@ -1,10 +1,10 @@
-# Continuing Charlottetown from 3.16.0
+# Continuing Charlottetown from 3.17.0
 
-[Download 3.16.0](https://github.com/shahrdazri-ctrl/PEI/raw/dc066e9f4f5a5175dc92dfc9c48dc60577f6282d/Charlottetown/Charlottetown.html) · [Cumberland](https://github.com/shahrdazri-ctrl/PEI/commit/a24898a73fd790171b72b7267c5ff3979314d0ed) · [Weymouth](https://github.com/shahrdazri-ctrl/PEI/commit/f5b54476d047606b5c8802b11aae46c6ccafdf8f) · [Pavement audit](https://github.com/shahrdazri-ctrl/PEI/commit/51e7a0102e54924d03de3368b4d7f41dbf9ffbd5)
+[Download 3.17.0](https://github.com/shahrdazri-ctrl/PEI/raw/2e0d90adba0e101d7b214ec5abc5575705acce8c/Charlottetown/Charlottetown.html) · [Science building and driving](https://github.com/shahrdazri-ctrl/PEI/commit/b1f4608767dae6b4ddd9e0a815e46f6358fda51a) · [Refrigerated trucks](https://github.com/shahrdazri-ctrl/PEI/commit/30be2d5672f5e1d22f37dad605069a6294234971) · [Kent extension](https://github.com/shahrdazri-ctrl/PEI/commit/ba7d3dc58a1720d3fbe66604f689b57f3d3767b8)
 
-The 25,459,703-byte standalone SHA-256 is `12a59bb216f09f67249e40f72b9918e44997c50a7de37f10aa71dac2fd2158b1`. The network covers 5.839 km on 20 streets. The build uses 3,457 cells, 13,396,310 vertex samples and 581 probes. The register includes 590 location files, 523 named street views and 22,244 records. All 3.15.0 direct links and model views remain in the register.
+The 25,946,885-byte standalone SHA-256 is `c861324fd91c79cb2ea4295a0e765aedac05bfa4a160877cce154f1dd1954fdd`. The network covers 6.032 km on 21 streets. The build uses 3,541 cells, 13,775,965 vertex samples and 599 probes. The register includes 614 location files, 560 named street views and 24,511 records. All 3.16.0 direct links and model views remain in the register.
 
-## Development after 3.16.0
+## East Kent and Edward
 
 Start at [East return at 300 Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=neweqfcJcWUE4CFy0Y1RJA&heading=175&pitch=11&fov=64.14) · [Model](http://localhost:5173/#sv=neweqfcJcWUE4CFy0Y1RJA,175,11,40.035). Compare [Science wing medallion from east Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=zXGVABQhmIwYsnHM2-CAOQ&heading=197&pitch=8&fov=53.95) · [Model](http://localhost:5173/#sv=zXGVABQhmIwYsnHM2-CAOQ,197,8,32.969) and [Paired doors at the end of 300 Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=HsTeyYINNzsSEiT6ysx9gQ&heading=138&pitch=0&fov=45.2) · [Model](http://localhost:5173/#sv=HsTeyYINNzsSEiT6ysx9gQ,138,0,27.211). The [survey](measurements/kentScienceEast.json) includes 33 fits and 312 picks with median RMS 1.73 pixels. The two rigid fragments use a datum 1.62 m below the report origin. The grade rises gently toward the doors. The tight angle hides the depth of the annexe, the duct connection and the lower part of the hopper behind the gate.
 
