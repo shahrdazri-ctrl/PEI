@@ -1,8 +1,8 @@
 # Charlottetown, from Maloney Drive to Holland College
 
-**A field guide to the Three.js project at version 3.19.0**
+**A field guide to the Three.js project at version 3.20.0**
 
-[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
+[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
 
 ![The starting view toward the light-blue house on Maloney Drive in the Three.js scene](guide/home.jpg)
 
@@ -10,17 +10,17 @@
 
 This project began with a very specific request. Find the light-blue house near the parking area at the far end of Maloney Drive, reconstruct the street around it and make it possible to walk up to the house. That house still sets the opening camera. Press **H** from anywhere in the district to return to it.
 
-The scene now connects **6.032 km of road on 21 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, the approach north on Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. Kent Street crosses Edward at the east end of the campus and continues a short way beside the park. The college residence wraps around the Kent and Edward corner. Across the intersection, the two porch stairs of the cedar duplex climb the lawn. A short walk east leads to the gates of Joseph A. Ghiz Memorial Park.
+The scene now connects **6.046 km of road on 21 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, the approach north on Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. Kent Street crosses Edward at the east end of the campus and continues a short way beside the park. The college residence wraps around the Kent and Edward corner. Across the intersection, the two porch stairs of the cedar duplex climb the lawn. A short walk east leads to the gates of Joseph A. Ghiz Memorial Park.
 
 The longer-term aim is to build Charlottetown street by street with the visual detail and continuity expected of a high-end open-world environment. This release is a partial, metre-scale exterior model. Its most developed places reward a slow walk. Trees and parked cars can hide the very parts that took several camera positions to understand. Some streets still end at open ground. The [last section](#where-work-stopped) identifies the exact boundary of the latest work.
 
 ## Visit the city
 
-Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/dc066e9f4f5a5175dc92dfc9c48dc60577f6282d/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
+Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
 
 * **Walk** with W A S D and drag to look. Start by moving a few steps left and right. Watch the entrance move relative to the trees, then compare the side of the roof.
 * **Travel** with **M**. Search for a place from the table below or choose **Play** for a tour. Use **B** for the overhead view and click a modeled road to return to street level. The overhead view comes from this same Three.js scene.
-* **Drive** with **C**, steer with the arrow keys or W A S D, brake with Space, change camera with **V** and get out with **F**. The road network includes one-way sections. A camera can look against the direction of travel.
+* **Drive** with **C**, press **Shift+C** for an exact start on clear pavement, steer with the arrow keys or W A S D, brake with Space, change camera with **V** and get out with **F**. The road network includes one-way sections. A camera can look against the direction of travel.
 * **Inspect** a building, a sign or a parked vehicle by holding Shift and clicking, pressing and holding on a touch screen, or aiming and pressing **I**. Follow **Photo ↗** and **GitHub ↗** to compare the photograph with the code. Choose **Places → Sources** to search directly for a file or subject.
 * **Change the light** to inspect relief and reflections. Try the same place in daylight and rain. Press **P** to hide the interface. See [all controls](README.md#controls).
 
@@ -49,12 +49,12 @@ The first column links to the full table for that camera street. The last column
 | [Ole King Square](street-view/ole-king-square.csv) | 158 m | 15 | 16 | 664 | [Yellow arch at 29](https://www.google.com/maps/@?api=1&map_action=pano&pano=sGkKqMvuksPUtTUhSES7zA&heading=336&pitch=2&fov=73.58) |
 | [Weymouth Street](street-view/weymouth-street.csv) | 223 m | 17 | 45 | 2,122 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
 | [Cumberland Street](street-view/cumberland-street.csv) | 148 m | 21 | 74 | 4,533 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
-| [Kent Street](street-view/kent-street.csv) | 385 m | 35 | 109 | 5,634 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
-| [Edward Street](street-view/edward-street.csv) | 59 m | 6 | 11 | 477 | [Edward Street at Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=By7F3nJthWUqyarzn8YB0Q&heading=134&pitch=-7&fov=87.84) |
+| [Kent Street](street-view/kent-street.csv) | 385 m | 35 | 118 | 6,268 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
+| [Edward Street](street-view/edward-street.csv) | 73 m | 6 | 40 | 1,986 | [Edward Street at Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=By7F3nJthWUqyarzn8YB0Q&heading=134&pitch=-7&fov=87.84) |
 
 [Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv) and [Gay Avenue](street-view/gay-avenue.csv) supply 21 more camera positions and four more reference rows. They help check the ends and backs of nearby blocks.
 
-Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 6,032 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
+Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 6,046 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
 
 ## A walk through the work
 
@@ -115,6 +115,38 @@ The store uses two different sign faces. Compare the street-facing [shoes and cl
 Across the block, the [Holland College lot](https://www.google.com/maps/@?api=1&map_action=pano&pano=u02XmDigVDjAihl4_MDQAQ&heading=303&pitch=-2.5&fov=25.8) includes the two entrances, directional markings, lighting, notices, planted verges and [the folded gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=u02XmDigVDjAihl4_MDQAQ&heading=258&pitch=-2.5&fov=32.57). The first paint stripes are individually located. Farther rows use the spacing visible before the lines merge in the photograph. An illegible tablet stays blank. The [timber border](https://www.google.com/maps/@?api=1&map_action=pano&pano=ab5YCdIfTj5fdgIRdaAy9Q&heading=346.5&pitch=-16&fov=71.11), [vines](https://www.google.com/maps/@?api=1&map_action=pano&pano=PF4-XKFeupkkzjSz8T0aEQ&heading=4&pitch=0&fov=26.07) and [split pine](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=334&pitch=3&fov=25.9) give future work reference points along the yard boundary.
 
 ## Where work stopped
+
+### North along Edward
+
+| [Blue shingles across from Ghiz Park](https://www.google.com/maps/@?api=1&map_action=pano&pano=upSRkVHepN3QX3PBKuTr1Q&heading=311&pitch=6&fov=71.45) | [Branches over the tailgate](https://www.google.com/maps/@?api=1&map_action=pano&pano=By7F3nJthWUqyarzn8YB0Q&heading=355&pitch=-12&fov=77.23) |
+| --- | --- |
+| ![Porch and deck at Kent and Edward](guide/blue-corner.jpg) | ![The pickup beside the corner house](guide/edward-pickup.jpg) |
+
+Turn north from Kent beside the blue house. The first gap between the pickup and the blue sedan leads to a short strip of asphalt. The bins stop the car just before the side wall of 50. Back out along the same line to clear the iron handrail.
+
+| [Deck chairs and Canadian flag](https://www.google.com/maps/@?api=1&map_action=pano&pano=-9fRpC3Hrc_50LydsBuGJw&heading=308&pitch=-4&fov=45.4) | [Drawbar above the gravel](https://www.google.com/maps/@?api=1&map_action=pano&pano=-9fRpC3Hrc_50LydsBuGJw&heading=312&pitch=-3&fov=31.95) |
+| --- | --- |
+| ![Timber screen on Kent](guide/blue-deck.jpg) | ![Folded trailer beside the exterior stair](guide/blue-camper.jpg) |
+
+Kent has two more entrances. The grass between the wheel tracks is part of the driveway. Press **Shift+C** there to keep your position and heading. At the trailer, leave space for the drawbar.
+
+| [Green gable opposite 49 Edward](https://www.google.com/maps/@?api=1&map_action=pano&pano=ZpA53qO_0wRm2CtN0A0iaw&heading=59&pitch=7&fov=70.55) | [Red gable at 52 Edward](https://www.google.com/maps/@?api=1&map_action=pano&pano=ZpA53qO_0wRm2CtN0A0iaw&heading=10&pitch=5&fov=66.09) |
+| --- | --- |
+| ![Narrow green gable above the entrance](guide/edward-50.jpg) | ![Grey siding below the red roof](guide/edward-52.jpg) |
+
+Climb the concrete steps to the dark door at 50. At 52, compare the white front lattice with the open timber rails around the side deck. The second entrance has a small octagonal light in the door.
+
+| [Turned posts and lattice at 52](https://www.google.com/maps/@?api=1&map_action=pano&pano=9Ga8TDqias9vLdGWU1DJ_Q&heading=63&pitch=-6&fov=43.48) | [Octagon at the timber landing](https://www.google.com/maps/@?api=1&map_action=pano&pano=ZpA53qO_0wRm2CtN0A0iaw&heading=34&pitch=-1&fov=28.75) |
+| --- | --- |
+| ![White porch at 52](guide/edward-lattice.jpg) | ![Door at the side deck](guide/edward-side.jpg) |
+
+Drive up the cracked lane on the south side of 52. The [browser trials](qa/exercise.py) travel 9.16 m from inside the driveway and reverse 3.17 m beyond their starting point. The other approach beside 52 is occupied. The gap between the two sedans leaves room to aim at the car with the roof rack.
+
+| [White hatch with roof clamps](https://www.google.com/maps/@?api=1&map_action=pano&pano=9Ga8TDqias9vLdGWU1DJ_Q&heading=23&pitch=-9&fov=49.4) | [Glass panel in the blue sedan](https://www.google.com/maps/@?api=1&map_action=pano&pano=ZpA53qO_0wRm2CtN0A0iaw&heading=94&pitch=-27&fov=78.0) |
+| --- | --- |
+| ![Gravel drive and the white hatch](guide/edward-rack.jpg) | ![Sunroof and dark wheels](guide/edward-sedan.jpg) |
+
+The street ends just past the dark crossover. Beyond the final registered camera the grade is an estimate from the wheel heights. The houses behind the crossover and much of the opposite sidewalk still need additional views.
 
 ### The cedar duplex and Ghiz Park
 
@@ -317,16 +349,16 @@ The [ADL and Longworth notebook](continuation/README.md) preserves 55 camera set
 
 A useful test of the project is whether someone can ask “Why is that there?” and reach the right photograph. [Model-references.md](Model-references.md) starts from a JavaScript file. [Street-View.csv](Street-View.csv) starts from any observed subject. [Camera-positions.csv](Camera-positions.csv) preserves the sequence and local position of each panorama. The specific Street View links have a panorama ID, heading, pitch and horizontal field of view. An adjacent model link preserves the vertical angle used in 3D. Windows, wires, gutters and a vehicle roof may all be measured in a single photograph.
 
-| Record at 3.19.0 | What is counted |
+| Record at 3.20.0 | What is counted |
 | --- | --- |
 | 599 camera positions | Unique panorama IDs on 24 camera streets, including approaches beyond the visible road. |
-| 616 street-level presets | [places.json](places.json) has 617 entries including the overhead option `From above` at index 4. |
-| 26,791 directed reference rows | 22,426 recorded angles, 2,664 review angles, 1,070 additional angles, 616 named views and 15 level measurement frames. |
-| 4,965 distinct Maps URLs | A single URL can support many features. There are 5,051 distinct model view strings since wide Google links are capped at 100° horizontally. |
-| 636 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
+| 654 street-level presets | [places.json](places.json) has 655 entries including the overhead option `From above` at index 4. |
+| 28,934 directed reference rows | 24,166 recorded angles, 3,027 review angles, 1,072 additional angles, 654 named views and 15 level measurement frames. |
+| 5,159 distinct Maps URLs | A single URL can support many features. There are 5,246 distinct model view strings since wide Google links are capped at 100° horizontally. |
+| 664 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
 | 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
-| 2,713 fitted individual points | [72 measurement files](measurements/) with 17,823 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
-| 720 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
+| 2,907 fitted individual points | [76 measurement files](measurements/) with 19,563 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
+| 727 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 
 The grade and point fits describe consistency between views. Street View imagery can contain stitching errors, changing dates, moving objects and privacy blurs. Camera heights vary. An estimate with three decimal places carries that precision for repeatable joins, with no implication of millimetre accuracy. No measured property lines, floor plans or survey controls support the model. Interiors, inaccessible rear areas and hidden roof faces are outside the reliable coverage. The project cannot substantiate an inch-by-inch match.
 
@@ -334,9 +366,9 @@ The grade and point fits describe consistency between views. Street View imagery
 
 The [JavaScript entry point](src/main.js) creates a Three.js scene, perspective camera and WebGL renderer. The [scene assembly](scene.js) builds the district in shared street coordinates. Small [geometry helpers](geometry.js) create the posts, boards, faces, rails, panes and fittings. The [batching code](batches.js) groups these parts spatially to reduce draw calls and keeps enough ownership data to find the source of a selected surface.
 
-Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [599 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.19.0 light data covers 3,625 geometry cells and 14,592,970 vertex samples.
+Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [599 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.20.0 light data covers 3,657 geometry cells and 15,104,145 vertex samples.
 
-The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 34 crossings, 84 bends, 4,111 positions along turns, 32,888 lateral offsets, 24,980 driving samples and 44,025 apron, aisle, turn and boundary samples, with 639 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
+The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 34 crossings, 84 bends, 4,111 positions along turns, 32,888 lateral offsets, 25,039 driving samples and 59,956 apron, aisle, turn and boundary samples, with 652 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
 
 ## Project history
 
@@ -359,5 +391,6 @@ The [navigation grid](navGrid.js) describes walkable space and road connections 
 | [3.17.0 east Kent](https://github.com/shahrdazri-ctrl/PEI/commit/2e0d90adba0e101d7b214ec5abc5575705acce8c) | Edward crossing, campus service lanes, Adult Education, 154 Cumberland, 317 Kent and the east science wing. |
 | [3.18.0 residence](https://github.com/shahrdazri-ctrl/PEI/commit/b5c2e45f4d5463b5e6c53e8725606d7db8f29224) | College residence, the entrance walk, parked rows on Kent and close turns on Orlebar. |
 | [3.19.0 Edward and Ghiz Park](https://github.com/shahrdazri-ctrl/PEI/commit/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926) | Cedar duplex, two paved approaches, park gates and the roadbed beside the residence. |
+| [3.20.0 North Edward](https://github.com/shahrdazri-ctrl/PEI/commit/d7586f57dd28b1e22c110ce7749727a566cb51d6) | Three houses, two gravel pads on Kent, seven parked cars, a longer north approach and exact starts on clear pavement. |
 
 [Full commit history](https://github.com/shahrdazri-ctrl/PEI/commits/main/) · [Reference workflow](README.md#adding-a-location) · [Handoff and release checks](HANDOFF.md#release-checklist) · [Next view on Weymouth](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100)

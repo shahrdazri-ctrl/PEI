@@ -1,6 +1,12 @@
 # Charlottetown in Three.js
 
-[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.19.0](https://github.com/shahrdazri-ctrl/PEI/raw/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926/Charlottetown/Charlottetown.html)
+[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.20.0](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html)
+
+**Version 3.20.0** extends Edward Street past the white sedan. From the corner across from Ghiz Park, walk north past the blue porch to 50 and 52 Edward. Seven parked vehicles define the gaps at the driveways.
+
+To keep the car exactly where you stand and pointed the way you are looking, press **Shift+C** on clear paving. If there is too little room, you stay on foot. Regular **C** also holds your line when you face a paved driveway across the curb and the car fits. Press **F** to get out.
+
+[North along Edward](PROJECT.md#north-along-edward) · [Road and parking survey](HANDOFF.md#north-edward-parking-and-access) · [Driving tests](qa/exercise.py)
 
 **Version 3.19.0** adds 47 and 49 Edward, the yard between the duplex and the loading dock, the entrance to Joseph A. Ghiz Memorial Park and the roadwork beside the Holland College residence.
 
@@ -95,7 +101,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 6.032 km of connected routes on twenty-one streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 6.046 km of connected routes on twenty-one streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -109,11 +115,11 @@ The current build has 6.032 km of connected routes on twenty-one streets. These 
 | Fitzroy Street | 368 m | Ole King Square | 158 m |
 | Weymouth Street | 223 m | Cumberland Street | 148 m |
 | Kent Street | 385 m | Orlebar Street | 185 m |
-| Edward Street | 59 m | | |
+| Edward Street | 73 m | | |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 599 distinct Google Street View positions and 616 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 599 distinct Google Street View positions and 654 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 The [Pond Street photo table](street-view/pond-street.csv) follows the road on both sides of Queen. At the **Solar crossing at Queen and Pond**, turn toward **White garage and chain link** and **15 Pond Street**. Around the bend, try **Community mailboxes on Pond** and **Twin gables on Pond**. Turn to **Pond wing and wooden ramp** or **Black stairs on the gable end** to see the additions on opposite sides. Continue to **School zone on Pond** and the stop at Spring Park Road. The road is connected, with gaps still to fill in the surrounding buildings.
 
@@ -320,7 +326,7 @@ probes.py samples the modeled scene for approximate local reflections. Each outp
 - `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.
 - `npm test` checks Street View references, vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Each bend must have a continuous clear arc with a metre of steering room on either side. The test samples offsets at 25 cm intervals. Add `--bounds` to inspect adjoining building volumes.
 - Run `node qa/topology.js --pavement` to locate disconnected pavement. [The scan](qa/pavement.js) follows the centre of the car from Queen Street on the same 20 cm grid as the surface query. It reports approximate world coordinates for isolated patches of at least 5 m². The second comparison shows which patches connect when parked cars are removed in the test. A narrow gap can admit a single point while blocking a turning vehicle. Check the whole vehicle before clearing a report.
-- In 3.19.0 the 1,060.6 m² construction site is separated by the photographed barriers. Run `python3 qa/exercise.py --test works cedar park` to drive within the site, reverse away from the gate on Kent and walk through the park entrance. The scan also flags eight patches that connect in a test without parked vehicles. The largest is 25.4 m² behind a parked vehicle at Ole King Square. The finer grid finds the narrow passage between the duplexes on Upper Hillsborough. A separate test drives the car both ways along the gravel and checks collisions with each wall. Flower beds, a fenced stair path and soil have explicit surface tags so that sharing an asphalt or aggregate texture no longer makes them parking.
+- In 3.20.0 the 1,060.6 m² construction site is separated by the photographed barriers. Run `python3 qa/exercise.py --test works cedar park` to drive within the site, reverse away from the gate on Kent and walk through the park entrance. The scan also flags eight patches that connect in a test without parked vehicles. The largest is 25.4 m² behind a parked vehicle at Ole King Square. The finer grid finds the narrow passage between the duplexes on Upper Hillsborough. A separate test drives the car both ways along the gravel and checks collisions with each wall. Flower beds, a fenced stair path and soil have explicit surface tags so that sharing an asphalt or aggregate texture no longer makes them parking.
 - Run `python3 qa/exercise.py --size 800x465 --test summer orlebar gerald` on a study build to repeat the uphill starts, door stops, reversals and 48 powered turn trials. Check the [gravel and asphalt weights](yardShader.js) if a visible driveway fails the [surface test](navGrid.js).
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
 - With the development server running, `python3 qa/three.py` verifies the scene, renderer, camera and draw calls and captures wide and portrait overhead views. Use `--url` if Vite selected a port other than 5173.
