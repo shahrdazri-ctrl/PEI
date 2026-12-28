@@ -1,6 +1,6 @@
 {
   "name": "charlottetown",
-  "version": "3.9.0",
+  "version": "3.10.0",
   "description": "A Three.js street reconstruction of Charlottetown, Prince Edward Island",
   "scripts": {
     "dev": "vite",

@@ -159,6 +159,9 @@ function bush(x,s,w,h,c=pick(greens),baseY=0){
 // Draw individual buds, veins and lobes on a twig texture. Multiple textures keep
 // broad leaves, rounded shrub leaves and short conifer needles distinct.
 function frondTexture(kind){
+ // Keep branching stable when new buildings are inserted into the scene.
+ const savedSeed=seed
+ seed=701449+643*kind
  const tex=texture(512,(g,n)=>{
   g.lineCap='round'
   const tone=(c,t=1)=>'rgb('+Math.round(c*t)+','+Math.round(c)+','+Math.round(c*.89)+')'
@@ -187,19 +190,19 @@ function frondTexture(kind){
    g.lineWidth=.8+.93*k;g.moveTo(x,y)
    g.quadraticCurveTo(x+dx*.58+offset,y+dy*.57,x+dx,y+dy);g.stroke()
    if(k>0){
-    const children=k===3?9:5
+    const children=k===3?8:k===2?5:4
     for(let i=0;i<children;i++){
-     let f=.22+.76*i/(children-1)
+     let f=.185+.79*i/(children-1)+range(-.038,.035)
      let side=i%2===0?1:-1
      let theta=side*range(.43,1.16)*(i===children-1?.19:1)
-     const next=l*(k===3?.552:.487)*range(.69,1.23)
+     const next=l*(k===3?.594:.517)*range(.62,1.256)
      branch(x+dx*f+offset*f*(1-f)*2,y+dy*f,a+theta,next,k-1,shade*range(.88,1.11))
     }
    }else{
-    for(let j=0;j<(kind===1?22:7);j++){
+    for(let j=0;j<(kind===1?19:6);j++){
      let f=r(),theta=(j%2===0?-1:1)*range(.23,1.516)
-     let size=kind===1?range(12,35):kind===0?range(9,28):range(17,34)
-     let c=Math.min(250,range(150,244)*shade)
+     let size=kind===1?range(11,31):kind===0?range(9,24):range(14,29)
+     let c=Math.min(251,range(136,252)*shade*(.904+.192*f))
      leaf(x+dx*f,y+dy*f,a+theta,size*(kind===1?.093:kind===2?.61:.83),size,c)
     }
    }
@@ -207,24 +210,39 @@ function frondTexture(kind){
   branch(256,514,.012,259,3,1)
   branch(256,500,-.41,233,2,.93)
   branch(256,501,.43,245,2,1.02)
+  // Keep thin leaf edges coloured in the lower mip levels. Fully
+  // transparent black pixels otherwise give every twig a charcoal rim.
+  g.globalCompositeOperation='destination-over'
+  g.fillStyle='rgba(146,151,124,0.012)'
+  g.fillRect(0,0,n,n)
  })
- tex.anisotropy=textureSamples(2);tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping
+ seed=savedSeed
+ tex.anisotropy=textureSamples(3);tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping
  return tex
 }
 function foliageMat(kind){
- let mat=new T.MeshLambertMaterial({map:frondTexture(kind),alphaTest:kind===1?.285:.34,side:T.DoubleSide})
+ let mat=new T.MeshLambertMaterial({map:frondTexture(kind),alphaTest:kind===1?.241:.292,alphaToCoverage:true,side:T.DoubleSide})
  mat.onBeforeCompile=shader=>{
   shader.uniforms.windClock=windClock
   shader.uniforms.illumination=weatherUniforms.illumination
-  shader.fragmentShader="uniform float illumination;\n"+shader.fragmentShader
-  shader.vertexShader='uniform float windClock;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+  shader.fragmentShader="varying vec3 sprig; uniform float illumination;\n"+shader.fragmentShader
+  shader.vertexShader='varying vec3 sprig; uniform float windClock;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
     #include <begin_vertex>
     vec3 world=instanceMatrix[3].xyz;
     float wave=sin(dot(world.xz,vec2(.51,.33))+windClock*1.77)+.36*sin(2.14*windClock+world.x*1.72);
     transformed.x+=wave*.026*uv.y*uv.y;
+    // Extend the same colour variation across the finer and coarser
+    // boughs. The bases are more shadowed than the growing tips.
+    vec3 tip = (instanceMatrix * vec4(position,1.)).xyz;
+    float broad = sin(dot(tip,vec3(.93,.63,1.36))) * cos(dot(tip,vec3(-.679,1.134,.314)));
+    float fleck = sin(dot(tip,vec3(5.38,1.87,3.71))) * cos(dot(tip,vec3(-2.65,4.57,1.27)));
+    sprig = vec3(broad, fleck, uv.y);
   `)
   shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-    outgoingLight=outgoingLight*.744+diffuseColor.rgb*vec3(.246,.286,.263)*illumination;
+    float patchLight=clamp(.658+.477*sprig.z+.29*sprig.x+.228*sprig.y,.27,1.615);
+    vec3 warm=vec3(1.03+.127*sprig.x,1.,.97-.13*sprig.x);
+    vec3 fill=diffuseColor.rgb*vec3(.199,.264,.215)*illumination;
+    outgoingLight=(outgoingLight*.803+fill)*warm*patchLight;
     #include <opaque_fragment>`)
  }
  return mat
