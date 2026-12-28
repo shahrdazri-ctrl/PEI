@@ -1,4 +1,4 @@
-"""Recover relative capture heights from 165 Cumberland and the crossing.
+"""Recover relative capture heights from 165 Cumberland, the crossing and Hashem’s.
 
 Only adjusts the eye used for comparison frames. No absolute elevations or
 camera metadata are available. The two ends of the same ridge are assumed
@@ -65,18 +65,26 @@ def solve():
     assert len(selected)==6 and all(abs(offset[p])<.7 for _,_,p in selected)
     return {pid:round(float(2.55+offset[pid]),3) for _,_,pid in selected}
 
-def junction(heights):
+def extend(heights, file, first, count):
     from tiepoints import solve as triangulate
-    d=read("measurements/fitzroyJunction.json")
+    d=read(f"measurements/{file}.json")
     stations=d["stations"]
-    targets=stations[21:24]
-    # Leave all three new cameras out of triangulation. Use at most
+    targets=stations[first:first+count]
+    assert len(targets)==count
+    # Leave all new cameras out of triangulation. Use at most
     # one elevation offset per physical feature and station.
     offsets=[[] for _ in targets]
     grade=read("assets/fitzroy-grade.json")
-    datum=grade["gradient"]*(grade["end"]-grade["start"])
+    # Station 25 is at the edge of the current road profile. Compute
+    # the same smoothed datum that Three.js applies to its camera.
+    x0,z0,angle=grade['origin']
+    def datum(x,z):
+        u=(x-x0)*np.cos(angle)-(z-z0)*np.sin(angle)
+        v=(x-x0)*np.sin(angle)+(z-z0)*np.cos(angle)
+        f=min(1.,max(0.,(v-15)/69))
+        return grade['gradient']*(max(grade['start'],min(u,grade['end']))-grade['start'])*f*f*(3-2*f)
     for name,obs in d["points"].items():
-        base=[o for o in obs if o[0]<21]
+        base=[o for o in obs if o[0]<first]
         if len(set(o[0] for o in base))<3: continue
         report=triangulate(d,base,heights)
         if report["rmsPowerPx"]>6.: continue
@@ -84,12 +92,12 @@ def junction(heights):
         for j,(x,z,pid) in enumerate(targets):
             estimates=[]
             for i,h,u,v,k,pitch in obs:
-                if i!=j+21: continue
+                if i!=j+first: continue
                 a=np.radians(h-245)
                 b=np.radians(pitch)
                 depth=(X-x)*np.sin(a)+(Y+z)*np.cos(a)
                 elev=b+np.arctan((242.5-v)/(264.63*2**(k-.4)))
-                estimates.append(Z-datum-depth*np.tan(elev))
+                estimates.append(Z-datum(x,z)-depth*np.tan(elev))
             if estimates:
                 offsets[j].append(np.median(estimates))
     for (_,_,pid),samples in zip(targets,offsets):
@@ -104,7 +112,8 @@ if __name__ == '__main__':
     parser.add_argument('--check',action='store_true')
     args=parser.parse_args()
     path=ROOT/'assets/comparison-heights.json'
-    text=json.dumps(junction(solve()),indent=1)+'\n'
+    crossing=extend(solve(),'fitzroyJunction',21,3)
+    text=json.dumps(extend(crossing,'hashem',24,2),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

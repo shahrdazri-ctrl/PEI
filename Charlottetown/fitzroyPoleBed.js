@@ -26,7 +26,7 @@
  }
  // The tree nearest the pole forks sharply below a horizontal limb.
  const xyz=(x,y,z)=>p.localToWorld(v(x,y,z))
- for(let [x,z,h,count,d] of [[280.321,114.04,3.741,11,.993],[282.654,114.134,2.788,9,1.51]]){
+ for(let [x,z,h,count,d] of [[280.321,114.04,3.245,11,.987],[282.654,114.134,2.256,9,1.331]]){
   const root=xyz(x,bank(x,z)[0]-.098,z),wood=trunk(root.x,root.z)
   const axis=t=>xyz(x+.273*t+.061*Math.sin(13*t),root.y+t*h,z-t*.248)
   wood.woodPath([0,.126,.224,.387,.541,.72,.86,.97].map(axis),[.098,.077,.072,.055,.048,.033,.021,.006],7)
