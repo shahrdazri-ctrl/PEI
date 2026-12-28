@@ -27,7 +27,7 @@ A camera can look towards another street. For all angles of a building, includin
 | [Upper Hillsborough Street](upper-hillsborough-street.csv) | 207 | 37 |
 | [Upper Prince Street](upper-prince-street.csv) | 126 | 31 |
 | [Walthen Drive](walthen-drive.csv) | 171 | 25 |
-| [Weymouth Street](weymouth-street.csv) | 1,751 | 17 |
+| [Weymouth Street](weymouth-street.csv) | 2,122 | 17 |
 | [Young Street](young-street.csv) | 72 | 13 |
 
-[All 21,295 views in one CSV](../Street-View.csv) · [All 581 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 21,666 views in one CSV](../Street-View.csv) · [All 581 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)

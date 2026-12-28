@@ -126,6 +126,6 @@ for(let x of [273.13,279,284.16,294.51])near(actual(x,212.61),actual(end)+1.786)
 for(let [u,v,level] of [[202,231,4.33],[199,235,4.0],[208,234,4.06],[214,231,4.54]]){
  assert.ok(Math.abs(actual(u,v)-actual(end)+2.56-level)<.08)
 }
-for(let name of ['kent277','kentWellness','kentRamp','kentWhite','kentSideDoor','weymouth158','weymouth158Porch','weymouth158Stair']){
+for(let name of ['kent277','kentWellness','kentRamp','kentWhite','kentSideDoor','weymouth158','weymouth158Porch','weymouth158Stair','weymouth164','weymouth164Entry','weymouth166']){
  near(terrain.floor(name+'.js'),actual(end)-3.76)
 }

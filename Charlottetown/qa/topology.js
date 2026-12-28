@@ -200,6 +200,30 @@ for(const z of [217.33,217.831,218.37]){
 for(let [x,z] of [[170,217.78],[164.7,220.891],[173.4,220.83],[178.4,219],[179.46,227.37]]){
  checkDrive('158 garage and vehicles',x,z,Math.PI/2,false)
 }
+// Test both directions between the actual walls beyond the chair.
+// The apron at 164 ends at a parked hatchback, unlike the open lane.
+for(const z of [195.836,196.061,196.301]){
+ for(let x=156;x<=180.04;x+=.12){
+  for(let side of [-1,1])checkDrive('166 gravel lane',x,z,side*Math.PI/2)
+ }
+}
+for(const z of [195.836,196.061,196.301,213.37,213.635,213.908]){
+ for(let sign of [-1,1])for(let j=0;j<=48;j++){
+  const a=Math.PI*j/96
+  checkDrive('Weymouth curb cut',161.7-5.7*Math.cos(a),z+sign*5.7*(1-Math.sin(a)),Math.PI/2-sign*(Math.PI/2-a))
+ }
+}
+for(const z of [213.37,213.635,213.908]){
+ for(let x=156;x<=161.96;x+=.08)checkDrive('164 apron',x,z,Math.PI/2)
+ checkDrive('164 hatchback',162.51,z,Math.PI/2,false)
+}
+for(let z of [194.01,197.62])checkDrive('Weymouth lane walls',171,z,Math.PI/2,false)
+for(let z of [199.101,205.659]){
+ for(let x=162.74;x<166.52;x+=.08){
+  const pos=axis(euston,x,z)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked red door at '+x+' '+z)
+ }
+}
 // Two bins sit at the head of the drive by 271. Keep the centre and
 // both approaches open up to the measured front edge of the first bin.
 for(let x of [183.58,184.03,184.48]){

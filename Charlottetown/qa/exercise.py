@@ -133,6 +133,37 @@ with sync_playwright() as pw:
         print('158 Weymouth drive, parked car and reverse',result,flush=True)
         assert result[0] and result[1]<.02 and result[2]>4 and result[3]>5
         assert 8.1<result[4]<8.9 and result[5]==0 and result[6]>5 and result[7]<-4
+        # The narrow lane has room to drive between 166 and 168.
+        # Brake beyond the porch, then reverse back to the sidewalk.
+        result=run("""const X=-582.088298,Z=758.484648,h=46.791612
+          st.lookAt(X,Z,h)
+          st.enterCar()
+          const start=st.status()
+          const travel=(n,dir,brake=false)=>{
+            for(let i=0;i<n;i++)st.step(.05,dir,0,brake)
+            const a=st.status()
+            return [Math.hypot(a.x-X,a.z-Z),a.speed]
+          }
+          const forward=travel(58,1),stop=travel(18,0,true),back=travel(79,-1)
+          st.exitCar()
+          return [start.driving,Math.hypot(start.x-X,start.z-Z),...forward,...stop,...back]""")
+        print('166 Weymouth lane, brake and reverse',result,flush=True)
+        assert result[0] and result[1]<.02 and result[2]>14 and result[3]>7
+        assert result[4]>17 and result[5]==0 and result[6]<3.2 and result[7]<-5
+        result=run("""const X=-598.839299,Z=763.994815
+          st.lookAt(X,Z,46.791612)
+          st.enterCar()
+          const a=st.status()
+          for(let i=0;i<30;i++)st.step(.05,1,0,false)
+          const b=st.status()
+          for(let i=0;i<25;i++)st.step(.05,-1,0,false)
+          const c=st.status()
+          st.exitCar()
+          return [a.driving,Math.hypot(a.x-X,a.z-Z),Math.hypot(b.x-X,b.z-Z),
+             b.speed,Math.hypot(c.x-b.x,c.z-b.z),c.speed]""")
+        print('164 Weymouth approach and hatchback clearance',result,flush=True)
+        assert result[0] and result[1]<.02 and 1.54<result[2]<2.09
+        assert result[3]==0 and result[4]>2 and result[5]<-3
     if 'kent' in args.test or 'drive' in args.test:
         # A drive apron and a parking space can be inside the corridor's
         # nominal width. Preserve the selected position and direction.
