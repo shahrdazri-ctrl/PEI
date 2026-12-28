@@ -2,6 +2,18 @@
 
 An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. All street layout and visible architecture are estimated from direct Street View observations. One scene unit represents one metre. Dimensions and hidden areas are approximate.
 
+## The current model and where to resume
+
+[Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 photo links for the next pass](Charlottetown/continuation/Photos.md) · [Download version 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+
+The latest modeled section turns from Weymouth onto Fitzroy through the glass corner of the ADL office. It ends at the right edge of the stone veneer. Start the next pass with [the four tall windows in F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The [notebook](Charlottetown/continuation/README.md#open-the-notebook) preserves the camera settings, marked pixels and preliminary fits for the unfinished sections. The release remains a partial reconstruction of the city.
+
+| [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01) | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) |
+| --- | --- |
+| ![Opening view in Three.js at the light-blue house on Maloney Drive](Charlottetown/guide/home.jpg) | ![The glass corner at Fitzroy and Weymouth in Three.js](Charlottetown/guide/dairy.jpg) |
+
+Both images are renders. The headings open the corresponding Street View photographs. For older and newer sections alike, use the [index of 515 location files](Charlottetown/Model-references.md) or the [22 tables by camera street](Charlottetown/street-view/README.md).
+
 ## Run the Three.js project
 
 [Main JavaScript module](Charlottetown/src/main.js) · [Scene assembly](Charlottetown/scene.js) · [Daylight and shadows](Charlottetown/src/daylight.js) · [Building geometry](Charlottetown/houseKit.js)
@@ -21,8 +33,6 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 The current source connects 5.175 km across 18 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 436 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
-
-![Charlottetown render](Charlottetown/Preview.jpg)
 
 [Read the controls and build instructions](Charlottetown/README.md) · [View the editable city](Charlottetown/)
 
@@ -57,6 +67,8 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 
 ## Project history
 
+[See the release timeline and links to previous builds](Charlottetown/PROJECT.md#project-history). The active viewer is built from the code in [Charlottetown](Charlottetown/).
+
 - [The first Maloney Drive walkthrough](maloney/) follows 18 camera positions from Queen Street to the parking area.
 - [Maloney Drive and Queen Street](https://github.com/shahrdazri-ctrl/PEI/tree/f07934d6522f114335b6f42c17f2f45fcc7cafcd/Charlottetown) adds the cross street, materials and an expanded camera study.
 - [Eden Street and University Avenue](https://github.com/shahrdazri-ctrl/PEI/tree/909540ea667d3296b1e34805fc6f1f45909dfc91/Charlottetown) adds driving, walking, changing light and weather, and 104 reference positions across four roads.
@@ -71,3 +83,6 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 - Along the next block of [Fitzroy](Charlottetown/fitzroy.js), look for the [chimney at 193](Charlottetown/fitzroyChimney.js), [recessed balconies](Charlottetown/fitzroy203.js), [City Taxi](Charlottetown/fitzroyTaxi.js), [204](Charlottetown/fitzroyDormer.js), [206](Charlottetown/fitzroyLace.js) and [207–209](Charlottetown/fitzroyPair.js). The [paired garage doors](Charlottetown/hillsboroughGarage.js) face Hillsborough Street.
 - Continue past [181–183](Charlottetown/hillsborough181.js) and [173–175 Hillsborough](Charlottetown/hillsboroughSlate.js) to [3 Ole King Square](Charlottetown/oleKingThree.js) and [Swan Chapel](Charlottetown/oleKingChapel.js). The [corner, park path and houses](Charlottetown/Model-references.md#ole-king-square) have individual Street View references. The [yellow building at 29](Charlottetown/oleKingYellow.js) has entrances on both sides of the corner. Look up its [second canopy, stair flights and parking area](Charlottetown/Model-references.md#weymouth-street) under Weymouth Street.
 - At [the crossing](Charlottetown/oleKingCrossing.js), the [two signs on opposite sides of the post](Charlottetown/oleKingStop.js) face the square and Weymouth Street. Compare the [camper](Charlottetown/weymouthCamper.js) and [roadwork trailer](Charlottetown/weymouthBoard.js) with the front, side and rear photos in the [source index](Charlottetown/Model-references.md#weymouth-street).
+- [Pond Street](Charlottetown/street-view/pond-street.csv), [the two sides of 190](Charlottetown/fitzroy190.js) and [the Fitzroy courtyards](Charlottetown/fitzroyCourt.js) connect the earlier streets to [the 3.9.0 checkpoint](https://github.com/shahrdazri-ctrl/PEI/commit/1ad499f2fea6b846a0fab5073ea3dde542805f28).
+- [3.10.0](https://github.com/shahrdazri-ctrl/PEI/commit/b87529d3f5e19b131dbd7e23f16039a2116ec853) follows the [downhill stretch of Fitzroy](Charlottetown/fitzroyEastRoad.js) to [Hashem’s Variety](Charlottetown/hashem.js), [Cumberland](Charlottetown/street-view/cumberland-street.csv) and the [college staff lot](Charlottetown/hollandLot.js).
+- [3.11.0](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) adds the [ADL corner](Charlottetown/adlGlass.js), [raised lettering](Charlottetown/adlLetters.js), [receiving entrance](Charlottetown/adlReceiving.js) and [sloping lawn](Charlottetown/adlBank.js). The [first unfinished section](Charlottetown/continuation/README.md#1-the-three-window-banks) is the row of windows east of the sign.

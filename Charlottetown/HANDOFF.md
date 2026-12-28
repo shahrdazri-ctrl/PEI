@@ -1,0 +1,244 @@
+# Continuing Charlottetown from 3.11.0
+
+**Resume on Fitzroy Street, immediately to the right of the blue ADL fascia.** Open [the first photo, F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The last modeled detail on this face is the trim beside the stone veneer. The first unbuilt section is the tall bank of four windows. Further along are the two lower window banks, the end of the white brick and the service yard. Keep the glass corner, existing entrance, lawn, lettering, diagonal path and steps.
+
+[Project and illustrated tour](PROJECT.md) · [Next block and dimensions](continuation/README.md) · [55 photos in order](continuation/Photos.md) · [Model files and sources](Model-references.md) · [All photo links as CSV](Street-View.csv) · [Build and controls](README.md) · [Download 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+
+| Checkpoint | Where to look |
+| --- | --- |
+| Working repository | [shahrdazri-ctrl/PEI](https://github.com/shahrdazri-ctrl/PEI) on [main](https://github.com/shahrdazri-ctrl/PEI/commits/main/). Active folder [Charlottetown](./). The [original Maloney walkthrough](../maloney/) is preserved separately. |
+| Frozen viewer | [Release commit](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) · [Exact model source](https://github.com/shahrdazri-ctrl/PEI/tree/40b0fb459e9585859430a834085dbf7514357105/Charlottetown) · [Portable HTML on GitHub](https://github.com/shahrdazri-ctrl/PEI/blob/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html) |
+| Last two geometry passes | [Glass bays and striped returns](https://github.com/shahrdazri-ctrl/PEI/commit/56424854e808c16bb446fe212c101efa9fb70293) then [office, sign, steps and ground](https://github.com/shahrdazri-ctrl/PEI/commit/21e77d36f42791416bb2cb4878f867e052b9bb1f) |
+| Starting orientation | Panorama `DRyEcBTgyutilY5xygO3WQ`, compass 328°, pitch +1°, zoom 0.871. World X −502.54, Z 761.39. The viewpoint is in the road. |
+| First 3D comparison | Paste `#sv=DRyEcBTgyutilY5xygO3WQ,328,1,64.739` in **Places** or append it to the running app URL. [Open at the default Vite port](http://127.0.0.1:5173/#sv=DRyEcBTgyutilY5xygO3WQ,328,1,64.739). |
+| First measurement | [Notebook at the default port](http://127.0.0.1:5173/continuation/#F02) · [15 points on F02 and all other picks](continuation/Picks.csv) · [First estimates](continuation/Fits.csv) · [Raw four-pane measurements](continuation/adl-windows.json) |
+
+![Three.js view of the office edge where construction stopped](guide/receiving.jpg)
+
+*An existing render facing [the blue fascia](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=352&pitch=4.5&fov=81.13). The open ground beyond the right edge of the stone is where work stopped. Compare [F01](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=355&pitch=0.5&fov=94.76), [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) and [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78) to see what belongs there. The blank area in this render is not evidence of an empty lot.*
+
+## Get a working copy
+
+Use the newest main branch. The commit above identifies the baseline for comparison. It predates these handoff notes. If working in an existing checkout, inspect `git status -sb`, `git remote -v`, `git fetch origin` and `git log --oneline --decorate -8` before editing. Preserve any local work. With a clean main and no divergent commits, `git pull --ff-only` brings in the latest version.
+
+```sh
+git clone https://github.com/shahrdazri-ctrl/PEI.git
+cd PEI/Charlottetown
+node --version
+npm ci
+python3 continuation/review.py --frame F02
+node source.js adlReceiving.js
+npm run dev -- --host 127.0.0.1
+```
+
+Open the address Vite prints and the same address with `continuation/#F02` appended. The notebook reads the repo’s drafts via HTTP. It is a separate development aid. The **Open 3D view** link there opens the last portable build. Use the Vite app itself for live edits. The notebook also runs under `python3 -m http.server 8011 --bind 127.0.0.1` from `Charlottetown/` at [port 8011](http://127.0.0.1:8011/continuation/#F02). The static server can display [the compiled viewer](http://127.0.0.1:8011/Charlottetown.html#sv=DRyEcBTgyutilY5xygO3WQ,328,1,64.739). The source entry page needs Vite.
+
+The [manifest](package.json) accepts Node 20.19 within the 20 series or 22.12 and later. The last build used Node 24.22.3, npm 11.19.1, Three.js r180, Python 3.12.14 and Chromium 156. The committed lighting and measurement files suffice for running the app. In a second shell in `Charlottetown/`, prepare the numerical and browser tools for editing.
+
+```sh
+python3 -m venv ../.venv
+. ../.venv/bin/activate
+python3 -m pip install -r requirements.txt
+# If there is no system chromium on PATH
+python3 -m playwright install chromium
+python3 continuation/review.py --solve
+python3 qa/notebook.py
+npm run study
+python3 qa/check.py --file qa/test.html --size 800x465 --clean --hour 13.77 --tag before '!-502.54,761.39,328,1,64.739' '!-499.69,770.6,327.5,1.5,63.027'
+```
+
+The QA render is in `qa/frames/`. Use the same viewport, time and pose with `--tag after`. Allow a slow software WebGL renderer time to start. [requirements.txt](requirements.txt) includes NumPy, SciPy, Pillow, OpenCV, Embreex and Playwright. The bake uses CPU memory and disk. The repository ignores `.venv/`. No credentials or prior workspace files are needed for these steps.
+
+## What to preserve
+
+* The goal is a detailed, continuous, explorable Charlottetown. Preserve the priority given to the light-blue house at [26 Maloney Drive](https://www.google.com/maps/@?api=1&map_action=pano&pano=S6IwPFGIbs2PrCUTnpzXqw&heading=315&pitch=-1&fov=93.01), the parking area and the full modeled stretch to Queen Street. Check this starting view after every systemic change. Leave the archive usable.
+* **Use direct Google Street View photographs for location evidence.** Use the camera positions shown by those same panoramas. Do not substitute map tiles, aerials, third-party footprints, elevation layers, other real-estate pictures, generic houses or generated streets. The quality reference is visual ambition. Build original Three.js geometry. Google displays the source photos online. Store links, your numerical observations, authored code and renders of the model.
+* Work from multiple viewpoints. A Google label belongs to a camera and can repeat along a block. Verify the subject by neighbouring buildings, entrances and pole locations. Note the capture date when visible. Preserve conflicting states separately. Leave blurs alone. Document occlusion and the limits of any side or roof closure. The metre scale and decimal fits are estimates.
+* Keep the editable project in JavaScript. [index.html](index.html) hosts the controls, [src/main.js](src/main.js) creates the actual Three.js scene, and [build.js](build.js) produces the single-file viewer. Edit source and regenerate that viewer. Only the two generated viewers are excluded from GitHub language detection by [.gitattributes](../.gitattributes).
+* The owner wants incremental commits on [GitHub](https://github.com/shahrdazri-ctrl/PEI), a working downloadable HTML build and source links for every location. Keep the photographic trail with each change. A plausible silhouette with no source is unfinished work.
+
+## First modeling pass
+
+1. **Open the photos.** In the notebook select **Load Street View**. Check the blue band against the trim and the white brick in [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). Select each point in the right column. Reset after panning or changing zoom. Switch off the dots to inspect the dark base and the colours of the glazing. [F01](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=355&pitch=0.5&fov=94.76) looks past the steps. [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) separates the two banks and shows the step in the parapet. [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78) is a useful check looking back.
+2. **Measure before adding mass.** Reconfirm at least the two outer jambs, the sill and the tall header. Use the [next block guide](continuation/README.md#1-the-three-window-banks) for ranges. Begin near Euston X 189.03, Z 111.55, with a first span of about 4.64 m. Recheck each height independently. At the west edge, compare against the last rib of [the existing front](adlFrontSkin.js), the narrow [fascia return](adlFascia.js) and [stone edge](adlVeneer.js).
+3. **Build the first four bays and their immediate wall.** Give the jambs and mullions depth. Check which parts are glass, blinds, opaque panels and reflections. Match the lower plinth and the ground line. Keep the interior dark where unreadable. Review at oblique angles before modeling the vent and wall equipment. A straight-on view alone can conceal floating trim and wrong setbacks.
+4. **Check from the other end.** Compare the finished edge from [F06](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=259&pitch=-0.5&fov=81.1) and [F08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=246&pitch=0&fov=58.01). If the step or plinth drifts with distance, revisit the wall angle and local grade before adjusting the window heights. Look for z-fighting from the loading zone and gaps under the bank. Walk the sidewalk, try inspecting the new glass and the older sign independently, and drive past from both available approaches.
+5. **Publish this small unit with its observations.** Then proceed to the step, lower banks and fittings in [F04](https://www.google.com/maps/@?api=1&map_action=pano&pano=fu_tZQHcU5OhViY7VJsBnA&heading=300.5&pitch=1.5&fov=90.72) and [F05](https://www.google.com/maps/@?api=1&map_action=pano&pano=mtQiKptAGa2ezlKZN68r3g&heading=269.5&pitch=1&fov=84.61), followed by [the yard](https://www.google.com/maps/@?api=1&map_action=pano&pano=59NQFZG2xJ5vxw5N-veIdg&heading=294.5&pitch=3.5&fov=87.38). See the [yard sequence](continuation/README.md#2-utility-equipment-yard-and-tanks), [Weymouth sequence](continuation/README.md#3-the-other-face-and-the-route-north) and [unresolved silhouettes](continuation/README.md#4-distant-roofs-and-trees). The yard, tanks and road to Longworth remain to be modeled.
+
+## How to find and record a photo
+
+There are several routes from any feature back to the photo. The [central CSV](Street-View.csv) is large. Download [its raw contents](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Street-View.csv) or use the smaller [tables by camera street](street-view/README.md) if GitHub truncates a preview. Start with [Fitzroy](street-view/fitzroy-street.csv), [Weymouth](street-view/weymouth-street.csv) and [Cumberland](street-view/cumberland-street.csv) here. A photo taken on the next street can be the most informative one.
+
+| Starting point | Action |
+| --- | --- |
+| A mesh | Shift-click it in the scene, hold it on touch, or aim at it and press **I**. Check the source file and more than the first ranked angle. Follow **GitHub ↗** to the code. |
+| A file | Open its first two lines, use [Model-references.md](Model-references.md#fitzroy-street) or run `node source.js --all adlLanding.js`. Search by source name, panorama ID or subject in **Places → Sources**. |
+| A feature | Run `node source.js "Gutter west" blueHouse.js` or `node source.js --json adlVeneer.js`. In the CSV, filter **Model files** by substring. Multiple files can share one feature. |
+| A camera position | Find the ID in [Camera-positions.csv](Camera-positions.csv), then search for it in the central CSV to see the angles. A position on its own gives no specific direction. |
+| A parked vehicle | Use [Parked-vehicles.csv](Parked-vehicles.csv). Check the primary angle, second angle if present, and occlusion note. Two placements are inside service bays. |
+| An unfinished detail | Use [Photos.md](continuation/Photos.md), [Views.csv](continuation/Views.csv) or `python3 continuation/review.py --frame Y07`. Drafts live outside the active measurement sets. |
+
+### Keep four different numbers distinct
+
+1. A **panorama ID** is the string in the Google link. A **station index** is zero-based within one JSON file’s own `stations` array. For instance, station 2 in the window draft is F02. A CSV view number is a separate field. Keep source order stable.
+2. **Heading** is compass degrees. For scene orientation subtract 245°. Pass compass degrees unchanged to the notebook, CSV and QA `!` argument. **Pitch** is positive up.
+3. **Zoom** is the last parameter in the embedded Street View framing. The 800 × 465 image is inset by 10 px in an 820 × 485 capture. Its optical centre in saved pixel coordinates is (410, 242.5). At zoom `z` the fit uses focal length `f = 264.63 × 2^(z − 0.4)` pixels.
+4. **Field of view** in the Google Maps URL is horizontal, `2 atan(400/f)` in degrees, clamped to 10°–100°. The model takes a vertical angle. The notebook uses `2 atan(232.5/f)`. [coverage.py](coverage.py) and [controls.js](controls.js) use the viewer’s historic 41.31° half-angle calibration, which can differ slightly. Prefer the saved **Model view** for each register. A wide Maps link alone loses information. [src/references.js](src/references.js) parses the link without going online.
+
+To add a position, move within Street View and open the panorama’s full Google Maps location. Copy the expanded address containing both `@latitude,longitude,` and `!1s…!2e0`. Set `MAPS_URL` to that quoted address, then run `python3 continuation/review.py --station "$MAPS_URL"`. It converts only the printed position using the project’s existing origin and rotation. A short link or a query URL with just an ID has no position to convert. Compare the result with adjoining known cameras. Reuse registered coordinates if the ID already exists. Follow the road in both directions and take side views as well.
+
+The notebook holds 55 frames across 25 stations. At handoff, 49 frames use 19 current cameras and the six views [W37](https://www.google.com/maps/@?api=1&map_action=pano&pano=2-w2-uQ2iFDtob0iOfezyw&heading=317&pitch=-3&fov=100), [W38](https://www.google.com/maps/@?api=1&map_action=pano&pano=YOoRGvft_zd1z9Yba9MLxA&heading=317&pitch=-3&fov=100), [W39](https://www.google.com/maps/@?api=1&map_action=pano&pano=kTRLj_nOGkO7O5DXYaqBRw&heading=317&pitch=-3&fov=100), [W40](https://www.google.com/maps/@?api=1&map_action=pano&pano=adNnG90nLTm6fHrr0eoFug&heading=317&pitch=-3&fov=100), [W41](https://www.google.com/maps/@?api=1&map_action=pano&pano=5uVqlaWLBIkxKytUjb4WYA&heading=317&pitch=-3&fov=100) and [W42](https://www.google.com/maps/@?api=1&map_action=pano&pano=CTCnSet_h8pOV_RqTV3AHg&heading=317&pitch=-3&fov=100) are pending. W34–W36 already exist ahead of the actual asphalt. Check the registration, street name and elevation before adding W37–W42. If Maps changes a panorama, retain the original ID in history and take fresh observations for the new one. Never reuse the old pixel positions with a replacement photograph.
+
+### From a pixel to a 3D coordinate
+
+Use the [window draft](continuation/adl-windows.json) for a worked example. The first feature is **West corner of middle pink frame at header**. The F02 row is `[2, 328, 692, 178, 0.871, 1]`, ordered as station, heading, pixel X, pixel Y, zoom, pitch. It refers to the middle bank further along the wall. Nine views [F00](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=358&pitch=1&fov=92.11) through [F08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=246&pitch=0&fov=58.01) fit that point to approximately `[198.975, 4.903, 111.756]` with a residual of 1.01 px. Reproduce the estimate directly from the draft without modifying the model.
+
+```sh
+python3 - <<'PY'
+import json
+from pathlib import Path
+from tiepoints import solve
+batch = json.loads(Path("continuation/adl-windows.json").read_text())
+key = "West corner of middle pink frame at header"
+result = solve(batch, batch["points"][key])
+print(result["fitzroy"], result["rmsPowerPx"], result["offsetsPx"])
+PY
+```
+
+Use at least two different stations for a point, preferably several with parallax. Two zooms from one camera cannot establish depth. Check individual residuals and omit a station in turn to test stability. A narrow baseline can fit a distant roof with a low error and a very uncertain depth. In [Y07](https://www.google.com/maps/@?api=1&map_action=pano&pano=59NQFZG2xJ5vxw5N-veIdg&heading=294.5&pitch=3.5&fov=87.38), (342, 127) is still a single tentative pick. Leave it unsolved until identified elsewhere.
+
+| Input family | Purpose and outputs |
+| --- | --- |
+| [measurements/](measurements/) | Six-field point rows above. [tiepoints.py](tiepoints.py) uses a robust reprojection fit and writes [tiepoint-report.json](tiepoint-report.json). `profile: "fitzroy"` selects the road grade and camera offsets. Older rows may omit zoom or pitch. |
+| [survey/](survey/) | Level façade rows `[station, heading, leftX, rightX, eaveY]` with missing edges allowed. [fit.py](fit.py) estimates centre, width, setback and height in the file’s basis and records sensitivity after 128 perturbations in [fit-report.json](fit-report.json). [survey-frames.json](survey-frames.json) preserves original pitch and zoom by subject and one-based view number. |
+| [Supplemental measurements](measurements/fitzroy-grade.csv) | Fourteen CSVs at this checkpoint document grade and feature studies. Preserve the source URLs and distinctions between data used to fit a result and data used to check it. The JSON tools do not recreate every supplemental table. |
+
+### Frames and grade
+
+Three.js uses metres, Y up. The original Maloney sightline points roughly down negative Z. A station is `[worldX, worldZ, pano]`. A raw point report’s `position` is `[worldX, −worldZ, elevation]`. Its `fitzroy` field is `[Euston X, height relative to the local road, Euston Z]`. Those two arrays have different order and signs.
+
+Use the origin in [assets/fitzroy-grade.json](assets/fitzroy-grade.json), also used by [scene.js](scene.js). For a world position let `dx = X + 445.95`, `dz = Z − 544.9`, `a = −1.253` radians.
+
+```text
+u = dx cos(a) − dz sin(a)
+v = dx sin(a) + dz cos(a)
+
+Parent group       Local X           Local Z
+euston             u                 v
+fitzroy            u                 v − 120.5
+weymouth          −v                 u − 153.799
+```
+
+F02 itself is near (187.967, 121.404) in Euston coordinates. The target wall is near Z 111.6. The ADL fragments work directly in `euston`. [fitzroy.js](fitzroy.js) and [weymouthFitzroy.js](weymouthFitzroy.js) use their own frames. Confirm the parent before entering any coordinates.
+
+The [estimated slope](fitzroy_grade.py) is −0.0112351 m/m between u 188.12 and 302.974. [src/roadGrade.js](src/roadGrade.js) blends it between v 15 and 84 and holds the end height past Cumberland. It deforms level-space surfaces during rendering. [comparison_heights.py](comparison_heights.py) adjusts particular cameras relative to a 2.55 m default. The [camera corrections](assets/comparison-heights.json) are local relative estimates.
+
+**Avoid applying grade twice.** An unlisted wall file follows the road at every vertex. A rigid floor registered with `level(station, files)` keeps its upper surfaces level and lets the bottom of the foundation follow the terrain. The new brickwork starts almost exactly where the slope begins. Check whether each run is level or stepped using the sills across F01–F08. For a rigid run convert a fitted height by adding the ground offset at the point and subtracting the run’s chosen floor offset. Check that the changed file, its trim and windows agree at the seam. Keep the lawn, drains and paths on the ground. Add a regression to [qa/roadGrade.js](qa/roadGrade.js) when extending grade logic.
+
+## Editing the scene
+
+### Code map
+
+| Area | Entry points and responsibilities |
+| --- | --- |
+| Runtime | [src/main.js](src/main.js) starts one WebGL renderer, perspective camera and scene. [scene.js](scene.js) defines the build order. [Vite](vite.config.js) and the [exporter](build.js) both expand the same [source fragments](sourceFiles.js). |
+| Static geometry | [geometry.js](geometry.js) supplies `group`, `part`, `box`, `face`, `post` and `beam`. [houseKit.js](houseKit.js) has house details. [banks.js](banks.js) supports sampled ground surfaces. [districtParts.js](districtParts.js) retains transforms and file ownership. [batches.js](batches.js) combines geometry into spatial cells. |
+| Materials | [surfaces.js](surfaces.js), [textures.js](textures.js), [shading.js](shading.js), [yardShader.js](yardShader.js) and [src/signCanvas.js](src/signCanvas.js) handle recurring materials, weathering and deferred sign textures. [adlLetters.js](adlLetters.js) shows relief lettering built from outlines. |
+| Lighting | [Daylight](src/daylight.js), [baked light](src/lighting.js), [sample lookup](src/lightCells.js), [sky](sky.js), [environment](environment.js) and [weather](climate.js). Contact shadows and local reflections depend on the static geometry. |
+| Navigation | [navGrid.js](navGrid.js) defines parcels, walkable areas, road centres, connections and direction. [motion.js](motion.js) and [explore.js](explore.js) handle movement and the study hooks. [atlas.js](atlas.js) draws the map. [controls.js](controls.js) handles interaction and photo comparison. |
+| Source inspection | [src/inspect.js](src/inspect.js) ranks hits and photographs, [src/sourceDirectory.js](src/sourceDirectory.js) serves the search index, and [source.js](source.js) offers a terminal lookup. [parkingIndex.js](parkingIndex.js) links static vehicle instances. |
+
+The individual street files are JavaScript fragments with shared enclosing scope. Add a line such as `// INCLUDE adlWindows` once in the static section of [scene.js](scene.js) after `// INCLUDE adlBands`. Use a new matching `adlWindows.js`. Keep local variables inside braces and use `euston` as the parent. The example name is a suggestion for the next pass. It does not exist at this checkpoint. [sourceFiles.js](sourceFiles.js) adds the extension and rejects a duplicate. Keep browser-only logic outside the geometry section so the Node light baker and navigation checks can run it.
+
+The existing [glass](adlGlass.js) and [bands](adlBands.js) are siblings. The latter contains [the oval](adlOval.js) and [the front return](adlFrontSkin.js), which defines `south` and includes [the fascia](adlFascia.js), [veneer](adlVeneer.js), [letters](adlLetters.js), [receiving door](adlReceiving.js), [landing](adlLanding.js) and [grass bank](adlBank.js). The bank includes [the old diagonal path](adlDiagonal.js). Names like `p`, `south` and `skin` inside that block are local. Check nested includes before borrowing a helper.
+
+* Keep procedural detail deterministic. Save `const old = seed` before a local seed change and restore `seed = old` at the end. Inspect the release diff if an unrelated street starts changing. Sign drawing can run later than geometry creation.
+* Register physical walls in the collision system with `recordParcel(owner, x, z, width, depth, …)`. Check existing boxes and openings first. A rendered wall alone does not block a pedestrian. Verify foot clearance, below-grade closures, curb cuts, loading access and the overhead map. Use [qa/topology.js](qa/topology.js) with `--bounds` to investigate overlapping volumes.
+* Before extending asphalt, inspect [Weymouth at Fitzroy](weymouthFitzroy.js), [east Fitzroy](fitzroyEastRoad.js), [the loading markings](fitzroyLoading.js), [cables](fitzroyEastCables.js), [college lot](hollandLot.js) and [gate](hollandChain.js). Match road cuts to `navigationRoute()`, extend the walking surfaces, check turns and direction, and only then update lengths. A new camera or a visible road surface does not connect a route.
+
+### Register a change
+
+1. In [cameras.json](cameras.json) keep each panorama ID unique and associate it with the street the camera stands on. Add new observed `[heading, pitch, zoom]` values to [view-angles.json](view-angles.json) against that ID. A named view in [places.json](places.json) is `[name, pano, heading, pitch, verticalFov]`. Append views. Existing keyboard shortcuts and tests reference indices, including home at 2 and overhead at 4.
+2. Copy the verified subset of a draft into `measurements/<name>.json`, preserving `profile`, labels and the matching station list. Reduce or remap the list only by panorama ID. Keep unconfirmed features in the notebook. The four draft JSONs are a snapshot of unbuilt work at 3.11.0. Mark what you promoted and why in the [next block notes](continuation/README.md).
+3. In [model-sources.json](model-sources.json), inspect `streets["Fitzroy Street"]["adlGlass"]`. Use the new file stem as key. Values can be exact place names, exact `measurementStem/feature label` strings or a review object. A valid example of the latter is `{"label":"First window bank from Fitzroy","pano":"DRyEcBTgyutilY5xygO3WQ","heading":328,"pitch":1,"zoom":0.871}`. Add the actual measurement keys as well. Put the best view first. Use `shared` only for truly reusable modules.
+4. For a measured parked vehicle, preserve its location file and set `.userData.vehicle.subject` on the returned car to the exact feature. Check both views when available. Moving traffic is synthetic. Never give a moving car a false location record.
+5. Run `npm run references`. [model_index.py](model_index.py) and [coverage.py](coverage.py) generate the first two lines of each location file, camera and angle registers, street tables, [model index](Model-references.md) and [viewer data](assets/observations.json). The `// Street View source:` marker also triggers surface ownership through the include system. A hand-edited URL may be overwritten or invalidate inspection. Rebuild the parking table and run the checks below.
+
+## Release checklist
+
+All commands below start in `Charlottetown/`. For a documentation-only change, check links, packaging and the existing viewer. A geometry release has additional steps.
+
+**1. Reproduce the inputs.** Generate references before the grade solver reads them. If you changed the underlying fit inputs, run the relevant generators without `--check` and review the outputs. An unchanged calibration should pass these checks. Regenerate the reports when their input JSON changes.
+
+```sh
+npm run references
+python3 fit.py
+python3 fitzroy_grade.py --check
+python3 comparison_heights.py --check
+python3 tiepoints.py
+npm run references:parking
+npm run test:references
+python3 continuation/review.py --solve
+python3 qa/notebook.py
+python3 qa/handoff.py
+```
+
+Run `python3 continuation/review.py --write` before `--solve` if you changed the notebook inputs or registered one of its pending stations. It regenerates [the angle list](continuation/Views.csv), [point rows](continuation/Picks.csv), [fits](continuation/Fits.csv) and [photo links](continuation/Photos.md). This is independent of the active source generator. [qa/handoff.py](qa/handoff.py) checks the documentation links against the saved registers, validates local files and heading destinations, and replays the notebook’s URLs and jumps through the actual viewer parser.
+
+**2. Compare interim geometry.** Refresh `npm run study` after every change to source or baked data. Study-only `@` names and `!` camera arguments require `qa/test.html`. For example, rerun the first comparison with `--tag after`, then check the completed corner, the sign and home.
+
+```sh
+npm run study
+python3 qa/check.py --file qa/test.html --size 800x465 --clean --hour 13.77 --tag after '!-502.54,761.39,328,1,64.739' '!-499.69,770.6,327.5,1.5,63.027'
+python3 qa/check.py --file qa/test.html --clean '@Nine panes round the dairy' '@Raised letters on Fitzroy' '@26 Maloney Drive'
+python3 qa/exercise.py --test sources references
+python3 qa/exercise.py
+```
+
+Use `python3 qa/three.py --url http://127.0.0.1:5173/` with Vite running to check real draw calls, the perspective camera and narrow screens. [qa/check.py](qa/check.py) also supports an online `--compare`. A successful local link check proves the ID and camera settings are consistent. Open the actual photographic sources separately.
+
+**3. Regenerate static light after geometry changes.** Run all three stages, including for moved geometry that preserves vertex counts. Inspect [bake.py](bake.py), [probes.py](probes.py) and [cell_bounds.py](cell_bounds.py) if results drift. Reuse `.cache/` locally. For suspected stale samples add `--fresh` to the bake. A clean clone can rebuild without that cache.
+
+```sh
+npm run geometry
+python3 probes.py
+python3 bake.py --rays 64 --ground 32
+npm run test:lighting
+npm test
+```
+
+Keep [ao.bin](assets/ao.bin), [cells.json](assets/cells.json), [contact.webp](assets/contact.webp), [bounds.json](assets/bounds.json), [local-light.webp](assets/local-light.webp) and [reflections.json](assets/reflections.json) together. At this checkpoint there were 3,158 cells and 11,882,900 samples. Counts will change. `npm test` includes grade, light, sign, reference, vehicle, road and 1,800-second traffic checks. See [the test guide](README.md#checks) for targeted diagnostics.
+
+**4. Publish a viewer only when its inputs agree.** For a new release update the version in the manifest and lockfile together, for example with `npm version patch --no-git-tag-version` if a patch is appropriate. Refresh the tour, counts, stopping point and source links. Run the production build, recheck the baked view and package the sources.
+
+```sh
+npm run release
+python3 qa/portable.py --source adlReceiving.js
+python3 qa/check.py 2 0 4 10 19 --smoke
+python3 qa/package.py
+sha256sum Charlottetown.html
+git status -sb
+git diff --stat
+```
+
+[qa/portable.py](qa/portable.py) loads the HTML contents into a blank page with networking disabled, checks home and a second location and validates a photo link. It does not test a particular device’s download policy. The 3.11.0 export is 23,693,496 bytes with SHA-256 `89cfa2b69c293fe146006b464f7b57e483104a50cb84126f2034192dbfd14885`. Future releases should have their own size and hash. Serve `dist/` over HTTP for the split web build. Send the single generated HTML for offline use.
+
+**5. Commit and verify on GitHub.** Use the GitHub connection for [this repository](https://github.com/shahrdazri-ctrl/PEI). Commit coherent passes as you go, keeping code, source observations and generated links together. Include rebuilt light files and `Charlottetown.html` for the release. Preserve [the licence](THREE-LICENSE.txt) and [material credits](README.md#credits). Exclude virtual environments, dependencies, caches, browser captures, QA builds, local ZIPs, secrets and Google imagery.
+
+Inspect `git diff --cached --stat` and `git diff --cached --check`. With the connector, base the tree on the current main tree, verify any uploaded binary bytes, create the commit against that parent, then advance `refs/heads/main` without force and verify the returned commit. If main moved, fetch it and reconcile before publishing. Confirm the final remote SHA with `git ls-remote origin refs/heads/main` and check the working tree. Give the owner a permalink with the actual SHA, using [this pinned download](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html) as the pattern. A link into a temporary workspace can expire.
+
+## If something goes wrong
+
+| Symptom | First check |
+| --- | --- |
+| Page opens but 3D stays blank | Check WebGL 2, console and memory. Use the bundled viewer or run Vite for the source. Opening the source HTML directly bypasses the build plugin. |
+| Browser shows the previous version | Distinguish Vite, the last `qa/test.html`, the last `Charlottetown.html` and a previously downloaded copy. Check the exact file length, commit and version. |
+| A photo shows the wrong house | Compare the panorama ID, compass, pitch, zoom, date and surroundings. Try the next saved angle and reset the embed. Watch for the horizontal FOV cap. |
+| Points are uniformly shifted | Check the 10 px border, 800 × 465 native image, device scale, pitch and station list. A browser zoom or panned photo invalidates direct picks. |
+| New surfaces select an older file | Check the include position, file mapping and generated source header. Rebuild the study, then try both sides with **I**. |
+| Wall leans, floats or drops below the sidewalk | Recheck parent group, signs and coordinate order, grade compensation, rigid file list and the bank’s top surface. |
+| A wall looks right but can be walked through | Inspect the parcel and footway data. Keep the gate and steps reachable. Rerun topology, walk and drive checks. |
+| Visible change causes no light diff | A constant vertex count can hide a moved surface. Re-export the mesh, rebuild probes and bake again. Keep cell and buffer files synchronized. |
+| CSV or index looks incomplete on GitHub | Download the raw file, use the split street tables or run `node source.js --all filename.js` locally. |
+
+End the next pass by recording the last verified angle, the first missing detail, the strongest opposing view, unresolved observations, actual test results, release hash and GitHub commit. Continue from the visible boundary in the photographs.

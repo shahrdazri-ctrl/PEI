@@ -10,3 +10,4 @@ qa/test.html
 dist/
 qa/frames/
 .vite/
+.venv/

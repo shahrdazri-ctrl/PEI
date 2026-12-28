@@ -1,5 +1,9 @@
 # Charlottetown in Three.js
 
+[Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 angles for the next pass](continuation/Photos.md) · [Download 3.11.0](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html)
+
+**Checkpoint 3.11.0** reaches the ADL office at Fitzroy and Weymouth. The [view of the receiving steps](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=274&pitch=-3.5&fov=51.3) shows the last completed entrance. Continue with the [first unbuilt window bank](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96). The [source index](Model-references.md) covers 515 location files. [Street-View.csv](Street-View.csv) has 17,132 rows and 3,848 distinct Google Maps URLs. Several observations can share the same view. The [tables by camera street](street-view/README.md) are easier to browse on GitHub.
+
 The application starts in [src/main.js](src/main.js). It creates the scene, WebGL renderer and perspective camera with Three.js. [scene.js](scene.js) brings together the buildings, roads, materials, lighting, pedestrians, vehicles, navigation and controls.
 
 ## Run the Three.js project
@@ -113,7 +117,7 @@ On the west side of Hillsborough, a mature tree partly hides the upper wall of t
 
 The photo dates vary. At the Fitzroy stop, the newer views show red and blue siding south of the crossing. Earlier coverage shows different paint. At 225 Euston Street, the newer charcoal siding and white trim seen from Euston take precedence over the earlier pale facade seen from Orlebar. The tanker on Upper Hillsborough is shown in one of the observed positions. At the shopping plaza, the facades in the Pond Street panoramas differ from the University Avenue views. Select the **Dollar Store** or **No Frills** preset to see the storefronts associated with that approach. Walking onward retains that choice. The newer Geneva Villa wing occupies a site that appears different in earlier Walthen coverage.
 
-One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover 644 façade features and 110 individual features near the blue house. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
+One scene unit represents a metre. Positive X runs approximately northwest and negative Z points down Maloney Drive from Queen. The geometry was estimated by comparing visual features across viewpoints. The fit reports cover [931 façade features](fit-report.json) and [1,340 individual points](tiepoint-report.json), including 110 near the blue house and its neighbours. Their residuals describe agreement between the estimates and image observations. They cannot establish inch-level dimensions. There are no survey controls.
 
 The front steps, lawn slope, side stairs, hedges, paths and surrounding buildings were adjusted from several directions. The rest of the terrain is largely level. Hidden surfaces, building depths, vegetation, signs and parked cars are approximations. Buildings have no explorable interiors. Lighting, reflections, people, traffic and weather are simulated. The moving vehicles use preset routes, yield logic and collision checks. Walkable areas and driving are limited to the reconstructed corridors. Use this for visual exploration only.
 
@@ -239,28 +243,33 @@ The first six matches include the Google Maps URL, matching model camera, source
 
 The camera locations and named viewpoints are in cameras.json and places.json. The layout uses local street coordinates in maloney.js, queen.js, eden.js, university.js and the connecting street files. The precomputed lighting is included, so you only need Python to regenerate scene data or run the browser checks.
 
-For geometry edits, install the Python dependencies in requirements.txt. Run the following commands from the project folder to regenerate the lighting, camera list, correspondence reports and viewer.
+For geometry edits, install the Python dependencies in [requirements.txt](requirements.txt). Use the [full release checklist](HANDOFF.md#release-checklist) for camera conventions, calibration, visual checks and GitHub delivery. The following commands from this directory regenerate the references, measurement reports, lighting and viewer.
 
 ```sh
-node build.js --geometry
+npm run references
+python3 fit.py
+python3 fitzroy_grade.py
+python3 comparison_heights.py
+python3 tiepoints.py
+npm run references:parking
+npm run geometry
 python3 probes.py
 python3 bake.py --rays 64 --ground 32
-python3 coverage.py
-python3 fit.py
-python3 comparison_heights.py
-python3 fitzroy_grade.py
-python3 tiepoints.py
+npm test
 npm run release
+python3 qa/portable.py
 ```
 
 During startup, the viewer prepares nearby geometry first. The lists in assets/cells.json are derived from the same mesh as the lighting. Regenerate both after changing geometry. During editing, new cells and those with different vertex counts use basic shading. Unchanged cells keep their baked samples even if a new cell moves their place in the draw order. Moves that preserve counts still require a fresh bake for accurate bounds and lighting. Run `npm run test:lighting` to check the cell index against the light buffer. The lighting bake calls cell_bounds.py automatically.
 
 [src/signCanvas.js](src/signCanvas.js) records lettering as the scene is built and paints each texture when the sign enters viewing range. Measuring text and drawing gradients can trigger earlier painting. The sign callback preserves the geometry random seed so the viewer and baker agree on the surfaces in each cell. Run `npm run test:signs` for the drawing checks.
 
-probes.py samples the modeled scene for approximate local reflections. Each output pixel combines four rays by default to keep narrow wires and rooflines smooth. Set `PROBE_SUPERSAMPLE` from 1 to 4 to adjust the samples per axis. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. tiepoints.py checks manually identified features in measurements/blue.json. No panorama images are required to run these scripts.
+probes.py samples the modeled scene for approximate local reflections. Each output pixel combines four rays by default to keep narrow wires and rooflines smooth. Set `PROBE_SUPERSAMPLE` from 1 to 4 to adjust the samples per axis. bake.py estimates visibility at mesh vertices and on the ground. pavement.py can regenerate the procedural road wear texture. fit.py estimates façade dimensions from observations in survey/ and repeats each fit with perturbed inputs to estimate sensitivity. [tiepoints.py](tiepoints.py) fits manually identified points in every JSON file in [measurements/](measurements/). The [draft measurements](continuation/README.md) have a separate solver and stay outside the active scene. No panorama images are required to run these scripts.
 
 ## Checks
 
+- Run `python3 qa/handoff.py` to check Markdown links, internal headings, Street View citations and notebook camera jumps against the local registers and the viewer parser.
+- Run `python3 continuation/review.py --check` to check the next block’s local links and point lists or `--solve` to recompute its preliminary fits. `python3 qa/notebook.py` exercises the measurement interface on desktop and phone layouts without loading live imagery.
 - After `npm run offline`, run `python3 qa/portable.py`. It opens the HTML contents in a blank Chromium page with networking disabled, checks the release version, visits No. 26 and a second location, and verifies a Street View link. Add `--out qa/frames` to save both screenshots.
 - `npm run test:references` checks each CSV angle against the searchable directory and the camera used by the viewer. After `npm run study`, run `python3 qa/exercise.py --test sources references` to exercise the desktop and phone controls.
 - The offline light bake keeps samples in `.cache/` between edits. It retraces changed geometry and nearby surfaces within reach of the rays. The viewer needs only the files under `assets/`. Use `python3 bake.py --rays 64 --ground 32 --fresh` to rebuild the cache or add `--no-cache` to bypass it.

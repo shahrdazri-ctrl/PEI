@@ -1,0 +1,48 @@
+File,Feature,Euston X,Relative Y,Euston Z,RMS pixels,Distinct stations,Photo IDs,Status
+adl-windows.json,West corner of middle pink frame at header,198.975,4.903,111.756,1.01,9,F00 F01 F02 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Left floor edge at centre sill,198.97,0.682,111.729,1.28,9,F00 F01 F02 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Top of eastern pink panel at centre,203.782,4.926,111.814,0.85,8,F00 F01 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Right bottom of middle bay,203.771,0.751,111.816,1.38,8,F00 F01 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Upper west border at brick step,198.966,6.755,111.755,0.92,9,F00 F01 F02 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Bottom corner at parapet step,198.949,5.738,111.739,1.11,9,F00 F01 F02 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Ground on west edge of low roof section,198.937,0.56,111.697,1.46,8,F00 F01 F02 F03 F04 F05 F06 F07,Unbuilt draft
+adl-windows.json,Wall camera above large vent,197.765,6.196,111.727,1.58,6,F00 F01 F02 F03 F04 F05,Unbuilt draft
+adl-windows.json,Air-conditioning unit near high vents,196.092,1.614,111.962,2.14,8,F00 F01 F02 F03 F04 F05 F06 F07,Unbuilt draft
+adl-windows.json,Adjacent condenser outside middle bay,206.53,1.445,112.16,2.18,8,F00 F01 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,"East bank of windows, top left",208.657,4.997,111.871,1.06,8,F00 F01 F03 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,"East bank, bottom left",208.676,0.796,111.857,0.98,7,F00 F01 F04 F05 F06 F07 F08,Unbuilt draft
+adl-windows.json,Right jamb at first bay top,193.665,6.522,111.61,1.12,8,F00 F01 F02 F03 F04 F05 F06 F07,Unbuilt draft
+adl-windows.json,Right jamb at first bay sill,193.637,1.152,111.599,1.46,7,F00 F01 F02 F03 F05 F06 F07,Unbuilt draft
+adl-windows.json,Outer corner of blue awning,189.015,3.528,111.663,1.31,5,F00 F01 F02 F05 F06,Unbuilt draft
+adl-windows.json,End of stone under windows,188.827,1.058,111.6,1.56,4,F00 F01 F02 F05,Unbuilt draft
+adl-windows.json,Top left of front bank,189.042,6.433,111.607,1.98,6,F00 F01 F02 F04 F05 F06,Unbuilt draft
+adl-windows.json,Sill at left of front bank,189.03,1.084,111.551,1.36,5,F00 F01 F02 F05 F06,Unbuilt draft
+adl-windows.json,Air vent top left,195.74,6.042,111.633,0.72,5,F01 F02 F03 F04 F05,Unbuilt draft
+adl-windows.json,Air vent lower right,196.907,5.429,111.689,0.9,5,F01 F02 F03 F04 F05,Unbuilt draft
+adl-windows.json,Small white lamp centre,207.409,4.576,111.825,0.58,5,F03 F04 F05 F06 F07,Unbuilt draft
+adl-yard.json,Peg above hose,214.59,1.595,111.944,0.63,5,Y04 Y05 Y06 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,Round fire connector,214.599,2.176,111.975,0.49,5,Y04 Y05 Y06 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,Low plug on rust stain,214.622,1.125,111.962,1.08,5,Y04 Y05 Y06 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,West jamb below last bank of windows,208.691,0.805,111.845,0.87,5,Y04 Y05 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,East jamb below last bank of windows,213.427,0.841,111.953,0.74,5,Y04 Y05 Y06 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,Outer header on four pink panels,213.465,5.027,111.969,1.17,5,Y04 Y05 Y06 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,West end of header at four panels,208.657,4.974,111.859,1.03,5,Y04 Y05 F05 F06 F07 F08,Unbuilt draft
+adl-yard.json,South east corner capping,228.185,6.084,112.101,0.79,4,Y05 Y06 Y07 Y08 F07 F08,Unbuilt draft
+adl-yard.json,Foot of white front brick,228.16,0.408,111.917,1.41,4,Y05 Y06 Y07 Y08 F07 F08,Unbuilt draft
+adl-yard.json,South camera mount,227.491,5.574,112.199,0.87,4,Y05 Y06 Y07 Y08 F07 F08,Unbuilt draft
+adl-yard.json,Front left of cool room,227.69,7.947,95.823,0.31,2,Y07 Y08,Unbuilt draft
+adl-yard.json,Front right of cool room,232.695,7.778,96.601,0.31,2,Y07 Y08,Unbuilt draft
+adl-yard.json,Back at the red wall,232.57,8.0,91.122,0.36,2,Y07 Y08,Unbuilt draft
+adl-yard.json,Base of cool room facing yard,232.627,1.09,96.637,0.01,2,Y07 Y08,Unbuilt draft
+adl-yard.json,Near door header at road,228.468,4.299,108.509,0.74,2,Y07 Y08 F08,Unbuilt draft
+adl-yard.json,Door header towards tanks,228.146,4.382,105.446,0.47,2,Y07 Y08 F08,Unbuilt draft
+adl-yard.json,Above red loading bay door,228.29,5.086,106.788,0.75,2,Y07 Y08 F08,Unbuilt draft
+adl-yard.json,Square bend at rain pipe,228.45,6.077,109.974,1.5,2,Y07 Y08 F07 F08,Unbuilt draft
+rear-roofs.json,Roof point of grey gable behind outdoor screen,288.419,7.172,91.257,1.65,4,R01 R02 R03 R04,Distant silhouette
+rear-roofs.json,Gable above the pine behind the fence,267.578,10.244,27.847,1.53,3,R05 R06 R07,Distant silhouette
+rear-roofs.json,High gable behind the fence,289.552,8.976,75.828,4.56,3,R08 R09 R10,Distant silhouette
+rear-roofs.json,Very top of chimney,292.031,9.043,57.727,0.63,2,R08 R10,Distant silhouette
+rear-roofs.json,Blue gable ridge over back fence,276.239,6.129,28.517,2.09,2,R05 R07,Distant silhouette
+rear-roofs.json,White fitting in the back fence cap,268.669,2.251,33.415,0.48,2,R05 R06,Distant silhouette
+distant-trees.json,Topmost leaf extending above yellow house,272.656,23.962,-0.785,0.68,4,T01 T02 T03 T04,Distant silhouette
+distant-trees.json,Peak of tall back tree behind fence,285.406,17.098,-1.025,0.89,3,T05 T02 T03,Distant silhouette
