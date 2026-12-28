@@ -80,6 +80,18 @@ with sync_playwright() as pw:
         p.keyboard.press('f')
         assert not run("return st.status().driving")
     if 'oneway' in args.test or 'drive' in args.test:
+        # Start on the older mesh, drive through its last section and
+        # cross onto the new approach to Longworth on the same route.
+        dairy=run('''st.lookAt(-489.24,721.62,317)
+         st.enterCar()
+         const a=st.status()
+         for(let j=0;j<78;j++)st.step(.05,1,0,false)
+         const b=st.status()
+         st.exitCar()
+         return [b.driving,b.x-a.x,b.z-a.z,b.speed]''')
+        print('Weymouth at the dairy',dairy,flush=True)
+        assert dairy[0] and dairy[1]>14 and dairy[2]<-3 and dairy[3]>4
+        snap('DairyDrive',True)
         # The two opposite photo headings must start the driver westbound
         # on Fitzroy. Follow the clear lane across Hillsborough.
         trials=run("""let result=[]
@@ -155,6 +167,8 @@ with sync_playwright() as pw:
             assert not p.locator('#map').is_visible()
             after=run('return st.status()')
             assert all(after[field]==before[field] for field in ['x','z','h','pitch','fov'])
+        run("st.goToName('Four blue blinds at ADL')")
+        inspect_file("press","adlWindows.js","Fitzroy Street")
         run("st.goToName('White sedan at 184')")
         inspect_file('shift','weymouthEV.js','Weymouth Street')
         run("st.goToName('Pink door at 186')")
