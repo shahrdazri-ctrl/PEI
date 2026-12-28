@@ -107,13 +107,8 @@ def extend(heights, file, first, count):
         heights[pid]=round(float(np.median(samples)),3)
     return heights
 
-def campus(heights,west=False):
-    # The long brick elevation is visible from both streets. Intersect
-    # horizontal bearings first, independently of camera elevation. Fit
-    # one shared height per repeated feature with the first new eye fixed.
+def height_samples(d):
     from math import radians, sin, cos, atan, tan
-    from tiepoints import campus_drop
-    d=read('measurements/kentWest.json' if west else 'measurements/montgomery.json')
     x0,z0,angle=read('assets/fitzroy-grade.json')['origin']
     def local(x,z,pid):
         return [(x-x0)*cos(angle)-(z-z0)*sin(angle),
@@ -137,6 +132,60 @@ def campus(heights,west=False):
             depth=(X-r)*sin(a)-(Z-s)*cos(a)
             Y=depth*tan(radians(p)+atan((242.5-y)/(264.63*2**(z-.4))))
             samples.append((i,n,Y))
+    return stations,coords,samples
+
+
+def edward(heights):
+    # Sight lines to the same brickwork and utility fittings separate
+    # the height of the camera from the street underneath it. Hold the
+    # approaches fixed. Reserve the park measurements as a check.
+    from tiepoints import campus_drop
+    controls=[]
+    stations=None
+    for name in ['kentResidence','edwardWorks']:
+        survey=read(f'measurements/{name}.json')
+        if stations is not None:
+            assert stations==survey['stations']
+        stations=survey['stations']
+        for obs in survey['points'].values():
+            ids={o[0] for o in obs}
+            if len(ids)>=3 and ids.intersection(range(10,15)):
+                controls.append(obs)
+    assert stations[10:15]==read('cameras.json')['Kent Street'][30:35]
+    points=dict(enumerate(controls))
+    stations,coords,samples=height_samples(dict(stations=stations,points=points,controls=points))
+    eyes=[heights.get(pid,2.55)-campus_drop(u,v) for (_,_,pid),(u,v) in zip(stations,coords)]
+    # Use one vote per station per feature even when several directions
+    # within a single panorama show the same object.
+    values={}
+    for i,n,y in samples:
+        values.setdefault((i,n),[]).append(eyes[i]+y)
+    obs=[(i,n,np.median(ys)) for (i,n),ys in values.items()]
+    start=np.zeros(5+len(controls))
+    for n in points:
+        start[5+n]=np.median([y for i,k,y in obs if n==k])
+    def cost(q):
+        return np.array([y+(q[i-10] if 10<=i<=14 else 0)-q[5+n] for i,n,y in obs])
+    fit=least_squares(cost,start,loss='soft_l1',f_scale=.045)
+    assert fit.success and np.linalg.matrix_rank(fit.jac)==len(start)
+    before=np.median(abs(cost(start)))
+    after=np.median(abs(fit.fun))
+    print(len(controls),'Edward controls, median residual',round(before,3),'to',round(after,3))
+    assert after<before
+    for i in range(10,15):
+        eye=round(float(2.55+fit.x[i-10]),3)
+        assert 2.1<eye<2.9
+        heights[stations[i][2]]=eye
+    return heights
+
+
+def campus(heights,west=False):
+    # The long brick elevation is visible from both streets. Intersect
+    # horizontal bearings first, independently of camera elevation. Fit
+    # one shared height per repeated feature with the first new eye fixed.
+    from tiepoints import campus_drop
+    d=read('measurements/kentWest.json' if west else 'measurements/montgomery.json')
+    stations,coords,samples=height_samples(d)
     used=sorted(set(i for i,n,y in samples))
     anchor=used[0]
     if west:
@@ -187,7 +236,8 @@ if __name__ == '__main__':
     glass=extend(transformer,'adlGlass',29,4)
     bands=extend(glass,'adlBands',33,3)
     # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
-    text=json.dumps(campus(campus(extend(bands,'adlWestWing',4,1)),west=True),indent=1)+'\n'
+    west=campus(campus(extend(bands,'adlWestWing',4,1)),west=True)
+    text=json.dumps(edward(west),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

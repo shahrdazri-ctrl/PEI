@@ -17,7 +17,7 @@ const kentParkCuts=[kentEastCuts.at(-1),[466.014,239.988,253.069],[471.48,239.44
  r.walk(1,380,453.523,1.69,[[396.251,410.967]])
  r.walk(0,471.315,513.951,1.303,[[479.84,483.42],[488.282,491.963]])
  // Low curb and grass on the park side, with no paved footway.
- r.walk(1,469.094,513.951,.212,[],[],.151)
+ r.walk(1,469.094,513.951,.212,[[469.094,470.51]],[],.151)
  const paint=(x,z,a,b,w=.105,c=0xe5dfd4)=>ribbon(p,x,z,a,b,w,c,'mark',.045)
  for(let x=382.84;x<422;x+=8.97){
   const y=x=>246.573+.026*(x-380)

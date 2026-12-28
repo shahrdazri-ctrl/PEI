@@ -349,6 +349,24 @@ with sync_playwright() as pw:
             assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
             assert b[1]>6 and b[2]>6 and 11<end[1]<13 and end[2]==0
             assert back[1]<end[1]-8 and back[2]<-5
+    if 'park' in args.test or 'walk' in args.test:
+        # Move from the asphalt through both sets of posts using the
+        # player controller. Walk the same path back to the crossing.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[468.87,251.83],[468.87,253.32],[469.13,255.27],[473.064,259.58],
+            [478.879,265.37],[481.171,268.32],[482.76,272.64],[484.14,282.79],[484.822,284.95],[486.539,288.247]]
+            .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Park path, max offset',result,flush=True)
+        assert result<.023
     if 'works' in args.test or 'drive' in args.test:
         # Start on the roadbed itself. Drive the space between the heaps,
         # then test contact from the back of the closure and at both toes.

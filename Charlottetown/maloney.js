@@ -2,11 +2,12 @@
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=QxUi7M_jCX0Fj5H96_uQfg&heading=245&pitch=-2&fov=94.13
 // Smaller terrain cells keep triangles crossing the eye plane well conditioned.
 // The offset keeps the panorama at the origin clear of a shared grid corner.
-for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?7:6);j++){
+// East Kent and the far end of the park cross world Z 1102.289.
+for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  const cx=(i+.5)*138+2.657,cz=(j+.5)*138-1.711
  // At the changes in grade on east Fitzroy and Edward small triangles
  // prevent the ground under the road from peeking through the asphalt.
- const div=(i===-4||i===-5)&&(j===5||j===6||j===7)?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
+ const div=(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
  const geo=new T.PlaneGeometry(138,138,div,div)
  const surface=part(root,geo,cx,-.022,cz,1,1,1,0xc4f6ae,'grass')
  surface.rotation.x=-pi*.5

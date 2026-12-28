@@ -199,8 +199,11 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
   if(!geo)return
   const ground=modelFile==='maloney.js'&&m==='grass'&&geo.type==='PlaneGeometry'
   if(ground){
-   const [x,z]=axis(euston,450.53,255.34)
-   if(Math.abs(o.position.x-x)>69||Math.abs(o.position.z-z)>69)return
+   const tiles=[[450.53,255.34],[509.794,274.098],[487.646,304.262]]
+   if(!tiles.some(([u,v])=>{
+    const [x,z]=axis(euston,u,v)
+    return Math.abs(o.position.x-x)<69&&Math.abs(o.position.z-z)<69
+   }))return
   }else if(!['kentEast.js','edward.js'].includes(modelFile)||!['road','mark'].includes(m))return
   const vertices=Array.from({length:geo.attributes.position.count},(_,i)=>{
    const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
@@ -239,6 +242,15 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
  }
  if(low<.002||high>.027)throw Error('Edward paint clearance '+[low,high])
  console.log('Edward paint clearance',crossing.length,low,high)
+ // The original ground grid ended under the last spruce. Sample
+ // the visible ground mesh itself on both sides of the old seam.
+ for(let [u,v] of [[509.794,274.098],[487.646,304.262],[500.012,264.981],
+  [499.027,265.447],[493.338,262.284],[513.91,238.11],[513.91,248.15]]){
+  const pos=axis(euston,u,v)
+  const offset=top(grass,...pos)-grade.at(...pos)
+  if(Math.abs(offset+.022)>.008)throw Error('Ground gap east of Edward '+[u,v,offset])
+  if(u>513&&top(road,...pos)<=top(grass,...pos))throw Error('Lawn over east Kent')
+ }
  // At lower terrain density a triangle hid the asphalt at the turn.
  for(let u of [450.36,450.53,450.67]){
   const pos=axis(euston,u,255.29)
@@ -277,6 +289,28 @@ for(let [x,z] of [[453.078,260.766],[467.455,271.368],[466.665,304.328],[465.571
  [462.199,272.934],[454.389,344.571],[450.995,344.776]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing obstacle at the site '+[x,z])
  checkDrive('Edward spoil or equipment',x,z,Math.PI,false)
+}
+// Follow both edges of the crossing past the gate, the arch and
+// the planted border. Keep the gravel off the vehicle surface.
+{
+ const walk=[[468.88,252.62],[469.13,255.27],[473.064,259.58],[478.879,265.37],
+  [481.171,268.32],[482.76,272.64],[484.14,282.79],[484.822,284.95],[486.539,288.247]]
+ for(let j=1;j<walk.length;j++){
+  const [x,z]=walk[j-1],[u,t]=walk[j],d=Math.hypot(x-u,z-t)
+  for(let i=0;i<d;i+=.047)for(let offset of [-.62,0,.62]){
+   const pos=axis(euston,x+((u-x)*i+(z-t)*offset)/d,z+((t-z)*i+(u-x)*offset)/d)
+   if(!canVisit(...pos)||meets(...pos))throw Error('Blocked park walk '+[x,z,i,offset])
+   if(j>2&&surfaceAt(...pos))throw Error('Drive surface on park path')
+  }
+ }
+ for(let [x,z] of [[467.36,258.557],[471.907,260.52],[474.225,258.63],[477.772,266.437],
+  [479.986,264.308],[470.99,261.37],[477.29,255.85],[478.591,258.794],[482.33,261.297]]){
+  if(!meets(...axis(euston,x,z)))throw Error('Missing park obstacle '+[x,z])
+ }
+ for(let x=465;x<480;x+=.093){
+  const z=251.141-.086*(x-465)
+  for(let heading of [1.21,1.51,1.84])checkDrive('Kent by park',x,z,heading)
+ }
 }
 // Walk the whole way from Kent past the corner and through the
 // portico. The pier and both faces of the corner still block entry.

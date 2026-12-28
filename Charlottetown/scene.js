@@ -237,6 +237,11 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE edwardWorks
 // INCLUDE edwardSpoil
 // INCLUDE edwardWorkPoles
+// INCLUDE ghizGate
+// INCLUDE ghizArch
+// INCLUDE ghizSigns
+// INCLUDE ghizGarden
+// INCLUDE ghizGrove
 // INCLUDE kentLoading
 // INCLUDE kentWestRoad
 // INCLUDE kentParking

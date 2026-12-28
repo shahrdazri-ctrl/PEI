@@ -15,7 +15,7 @@ const edwardCuts=[[188.813,-465.96,-456.389],[199.078,-465.97,-456.273],[208.869
  // Return each curb with a radiused fan of asphalt to the tangent.
  // Inside the bend, keep the sidewalk panels on the grass side.
  function corner(x,z,rx,rz,w){
-  const point=(a,s,h)=>[x+rx*(Math.abs(rx)-s)/Math.abs(rx)*Math.cos(a),h,z+rz*(Math.abs(rz)-s)/Math.abs(rz)*Math.sin(a)]
+  const point=(a,s,h)=>[x+rx*(Math.abs(rx)-s)/Math.abs(rx)*Math.cos(a),x===469.094?Math.min(h,.046+.08*softstep(.98,.42,a)):h,z+rz*(Math.abs(rz)-s)/Math.abs(rz)*Math.sin(a)]
   const inner=[x+rx,.033,z+rz]
   for(let i=0;i<14;i++){
    const a=i*pi/28,b=(i+1)*pi/28

@@ -49,6 +49,8 @@ def campus_drop(u,v):
         along=min(83,max(0,v-265))
         across=min(11,max(0,u-453))
         lawn+=south*(4.974+.027*across+along*(.008-.00078*across)-lawn)
+        park=ramp((u-466.15)/5.1)*ramp((v-252.3)/5.9)*(1-ramp((u-497)/14))*(1-ramp((v-292)/18))
+        lawn+=park*(5.296-lawn)
     terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
     if not terrace:
         return lawn

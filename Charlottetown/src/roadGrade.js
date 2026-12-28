@@ -57,6 +57,10 @@ export function createRoadGrade(profile){
    const south=ramp((u-449.611+.012*(v-257.237))/1.67)*(1-ramp((u-469)/14))*ramp((v-250)/14)*(1-ramp((v-355)/19))
    const along=Math.min(83,Math.max(0,v-265)),across=Math.min(11,Math.max(0,u-453))
    lawn+=south*(-4.974-.027*across-along*(.008-.00078*across)-lawn)
+   // Paired foot measurements at the park gate. The garden path
+   // stays level past the arch instead of inheriting Kent's fall.
+   const park=ramp((u-466.15)/5.1)*ramp((v-252.3)/5.9)*(1-ramp((u-497)/14))*(1-ramp((v-292)/18))
+   lawn+=park*(-5.296-lawn)
   }
   return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
@@ -160,6 +164,8 @@ export function createRoadGrade(profile){
     float south=smoothstep(449.611,451.281,u+.012*(v-257.237))*(1.-smoothstep(469.,483.,u))*smoothstep(250.,264.,v)*(1.-smoothstep(355.,374.,v));
     float span=clamp(u-453.,0.,11.);
     lawn=mix(lawn,-4.974-.027*span-clamp(v-265.,0.,83.)*(.008-.00078*span),south);
+    float park=smoothstep(466.15,471.25,u)*smoothstep(252.3,258.2,v)*(1.-smoothstep(497.,511.,u))*(1.-smoothstep(292.,310.,v));
+    lawn=mix(lawn,-5.296,park);
    }
    return mix(lawn+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }

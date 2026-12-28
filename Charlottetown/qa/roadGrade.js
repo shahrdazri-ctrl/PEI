@@ -171,3 +171,10 @@ for(let z=264;z<341;z+=.25){
  const x=452.187-.012*(z-257.237)
  near(actual(x-.807,z),actual(x+.807,z),.03)
 }
+
+// Tops of the gravel path at both gate piers, then the pair of stone
+// arch supports. Keep the west half of the Edward roadbed independent.
+for(let [x,z,y] of [[471.892,260.5,-2.714],[474.203,258.601,-2.689],
+ [477.772,266.437,-2.697],[479.986,264.308,-2.697]]){
+ near(actual(x,z)-actual(end)+2.56+.039,y,.02)
+}
