@@ -482,14 +482,18 @@ for(const x of [475.948,486.715])for(let z=233.97;z<238;z+=.081){
  for(let a of [-.61,-.21,0,.21,.61])if(!surfaceAt(...axis(euston,x+a,z)))throw Error('Kent track start '+[x+a,z])
 }
 for(let dx of [-.134,0,.134])for(let a of [-.034,0,.034])for(let d of [0,Math.PI]){
+ for(let x=461.26;x<=479.08;x+=.073)checkDrive('52 lane',x,207.464+dx,Math.PI/2+a+d)
  for(let x=461.26;x<=469.312;x+=.073)checkDrive('50 lane',x,216.719+dx,Math.PI/2+a+d)
  for(let z=243.5;z>=234.285;z-=.073)checkDrive('Kent gravel pad',475.949+dx,z,a+d)
  for(let z=242;z>=233.88;z-=.073)checkDrive('Kent camper',486.731+dx,z,a+d)
 }
+checkDrive('52 deck skirt',476.902,206.336,Math.PI/2,false)
+checkDrive('Fence by 50',479.393,208.436,Math.PI/2,false)
 checkDrive('Bins at 50',470.86,216.689,Math.PI/2,false)
 checkDrive('Blue house',475.949,233.113,0,false)
 checkDrive('Camper drawbar',486.785,232.867,0,false)
-for(const [x,z,dx,dz,n,minimum=.418] of [[467,230.113,.025,0,196],[467.108,225.026,.025,0,195],
+for(const [x,z,dx,dz,n,minimum=.418] of [[467.42,202.31,.025,0,192,.509],
+ [475,204.95,.025,0,196,.561],[467,230.113,.025,0,196],[467.108,225.026,.025,0,195],
  [479.754,231.741,0,-.025,180],[485.309,226.411,0,-.025,34,.156],[485.309,225.561,.025,0,33,.112],[486.122,225.568,0,-.025,157,3.11]]){
  let prev
  for(let i=0;i<=n;i++){

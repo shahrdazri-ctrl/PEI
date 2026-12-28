@@ -200,3 +200,7 @@ for(let [u,v,y] of [[472.64,209.21,-1.165],[476.24,210.422,-1.165],[472.42,214.5
  near(actual(u,v)-actual(end)+2.56,y,.006)
 }
 for(let f of ['','Door','Stair','Utility','Roof'])near(terrain.floor('edward50'+f+'.js'),actual(end)-5.12)
+// The front step and the two treads beside the narrow lane at 52.
+for(let [u,v] of [[470.847,202.314],[476.242,204.958],[480.214,205.288]])
+ near(actual(u,v)-actual(end)+2.56,-1.178,.006)
+for(let f of ['','Roof','Sash','Porch','Side'])near(terrain.floor('edward52'+f+'.js'),actual(end)-5.12)

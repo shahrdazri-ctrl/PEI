@@ -269,6 +269,13 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE edward50Utility
 // INCLUDE edward50Stair
 // INCLUDE edward50Lawn
+// INCLUDE edward52
+// INCLUDE edward52Roof
+// INCLUDE edward52Sash
+// INCLUDE edward52Porch
+// INCLUDE edward52Side
+// INCLUDE edward52Drive
+// INCLUDE edward52Garden
 // INCLUDE kentLoading
 // INCLUDE kentWestRoad
 // INCLUDE kentParking

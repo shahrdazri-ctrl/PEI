@@ -353,7 +353,8 @@ with sync_playwright() as pw:
         # The asphalt on Edward and both gravel pads on Kent have
         # different obstacles at their heads. Start inside each lip
         # and check the vehicle stays on the chosen line in reverse.
-        for u,v,east,lo,hi in [(467.32,216.729,True,1.85,2.58),
+        for u,v,east,lo,hi in [(471.9,207.464,True,7.1,10.7),
+                               (467.32,216.729,True,1.85,2.58),
                                (475.948,237.592,False,3.67,4.38),
                                (486.715,237.482,False,3.681,4.53)]:
             result=run("""const [u,v,east]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
@@ -366,7 +367,7 @@ with sync_playwright() as pw:
               const a=pos()
               for(let i=0;i<62;i++)st.step(.05,1,0,false)
               const b=pos()
-              for(let i=0;i<37;i++)st.step(.05,-1,0,false)
+              for(let i=0;i<(u===471.9?64:37);i++)st.step(.05,-1,0,false)
               const back=pos()
               st.exitCar()
               return [a,b,back]""",[u,v,east])
@@ -375,7 +376,8 @@ with sync_playwright() as pw:
             assert all(q[3] and abs(q[0])<.02 for q in result) and abs(a[1])<.02
             assert lo<b[1]<hi and b[2]==0 and back[1]<0 and back[2]<-2
     if 'blue' in args.test or 'walk' in args.test:
-        paths=[([467,214.822],[472.29,214.822]),([467,230.113],[471.952,230.113]),([467.1,225.026],[471.953,225.026]),
+        paths=[([467.42,202.31],[472.22,202.31]),([475,204.95],[479.9,204.95]),
+               ([467,214.822],[472.29,214.822]),([467,230.113],[471.952,230.113]),([467.1,225.026],[471.953,225.026]),
                           ([479.754,231.741],[479.754,227.122]),([485.309,226.411],[485.309,225.561]),([485.309,225.561],[486.122,225.561]),([486.122,225.568],[486.122,221.607])]
         distances=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           return arg.map(segment=>{
