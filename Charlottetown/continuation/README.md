@@ -10,6 +10,16 @@ The [western measurements](../measurements/adlWestWing.json) use a local list of
 
 Register [W37](https://www.google.com/maps/@?api=1&map_action=pano&pano=2-w2-uQ2iFDtob0iOfezyw&heading=317&pitch=-3&fov=100) through [W42](https://www.google.com/maps/@?api=1&map_action=pano&pano=CTCnSet_h8pOV_RqTV3AHg&heading=317&pitch=-3&fov=100) with repeated features before extending the road through the signals. These six panoramic viewpoints are still outside the active camera register. Start with the high rib, the cabinet and the western curb. Preserve the separate survey drafts for the obscured roofs and distant trees.
 
+## North wall study
+
+The [supplementary measurements](north-wall.json) contain 115 pixel observations of 19 details in seven closer views. The first array index is local to the file, with W33 at zero and W39 at six. Each entry in `views` has a direct Google Street View link. Reopen those links before modelling. The original 55 notebook angles and their observations are unchanged.
+
+Run `python3 continuation/north.py` from Charlottetown to check those settings and print each point and residual. It estimates relative eye heights for W37, W38 and W39 from 15, 13 and 13 features respectively. Only W33–W36 contribute to the baseline. The resulting estimates of 3.849, 4.079 and 4.336 m have no effect on the current viewer. Check the ground under the vehicles separately before shaping the next driveway.
+
+From the tall rib, follow the wall toward Longworth. W37 and W38 show the dark cabinet between white side walls, the ladder with a small landing, a narrow door and red fittings. W35 and W36 show the four high vents and two black light fixtures along the wall. The top blue edge meets the rib around Y 8.43 m. The vent centres lie near Y 6.34 m. The fitted cabinet face spans roughly Z 46.66 to 49.57 m at X 174.1 m, reaching just across the existing pavement boundary. Check how the two surfaces join before placing it.
+
+The horizontal residuals at W35 and W37 have a consistent bias of several pixels, reaching about 10 px on the cabinet. The third vent and pipe cross have weaker sight lines. Check the left edge of the pickup and the pole from the reverse direction before fixing any depths. W39 has strong glare. Retain the original camera coordinates pending a separate check of camera heading and panorama stitching.
+
 ## Fitzroy and the loading lane
 
 * From [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), open **Four blue blinds at ADL** and press **I**. The [high bank](../adlWindows.js) starts at Euston X 189.02. Its four newly measured horizontal divisions fit F02–F04 to 0.58–1.05 px RMS. The [lower bank](../adlLower.js) and [final bank](../adlBrick.js) continue to X 228.18. Recheck the step in [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) and [C07](https://www.google.com/maps/@?api=1&map_action=pano&pano=mYlpYOO16eRRF8cdkCzS8A&heading=239.5&pitch=4.5&fov=45.78). The three rigid floor stations across the frontage keep the top of each parapet level.

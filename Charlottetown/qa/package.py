@@ -22,6 +22,8 @@ REQUIRED = {
     'model-sources.json', 'view-angles.json', 'survey-frames.json', 'Model-references.md',
     'measurements/fitzroy-grade.csv', 'measurements/cumberland-165-ground.csv',
     'README.md', 'PROJECT.md', 'HANDOFF.md', 'guide/home.jpg', 'guide/receiving.jpg',
+    'guide/after-f02.jpg', 'guide/after-f03.jpg', 'guide/after-west.jpg', 'guide/after-y08.jpg',
+    'continuation/north.py', 'continuation/north-wall.json', 'Field-Guide.html',
     'guide/before-f02.jpg', 'guide/before-f03.jpg', 'guide/build.py', 'guide/reader.js',
     'guide/print.css', 'continuation/README.md', 'continuation/index.html', 'continuation/review.py',
     'continuation/Photos.md', 'continuation/Views.csv', 'continuation/Picks.csv',

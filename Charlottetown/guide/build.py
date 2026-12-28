@@ -44,7 +44,7 @@ def chapter(name, key):
     def href(m):
         url = urlsplit(unescape(m[1]))
         if url.scheme:
-            assert url.scheme == 'https' or url.hostname == '127.0.0.1'
+            assert url.scheme == 'https' or (url.scheme == 'http' and url.hostname in ('127.0.0.1', 'localhost'))
             return m[0] + ' target="_blank" rel="noopener noreferrer"'
         target = posixpath.normpath(posixpath.join(posixpath.dirname(name), url.path)) if url.path else name
         if target in PAGES:

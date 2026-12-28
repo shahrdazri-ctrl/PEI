@@ -2,7 +2,7 @@
 // the Google iframe URL. Everything else reads the local draft survey.
 const el = name => document.getElementById(name)
 const groups = {
- F:'Next on Fitzroy', Y:'The loading yard', W:'Weymouth to Longworth',
+ F:'ADL on Fitzroy', Y:'The loading yard', W:'Weymouth to Longworth',
  C:'Office comparison', R:'Distant rooflines', T:'Tree crowns'
 }
 const make = (tag, text) => {

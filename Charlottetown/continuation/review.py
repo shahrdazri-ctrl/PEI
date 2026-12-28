@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from coverage import FOCAL, FRAME_H, link, load, require, table
 
 GROUPS = {
-    'F': 'Next on Fitzroy',
+    'F': 'ADL on Fitzroy',
     'Y': 'Loading yard and tower',
     'W': 'Weymouth to Longworth',
     'C': 'Checks against the completed office',
@@ -129,9 +129,9 @@ def files(frames):
              'Heading', 'Pitch', 'Zoom', 'Vertical FOV', 'Model view', 'QA argument', 'Picks']]
     pixels = [['Frame', 'Street View link', 'Measurement file', 'Feature', 'Station index',
                'Heading', 'Pixel X', 'Pixel Y', 'Zoom', 'Pitch', 'Status']]
-    md = ['# Photos for the next block', '',
-          'Start with [F02](' + frames['F02']['url'] + ') and [F03](' + frames['F03']['url'] +
-          '). These frames face the unfinished wall immediately east of the blue fascia. '
+    md = ['# ADL and the approach to Longworth', '',
+          'Start with [W36](' + frames['W36']['url'] + ') and [W37](' + frames['W37']['url'] +
+          '). Follow the blue stripe past the parked row toward Longworth. '
           'The [agent handoff](../HANDOFF.md) explains the boundary.', '',
           '[Camera settings](Views.csv) · [Observed pixels](Picks.csv) · '
           '[Estimated dimensions](Fits.csv) · [How to resume](README.md)', '',
@@ -170,7 +170,7 @@ def fit_table(sets, frames):
         for what, points in batch['points'].items():
             record = solve(batch, points)
             ids = [keys[batch['stations'][i][2], h, p, z] for i, h, _, _, z, p in points]
-            status = 'Distant silhouette' if ids[0][0] in 'RT' else 'Unbuilt draft'
+            status = 'Distant silhouette' if ids[0][0] in 'RT' else '3.11.0 notebook fit'
             rows.append([name, what, *record['fitzroy'], record['rmsPowerPx'],
                          len(set(p[0] for p in points)), ' '.join(ids), status])
     return table(rows)

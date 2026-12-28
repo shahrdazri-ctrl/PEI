@@ -61,7 +61,7 @@ def check(page, args):
         page.locator('.examples button').get_by_text('blueHouse.js', exact=True).click()
         assert page.locator('#results section').count() == 32
         shot(tag+'-search')
-        for file in ['blueHouse.js', 'adlReceiving.js']:
+        for file in ['blueHouse.js', 'adlReceiving.js', 'adlWindows.js']:
             page.fill('#query', file)
             expected = [r for r in register if file in r['Model files'].split(', ')]
             for _ in range(1, (len(expected)+31)//32):

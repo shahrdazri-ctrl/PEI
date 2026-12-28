@@ -1,6 +1,6 @@
-# Photos for the next block
+# ADL and the approach to Longworth
 
-Start with [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96) and [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06). These frames face the unfinished wall immediately east of the blue fascia. The [agent handoff](../HANDOFF.md) explains the boundary.
+Start with [W36](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100) and [W37](https://www.google.com/maps/@?api=1&map_action=pano&pano=2-w2-uQ2iFDtob0iOfezyw&heading=317&pitch=-3&fov=100). Follow the blue stripe past the parked row toward Longworth. The [agent handoff](../HANDOFF.md) explains the boundary.
 
 [Camera settings](Views.csv) · [Observed pixels](Picks.csv) · [Estimated dimensions](Fits.csv) · [How to resume](README.md)
 
@@ -8,7 +8,7 @@ Each ID opens Google Maps. The number counts individual point observations, incl
 
 Regenerate this page with `python3 continuation/review.py --write`.
 
-## Next on Fitzroy
+## ADL on Fitzroy
 
 | Photo | Camera | Picks | What to check |
 | --- | --- | ---: | --- |

@@ -1,8 +1,8 @@
 # Charlottetown, from Maloney Drive to Fitzroy Street
 
-**A field guide to the Three.js project at version 3.11.0**
+**A field guide to the Three.js project at version 3.12.0**
 
-[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
+[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/3169c38f2991ec1e50ad75be9e301354792b4cd8/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
 
 ![The starting view toward the light-blue house on Maloney Drive in the Three.js scene](guide/home.jpg)
 
@@ -10,7 +10,7 @@
 
 This project began with a very specific request. Find the light-blue house near the parking area at the far end of Maloney Drive, reconstruct the street around it and make it possible to walk up to the house. That house still sets the opening camera. Press **H** from anywhere in the district to return to it.
 
-The scene now connects **5.175 km of road on 18 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, a block of Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. The latest work follows the nine glass bays around the corner at Weymouth and Fitzroy and follows the wall to the ADL receiving steps.
+The scene now connects **5.216 km of road on 18 named streets**. It includes the storefronts along University Avenue, the residential streets leading to Euston, the park and chapel on Ole King Square, the approach north on Weymouth, and the stretch of Fitzroy between houses, small shops, college parking and a dairy. The latest work follows the wall from the ADL receiving steps into the loading yard and extends Weymouth toward Longworth Avenue.
 
 The longer-term aim is to build Charlottetown street by street with the visual detail and continuity expected of a high-end open-world environment. This release is a partial, metre-scale exterior model. Its most developed places reward a slow walk. Trees and parked cars can hide the very parts that took several camera positions to understand. Some streets still end at open ground. The [last section](#where-work-stopped) identifies the exact boundary of the latest work.
 
@@ -44,14 +44,14 @@ The first column links to the full table for that camera street. The last column
 | [Upper Hillsborough Street](street-view/upper-hillsborough-street.csv) | 388 m | 37 | 23 | 200 | [Island Petroleum tanker](https://www.google.com/maps/@?api=1&map_action=pano&pano=qyn4qoS5uuc3aoBGa-eWHA&heading=170&pitch=-1&fov=100) |
 | [Euston Street](street-view/euston-street.csv) | 108 m | 17 | 9 | 140 | [Wreath at 225 Euston](https://www.google.com/maps/@?api=1&map_action=pano&pano=js_Q8rxrx5Pl6bVr8397hg&heading=311&pitch=19&fov=100) |
 | [Hillsborough Street](street-view/hillsborough-street.csv) | 208 m | 19 | 22 | 394 | [Brick lodge](https://www.google.com/maps/@?api=1&map_action=pano&pano=1zcoIyIDqTp8Htu3o3nNQw&heading=71&pitch=11&fov=83.68) |
-| [Fitzroy Street](street-view/fitzroy-street.csv) | 368 m | 36 | 166 | 9,167 | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) |
+| [Fitzroy Street](street-view/fitzroy-street.csv) | 368 m | 36 | 175 | 9,687 | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) |
 | [Ole King Square](street-view/ole-king-square.csv) | 158 m | 15 | 16 | 656 | [Yellow arch at 29](https://www.google.com/maps/@?api=1&map_action=pano&pano=sGkKqMvuksPUtTUhSES7zA&heading=336&pitch=2&fov=73.58) |
-| [Weymouth Street](street-view/weymouth-street.csv) | 124 m | 16 | 31 | 1,245 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
+| [Weymouth Street](street-view/weymouth-street.csv) | 166 m | 16 | 34 | 1,443 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
 | [Cumberland Street](street-view/cumberland-street.csv) | 64 m | 12 | 52 | 3,051 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
 
 [Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv), [Gay Avenue](street-view/gay-avenue.csv) and [Orlebar Street](street-view/orlebar-street.csv) supply 38 more camera positions and 13 more reference rows. They help check the ends and backs of nearby blocks. They are outside the 18 named routes in this build.
 
-Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 5,175 m. Adding the rounded street entries gives 5,174 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
+Lengths are measured along the model’s road centre lines. [The route test](qa/topology.js) sums full-precision distances and rounds once to 5,216 m. These counts describe coverage of the model and the available photographic evidence. A street with a continuous road can still have gaps between buildings.
 
 ## A walk through the work
 
@@ -121,24 +121,39 @@ At the corner, [nine flat glazed bays](measurements/adlGlass.json) carry two sto
 
 On the front, a blue panel extends over the [receiving door](https://www.google.com/maps/@?api=1&map_action=pano&pano=449yJrlrQRzhkB33Rik9rQ&heading=348&pitch=0&fov=26.18). Below it, [28 courses of stone](adlVeneer.js) carry two rows of raised lettering. The [stairs and handrail returns](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=274&pitch=-3.5&fov=51.3) meet the lawn. [The old diagonal walk](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=308.5&pitch=-18&fov=90.94) cuts across the sloping bank. The [six ADL measurement sets](measurements/) contain **154 fitted points from 1,397 observations**.
 
-**Stop at the right edge of that stone.** In [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96) the tall window bank begins there. Compare [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06) for the change of height and [F05](https://www.google.com/maps/@?api=1&map_action=pano&pano=mtQiKptAGa2ezlKZN68r3g&heading=269.5&pitch=1&fov=84.61) for the end of the last window bank. The long brick section, plant equipment, [tanks and yard](https://www.google.com/maps/@?api=1&map_action=pano&pano=59NQFZG2xJ5vxw5N-veIdg&heading=294.5&pitch=3.5&fov=87.38) and route to [the Longworth junction](https://www.google.com/maps/@?api=1&map_action=pano&pano=CTCnSet_h8pOV_RqTV3AHg&heading=317&pitch=-3&fov=100) are still open work. That is why a view down the road can show bare ground where the real building continues.
+### Beyond the receiving steps
 
-The [next-block notebook](continuation/README.md) preserves 55 camera settings, 257 marked image points and 47 preliminary estimates. Of those marks, 256 participate in multiview fits and one has no reliable second sighting. The [agent handoff](HANDOFF.md) explains how to reproduce the starting view and bring verified observations into the model. These estimates are separate from the released geometry.
+In [F02](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96), four blue blinds occupy the tall opening beside the lettering. The top louvres sit above the blinds. The narrower vents break the dark plinth below. Compare the top of the bank against the white brick return in [F03](https://www.google.com/maps/@?api=1&map_action=pano&pano=k2lGLGd-mGcLPTO1tES_fA&heading=327.5&pitch=1.5&fov=93.06).
+
+| The 3.11.0 boundary | The 3.12.0 model from the same station |
+| --- | --- |
+| ![Old edge at the receiving door](guide/before-f02.jpg) | ![High windows with divided lights and grilles](guide/after-f02.jpg) |
+| ![Earlier view east from F03](guide/before-f03.jpg) | ![Stepped roof and first two banks](guide/after-f03.jpg) |
+
+The red alarm cover marks the end of the windows. Continue along the painted wall and turn at the driveway sign. In [Y08](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=273&pitch=3&fov=86.83) the white meter enclosure hides part of a sectional door. Two tall tanks overlap a shorter one. Across the drive, a tanker and a refrigerated semi stand at the [red dock](adlDock.js). The [truck measurements](measurements/adlTrucks.json) include the front bumpers, hatch, grille and rear trailer corner.
+
+![The gate, radio tower, tanks and trucks from the street](guide/after-y08.jpg)
+
+Back on Weymouth, use [C08](https://www.google.com/maps/@?api=1&map_action=pano&pano=kzamsqHB_aJLLmA5J7dpUw&heading=58&pitch=10&fov=100) and [C09](https://www.google.com/maps/@?api=1&map_action=pano&pano=fQMRDG7NWEECwX0u1mfrZg&heading=88&pitch=8&fov=92.15) to locate the three community mailbox units, dark stonework and blue pickup. Look north along the white stripe and the road widens. The last three dashes are on the approach to Longworth. Follow [the continuation notes](continuation/README.md) for the remaining gap to the lights.
+
+![Lower wall and delivery door looking back from Weymouth](guide/after-west.jpg)
+
+The [ADL and Longworth notebook](continuation/README.md) preserves 55 camera settings, 257 marked image points and 47 preliminary estimates. Of those marks, 256 participate in multiview fits and one has no reliable second sighting. The [agent handoff](HANDOFF.md) explains how to reproduce the starting view and bring verified observations into the model. The original drafts remain in the notebook. The active measurement files identify which points were checked and used.
 
 ## The photographic record
 
 A useful test of the project is whether someone can ask “Why is that there?” and reach the right photograph. [Model-references.md](Model-references.md) starts from a JavaScript file. [Street-View.csv](Street-View.csv) starts from any observed subject. [Camera-positions.csv](Camera-positions.csv) preserves the sequence and local position of each panorama. The specific Street View links have a panorama ID, heading, pitch and horizontal field of view. An adjacent model link preserves the vertical angle used in 3D. Windows, wires, gutters and a vehicle roof may all be measured in a single photograph.
 
-| Record at 3.11.0 | What is counted |
+| Record at 3.12.0 | What is counted |
 | --- | --- |
 | 541 camera positions | Unique panorama IDs on 22 camera streets, including approaches beyond the visible road. |
-| 436 street-level presets | [places.json](places.json) has 437 entries including the overhead option `From above` at index 4. |
-| 17,132 directed reference rows | 14,392 recorded angles, 1,206 review angles, 1,083 additional angles, 436 named views and 15 level measurement frames. |
-| 3,848 distinct Maps URLs | A single URL can support many features. There are 3,906 distinct model view strings since wide Google links are capped at 100° horizontally. |
-| 515 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
+| 448 street-level presets | [places.json](places.json) has 449 entries including the overhead option `From above` at index 4. |
+| 17,850 directed reference rows | 15,061 recorded angles, 1,261 review angles, 1,065 additional angles, 448 named views and 15 level measurement frames. |
+| 3,896 distinct Maps URLs | A single URL can support many features. There are 3,957 distinct model view strings since wide Google links are capped at 100° horizontally. |
+| 530 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
 | 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
-| 1,340 fitted individual points | [38 measurement files](measurements/) with 9,789 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
-| 662 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
+| 1,495 fitted individual points | [49 measurement files](measurements/) with 10,458 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
+| 671 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 
 The grade and point fits describe consistency between views. Street View imagery can contain stitching errors, changing dates, moving objects and privacy blurs. Camera heights vary. An estimate with three decimal places carries that precision for repeatable joins, with no implication of millimetre accuracy. No measured property lines, floor plans or survey controls support the model. Interiors, inaccessible rear areas and hidden roof faces are outside the reliable coverage. The project cannot substantiate an inch-by-inch match.
 
@@ -146,9 +161,9 @@ The grade and point fits describe consistency between views. Street View imagery
 
 The [JavaScript entry point](src/main.js) creates a Three.js scene, perspective camera and WebGL renderer. The [scene assembly](scene.js) builds the district in shared street coordinates. Small [geometry helpers](geometry.js) create the posts, boards, faces, rails, panes and fittings. The [batching code](batches.js) groups these parts spatially to reduce draw calls and keeps enough ownership data to find the source of a selected surface.
 
-Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [541 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.11.0 light data covers 3,158 geometry cells and 11,882,900 vertex samples.
+Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [541 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.12.0 light data covers 3,189 geometry cells and 12,244,760 vertex samples.
 
-The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 27 crossings, 68 bends, 3,329 swept paths and 21,452 driving samples, with 548 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
+The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 27 crossings, 68 bends, 3,329 swept paths and 21,628 driving samples, with 565 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
 
 ## Project history
 
@@ -162,5 +177,6 @@ The [navigation grid](navGrid.js) describes walkable space and road connections 
 | [3.9.0](https://github.com/shahrdazri-ctrl/PEI/commit/1ad499f2fea6b846a0fab5073ea3dde542805f28) | 250 named street-level views, the expanded Pond and Fitzroy studies and a test for opening the portable build offline. |
 | [3.10.0](https://github.com/shahrdazri-ctrl/PEI/commit/b87529d3f5e19b131dbd7e23f16039a2116ec853) | 425 named views, the slope to Cumberland, the crossing, Hashem’s, the college lot and detailed vegetation. |
 | [3.11.0](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) | 436 named views, the ADL office, rebuilt lighting and links to the latest sources. [Download this exact HTML](https://github.com/shahrdazri-ctrl/PEI/raw/40b0fb459e9585859430a834085dbf7514357105/Charlottetown/Charlottetown.html). |
+| [3.12.0 geometry](https://github.com/shahrdazri-ctrl/PEI/commit/3ca9db3c5deccc7e7ac166015fe9afade8c9c53e) | Three ADL window banks, the loading yard, the stone return and another 41.5 m on Weymouth. |
 
-[Full commit history](https://github.com/shahrdazri-ctrl/PEI/commits/main/) · [Reference workflow](README.md#adding-a-location) · [Handoff and release checks](HANDOFF.md#release-checklist) · [First unfinished angle](https://www.google.com/maps/@?api=1&map_action=pano&pano=DRyEcBTgyutilY5xygO3WQ&heading=328&pitch=1&fov=94.96)
+[Full commit history](https://github.com/shahrdazri-ctrl/PEI/commits/main/) · [Reference workflow](README.md#adding-a-location) · [Handoff and release checks](HANDOFF.md#release-checklist) · [Next view on Weymouth](https://www.google.com/maps/@?api=1&map_action=pano&pano=SYhIuyoFsfW3aXtt19BUaA&heading=317&pitch=-3&fov=100)
