@@ -1,10 +1,16 @@
 # Charlottetown in Three.js
 
-[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.21.0](https://github.com/shahrdazri-ctrl/PEI/raw/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc/Charlottetown/Charlottetown.html)
+[Single-file field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](PROJECT.md) · [Agent handoff](HANDOFF.md) · [Next block](continuation/README.md) · [55 ADL and Longworth views](continuation/Photos.md) · [Download 3.22.0](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html)
+
+**Version 3.22.0** connects the Holland College service lane to the rest of the streets. Press **M**, choose **Weymouth parking strip south of Kent**, then press **C**. Drive downhill to the lights, turn left onto Grafton and follow the slope to Cumberland. Turn left into the college lane. Look for the white shipping door, two green charging symbols and the short pickup row beside the fence. The hoops at Kent still keep cars off the pedestrian mall.
+
+On foot, search for **Glass bus shelter below the second arch**. Walk uphill through the steel rails to the landing and look back across the crossing. The western college lawn and the buildings around the lights remain unfinished.
+
+[Drive to the loading court](PROJECT.md#driving-to-the-college-on-grafton) · [Street observations](measurements/graftonWest.json) · [Next steps](HANDOFF.md)
 
 **Version 3.21.0** follows two walks into Holland College. Press **M**, search for **Directory by the grass verge**, and walk between the hoops toward the red WELCOME banner. At the fork, turn left to climb to the science door or continue downhill to the service lane. Across campus, search for **Look through to the courtyard door** and follow the path around the cart.
 
-To drive the service lane, walk through the second pair of hoops, stand on the asphalt to the right of the dark crossover, point along the lane and press **Shift+C**. The lane extends about 47 m. The barrier keeps cars off the crossing. The far end still needs a street connection.
+To drive the service lane, walk through the second pair of hoops, stand on the asphalt to the right of the dark crossover, point along the lane and press **Shift+C**. The first 47 m lead to the pickup court. The barrier keeps cars off the crossing. In 3.22.0 the far end reaches Grafton.
 
 At the four-way stop on Orlebar and Gerald, pressing **C** now gives the front bumper more room to swing past the wooden pole and the red pipes. **Shift+C** keeps the exact position and heading.
 
@@ -109,7 +115,7 @@ On a touch screen, drag to look and use the on-screen pad and pedals. Tap the co
 
 ## What is modeled
 
-The current build has 6.046 km of connected routes on twenty-one streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
+The current build has 6.456 km of connected routes on twenty-two streets. These are lengths along the model’s road centre lines, rounded to the nearest metre. Maloney Drive runs from Queen Street to the far parking area. Several of the other streets continue past the boundaries of the model.
 
 | Road | Modelled length | Road | Modelled length |
 | --- | ---: | --- | ---: |
@@ -121,13 +127,13 @@ The current build has 6.046 km of connected routes on twenty-one streets. These 
 | Hillcrest Avenue | 115 m | Upper Hillsborough Street | 388 m |
 | Euston Street | 141 m | Hillsborough Street | 208 m |
 | Fitzroy Street | 368 m | Ole King Square | 158 m |
-| Weymouth Street | 223 m | Cumberland Street | 148 m |
+| Weymouth Street | 342 m | Cumberland Street | 225 m |
 | Kent Street | 385 m | Orlebar Street | 185 m |
-| Edward Street | 73 m | | |
+| Edward Street | 73 m | Grafton Street | 214 m |
 
 Try searching for **Geneva**, **MacQueen**, **Pizza**, **Hillcrest** or **Pond** in the map. On Upper Hillsborough, follow **Island Petroleum tanker**, **Green fire escape** and **Turquoise door and flag** south to the **Euston corner shop**. Cross Euston to reach **Mansard at Hillsborough** and **Cedar row**. Farther along Hillsborough, **Twin black doors** and **Parking courtyard** show the two sides of the street. Continue to **Charcoal dormer and maple**, then turn around to see **Red veranda**. Beyond it, **Brick lodge** and **Hipped roof and dormer** face the grey house above the iron fence. Look for **Oval window above the bay** and **Curved veranda** to see two sides of that house. At **The Fitzroy stop**, turn right for the westbound one-way street or continue across. On Fitzroy the car starts facing west, whichever way you were looking. Search for **Wreath** to return to 225 Euston. There are gaps in the buildings on Upper Prince. The area behind a privacy blur on Walthen has been left open. The city is incomplete. Street ends and bare terrain mark places outside the current work.
 
-The project records 599 distinct Google Street View positions and 680 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
+The project records 637 distinct Google Street View positions and 752 named street-level views. The position list includes observations at the ends of streets, including Allen, Gay, Orlebar and Elm Lane, where road modelling is still in progress. Layout and visible geometry come solely from direct Street View observation. [Camera-positions.csv](Camera-positions.csv) lists local coordinates and links to the panoramas. Google’s comparison viewer loads the photographs online. All supplied preview images are renders of the model. Access and available panoramas can change.
 
 The [Pond Street photo table](street-view/pond-street.csv) follows the road on both sides of Queen. At the **Solar crossing at Queen and Pond**, turn toward **White garage and chain link** and **15 Pond Street**. Around the bend, try **Community mailboxes on Pond** and **Twin gables on Pond**. Turn to **Pond wing and wooden ramp** or **Black stairs on the gable end** to see the additions on opposite sides. Continue to **School zone on Pond** and the stop at Spring Park Road. The road is connected, with gaps still to fill in the surrounding buildings.
 
@@ -334,7 +340,8 @@ probes.py samples the modeled scene for approximate local reflections. Each outp
 - `npm run test:vehicles` checks both versions of each car mesh for finite vertices, wheel pivots, road clearance, valid triangles and consistent proportions.
 - `npm test` checks Street View references, vehicles, routes and traffic. `node qa/topology.js` checks the driveable centre lines, junctions, turns and parked vehicles. Each bend must have a continuous clear arc with a metre of steering room on either side. The test samples offsets at 25 cm intervals. Add `--bounds` to inspect adjoining building volumes.
 - Run `node qa/topology.js --pavement` to locate disconnected pavement. [The scan](qa/pavement.js) follows the centre of the car from Queen Street on the same 20 cm grid as the surface query. It reports approximate world coordinates for isolated patches of at least 5 m². The second comparison shows which patches connect when parked cars are removed in the test. A narrow gap can admit a single point while blocking a turning vehicle. Check the whole vehicle before clearing a report.
-- Run `python3 qa/exercise.py --test sciencewalk mallwalk courtwalk collegeyard` to check both campus walks, the upper science approach, two directions beside the parked crossover and separate stops at the vehicle and the barrier. The service lane is separated from the street by the hoops. Use `python3 qa/exercise.py --test gerald` for the four starts near the utility pole. The road tests include 870 powered turns with early, normal and late steering.
+- Run `python3 qa/exercise.py --test weygrafton grafton graftonsteps learning collegeapron collegeyard` for the connection from Kent, the crossing, the steps and the pickup and charging courts. The 966 powered turns include early and late steering. Use `node qa/topology.js --pavement` to scan the pavement from Queen Street.
+- Run `python3 qa/exercise.py --test sciencewalk mallwalk courtwalk collegeyard` to check both campus walks, the upper science approach, two directions beside the parked crossover and separate stops at the vehicle and the barrier. The hoops keep cars off the walking route to Kent. Use `python3 qa/exercise.py --test gerald` for the four starts near the utility pole. The road tests include 966 powered turns with early, normal and late steering.
 - In 3.20.0 the 1,060.6 m² construction site is separated by the photographed barriers. Run `python3 qa/exercise.py --test works cedar park` to drive within the site, reverse away from the gate on Kent and walk through the park entrance. The scan also flags eight patches that connect in a test without parked vehicles. The largest is 25.4 m² behind a parked vehicle at Ole King Square. The finer grid finds the narrow passage between the duplexes on Upper Hillsborough. A separate test drives the car both ways along the gravel and checks collisions with each wall. Flower beds, a fenced stair path and soil have explicit surface tags so that sharing an asphalt or aggregate texture no longer makes them parking.
 - Run `python3 qa/exercise.py --size 800x465 --test summer orlebar gerald` on a study build to repeat the uphill starts, door stops, reversals and 48 powered turn trials. Check the [gravel and asphalt weights](yardShader.js) if a visible driveway fails the [surface test](navGrid.js).
 - `node qa/junctions.js 1800` simulates 30 minutes of traffic and pedestrian movement. It checks for overlaps, stalls and obstacles along the authored routes.
