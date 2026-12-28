@@ -9,7 +9,7 @@ const campusCuts=[cumberlandSouth.at(-1),[166.4,304.49,313.34],[176,304.36,313.2
  seed=147120
  const road=curvingRoad(q,campusCuts.map(([z,a,b])=>[z,-b,-a]),0xb4aba6,.0331,[false,false])
  road.walk(0,157.329,241.37,1.25,[[178.36,182.28],[188.18,192.08],[235,241.5]],[[230,235.2]])
- road.walk(1,157.329,241.37,1.31,[[168,173],[238,241.5]])
+ road.walk(1,157.329,241.37,1.31,[[167.64,170.58],[172.11,182.92],[238,241.5]])
  // Ragged asphalt edges and small aggregate repairs beside the concrete.
  for(let side of [0,1])for(let z=157.38;z<237.7;z+=.21){
   const a=-road.edge(z,side+1),s=side?1:-1,w=range(.26,.61)
@@ -21,13 +21,55 @@ const campusCuts=[cumberlandSouth.at(-1),[166.4,304.49,313.34],[176,304.36,313.2
   const end=z<184?335.5:339.31
   for(let i=0;i<23;i++)patch(p,x+(i+.5)*(end-x)/23,z+l/2+(z<184?.033:.075)*i,(end-x)/23+.01,l,0xa89e96,'lot',.105)
  }
- for(let [x,z,l] of [[303.08,168.27,3.32],[303,176.6,5.1]])patch(p,x-5.13,z,10.26,l,0xa69d95,'lot',.056)
- for(let [x,z] of [[302.69,158.3],[302.39,178.4],[302.18,201.1],[302.02,231.3],[313.66,187],[312.947,234.277]]){
-  utility(p,x,z,x>310?8.41:10.78,false,z===201.1)
+ // The two sloping entrances now share the fitted surface in cumberlandCourt.
+ for(let [x,z] of [[301.888,202.633],[302.02,231.3],[313.66,187],[312.947,234.277]]){
+  utility(p,x,z,x>310?8.41:10.78,false,z===202.633)
  }
- for(let [x,z,a,b] of [[302.69,158.3,302.39,178.4],[302.39,178.4,302.18,201.1],[302.18,201.1,302.02,231.3],[313.66,187,312.947,234.277]]){
+ for(let [x,z,a,b] of [[301.888,202.633,302.02,231.3],[313.66,187,312.947,234.277]]){
   for(let y of x>310?[4.27]:[6.69,8.37,9.61,10.31])serviceLine(p,[x,y,z],[a,y,b],.56,.019)
  }
+ // No intermediate pole on the lawn at 161. Carry the conductors
+ // straight back to the crossarm at the Fitzroy corner.
+ const pole=group(302.398,0,170.611,pi/2,p)
+ post(pole,0,5.674,0,.136,11.348,0xa79a83,'barkpole')
+ post(pole,0,.832,0,.143,1.622,0xe5e3d8)
+ post(pole,-.141,4.652,.085,.033,9.195,0xcdcbc0)
+ for(let y of [1.41,2.731,4.053,5.335,7.143,9.092])post(pole,0,y,0,.152,.038,iron)
+ box(pole,0,2.198,.152,.333,.381,.034,white)
+ decal(pole,0,2.231,.175,.263,.268,'Ⓟ','#e7e5df','#aa2a26')
+ beam(pole,[-.085,2.324,.182],[.085,2.14,.182],.015,0xb7231b)
+ for(let s of [-1,1])decal(pole,s*.119,2.056,.173,.067,.069,s<0?'←':'→','#e7e5df','#151419')
+ box(pole,0,11.124,.617,.096,.122,1.675,0x928f85)
+ for(let k=0;k<3;k++){
+  const u=.754*k
+  post(pole,0,11.329,u,.049,.207,iron)
+  for(let y of [11.293,11.342,11.397])post(pole,0,y,u,.071,.031,0x938978)
+  const pt=[302.398+u,11.384,170.611]
+  serviceLine(p,[303.345+(k-1)*.963,10.257+(k-1)*.034,130.915-(k-1)*.05],pt,.76,.012)
+  serviceLine(p,pt,[301.888,10.31-k*.147,202.633],.578,.012)
+ }
+ for(let y of [5.57,5.84,6.481,8.773]){
+  serviceLine(p,[303.114,y+.326,131.171],[302.398,y,170.611],.776,.018)
+  serviceLine(p,[302.398,y,170.611],[301.888,y+.129,202.633],.582,.018)
+ }
+ for(let y of [5.492,5.781])for(let u of [-.363,.59]){
+  part(pole,new T.TorusGeometry(.141,.01,4,17),u,y,.077,1,.77,1,iron)
+ }
+ post(pole,0,9.436,.484,.287,.905,0xbebfb9)
+ for(let y of [8.989,9.886])post(pole,0,y,.484,.316,.049,0x999b96)
+ for(let s of [-1,1]){
+  post(pole,s*.14,10.014,.46,.056,.217,0x6f6258)
+  serviceLine(p,[302.858,10.119,170.611-s*.14],[302.398,11.351,170.611],.389,.009)
+ }
+ for(let j=0;j<11;j++){
+  const pt=t=>[0,7.681+.655*Math.sin(t*pi/2),.087+2.252*t]
+  beam(pole,pt(j/11),pt((j+1)/11),.038,0x9e9c96)
+ }
+ box(pole,0,8.292,2.389,.319,.149,.636,0x97988f)
+ box(pole,0,8.21,2.389,.266,.044,.558,0xefe8cc,'lamp')
+ luminaire(pole,0,8.024,2.389)
+ beam(p,[299.703,.121,170.966],[302.398,9.17,170.611],.011,iron)
+ beam(p,[299.703,.121,170.966],[300.304,2.123,170.887],.028,0xcea65a)
  for(let z of [230.21,233.14]){
   let b=group(313.11,.02,z,-.32,p)
   for(let i of [-1,1])for(let j of [-1,1])beam(b,[i*.8,.02,j*.38],[i*.8,.84,0],.046,0xdfd7c7)

@@ -175,6 +175,39 @@ for(let x=308;x<=332;x+=.25){
  checkDrive('College side drive',x,190.12+.07*(x-314),Math.PI/2)
  checkDrive('Between the maples',x,180.34+.03*(x-314),Math.PI/2)
 }
+// Sweep both approaches to the two sloping drives across from the hall.
+// Check actual wheel locations, not only the centre of the body.
+const courtCars=cars.filter(car=>car.modelFile==='cumberlandCourt.js')
+if(courtCars.length!==4)throw Error('Missing parked vehicle in the Cumberland court')
+for(const car of courtCars){
+ const [,width,,length]=designs[car.kind]
+ for(let u of [-1,1])for(let v of [-1,1]){
+  const tyre=new T.Vector3(u*width*.845,0,v*length/2).applyMatrix4(car.q.matrixWorld)
+  const gap=tyre.y-localBank(tyre.x,tyre.z)
+  if(!Number.isFinite(gap)||Math.abs(gap)>.047)throw Error('Cumberland tyre gap '+gap+' at '+tyre.toArray())
+ }
+}
+// The gravel drive stops at the white hatch. The court continues past
+// the bins, between the grey wall and both parked cars to the rear.
+for(const z of [168.53,168.946,169.289,178.52,179.21,180.52,181.63,182.09]){
+ for(let sign of [-1,1])for(let j=0;j<=60;j++){
+  const a=Math.PI*j/120
+  checkDrive('Cumberland curb return',303.03+5.43*Math.cos(a),z+sign*5.43*(1-Math.sin(a)),-Math.PI/2+sign*(Math.PI/2-a))
+ }
+ for(let x=306.9;x>=(z<170?299.49:274.1);x-=.11){
+  for(let dir of [-1,1])checkDrive('Cumberland sloped drive',x,z,dir*Math.PI/2)
+ }
+}
+for(let x=275;x>268.45;x-=.13)checkDrive('Back court',x,179.17,-Math.PI/2)
+for(let [x,z] of [[302.398,170.611],[299.2,176.11],[293.05,169.21],[282.74,173.54],[292.03,184.638],[290,157.901]]){
+ checkDrive('Cumberland obstacle',x,z,-Math.PI/2,false)
+}
+for(let [end,z] of [[297.95,162.595],[296.561,190.229],[297.01,196.381]]){
+ for(let x=302.83;x>end;x-=.1){
+  const pos=axis(euston,x,z)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked Cumberland walk '+x+' '+z)
+ }
+}
 // Sweep both arms past the curb returns and the diagonal bay flare.
 for(let x=132;x<=186;x+=.25){
  for(let z of [242.74,244.07,245.96,247.32,249.79])checkDrive('Kent loop',x,z,Math.PI/2)

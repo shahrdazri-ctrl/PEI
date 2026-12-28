@@ -164,6 +164,35 @@ with sync_playwright() as pw:
         print('164 Weymouth approach and hatchback clearance',result,flush=True)
         assert result[0] and result[1]<.02 and 1.54<result[2]<2.09
         assert result[3]==0 and result[4]>2 and result[5]<-3
+    if 'court' in args.test or 'drive' in args.test:
+        # Take the clear path behind 151, returning around the bins.
+        # At 161 the white car occupies the rest of the gravel strip.
+        for X,Z,frames,lane in [(-521.62491,888.23867,91,'court'),
+                                (-522.907315,888.660516,91,'van'),
+                                (-511.914768,885.044566,46,'gravel')]:
+            result=run("""const [X,Z,n]=arg
+              st.lookAt(X,Z,226.791612)
+              st.enterCar()
+              const a=st.status()
+              for(let i=0;i<n;i++)st.step(.05,1,0,false)
+              const b=st.status()
+              for(let i=0;i<18;i++)st.step(.05,0,0,true)
+              const c=st.status()
+              for(let i=0;i<(n>50?119:34);i++)st.step(.05,-1,0,false)
+              const d=st.status()
+              st.exitCar()
+              return [a.driving,Math.hypot(a.x-X,a.z-Z),Math.hypot(b.x-X,b.z-Z),
+                b.speed,Math.hypot(c.x-X,c.z-Z),c.speed,Math.hypot(c.x-d.x,c.z-d.z),d.speed]""",[X,Z,frames])
+            print('Cumberland', lane,result,flush=True)
+            assert result[0] and result[1]<.02 and result[5]==0
+            if lane!='gravel':
+                assert result[2]>28 and result[3]>7 and result[6]>26 and result[7]<-5
+                # The same braking run alongside the van and directly
+                # into its rear corner must produce different stops.
+                if lane=='court': assert 30<result[4]<32
+                else: assert 28.85<result[4]<29.4
+            else:
+                assert 2.93<result[2]<3.51 and result[3]==0 and result[6]>3 and result[7]<-4
     if 'kent' in args.test or 'drive' in args.test:
         # A drive apron and a parking space can be inside the corridor's
         # nominal width. Preserve the selected position and direction.
