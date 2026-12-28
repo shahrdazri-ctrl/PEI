@@ -2,6 +2,7 @@
 // vehicles and the drivable centre line. No imagery or network is required.
 import {parkingIndex} from '../parkingIndex.js'
 import turns from './turns.js'
+import {createRoadGrade} from '../src/roadGrade.js'
 import pavement from './pavement.js'
 import fs from 'node:fs'
 import * as T from 'three'
@@ -188,6 +189,40 @@ for(let [x,curb,end,side] of [[397.79,254.27,267.918,1],[406.351,254.27,267.91,1
 }
 for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
  checkDrive('Kent turn to apron',397.79+dx,z,Math.PI)
+// Compare the graded triangles under the parking lines. A single plane
+// spanning both curbs can cover the paint where the loading drive rises.
+{
+ const grade=createRoadGrade(JSON.parse(fs.readFileSync('assets/fitzroy-grade.json')))
+ const road=[],paint=[]
+ root.traverse(o=>{
+  const {geo,m,modelFile}=o.userData
+  if(modelFile!=='kentEast.js'||!geo||!['road','mark'].includes(m))return
+  const vertices=Array.from({length:geo.attributes.position.count},(_,i)=>{
+   const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
+   q.y+=grade.at(q.x,q.z)
+   return q
+  })
+  const ix=geo.index.array
+  for(let i=0;i<ix.length;i+=3)
+   (m==='road'?road:paint).push([vertices[ix[i]],vertices[ix[i+1]],vertices[ix[i+2]]])
+ })
+ let minimum=Infinity
+ for(let [u,v] of [[396.187,251.611],[411.274,252.546]]){
+  for(let dx of [-.051,.051])for(let j=0;j<=15;j++){
+   const [x,z]=axis(euston,u+dx,v+j*.113)
+   const ray=new T.Ray(new T.Vector3(x,3,z),new T.Vector3(0,-1,0)),hit=new T.Vector3()
+   function top(triangles){
+    let y=-Infinity
+    for(const [a,b,c] of triangles)if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y)
+    if(!Number.isFinite(y))throw Error('No Kent surface at '+[u+dx,v+j*.113])
+    return y
+   }
+   minimum=Math.min(minimum,top(paint)-top(road))
+  }
+ }
+ if(minimum<=0)throw Error('Kent parking lines below asphalt '+minimum)
+ console.log('Kent parking paint minimum clearance',minimum)
+}
 // Follow both sides of the pickup and stop at the actual door and bins.
 for(let [x,z] of [[397.79,268.313],[400.02,261.616],[403.868,263.662],[408.919,257.615],[406.351,269.047]]){
  for(let yaw of [0,Math.PI])checkDrive("Science wing obstacle",x,z,yaw,false)
