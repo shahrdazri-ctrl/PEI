@@ -242,6 +242,16 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE ghizSigns
 // INCLUDE ghizGarden
 // INCLUDE ghizGrove
+// INCLUDE edwardCedar
+// INCLUDE edwardCedarRoof
+// INCLUDE edwardCedarSash
+// INCLUDE edwardCedarDoors
+// INCLUDE edwardCedarSteps
+// INCLUDE edwardCedarPlant
+// INCLUDE edwardCedarGarden
+// INCLUDE edwardCedarConcrete
+// INCLUDE edwardCedarDrive
+// INCLUDE kentLattice
 // INCLUDE kentLoading
 // INCLUDE kentWestRoad
 // INCLUDE kentParking

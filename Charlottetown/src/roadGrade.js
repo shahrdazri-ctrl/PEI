@@ -54,6 +54,10 @@ export function createRoadGrade(profile){
    const north=ramp((u-438)/13)*(1-ramp((u-470)/17))*ramp((v-181)/7)*(1-ramp((v-237.3)/4.2))
    const t=Math.max(0,241.58-v)
    lawn+=north*(-5.008+.0025*t+.00047*t*t-.009*(u-459)-lawn)
+   // The cellars at 47 and 49 Edward are almost at lawn level.
+   // Fall to the concrete treads and ease out before the sidewalk.
+   const steps=ramp((u-437)/4.8)*(1-ramp((u-451.77)/2.55))*ramp((v-217.1)/2.63)*(1-ramp((v-234.38)/5.96))
+   lawn+=steps*(-3.881-lawn)
    const south=ramp((u-449.611+.012*(v-257.237))/1.67)*(1-ramp((u-469)/14))*ramp((v-250)/14)*(1-ramp((v-355)/19))
    const along=Math.min(83,Math.max(0,v-265)),across=Math.min(11,Math.max(0,u-453))
    lawn+=south*(-4.974-.027*across-along*(.008-.00078*across)-lawn)
@@ -81,6 +85,7 @@ export function createRoadGrade(profile){
  for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  for(const file of ['kentScienceEast.js','kentHopper.js'])datum.set(file,height(end)-4.18)
  datum.set('kentResidence.js',height(end)-5.23)
+ for(const file of ['edwardCedar.js','edwardCedarRoof.js','edwardCedarSash.js','edwardCedarDoors.js','edwardCedarSteps.js','edwardCedarPlant.js'])datum.set(file,height(end)-5.12)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -161,6 +166,8 @@ export function createRoadGrade(profile){
     float north=smoothstep(438.,451.,u)*(1.-smoothstep(470.,487.,u))*smoothstep(181.,188.,v)*(1.-smoothstep(237.3,241.5,v));
     float tail=max(0.,241.58-v);
     lawn=mix(lawn,-5.008+.0025*tail+.00047*tail*tail-.009*(u-459.),north);
+    float steps=smoothstep(437.,441.8,u)*(1.-smoothstep(451.77,454.32,u))*smoothstep(217.1,219.73,v)*(1.-smoothstep(234.38,240.34,v));
+    lawn=mix(lawn,-3.881,steps);
     float south=smoothstep(449.611,451.281,u+.012*(v-257.237))*(1.-smoothstep(469.,483.,u))*smoothstep(250.,264.,v)*(1.-smoothstep(355.,374.,v));
     float span=clamp(u-453.,0.,11.);
     lawn=mix(lawn,-4.974-.027*span-clamp(v-265.,0.,83.)*(.008-.00078*span),south);

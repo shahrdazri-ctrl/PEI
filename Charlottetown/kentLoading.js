@@ -46,15 +46,25 @@
  }
  for(let x of [397.548,408.593,442.785]){
   const z=x>440?240.33:239.891,no=x>440
-  post(p,x,no?1.125:1.241,z,.024,no?2.246:2.481,0x858574)
-  const q=group(x,no?1.889:2.294,z+.048,no?0:.194,p)
+  post(p,x,no?1.216:1.241,z,.024,no?2.432:2.481,0x858574)
+  const q=group(x,no?2.221:2.294,z+.048,no?0:.194,p)
   if(!no)q.scale.set(.642,.705,1)
+  else{
+   q.scale.set(1.103,.766,1)
+   for(let y of [.43,1.081,1.567])post(p,x,y,z,.026,.036,0xb42b22)
+   for(let j=0;j<29;j++)post(p,x,.134+.061*j,z+.024,.007,.006,iron).rotation.x=pi/2
+  }
   box(q,0,0,0,.379,.594,.027,0x999790)
   sign(q,0,0,.02,.36,.581,'#f7f5ef',(g,t)=>{
    g.strokeStyle=no?'#bf4137':'#217962';g.lineWidth=.023
    g.beginPath();g.arc(.18,.166,.129,0,tau);g.stroke()
    t('P',.18,.167,.161,.128,'#252527')
-   if(no){g.beginPath();g.moveTo(.093,.06);g.lineTo(.26,.259);g.stroke()}
+   if(no){g.beginPath();g.moveTo(.093,.06);g.lineTo(.26,.259);g.stroke()
+    t('HERE TO CORNER',.155,.478,.037,.239,'#2d3033')
+    g.fillStyle='#333539'
+    g.fillRect(.285,.465,.039,.031)
+    g.beginPath();g.moveTo(.346,.48);g.lineTo(.316,.448);g.lineTo(.316,.511);g.fill()
+   }
    else{
     t('15 min',.18,.393,.074,.244,'#292929','normal')
     const s=x>400?-1:1

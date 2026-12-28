@@ -7,6 +7,7 @@ import pavement from './pavement.js'
 import fs from 'node:fs'
 import * as T from 'three'
 import {geometrySection, include} from '../sourceFiles.js'
+const terrain=createRoadGrade(JSON.parse(fs.readFileSync('assets/fitzroy-grade.json')))
 const content=name=>fs.readFileSync(name+'.js','utf8')
 const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).join('\n')+
  // Signs and wall artwork are pickable Three.js planes. Keep their
@@ -28,7 +29,7 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
  '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','"use strict";\n'+src)(T)
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -326,6 +327,35 @@ for(let [x,z,u,v] of [[416.65,256.58,416.65,271.64],[416.65,271.64,415.81,290.33
 for(let [x,z] of [[449.151,263.862],[449.13,279.12],[448.38,328.62],[416.451,298.581],[421.452,279.919]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing residence obstacle at '+[x,z])
 }
+// The narrow paved spur is distinct from the apron. A full-size car
+// can approach the lattice then reverse. The crossover at the tree
+// must leave a continuous route to the loading yard.
+for(let [x,end] of [[433.88,220.6],[440.253,235.581]]){
+ for(let z=242.41;z>end;z-=.075)for(let yaw of [-.049,0,.049]){
+  checkDrive('Kent rear access',x,z,yaw)
+  checkDrive('Kent backing out',x,z,yaw+Math.PI)
+ }
+}
+// At the last few centimetres the west bumper reaches the oblique
+// fence first. Compare both directions against the actual polygons.
+{
+ const [u,v]=axis(euston,440.253,235.36)
+ const nearby=all.filter(q=>Math.hypot(q.x-u,q.z-v)<q.a+q.b+4)
+ let clear=0,blocked=0
+ for(let i=-16;i<=16;i++)for(let j=-26;j<=26;j++){
+  const t=i*.009,z=235.36+j*.01,[X,Z]=axis(euston,440.253,z),yaw=t-euston.rotation.y
+  const car={x:X,z:Z,ca:Math.cos(yaw),sa:-Math.sin(yaw)}
+  const open=!nearby.some(q=>driverOverlap(car,q))
+  if(open)clear++
+  else blocked++
+  for(let a of [t,t+Math.PI])checkDrive('Kent lattice',440.253,z,a,open)
+ }
+ if(!clear||!blocked)throw Error('Missing Kent gate contact transition')
+ console.log('Lattice corner',clear,'clear poses and',blocked,'actual contacts')
+}
+for(let [x,z] of [[436.392,233.269],[440.431,234.224],[433.785,220.027]]){
+ checkDrive('Crossover, lattice or fence',x,z,0,false)
+}
 // Beside the refrigerated trucks the lane opens in front of a second
 // loading door. Drive across the pad and back up the far side.
 for(let x=426.211;x<433.8;x+=.112){
@@ -433,6 +463,17 @@ for(let x=314.52;x<326.064;x+=.109){
 }
 for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
+}
+// All three entrances on the cedar duplex should have an unbroken
+// climb from the sidewalk or the rear walk, including the lawn break.
+for(let [x,z,dx,dz,n] of [[455.139,233.02,-.031,0,131],[455.139,222.78,-.031,0,131],[442.819,234.137,0,-.031,64]]){
+ let last
+ for(let i=0;i<=n;i++){
+  const pt=axis(euston,x+i*dx,z+i*dz),y=terrain.at(...pt)+localBank(...pt)
+  if(!canVisit(...pt)||meets(...pt)||Math.abs(y-last)>.244)throw Error('Edward stair '+[x,z,i,y,last])
+  last=y
+ }
+ if(localBank(...axis(euston,x+n*dx,z+n*dz))<.56)throw Error('Missing cedar landing '+z)
 }
 // Reach the glazed doors from Kent and climb the eastern platform.
 // Approach both doors without crossing the rail. Reach the dock from

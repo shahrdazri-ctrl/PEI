@@ -349,6 +349,42 @@ with sync_playwright() as pw:
             assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
             assert b[1]>6 and b[2]>6 and 11<end[1]<13 and end[2]==0
             assert back[1]<end[1]-8 and back[2]<-5
+    if 'cedar' in args.test or 'drive' in args.test:
+        # Take both paved branches. Check actual impact and reverse,
+        # including the parked car, without a lane snap on entry.
+        for lane,lo,hi in [(433.88,19,21),(436.396,4,6),(440.253,4,6)]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253),v=240.157
+              const X=-445.95+c*arg+s*v,Z=544.9-s*arg+c*v
+              st.lookAt(X,Z,316.791612)
+              st.enterCar()
+              const pos=()=>{const {x,z,speed}=st.status()
+                return [(x-X)*c-(z-Z)*s,(X-x)*s+(Z-z)*c,speed]}
+              const a=pos()
+              for(let i=0;i<91;i++)st.step(.05,1,0,false)
+              const b=pos()
+              for(let i=0;i<26;i++)st.step(.05,-1,0,false)
+              const back=pos()
+              st.exitCar()
+              return [a,b,back]""",lane)
+            print('Kent gate',lane,result,flush=True)
+            a,b,back=result
+            assert max(abs(p[0]) for p in result)<.02 and abs(a[1])<.02
+            assert lo<b[1]<hi and b[2]==0
+            assert back[1]<b[1]-1 and back[2]<-2
+    if 'cedar' in args.test or 'walk' in args.test:
+        for u,v,x,z in [(455.48,233.01,451.101,233.01),(455.48,222.78,451.11,222.78),
+                        (442.819,237.11,442.819,232.161)]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const path=arg.map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+              st.lookAt(...path[0],245)
+              return [path[1],path[0]].map(([x,z])=>{
+                const a=st.status()
+                st.checkMove(a.z-z,x-a.x)
+                const b=st.status()
+                return Math.hypot(x-b.x,z-b.z)
+              })""",[[u,v],[x,z]])
+            print('Edward stair',u,v,result,flush=True)
+            assert max(result)<.023
     if 'park' in args.test or 'walk' in args.test:
         # Move from the asphalt through both sets of posts using the
         # player controller. Walk the same path back to the crossing.

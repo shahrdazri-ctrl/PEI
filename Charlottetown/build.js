@@ -12,6 +12,7 @@ const store=process.env.SCENE_CACHE||'.cache'
 if(writeGeo){
  fs.mkdirSync(store,{recursive:true})
  const raw=include(base.split('// Graphics only')[0]+
+  "import {createRoadGrade} from './src/roadGrade.js'; import profile from './assets/fitzroy-grade.json'; const terrain=createRoadGrade(profile);\n"+
   'function label(){} function sign(){} function decal(){} \n'+
   geometrySection(base)+
   '\nfinish(globalThis.meshWrite);globalThis.plantWrite(sprays)')

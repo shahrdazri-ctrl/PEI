@@ -178,3 +178,11 @@ for(let [x,z,y] of [[471.892,260.5,-2.714],[474.203,258.601,-2.689],
  [477.772,266.437,-2.697],[479.986,264.308,-2.697]]){
  near(actual(x,z)-actual(end)+2.56+.039,y,.02)
 }
+
+// Follow the bank at the cellar windows, the bottom treads and
+// the sidewalk at the foot of 47. Keep the upper sashes level.
+for(let [u,v,y] of [[450.61,234.47,-1.322],[452.659,232.96,-1.605],
+ [452.75,222.81,-1.604],[454.34,233,-2.35],[452.39,219.63,-1.441]]){
+ near(actual(u,v)-actual(end)+2.56,y,.006)
+}
+for(let f of ['','Roof','Steps','Doors','Sash','Plant'])near(terrain.floor('edwardCedar'+f+'.js'),actual(end)-5.12)
