@@ -33,7 +33,7 @@ const cumberlandSouth=[
    for(let k=0;k<n;k++)face(p,[edge(k,a,c),edge(k+1,a,c),edge(k+1,b,d),edge(k,b,d)],colour,'road')
   }
  }
- northSouth(cumberlandNorth,0xa19892)
+ // INCLUDE cumberlandWorkGrade
  northSouth(cumberlandSouth,0xaea6a4)
  curvingRoad(p,fitzroyAfter,0xb2aaa7,.0339,[false,false])
  // INCLUDE fitzroyJunctionPatches
@@ -71,5 +71,9 @@ const cumberlandSouth=[
  // INCLUDE cumberlandNorthPost
  // INCLUDE cumberlandNorthBed
  // INCLUDE cumberlandNorthBins
+ // INCLUDE cumberlandWorkWalk
+ // INCLUDE cumberlandWorkRails
+ // INCLUDE cumberlandWorkTools
+ // INCLUDE cumberlandWorkSign
  seed=save
 }

@@ -75,7 +75,7 @@
    const extend=(b,a,d,h)=>b.clone().add(v(Math.sin(a)*d,h,Math.cos(a)*d))
    const size=wide?1.823:bare?1.212:1.246
    const branch=extend(base,angle,size*range(.221,.59),range(.308,.682))
-   const head=extend(branch,angle+.35,size*(.709-.421*k),range(.274,.746))
+   const head=extend(branch,angle+.35,size*(.709-.421*k),range(.274,.746)-(wide?.228:0))
    wood.woodPath([base,branch,head],[.039*(1-.53*k),.019,.002],5)
    for(let l=0;l<(bare?4:8);l++){
     const start=branch.clone().lerp(head,range(.013,.978))
@@ -88,6 +88,12 @@
     if(!bare)pushFrond(tip,extend(tip,turn+.269,.162,drop?-.731:-.228),w*.931,c,1.061,2,turn)
    }
   }
+ }
+ // The two arcing branches meet over the gap just above the post.
+ for(let i=0;i<29;i++){
+  const point=pt(303.08+range(-.691,.891),range(3.283,5.294),range(99.43,102.12))
+  const w=range(.533,.856)
+  spray(point.x,point.y,point.z,w,w*.905,w,pick(palette))
  }
  wood.place()
  recordParcel(p,302.683,103.968,1.801,11.061,false,1)

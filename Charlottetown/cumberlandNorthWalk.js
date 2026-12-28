@@ -47,15 +47,15 @@ const lipGrade=z=>westGrade(z)-.03-.108*softstep(99.887,98.291,z)
   const b=[x+.566+.12*dust,verge(z)-.037,z]
   const c=[x+.74+range(.093,.264),.0351,z]
   if(last){
-   face(p,[a,b,last[1],last[0]],new T.Color(0xad9988).lerp(new T.Color(0xcfc6bb),dust).getHex(),'lot')
+   face(p,[a,b,last[1],last[0]],new T.Color(0xb6a699).lerp(new T.Color(0xcfc6bb),dust).getHex(),'lot')
    face(p,[b,c,last[2],last[1]],0x9e9188,'lot')
   }
   last=[a,b,c]
   for(let n=0;n<14;n++){
    const t=r(),u=a[0]+t*(b[0]-a[0]),y=a[1]-.064*t+.0022
-   const tint=pick(r()<.45+.28*dust?gritty:swatch)
-   const length=range(.015,.074)
-   const chip=patch(p,u,z+range(-.058,.058),length,range(.012,.047),tint,'cement',y+range(.003,.01))
+   const tint=pick(r()<.196+.45*dust?gritty:swatch)
+   const length=range(.011,.055)
+   const chip=patch(p,u,z+range(-.058,.058),length,range(.012,.047),tint,'road',y+range(.003,.01))
    chip.rotateZ(range(-2,2))
   }
  }
