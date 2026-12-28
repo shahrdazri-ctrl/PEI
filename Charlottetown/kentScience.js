@@ -93,11 +93,16 @@
   const at=i=>[.883*Math.cos(i*pi/16),15.511+.883*Math.sin(i*pi/16),.556]
   beam(west,at(j),at(j+1),.074,cap)
  }
- box(west,0,3.408,.487,1.939,2.856,.143,0xece3d1,'cement')
+ box(west,0,3.408,.487,1.939,2.856,.143,0xfffaea,'cement')
+ box(west,0,4.865,.481,2.113,.199,.296,cap,'cement')
+ box(west,0,1.987,.558,1.929,.057,.263,0x9a9286)
  for(let x of [-.426,.426]){
   for(let [y,h] of [[2.62,1.055],[3.718,.932],[4.513,.439]])
    box(west,x,y,.588,.726,h,.042,0x37404a,'glass')
-  box(west,x*.24,3.087,.644,.032,.4,.049,iron)
+  for(let s of [-1,1])box(west,x+s*.386,3.143,.622,.061,2.217,.039,0xeae6da)
+  box(west,x,3.183,.622,.811,.207,.047,0xf0ede3)
+  for(let y of [2.924,3.268])box(west,x*.24,y,.656,.04,.039,.128,iron)
+  box(west,x*.24,3.096,.711,.029,.373,.034,0x837967)
  }
  box(west,0,5.311,.563,.33,.146,.124,white,'lamp')
 }

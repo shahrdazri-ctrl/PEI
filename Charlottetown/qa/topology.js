@@ -683,6 +683,29 @@ for(let x=163;x<166.28;x+=.05){
   if(!meets(...axis(euston,x,z)))throw Error('Missing campus obstacle '+[x,z])
  }
 }
+// Check the route between the hydrant and the retaining course up
+// to the science entrance. The side door is level with the path.
+{
+ let prev
+ const route=[[314.08,256.59],[317.61,256.445],[320.247,256.493],[322.568,257.775],
+  [324.313,259.484],[325.481,261.379],[326.446,263.457],[327.535,265.902],
+  [328.611,268.51],[329.798,270.803],[331.711,272.092],[333.615,273.026],
+  [335.146,274.08],[333.615,273.026],[330.36,272.613],[329.372,273.16],
+  [325.114,276.818],[324.08,278.113],[324.08,284.96]]
+ for(let j=1;j<route.length;j++){
+  const [x,z]=route[j-1],[u,v]=route[j],length=Math.hypot(u-x,v-z)
+  for(let i=0;i<=length;i+=.05){
+   const pos=axis(euston,x+(u-x)*i/length,z+(v-z)*i/length)
+   const y=localBank(...pos)
+   if(i&&Math.abs(y-prev)>.105)throw Error('Jump at science walk '+[j,i,y,prev])
+   prev=y
+   if(!canVisit(...pos)||meets(...pos))throw Error('Blocked upper science walk '+[j,i])
+  }
+ }
+ for(let [x,z] of [[327.26,256.668],[323.47,256.11],[330.414,273.813],[326.884,276.653]]){
+  if(!meets(...axis(euston,x,z)))throw Error('Missing fixture above Kent '+x)
+ }
+}
 // The walk continues through the gap but this asphalt can only
 // carry a full-size vehicle on the service side of the two hoops.
 for(let z=296.82;z<=311.23;z+=.047){

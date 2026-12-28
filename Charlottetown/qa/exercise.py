@@ -456,6 +456,27 @@ with sync_playwright() as pw:
             assert active and drift<.02 and lo<distance<hi
             if lo>30:assert speed>7
             else:assert speed==0 and reverse<0 and retreat<distance-1
+    if 'sciencewalk' in args.test or 'walk' in args.test:
+        # Climb between the hydrant and the first handrail to the
+        # side entrance. Take the stairs to the mall and return to Kent.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[314.08,256.59],[317.61,256.445],[320.247,256.493],[322.568,257.775],
+            [324.313,259.484],[325.481,261.379],[326.446,263.457],[327.535,265.902],
+            [328.611,268.51],[329.798,270.803],[331.711,272.092],[333.615,273.026],
+            [335.146,274.08],[333.615,273.026],[330.36,272.613],[329.372,273.16],
+            [325.114,276.818],[324.08,278.113],[324.08,284.96]]
+            .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Upper science walk, max offset',result,flush=True)
+        assert result<.023
     if 'mallwalk' in args.test or 'walk' in args.test:
         # Approach from Kent between the hoops, take the side path and
         # return to the mall. Walk up to the brick wall under the sashes.

@@ -39,12 +39,9 @@ const kentCuts=[[297.4,241.22,252.75],[301.6,241.68,254.11],[307.94,241.47,254],
   post(p,x,1.549,259.05,.113,.068,0x242429)
   recordParcel(p,x,259.05,.25,.25,false,2)
  }
- for(let [x,z] of [[316.16,253.44]]){
-  post(p,x,1.24,z,.042,2.42,0x9c958b)
-  const q=group(x,2.16,z,pi/2,p)
-  for(let [r,d,c] of [[.399,0,white],[.366,.02,0xc2292b]])post(q,0,0,d,r,.03,c).rotation.x=pi/2
-  box(q,0,0,.041,.545,.113,.013,white)
- }
+ // The two no-entry panels are across the junction at X 297
+ // (kentCrossing). The post east of the walk is the parking sign
+ // on the slope, carried by the lawn in kentGarden.
  car(337.85,-252.42,pi/2-.01,0x8f9596,0,p)
  car(370.396,-242.448,pi/2-.01,0x1c365d,0,p)
  seed=save
