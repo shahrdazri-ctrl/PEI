@@ -121,3 +121,11 @@ for(const [u,v,name] of [[291,231.9,'kentLife'],[252,230.4,'kentPresident'],[236
  assert.ok(rise>1.32&&rise<1.65)
 }
 for(let x of [273.13,279,284.16,294.51])near(actual(x,212.61),actual(end)+1.786)
+
+// Control the height of the lawn at the door, sign and ramp return.
+for(let [u,v,level] of [[202,231,4.33],[199,235,4.0],[208,234,4.06],[214,231,4.54]]){
+ assert.ok(Math.abs(actual(u,v)-actual(end)+2.56-level)<.08)
+}
+for(let name of ['kent277','kentWellness','kentRamp','kentWhite']){
+ near(terrain.floor(name+'.js'),actual(end)-3.76)
+}

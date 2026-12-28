@@ -26,8 +26,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -190,6 +190,31 @@ for(let x of [290.12,286.86,269,256.74,249.75,242.76,232.49,218.53,211.69,207.81
 }
 for(let [x,z] of [[262.7,254.76],[224.84,254.19],[278.84,254.53],[204.11,242.45]])checkDrive('Kent occupied',x,z,0,false)
 checkDrive('Montgomery Hall',325,201,0,false)
+// From the Kent sidewalk above the SUV, up the return ramp and across
+// its narrow turning landing to the door. Check both sides of centre.
+function kentWalk(x,z,lo=0,hi=.8){
+ const pt=axis(euston,x,z),h=localBank(...pt)
+ if(!canVisit(...pt)||meets(...pt)||h<lo||h>hi){
+  console.error('Kent walk obstruction or wrong height',x,z,h,canVisit(...pt),meets(...pt))
+  bad++
+ }
+}
+for(let dx of [-.14,0,.14]){
+ for(let z=239.97;z>235.6;z-=.06)kentWalk(202.216+dx,z)
+ for(let x=202.194;x<207.648;x+=.06){
+  kentWalk(x,235.61+dx,.11,.64)
+  kentWalk(x,233.017+dx,.22,.75)
+ }
+ for(let z=233;z<235.65;z+=.06)kentWalk(207.619+dx,z,.174,.674)
+ for(let z=231.53;z<235.61;z+=.06)kentWalk(202.028+dx,z)
+ for(let z=231.61;z<=239.89;z+=.06)kentWalk(213.737+dx,z)
+ for(let z=232.91;z<=239.87;z+=.06)kentWalk(189.715+dx,z)
+ for(let z=236.14;z<=239.87;z+=.06)kentWalk(197.904+dx,z)
+ for(let x=197.9;x<202.19;x+=.06)kentWalk(x,236.126-(x-198)*.112+dx)
+}
+for(let [x,z] of [[199.125,234.93],[208.194,235],[213.013,237.48],[204.11,242.45]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing Kent barrier '+[x,z])
+}
 for(let i=0;i<=50;i++){
  const a=i*Math.PI/100
  checkDrive('Cumberland to Kent',313.5-5.5*Math.cos(a),242.4+5.5*Math.sin(a),Math.PI-a)

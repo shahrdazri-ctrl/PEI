@@ -27,7 +27,10 @@ export function createRoadGrade(profile){
   const bank=(.93*ramp((240-v)/9)+.52*ramp((240-v)/3.7))*ramp((v-189)/24)*ramp((u-173)/17)*(1-ramp((u-296)/9))
   const weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
   const terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
-  const lawn=-old-(west-old)*weight+bank
+  // The sign and bottom step sit on the lower terrace at 275.
+  // Ease into the old grade before reaching the driveway at 281.
+  const well=.46*ramp((u-180)/8)*(1-ramp((u-205)/11))*ramp((v-203)/14)*ramp((240-v)/5.75)
+  const lawn=-old-(west-old)*weight+bank-well
   return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
  function at(x,z){
@@ -44,7 +47,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kentScience.js','kentEntrance.js','kentCourt.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js'])datum.set(file,height(end)-3.76)
  level(189.02,'adlWindows')
  level(199,'adlLower adlBrick')
  level(228.18,'adlYard adlGate adlTanks')
@@ -110,7 +113,8 @@ export function createRoadGrade(profile){
    float weight=smoothstep(145.,183.,u)*(1.-smoothstep(291.,303.,u))*smoothstep(183.,240.,v);
    float terrace=smoothstep(262.,273.,u)*(1.-smoothstep(295.,304.,u))*smoothstep(192.,204.,v)*(1.-smoothstep(213.,225.,v));
    float datum=${gradient.toFixed(8)}*clamp(u-${start.toFixed(4)},0.,${(end-start).toFixed(4)})*smoothstep(15.,84.,v);
-   return mix(-mix(old,west,weight)+bank+datum,${(height(end)+1.786).toFixed(8)},terrace);
+   float well=.46*smoothstep(180.,188.,u)*(1.-smoothstep(205.,216.,u))*smoothstep(203.,217.,v)*(1.-smoothstep(234.25,240.,v));
+   return mix(-mix(old,west,weight)+bank-well+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }
  `
  function place(object){

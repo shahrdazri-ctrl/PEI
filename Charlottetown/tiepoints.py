@@ -30,7 +30,8 @@ def campus_drop(u,v):
     west-=.92*(1-ramp((u-205)/22))*ramp((v-257)/12)
     bank=(.93*ramp((240-v)/9)+.52*ramp((240-v)/3.7))*ramp((v-189)/24)*ramp((u-173)/17)*(1-ramp((u-296)/9))
     weight=ramp((u-145)/38)*(1-ramp((u-291)/12))*ramp((v-183)/57)
-    lawn=old+(west-old)*weight-bank
+    well=.46*ramp((u-180)/8)*(1-ramp((u-205)/11))*ramp((v-203)/14)*ramp((240-v)/5.75)
+    lawn=old+(west-old)*weight-bank+well
     terrace=ramp((u-262)/11)*(1-ramp((u-295)/9))*ramp((v-192)/12)*(1-ramp((v-213)/12))
     if not terrace:
         return lawn
