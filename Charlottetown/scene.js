@@ -231,6 +231,10 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE fitzroyJunction
 // INCLUDE campusRoad
 // INCLUDE kentCampus
+// INCLUDE kentEast
+// INCLUDE edward
+// INCLUDE edwardStop
+// INCLUDE kentLoading
 // INCLUDE kentWestRoad
 // INCLUDE kentParking
 // INCLUDE kentCrossing

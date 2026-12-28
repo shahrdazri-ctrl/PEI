@@ -111,6 +111,39 @@ function checkDrive(label,x,z,bearing,open=true,parent=euston){
  }
  access++
 }
+// Use both halves of Kent, including the change from one-way to
+// two-way. Follow the actual pavement into each working yard.
+for(let [a,b] of [[routes.kent,routes.parkKent],[routes.ed,routes.parkKent]]){
+ if(Math.hypot(...a.points.at(-1).slice(0,2).map((x,i)=>x-b.points[0][i]))>.002)
+  throw Error('Gap in Kent and Edward routes')
+}
+if(routes.kent.oneWay!==1||routes.parkKent.oneWay||routes.ed.oneWay)throw Error('Kent direction at Edward')
+for(let x=379.6;x<512.26;x+=.164){
+ const z=x<449?246.78+.024*(x-380):248.436-.056*(x-449)
+ for(let dz of [-1.4,0,1.4])checkDrive('Through Kent',x,z+dz,Math.PI/2)
+}
+for(let [x,curb,end,side] of [[398.058,254.27,269.14,1],[415.55,241.44,236.252,-1],
+ [431.991,241.79,220.43,-1],[440.206,242.06,235.938,-1]]){
+ const wide=x!==440.206
+ for(let dx of wide?[-.324,0,.324]:[-.091,0,.091]){
+  for(let z=curb-side*.6;side*(end-z)>0;z+=.092*side){
+   if(!surfaceAt(...axis(euston,x+dx,z)))throw Error('No drive surface at '+[x+dx,z])
+   for(let yaw of [0,Math.PI])checkDrive('Kent bay',x+dx,z,yaw)
+  }
+  for(let i=0;i<=64;i++){
+   const t=Math.PI*i/128,r=5.614
+   checkDrive('Kent lot turn',x+dx-r+r*Math.sin(t),curb-side*r*Math.cos(t),Math.PI/2+side*t)
+  }
+ }
+}
+for(let [x,z] of [[450.147,242.777],[453.116,255.701],[454.539,235.364],[472.86,237.422],
+ [408.802,239.95],[398.105,237.164],[469.853,234.707],[453.019,257.477]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing street obstacle at '+[x,z])
+}
+for(let x=454.34;x<466;x+=.227){
+ checkDrive('Before construction',x,253.468,Math.PI)
+ checkDrive('Edward closure',x,257.332,Math.PI,false)
+}
 // The lane at 14 Upper Hillsborough has very little lateral clearance.
 // Check both travel directions and the two actual side walls.
 for(const bearing of [Math.PI,0]){

@@ -317,6 +317,29 @@ with sync_playwright() as pw:
             print('Orlebar steering',X,Z,h,turn,trials,flush=True)
             for moving,x,z,low in trials:
                 assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3]
+    if 'edward' in args.test or 'drive' in args.test:
+        # Approach the north turn on the one-way and two-way portions
+        # independently. Change the steering onset by 1.6 m overall.
+        for u,v,h,turn in [(447.72,248.69,47,-1),(472.44,245.94,227,1)]:
+            for tick in [30,34,38]:
+                result=run("""const [u,v,h,turn,tick]=arg
+                  const c=Math.cos(-1.253),s=Math.sin(-1.253)
+                  st.lookAt(-445.95+c*u+s*v,544.9-s*u+c*v,h)
+                  st.enterCar()
+                  const start=st.status()
+                  let low=Infinity
+                  for(let i=0;i<157;i++){
+                    const steer=i>=tick&&i<tick+50?turn*.77:0
+                    st.step(.05,st.status().speed<3.96?1:.027,steer,false)
+                    if(i>24)low=Math.min(low,st.status().speed)
+                  }
+                  const end=st.status()
+                  st.exitCar()
+                  const dx=end.x-start.x,dz=end.z-start.z
+                  return [end.driving,c*dx-s*dz,s*dx+c*dz,low,(end.h+605)%360]""",[u,v,h,turn,tick])
+                print('Kent to Edward',h,tick,result,flush=True)
+                assert result[0] and 8 < -turn*result[1] < 17 and result[2]<-12
+                assert result[3]>3 and 300<result[4]<333
     if 'weykent' in args.test or 'drive' in args.test:
         # Start in each Weymouth lane and turn onto eastbound Kent.
         # Vary the start of steering without snapping to another lane.

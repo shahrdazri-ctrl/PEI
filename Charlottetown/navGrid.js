@@ -292,8 +292,16 @@ function navigationRoute(){
  const fz=corridor('Fitzroy Street',fitzroy,centre([...fitzroyCuts,...fitzroyEnd.slice(1),...fitzroyEastCuts.slice(1),...east]),4.406,40)
  const arm=centre([...cumberlandNorth,...cumberlandSouth,...campusCuts.slice(1)]).map(([z,x,w])=>[x,z,w])
  const cu=corridor('Cumberland Street',euston,arm,4.596,40)
- const kent=corridor('Kent Street',euston,centre([...kentLoopCuts.slice(0,-1),...kentWestCuts.slice(0,-1),...kentCuts]),6.4,40)
+ const kent=corridor('Kent Street',euston,centre([...kentLoopCuts.slice(0,-1),...kentWestCuts.slice(0,-1),...kentCuts,...kentEastCuts.slice(1)]),6.4,40)
  kent.oneWay=1
+ const parkKent=corridor('Kent Street',euston,centre(kentParkCuts),5.88,40)
+ const ed=corridor('Edward Street',edward,centre(edwardCuts),4.936,40)
+ walkLot(euston,379.9,514,237.4,257.05)
+ walkLot(euston,396.23,411.23,254,272.36)
+ walkLot(euston,408.82,442.18,233.76,242.4)
+ walkLot(euston,422.04,437.03,227.36,234.06)
+ walkLot(euston,431.19,436.48,218.25,228.18)
+ walkLot(euston,453.82,467.58,188.813,258.51)
  walkLot(euston,301,315,157.3,242)
  walkLot(euston,290,380,239,257)
  walkLot(euston,313,374,180,242)
@@ -369,7 +377,7 @@ function navigationRoute(){
  walkLot(hillsborough,-83.963,-77.226,-27.387,-7.118)
  walkLot(hillsborough,-66.795,-59.545,6.239,26.073)
  walkLot(hillsborough,-44.053,-27.818,-14.991,-5.244)
- return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,or,orG}
+ return {q,m,e,ee,u,y,up,sm,po,ge,geE,geL,wa,hc,uh,eu,hs,fz,ok,we,cu,kent,parkKent,ed,or,orG}
 }
 function nearestSegment(X,Z,route=null,bySurface=false){
  let best=Infinity,chosen=null

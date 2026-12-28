@@ -32,7 +32,7 @@ $('back').onclick=()=>{
 $('compare').onclick=nearestPhoto
 $('info').onclick=()=>{pause();stopInput();$('about').showModal()}
 $('close').onclick=()=>$('about').close()
-$('extent').textContent='A partial model based on '+refs.length+' Google Street View camera positions along '+paths.length+' streets. The map shows the current extent.'
+$('extent').textContent='A partial model based on '+refs.length+' Google Street View camera positions along '+new Set(paths.map(road=>road.name)).size+' streets. The map shows the current extent.'
 for(let d of dialogs){
  for(let b of d.querySelectorAll('.close'))b.onclick=()=>d.close()
  d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})
