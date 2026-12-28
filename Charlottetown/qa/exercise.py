@@ -445,6 +445,66 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'learning' in args.test or 'drive' in args.test:
+        # Drive into the recess from three starts in the service lane.
+        # Turn in both directions and continue beyond the parking paint.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const rows=[]
+          for(let turn of [-1,1])for(let u of [303.18,304.791,306.011]){
+            const v=327.48-4.11*turn
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,turn>0?136.791612:316.791612)
+            st.enterCar(true)
+            const start=st.status()
+            let slow=9
+            for(let j=0;j<107;j++){
+              st.step(.05,st.status().speed<3.25?1:0,j<42?turn:0,false)
+              if(j>17)slow=Math.min(slow,st.status().speed)
+            }
+            const end=st.status()
+            st.exitCar()
+            const dx=end.x-x,dz=end.z-z
+            rows.push([start.driving,Math.hypot(start.x-x,start.z-z),slow,
+                       u+c*dx-s*dz,v+s*dx+c*dz])
+          }
+          return rows""")
+        print('Service lane into pickup court',result,flush=True)
+        for active,drift,slow,u,v in result:
+            assert active and drift<.02 and slow>3 and 286.2<u<295 and 324<v<331
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          return [[291.23,332,-1],[293.93,332,-1],[294.392,323,1],[290.846,323,1]].map(([u,v,d])=>{
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,d>0?136.791612:316.791612)
+            st.enterCar(true)
+            const start=st.status()
+            for(let j=0;j<70;j++)st.step(.05,1,0,false)
+            const stop=st.status()
+            for(let j=0;j<33;j++)st.step(.05,-1,0,false)
+            const back=st.status()
+            st.exitCar()
+            const along=q=>d*(s*(q.x-x)+c*(q.z-z))
+            return [start.driving,along(stop),stop.speed,along(back),back.speed]
+          })""")
+        print('Charge and pickup bay approach',result,flush=True)
+        for active,distance,speed,retreat,reverse in result:
+            assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'learning' in args.test or 'walk' in args.test:
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[303.271,327.124],[301.866,330.436],[301.38,333.689],
+           [300.96,336.31],[300.433,338.7],[299.526,340.117],[298.107,340.23],
+           [297.112,340.411],[295.229,340.549],[294.951,340.612]]
+           .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Lane to Early Learning and back',result,flush=True)
+        assert result<.023
     if 'collegeapron' in args.test or 'drive' in args.test:
         # Full steering at walking speed, turning from the service lane
         # into the garage apron, then back from the opposite side.

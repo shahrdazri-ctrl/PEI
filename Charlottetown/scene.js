@@ -365,6 +365,10 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE kentCharging
 // INCLUDE kentFlatbed
 // INCLUDE kentLoadingApron
+// INCLUDE kentChargeLot
+// INCLUDE kentLearningCourt
+// INCLUDE kentEarlyLearning
+// INCLUDE kentLearningWalk
 // INCLUDE kentWheelSlots
 // INCLUDE hashemApron
 // INCLUDE hashemLoading

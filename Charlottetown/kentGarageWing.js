@@ -57,7 +57,7 @@
  // Hood and pale sectional door below the far group of windows.
  const dock=group(-16.807,0,0,0,side)
  // Plinth, brick returns and flush white slide panel with overhead track.
- box(side,-9.64,-.367,.033,19.31,1.378,.171,0x9a8670,'cement')
+ box(side,-9.64,-.504,.033,19.31,1.652,.171,0x9a8670,'cement')
  box(dock,0,.681,.104,3.251,3.418,.063,shade)
  box(dock,0,.695,.148,3.113,3.325,.063,0xebe8e1,'sheet')
  for(let i=1;i<5;i++)box(dock,0,-.939+i*.662,.182,3.109,.01,.012,0xcdcaca)

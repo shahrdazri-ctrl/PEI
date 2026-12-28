@@ -7,7 +7,9 @@
  seed=308302
  const lane=group(309.32,0,299.498,-.029,p)
  const run=47.26
- patch(lane,-2.516,.5*run,5.032,run,0xb2a9a6,'lot',.034)
+ // Short panels keep the seam flush beside the lighter parking apron.
+ for(let k=0;k<32;k++)for(let j=0;j<5;j++)
+  patch(lane,-(j+.5)*1.0064,(k+.5)*run/32,1.007,run/32+.001,0xb2a9a6,'lot',.034)
  // The concrete and gutter get narrower in the view past the car.
  for(let i=0;i<32;i++){
   const z=run/32*(i+.5)

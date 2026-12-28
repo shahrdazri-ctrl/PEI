@@ -121,6 +121,17 @@ near(terrain.floor('kentGarageWing.js'),terrain.floor('kentReturn.js'))
 for(let [x,z,y] of [[302.523,307.456,-.987],[302.53,306.568,-1.01]]){
  near(actual(x,z)+.031,terrain.floor('kentGarageWing.js')+1.2+y,.052)
 }
+// The centre entrance and the two striped parking bays use the
+// same datum as the garage, including the turn down to the gutter.
+for(let file of ['kentCharging','kentEarlyLearning','kentLearningCourt'])
+ near(terrain.floor(file+'.js'),terrain.floor('kentReturn.js'))
+for(let [x,z,h,y] of [[294.221,340.609,.068,-.793],[294.355,336.262,.028,-.779],
+ [293.936,321.839,.047,-.813],[294.378,332.63,.047,-.855]]){
+ near(actual(x,z)+h,terrain.floor('kentEarlyLearning.js')+1.2+y,.112)
+}
+for(let z of [323.849,332.657,340.662,346.036]){
+ for(let x=284;x<310;x+=.1)near(actual(x,z),actual(x+.1,z),.0122)
+}
 near(terrain.floor('kentScreens.js'),terrain.floor('kentReturn.js'))
 for(let x=179;x<=303;x+=.1){
  for(let z of [240,249,258,267,281])assert.ok(Math.abs(actual(x,z)-actual(x-.1,z))<.025)

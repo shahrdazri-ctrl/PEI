@@ -775,6 +775,32 @@ checkDrive('Paving slabs',295.711,310.258,0,false)
 for(let z of [295.038,296.362]){
  if(!meets(...axis(euston,300.138,z)))throw Error('Missing stack beside apron')
 }
+// Drive continuously off the through lane into the full recess, then
+// approach both sets of markings. Include both steering directions
+// near every dividing stripe and a complete circle under power.
+for(let z=322.018;z<=333.522;z+=.19){
+ for(let x=286.394;x<=305.91;x+=.141){
+  const pos=axis(euston,x,z)
+  if(!surfaceAt(...pos)||!canVisit(...pos))throw Error('Learning court gap '+[x,z])
+  checkDrive('Across the pickup court',x,z,Math.PI/2)
+ }
+}
+for(let x of [288.498,291.229,293.931,287.941,290.834,294.396]){
+ for(let z=321.279;z<=333.826;z+=.143){
+  for(let a of [-.137,0,.137])for(let h of [a,Math.PI+a])checkDrive('Parking bay',x,z,h)
+ }
+}
+for(let r of [4.117,4.473,4.822])for(let j=0;j<288;j++){
+ const a=j*Math.PI/144
+ for(let h of [a,Math.PI+a])checkDrive('Turn in the pickup court',294.72+r*Math.cos(a),327.461+r*Math.sin(a),h)
+}
+for(let z=336.296;z<344.48;z+=.121){
+ for(let x of [300.294,301.396,302.658,303.883])checkDrive('Along the pickup lawn',x,z,0)
+}
+for(let [x,z] of [[294.034,318.702],[289.177,336.462],[283.722,331.138],[294.221,340.61],[297.166,345.62]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing learning court wall at '+[x,z])
+ checkDrive('Early Learning wall',x,z,0,false)
+}
 checkDrive('Campus service vehicle',307.05,306.25,.029,false)
 checkDrive('Campus service hoops',308.29,300.61,.029,false)
 for(let z=303;z<327;z+=.12)checkDrive('Service lane at concrete edge',308.941-(z-299.498)*Math.tan(.029),z,.029)
