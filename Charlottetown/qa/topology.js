@@ -2,6 +2,7 @@
 // vehicles and the drivable centre line. No imagery or network is required.
 import {parkingIndex} from '../parkingIndex.js'
 import turns from './turns.js'
+import pavement from './pavement.js'
 import fs from 'node:fs'
 import * as T from 'three'
 import {geometrySection, include} from '../sourceFiles.js'
@@ -25,8 +26,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips,onPaving,surfaceAt,paving,cellSize}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -144,3 +145,4 @@ if(process.argv.includes('--bounds')){
 }
 console.log(count,'drive checks',parking.length,'parked vehicles, including',inside,'inside service bays',parcels.length,'parcel rectangles',bad,'issues')
 if(bad)process.exitCode=1
+if(process.argv.includes('--pavement'))pavement({paving,cellSize,meets,onPaving,surfaceAt,obstacles,nearestSegment,followLane,routes})
