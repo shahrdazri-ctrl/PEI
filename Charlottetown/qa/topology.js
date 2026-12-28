@@ -172,10 +172,22 @@ for(let [x,curb,end,side] of [[397.79,254.27,267.918,1],[406.351,254.27,267.91,1
   }
   for(let i=0;i<=64;i++){
    const t=Math.PI*i/128,r=5.614
-   checkDrive('Kent lot turn',x+dx-r+r*Math.sin(t),curb-side*r*Math.cos(t),Math.PI/2+side*t)
+   const u=x+dx-r+r*Math.sin(t),v=curb-side*r*Math.cos(t),bearing=Math.PI/2+side*t
+   if(x===397.79){
+    // The last parked saloon occupies the inside of the old arc.
+    // Compare that entire sweep with its actual footprint. Use a
+    // wider entry off the lane to clear the nose with all offsets.
+    const [X,Z]=axis(euston,u,v),yaw=bearing-euston.rotation.y
+    const car={x:X,z:Z,ca:Math.cos(yaw),sa:-Math.sin(yaw),a:.787,b:2.156}
+    const clear=!parking.some(q=>driverOverlap(car,q))
+    checkDrive('Kent turn beside parked saloon',u,v,bearing,clear)
+    checkDrive('Kent entry past saloon',u,v-1.5,bearing)
+   }else checkDrive('Kent lot turn',u,v,bearing)
   }
  }
 }
+for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
+ checkDrive('Kent turn to apron',397.79+dx,z,Math.PI)
 // Follow both sides of the pickup and stop at the actual door and bins.
 for(let [x,z] of [[397.79,268.313],[400.02,261.616],[403.868,263.662],[408.919,257.615],[406.351,269.047]]){
  for(let yaw of [0,Math.PI])checkDrive("Science wing obstacle",x,z,yaw,false)
@@ -335,8 +347,13 @@ for(let [x,end] of [[374.45,213.956],[392.611,227.839]]){
  }
  if(height<(x>380?.417:.234))throw Error('Kent landing missed '+x)
 }
-for(let [x,z] of [[376.69,219.21],[394.42,229.118],[393.106,235.07],[388.41,238.26],[371.11,234.59],[373.95,213.51]]){
+for(let [x,z] of [[376.69,219.21],[394.42,229.118],[393.106,235.07],[387.59,238.69],[388.486,238.907],[389.37,239.13],[371.11,234.59],[373.95,213.51]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing Kent obstruction '+[x,z])
+}
+// Leave the through walk clear beside all three angled mail boxes.
+for(let x=386.8;x<390.2;x+=.092){
+ const pt=axis(euston,x,239.988)
+ if(meets(...pt)||!canVisit(...pt))throw Error('Blocked walk at mail boxes '+x)
 }
 // At the middle of each tread the camera support must match the top
 // of the rigid concrete above this part of the terrace.

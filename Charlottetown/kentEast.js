@@ -12,7 +12,7 @@ const kentParkCuts=[kentEastCuts.at(-1),[466.014,239.988,253.069],[471.48,239.44
 {
  const p=euston,save=seed
  seed=398174
- const r=curvingRoad(p,[...kentEastCuts,...kentParkCuts.slice(1)],0xa49b96,.036,[false,false])
+ const r=curvingRoad(p,[...kentEastCuts,...kentParkCuts.slice(1)],0xa49b96,.036,[false,false],[[],[]],14)
  r.walk(0,380,451.982,1.49,[[408.91,436.846],[438.631,441.824]])
  r.walk(1,380,453.523,1.69,[[396.251,410.967]])
  r.walk(0,471.315,513.951,1.303,[[479.84,483.42],[488.282,491.963]])

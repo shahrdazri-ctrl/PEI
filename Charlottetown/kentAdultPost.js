@@ -3,11 +3,11 @@
 // Three community mail boxes beside the foot of the stair.
 // Compartment numbers and collection text are unresolved in the views.
 {
- const p=group(388.397,1.2,238.259,-.047,euston),shell=0xb3b5b6
+ const p=group(388.486,.791,238.907,-.241,euston),shell=0xb3b5b6
  for(let j=-1;j<=1;j++){
   const q=group(.929*j,0,0,.093*j,p)
-  post(q,0,-.138,0,.117,.679,0x757775)
-  box(q,0,-.379,0,.624,.075,.318,0x888783)
+  post(q,0,-.171,0,.117,.456,0x757775)
+  box(q,0,-.356-.021*j,0,.624,.075,.318,0x888783)
   box(q,0,.542,0,.862,1.292,.481,shell,'sheet')
   box(q,0,1.176,0,.897,.059,.519,0x989896)
   box(q,0,1.101,.244,.854,.108,.021,j===1?0xc12430:0xb3a295)
