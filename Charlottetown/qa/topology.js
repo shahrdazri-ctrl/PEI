@@ -696,6 +696,27 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// Climb all six treads to the Grafton landing. Allow no car
+// surface between the railings or across the narrow shelter pad.
+for(const offset of [-.81,0,.81]){
+ let previous=.094,risers=0
+ for(let i=0;i<94;i++){
+  const z=4.14-.04*i,pt=axis(euston,314.492+offset-.0273*z,349.609+z+.0273*offset)
+  const height=Math.max(.094,localBank(...pt))
+  if(!canVisit(...pt)||meets(...pt)||surfaceAt(...pt)||Math.abs(height-previous)>.181)
+   throw Error('Grafton steps '+[offset,z,height])
+  if(height-previous>.13)risers++
+  previous=height
+ }
+ if(risers!==6||previous<1.05)throw Error('Grafton stair profile '+[risers,previous])
+}
+for(let x of [336.462,337.521])for(let z=353.24;z<356.751;z+=.052){
+ const pt=axis(euston,x,z)
+ if(!canVisit(...pt)||meets(...pt)||surfaceAt(...pt))throw Error('Bus shelter opening '+[x,z])
+}
+for(let [x,z] of [[313.074,351.35],[315.794,351.416],[336.013,353.998],[338.177,353.99],[321.55,351.88]]){
+ if(!meets(...axis(euston,x,z)))throw Error('Missing railing, shelter or lamp at '+[x,z])
+}
 // Both routes share the two loops at the crossing and the opening
 // beside the WELCOME post. Continue around the last patch of lawn.
 {

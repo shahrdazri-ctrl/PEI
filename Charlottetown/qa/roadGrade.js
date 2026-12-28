@@ -248,3 +248,8 @@ for(let [u,v,y] of [[302.45,360,-1.449],[316.658,357.29,-1.741],[310.824,380.603
 }
 for(let x of [300.5,304,308.5])for(let z=344;z<392;z+=.075)
  near(actual(x,z),actual(x,z+.075),.011)
+// The Grafton curb grade continues below the door landing and shelter.
+// Both stand above the street on their own measured concrete slabs.
+near(actual(314.492,349.609)-actual(end)+2.56+1.074,-.543,.004)
+near(actual(337,354)-actual(end)+2.56+.135,-2.02,.009)
+near(actual(337,354)-actual(337,352),-.02,.002)

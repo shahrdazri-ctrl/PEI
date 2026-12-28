@@ -513,6 +513,23 @@ with sync_playwright() as pw:
         print('Charge and pickup bay approach',result,flush=True)
         for active,distance,speed,retreat,reverse in result:
             assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'graftonsteps' in args.test or 'walk' in args.test:
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],
+           [324.173,356.753],[317.055,356.671],[314.312,356.494],[314.39,353.87],
+           [314.421,352.43],[314.439,351.27],[314.477,350.063]]
+           .map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+          st.lookAt(...path[0],245)
+          let errors=[]
+          for(let [x,z] of [...path,...path.slice().reverse()]){
+            const before=st.status()
+            st.checkMove(before.z-z,x-before.x)
+            const after=st.status()
+            errors.push(Math.hypot(x-after.x,z-after.z))
+          }
+          return Math.max(...errors)""")
+        print('Grafton shelter to landing and back',result,flush=True)
+        assert result<.023
     if 'learning' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[303.271,327.124],[301.866,330.436],[301.38,333.689],
