@@ -18,7 +18,11 @@
  path(210.531,262.779,3.84,2.12,2,2)
  for(let i=0;i<9;i++)patch(p,291.556+i*1.478,280.131,1.466,1.747,0xc7b5a7,'cement',.064)
  function railRun(x,z,u,t,h,n,low){
-  const at=(i,y)=>[x+(u-x)*i/n,y,z+(t-z)*i/n]
+  const at=(i,y)=>{
+   const xx=x+(u-x)*i/n
+   const lift=xx>275&&xx<291&&z>263&&z<265?.449*Math.max(0,(xx-277)/13):0
+   return [xx,y+lift*y/h,z+(t-z)*i/n]
+  }
   for(let j=0;j<=n;j++){
    beam(p,at(j,.033),at(j,h),.027,rail)
    if(j===n)continue
@@ -31,6 +35,7 @@
   for(let [cx,w,z,len] of [[204.03,1.488,258.312,3.506],[266.78,2.57,258.624,6.12]]){
    const x=cx+s*(w+.422)
    patch(p,x,z+len/2,.818,len,0x584033,'plain',.034)
+   gardenFringe(p,[x,z],[x,z+len],.364,.33,233,[0x818147,0x74713a,0x716332])
    for(let j=0;j<10;j++)clippedShrub(p,x+range(-.18,.18),.021,z+(j+.5)*len/10,.542,range(.138,.384),.476,pick([0x667b37,0x7b783f,0x748348]))
   }
  }
@@ -39,7 +44,7 @@
   railRun(x,z,u,z+.212,1.114,n,false)
   railRun(x,z,x,z+1.013,1.114,1,false)
   railRun(u,z+.212,u,z+1.162,1.114,1,false)
-  for(let i=0;i<n;i++)box(p,x+(i+.5)*(u-x)/n,.081,z+.212*(i+.5)/n,(u-x)/n+.016,.219,.162,0x9e9386,'cement')
+  for(let i=0;i<n;i++)box(p,x+(i+.5)*(u-x)/n,.116,z+.212*(i+.5)/n,(u-x)/n+.016,.273,.162,0x9e9386,'cement')
  }
  railRun(291.022,264.61,291.022,270.862,1.104,4,false)
  // Continuous bent tubing and individual sloping wheel slots.

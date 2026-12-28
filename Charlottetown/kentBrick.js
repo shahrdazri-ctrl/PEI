@@ -4,15 +4,15 @@
 // aligns with the recessed west range, behind the glazed entrance tower.
 // All local heights share the Montgomery datum. Rear depths are estimates.
 {
- const clay=0x995f50,cap=0xddd1bf,sill=0xbbae9c
+ const clay=0x916052,cap=0xddd1bf,sill=0xbbae9c
  const p=group(290.26,1.2,264.84,pi-.014,euston)
  const w=group(261.84,1.2,272.19,pi-.013,euston)
  function wing(q,width,h,dep){
   box(q,width/2,(h-1.22)/2,-dep/2,width,h+1.22,dep,clay,'redBlock')
   box(q,width/2,h-.127,-dep*.5,width-.399,.153,dep-.462,0x756f69,'roof')
   box(q,width/2,h-.048,-dep*.5,width+.107,.096,dep+.111,0xc3b9ac)
-  box(q,width/2,.631,-dep/2,width+.05,3.72,dep+.05,0xb4a99a,'cement')
-  box(q,width/2,2.038,-dep/2,width+.061,1.552,dep+.062,clay,'redBlock')
+  if(q===w)box(q,width/2,.631,-dep/2,width+.05,3.72,dep+.05,0xb4a99a,'cement')
+  if(q!==w)box(q,width/2,-.578,-dep/2,width+.061,1.183,dep+.062,0xb0a395,'cement')
  }
  function belt(q,width,y,h){
   const n=Math.ceil(width/1.187)
@@ -23,11 +23,11 @@
   box(win,0,0,.059,width+.108,h+.067,.063,0x362d2a)
   for(let i=0;i<cols;i++){
    const u=width*((i+.5)/cols-.5)
-   part(win,plane,u,0,.103,width/cols-.035,h-.02,1,a>7?0x384a61:0x292e33,'glass')
+   part(win,plane,u,0,.103,width/cols-.035,h-.02,1,a>7?0x334058:0x242634,'glass')
    if(i>0)box(win,u-width/cols*.5,0,.134,.043,h,.048,cap)
   }
   const n=h>2?3:2
-  for(let j=0;j<=n;j++)box(win,0,h*(j/n-.5),.134,width,.045,.061,j===0?sill:cap)
+  for(let j=0;j<=n;j++)box(win,0,h*(j/n-.5),.134,width,.058,.061,j===0?sill:cap)
   for(let s of [-1,1])box(win,width*.5*s,0,.134,.049,h,.074,cap)
   box(win,0,-.5*h-.04,.111,width+.147,.077,.211,sill,'cement')
   box(win,0,h*.5+.109,.049,width+.142,.206,.084,0xa26a54,'redBlock')

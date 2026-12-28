@@ -38,7 +38,11 @@
   utility(p,x,z,h,line===north&&i===2,line===south&&i===3,line===north?1:-1)
   if(i>0){
    const [u,t,y]=line[i-1]
-   for(let a of line===south?[5.011,5.098]:[1.88,3.47,3.991,4.217]){
+   if(line===south){
+    // Heights at the four attachment points differ from pole heights.
+    const drop=[5.29,6.264,6.847,5.73]
+    for(let dh of [0,.052])serviceLine(p,[x,drop[i]+dh,z],[u,drop[i-1]+dh,t],.203,.013)
+   }else for(let a of [1.88,3.47,3.991,4.217]){
     serviceLine(p,[x,h-a,z],[u,y-a,t],.317,.016)
    }
   }
@@ -67,8 +71,20 @@
   box(p,x,.837,259.897,.846,.092,.866,0xa4aa75)
   for(let j=0;j<8;j++)box(p,x,.21+.072*j,259.471,.761,.028,.061,0x8c956c)
  }
+ for(let x of [298.21,287.7]){
+  const y=x>295?4.971:5.236,z=256.34+(x-301.83)*.04
+  const at=t=>[x+.273*Math.cos(t),y+.301*Math.sin(t),z]
+  for(let i=0;i<24;i++)beam(p,at(i*pi/12),at((i+1)*pi/12),.012,iron)
+ }
+ box(p,301.84,2.09,256.192,.302,.412,.046,0xbebcae)
+ decal(p,301.84,2.09,256.165,.289,.398,'Ⓟ','#efece1','#ac2829',pi)
+ beam(p,[301.751,2.181,256.159],[301.929,1.999,256.159],.012,0xac2829)
+ box(p,301.84,3.452,256.197,.379,.511,.041,0xc1beb3)
+ for(let y of [3.59,3.523,3.371,3.312])box(p,301.84,y,256.172,.241,.022,.009,0x736e69)
+ beam(p,[301.84,5.839,256.32],[300.85,.016,260.827],.021,iron)
+ beam(p,[301.314,2.843,258.647],[300.85,.016,260.827],.038,0xe4b343)
  const before=seed
  seed=302261
- onSite(p,301.97,260.89,(x,s)=>tree(x,s,7.86,2.577,0x57652e,24,.8))
+ onSite(p,301.97,260.89,(x,s)=>tree(x,s,8.63,3.199,0x57652e,24,.8))
  seed=before
 }

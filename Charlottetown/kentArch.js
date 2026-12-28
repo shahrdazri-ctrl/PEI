@@ -4,10 +4,10 @@
 // east of the entry and four to the west. The two outer arches are blind.
 {
  const p=group(204.04,1.2,268.55,pi-.009,euston)
- const clay=0x985d50,stone=0xc5b5a3,ash=0x938577,frame=0xe1dbcd
+ const clay=0x915e4e,stone=0xdbcbb9,ash=0x938577,frame=0xe1dbcd
  box(p,-2.426,6.273,-6.397,44.851,14.969,12.794,clay,'redBlock')
  box(p,-2.426,13.779,-6.397,44.972,.146,12.887,ash)
- box(p,-2.426,1.397,-6.397,44.922,5.189,12.841,0xada495,'cement')
+ box(p,-2.426,1.031,-6.397,44.922,4.456,12.841,0xada495,'cement')
  for(let j=0;j<41;j++)box(p,-24.317+j*1.096,8.536,.036,1.083,.251,.134,ash,'cement')
  function paired(q,x,y,z,w=1.406,h=2.673){
   const a=group(x,y,z,0,q)
@@ -29,7 +29,10 @@
  }
  // Return into the open gap beside the lower Kent wing.
  const end=group(-24.85,0,0,-pi/2,p)
- for(let y of [6.56,10.652])for(let x of [-1.365,-3.137,-4.613,-6.127,-7.819])paired(end,x,y,0,1.341)
+ for(let y of [6.56,10.652]){
+  for(let x of [-1.268,-7.916])paired(end,x,y,0,1.24)
+  for(let x of [-3.035,-4.592,-6.149])paired(end,x,y,0,1.507)
+ }
  for(let i=0;i<5;i++)paired(end,-1.1-i*1.749,3.226,0,1.032,1.235)
  for(let y of [4.066,8.547])box(end,-4.88,y,.048,9.746,.258,.131,ash,'cement')
  function voussoirs(q,y,r,R,z,color){
@@ -103,4 +106,7 @@
  box(mail,0,1.259,.261,.446,.063,.015,0x372b2c)
  post(mail,0,1.095,.264,.079,.015,white).rotation.x=pi*.5
  box(p,6.481,7.068,.204,.128,6.897,.173,iron)
+ beam(p,[6.481,10.464,.212],[6.71,10.579,.272],.047,iron)
+ serviceLine(p,[6.71,10.579,.272],[19.985,10.512,.276],.243,.031)
+ for(let a of [6.55,12.1,17.9])box(p,a,10.365,.282,.081,.342,.063,iron)
 }
