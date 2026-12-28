@@ -94,6 +94,23 @@ with sync_playwright() as pw:
             assert trial[0] and trial[1]<.02 and trial[2]>9 and trial[3]<-2 and trial[4]>4
         snap('InsideYard',True)
         run('st.exitCar()')
+    if 'campus' in args.test or 'drive' in args.test:
+        # Drive into the junction on Cumberland. Apply steering at walking
+        # speed, release it, then follow Kent past the accessible bay.
+        result=run('''st.lookAt(-574.65,909.56,137)
+         st.enterCar()
+         const start=st.status()
+         let low=Infinity
+         for(let i=0;i<186;i++){
+           st.step(.05,st.status().speed<3.96?1:.027,i>=34&&i<84?-.77:0,false)
+           if(i>24)low=Math.min(low,st.status().speed)
+         }
+         const end=st.status()
+         return [end.driving,end.x-start.x,end.z-start.z,low,(end.h+605)%360]''')
+        print('Cumberland turn onto Kent',result,flush=True)
+        assert result[0] and result[2]>23 and result[3]>3 and 38<result[4]<57
+        snap('KentTurn',True)
+        run('st.exitCar()')
     if 'oneway' in args.test or 'drive' in args.test:
         # Start on the older mesh, drive through its last section and
         # cross onto the new approach to Longworth on the same route.

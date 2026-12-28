@@ -34,7 +34,14 @@ function surfaceAt(x,z){
  return paving.get(surfaceTile(i,j))?.[surfaceIndex(i,j)]||0
 }
 function capturePaving(o,geo,m){
- if(m!=='road'&&m!=='lot'&&m!=='lane'&&m!=='yard')return
+ // 'washed' is the lighter asphalt used in shopping centre lots.
+ // Wide, low concrete aprons also carry cars. Exclude raised promenade
+ // slabs, narrow paths and the brick walk at the Royal Bank.
+ if(m==='cement'&&geo.type==='PlaneGeometry'){
+  const size=geo.parameters
+  const width=Math.abs(size.width*o.scale.x),depth=Math.abs(size.height*o.scale.y)
+  if(Math.min(width,depth)<2.38||width*depth<11||o.matrixWorld.elements[13]>.082)return
+ }else if(m!=='road'&&m!=='lot'&&m!=='washed'&&m!=='lane'&&m!=='yard')return
  const pos=geo.attributes.position,idx=geo.index?.array,fields=m==='yard'&&geo.attributes.fields
  const a=v(),b=v(),c=v()
  for(let n=0;n<(idx?idx.length:pos.count);n+=3){
@@ -273,7 +280,8 @@ function navigationRoute(){
  walkLot(euston,301,315,157.3,242)
  walkLot(euston,290,380,239,257)
  walkLot(euston,313,374,180,242)
- walkLot(euston,304,312,255,263)
+ walkLot(euston,302.7,336,255,298)
+ walkLot(euston,336,396,253,266)
  walkLot(euston,302.925,331.178,116.019,130.391)
  walkLot(euston,303.193,316.224,93.348,157.328)
  fz.oneWay=-1

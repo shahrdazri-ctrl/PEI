@@ -25,8 +25,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  }\n`+
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
-const {axis,euston,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,walkStrips}=new Function('T','"use strict";\n'+src)(T)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -102,9 +102,9 @@ console.log('Route metres',Math.round([...distances.values()].reduce((a,b)=>a+b,
 // Independently exercise paved ground away from route centres. An approach
 // starts on Fitzroy, turns at the dropped curb and continues into the lot.
 let access=0
-function checkDrive(label,x,z,bearing,open=true){
- const pos=axis(euston,x,z)
- if(vehicleClear(...pos,bearing-euston.rotation.y,false)!==open){
+function checkDrive(label,x,z,bearing,open=true,parent=euston){
+ const pos=axis(parent,x,z)
+ if(vehicleClear(...pos,bearing-parent.rotation.y,false)!==open){
   console.error('Unexpected clearance',label,x,z)
   bad++
  }
@@ -127,6 +127,10 @@ for(let i=0;i<=50;i++){
  const a=i*Math.PI/100
  checkDrive('Cumberland to Kent',313.5-5.5*Math.cos(a),242.4+5.5*Math.sin(a),Math.PI-a)
 }
+// Faded asphalt was originally missing from the pavement raster.
+for(let z=-11;z>=-54;z-=.25)checkDrive('Dairy Queen aisle',-55.33,z,0,true,university)
+for(let z=-34;z>=-60;z-=.25)checkDrive('Royal Bank lot',-224,z,0,true,university)
+for(let x=168;x<180;x+=.25)checkDrive('Auto Electric apron',x,20.97,Math.PI/2,true,eden)
 checkDrive('Weymouth parking',169,74,0)
 checkDrive('College fence',250.5,90,0,false)
 checkDrive('Beyond the district',1000,800,0,false)
