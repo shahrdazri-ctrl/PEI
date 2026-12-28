@@ -116,7 +116,10 @@ function updateChrome(){
 }
 function look(){
  const alongX=maxX-minX,alongZ=maxZ-minZ
- const upright=Math.max(alongZ,alongX/camera.aspect),rotated=Math.max(alongX,alongZ/camera.aspect)
+ // Leave the end streets clear of the bottom control bar. Clean
+ // photographs continue to use the full vertical field of view.
+ const safe=bird&&!mainUI.classList.contains('clean')?1-Math.min(.39,172/innerHeight):1
+ const upright=Math.max(alongZ/safe,alongX/camera.aspect),rotated=Math.max(alongX/safe,alongZ/camera.aspect)
  const turnMap=bird&&rotated<upright
  const frameHeight=bird?Math.min(upright,rotated)*1.022/flyZoom:0
  camera.near=bird?Math.max(2,frameHeight*.32):.139

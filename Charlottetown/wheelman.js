@@ -48,8 +48,10 @@ function driveAt(){
  const along=Math.cos((heading-loc.angle)*rad)
  const direction=loc.road.oneWay||(loc.road===routes.m&&loc.s>111&&along<.53?-1:along>=0?1:-1)
  const row=loc.road,offset=direction*(row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06)
- // Starting in an open lot should not snap the driver back to the street.
- let found=loc.distance>loc.width+.3&&surfaceAt(x,z)&&vehicleClear(x,z,heading*rad,true)
+ // A wide road can include the driveway throat and parking strip.
+ // Keep a clear off-lane start in place, including its viewing direction.
+ const offLane=loc.distance>Math.min(3.5,loc.width+.3)
+ let found=offLane&&surfaceAt(x,z)&&vehicleClear(x,z,heading*rad,true)
  if(!found)for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
   let [X,Z,a]=followLane(row,s,offset)

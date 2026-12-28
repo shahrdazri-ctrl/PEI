@@ -94,6 +94,26 @@ with sync_playwright() as pw:
             assert trial[0] and trial[1]<.02 and trial[2]>9 and trial[3]<-2 and trial[4]>4
         snap('InsideYard',True)
         run('st.exitCar()')
+    if 'kent' in args.test or 'drive' in args.test:
+        # A drive apron and a parking space can be inside the corridor's
+        # nominal width. Preserve the selected position and direction.
+        for X,Z,azimuth,pedal in [(-586.5033,887.5995,316.7916,1),
+                                   (-596.2793,851.1279,316.7916,1),
+                                   (-600.307,828.4826,316.7916,1),
+                                   (-619.9704,829.3187,96.6846,-1),
+                                   (-610.0707,859.2859,96.6846,-1)]:
+            result=run('''const [X,Z,h,pedal]=arg
+              st.lookAt(X,Z,h)
+              st.enterCar()
+              const a=st.status()
+              for(let i=0;i<32;i++)st.step(.05,pedal,0,false)
+              const b=st.status()
+              st.exitCar()
+              return [a.driving,Math.hypot(X-a.x,Z-a.z),a.h+245-h,
+                Math.hypot(X-b.x,Z-b.z),b.speed*pedal]''',[X,Z,azimuth,pedal])
+            print('Kent entry and departure',result,flush=True)
+            assert result[0] and result[1]<.02 and abs(result[2])<.01
+            assert result[3]>3 and result[4]>3
     if 'campus' in args.test or 'drive' in args.test:
         # Drive into the junction on Cumberland. Apply steering at walking
         # speed, release it, then follow Kent past the accessible bay.
