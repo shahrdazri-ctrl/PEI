@@ -464,6 +464,16 @@ for(let x=314.52;x<326.064;x+=.109){
 for(let [x,z] of [[324.69,171.971],[327.08,161.24],[327.18,179.234],[325.93,157.916]]){
  if(!meets(...axis(euston,x,z)))throw Error('Missing physical obstruction at 154 Cumberland '+x)
 }
+// Test both travel directions past all five roadside vehicles. At
+// each opening, sweep through the curb cut up to the parked bumper.
+for(let d of [0,Math.PI])for(let a of [-.043,.043]){
+ for(let dx of [-1.6,0,1.32])for(let z=176.91;z<234.9;z+=.149)
+  checkDrive('North Edward',461.25+dx,z,d+a)
+ for(let [z,end] of [[184.91,468.414],[194.953,465.572]])for(let x=461.2;x<=end;x+=.088)
+  checkDrive('Edward drive entrance',x,z,Math.PI/2+d+a)
+}
+checkDrive('Hybrid below rack',466.34,194.75,Math.PI/2,false)
+for(let z of [179.5,189.956,199.132,212.054,220.647])checkDrive('Parked on Edward',464.141,z,0,false)
 // The outer block on the flight at 50 is close to the asphalt. Walk
 // between the iron rails and test a glancing approach beside the stair.
 let last50=-Infinity

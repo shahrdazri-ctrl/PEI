@@ -355,6 +355,7 @@ with sync_playwright() as pw:
         # and check the vehicle stays on the chosen line in reverse.
         for u,v,east,lo,hi in [(471.9,207.464,True,7.1,10.7),
                                (467.32,216.729,True,1.85,2.58),
+                               (463.41,194.953,True,1.86,2.79),
                                (475.948,237.592,False,3.67,4.38),
                                (486.715,237.482,False,3.681,4.53)]:
             result=run("""const [u,v,east]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
@@ -473,6 +474,32 @@ with sync_playwright() as pw:
             if lo>70:assert speed>7
             else:assert speed==0 and retreat<distance-1 and reverse<0
     if 'edward' in args.test or 'drive' in args.test:
+        # Shift+C must refuse an occupied start without placing the
+        # driver in a through lane. Normal C still offers a lane.
+        run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          st.lookAt(-445.95+c*463.37+s*199.13,544.9-s*463.37+c*199.13,46.791612)""")
+        p.keyboard.press('Shift+c')
+        assert not run("return st.status().driving")
+        p.keyboard.press('c')
+        assert run("const m=st.status();st.exitCar();return m.driving")
+        # Travel the section past all five parked cars in both directions.
+        for u,v,h,d in [(462.233,234.4,316.791612,-1),(459.716,177.25,136.791612,1)]:
+            result=run("""const [u,v,h,d]=arg,c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const X=-445.95+c*u+s*v,Z=544.9-s*u+c*v
+              st.lookAt(X,Z,h)
+              st.enterCar(true)
+              let low=Infinity,dist=0,drift=0
+              for(let i=0;i<240&&dist<56;i++){
+                st.step(.05,st.status().speed<7.65?1:.063,0,false)
+                const {x,z,speed}=st.status()
+                dist=d*((x-X)*s+(z-Z)*c)
+                drift=Math.max(drift,Math.abs((x-X)*c-(z-Z)*s))
+                if(i>44)low=Math.min(low,speed)
+              }
+              st.exitCar()
+              return [dist,drift,low]""",[u,v,h,d])
+            print('North Edward',d,result,flush=True)
+            assert 56<=result[0]<56.6 and result[1]<.02 and result[2]>4
         # Approach the north turn on the one-way and two-way portions
         # independently. Change the steering onset by 1.6 m overall.
         for u,v,h,turn in [(447.72,248.69,47,-1),(472.44,245.94,227,1)]:

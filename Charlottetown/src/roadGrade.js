@@ -12,8 +12,8 @@ export function createRoadGrade(profile){
  // Repeated details on Montgomery Hall constrain the descent to Kent.
  // Hold a lower terrace under the entrance. All distances are local.
  function campus(u,v){
-  if(v<=181||u<=145)return 0
-  const drop=.019*Math.min(80,v-181)+.013*Math.max(0,Math.min(45,v-216))
+  if(v<=165||u<=145||(v<=181&&u<=377.42))return 0
+  const drop=.019*Math.min(80,Math.max(0,v-181))+.013*Math.max(0,Math.min(45,v-216))
   const street=drop+.027*Math.max(0,Math.min(64,u-307))*ramp((v-203)/38)
   const pad=ramp((u-312)/22)*ramp((v-190)/17)*(1-ramp((v-219)/22))
   const old=ramp((u-278)/23)*(street+(2.13-street)*pad)
@@ -51,9 +51,11 @@ export function createRoadGrade(profile){
    // north approach. Match Kent before reaching its centre. South of
    // the barrier the bank rolls down to the kerb, then flattens on
    // the stripped road. The far end is inferred from the spoil toe.
-   const north=ramp((u-438)/13)*(1-ramp((u-470)/17))*ramp((v-181)/7)*(1-ramp((v-237.3)/4.2))
-   const t=Math.max(0,241.58-v)
-   lawn+=north*(-5.008+.0025*t+.00047*t*t-.009*(u-459)-lawn)
+   const north=ramp((u-438)/13)*(1-ramp((u-470)/17))*ramp((v-165)/9)*(1-ramp((v-237.3)/4.2))
+   // Beyond the last camera use the gentler rise indicated by the
+   // two axles at the parking sign. Keep the curve south of EDW5.
+   const t=Math.min(52.767,Math.max(0,241.58-v))
+   lawn+=north*(-5.008+.0025*t+.00047*t*t+.012*Math.max(0,188.813-v)-.009*(u-459)-lawn)
    // The cellars at 47 and 49 Edward are almost at lawn level.
    // Fall to the concrete treads and ease out before the sidewalk.
    const steps=ramp((u-437)/4.8)*(1-ramp((u-451.77)/2.55))*ramp((v-217.1)/2.63)*(1-ramp((v-234.38)/5.96))
@@ -145,7 +147,7 @@ export function createRoadGrade(profile){
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
   const hi=height(u-r)*ramp((v-r-15)/69)
-  const extra=u+r>145&&v+r>181?(u+r>377?5.86:3.86):0
+  const extra=u+r>145&&v+r>165?(u+r>377?5.86:3.86):0
   return [key,n,x,y+h,z,r+Math.max(Math.abs(lo-h),Math.abs(hi-h))+extra+.231]
  }
  const glsl=`
@@ -177,9 +179,9 @@ export function createRoadGrade(profile){
     lawn=mix(lawn,-3.61+.014*clamp(v-262.,0.,10.),court);
     float hall=smoothstep(410.,419.7,u)*(1.-smoothstep(451.,464.,u))*smoothstep(255.44,262.94,v)*(1.-smoothstep(345.,360.,v));
     lawn=mix(lawn,-4.568+.0013*clamp(v-266.,0.,72.),hall);
-    float north=smoothstep(438.,451.,u)*(1.-smoothstep(470.,487.,u))*smoothstep(181.,188.,v)*(1.-smoothstep(237.3,241.5,v));
-    float tail=max(0.,241.58-v);
-    lawn=mix(lawn,-5.008+.0025*tail+.00047*tail*tail-.009*(u-459.),north);
+    float north=smoothstep(438.,451.,u)*(1.-smoothstep(470.,487.,u))*smoothstep(165.,174.,v)*(1.-smoothstep(237.3,241.5,v));
+    float tail=clamp(241.58-v,0.,52.767);
+    lawn=mix(lawn,-5.008+.0025*tail+.00047*tail*tail+.012*max(0.,188.813-v)-.009*(u-459.),north);
     float steps=smoothstep(437.,441.8,u)*(1.-smoothstep(451.77,454.32,u))*smoothstep(217.1,219.73,v)*(1.-smoothstep(234.38,240.34,v));
     lawn=mix(lawn,-3.881,steps);
     float yard=smoothstep(467.,471.36,u)*(1.-smoothstep(488.,495.,u))*smoothstep(202.,208.,v)*(1.-smoothstep(231.5,237.93,v));

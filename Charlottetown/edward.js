@@ -3,15 +3,18 @@
 // Edward runs across the Kent frame. Keep the changing curb offsets
 // around the crossing separate from the narrower residential block.
 const edward=group(0,0,0,-pi/2,euston)
-const edwardCuts=[[188.813,-465.96,-456.389],[199.078,-465.97,-456.273],[208.869,-465.99,-455.918],
+const edwardCuts=[[174.65,-466.661,-456.613],[180.357,-466.518,-456.476],
+ [188.813,-466.106,-456.389],[199.078,-466.047,-456.273],[208.869,-465.99,-455.918],
  [218.151,-465.712,-455.878],[227.735,-465.346,-455.768],[235.364,-465.483,-455.591],
  [238.214,-465.696,-455.262],[247.515,-465.91,-454.25]]
 {
  const save=seed,p=euston
  seed=460203
  const r=curvingRoad(edward,edwardCuts,0xada39e,.031,[false,false],[[],[]],12)
+ r.walk(1,edwardCuts[0][0],188.813,1.314)
+ r.walk(0,edwardCuts[0][0],188.813,1.298,[[183.187,186.19]])
  r.walk(1,188.813,238.214,1.314,[[194.58,198.61],[205.72,209.23],[213.764,217.113]])
- r.walk(0,188.813,235.401,1.298,[[190.13,193.63],[200.469,204.309],[205.596,208.812],[215.498,217.928]])
+ r.walk(0,188.813,235.401,1.298,[[193.286,196.238],[205.596,208.812],[215.498,217.928]])
  // Return each curb with a radiused fan of asphalt to the tangent.
  // Inside the bend, keep the sidewalk panels on the grass side.
  function corner(x,z,rx,rz,w){

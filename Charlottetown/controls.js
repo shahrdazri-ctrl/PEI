@@ -40,7 +40,7 @@ for(let d of dialogs){
 }
 $('play').onclick=play
 $('walk').onclick=goWalk
-$('drive').onclick=driveAt
+$('drive').onclick=e=>driveAt(e.shiftKey)
 $('home').onclick=()=>jump(2)
 $('bird').onclick=()=>jump(bird?2:4)
 $('plus').onclick=()=>zoomBy(-6)
@@ -134,7 +134,7 @@ onkeydown=e=>{
  if(e.repeat&&'mfphcbvti'.includes(key))return
  if(key==='escape'&&mainUI.classList.contains('clean'))takePhoto()
  if(key==='p')takePhoto()
- if(key==='c')driveAt()
+ if(key==='c')driveAt(e.shiftKey)
  if(key==='f')goWalk()
  if(key==='h')jump(2)
  if(key==='i'){

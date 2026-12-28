@@ -36,20 +36,7 @@
   beam(p,[x-.037,.019,z],[x,h,z],.011,0x36421e)
   part(p,orb,x,h,z,.081,.065,.093,0xd6611e)
  }
- const notice=group(467.923,0,197.065,-pi/2,p)
- post(notice,0,1.088,0,.026,2.197,0x918f87)
- for(let i=0;i<31;i++)post(notice,0,.155+.059*i,.027,.006,.012,iron).rotation.x=pi/2
- box(notice,0,2.117,.026,.319,.501,.019,0x8c877f)
- sign(notice,0,2.117,.039,.312,.495,'#edece4',(g,t)=>{
-  g.strokeStyle='#ae3a2e';g.lineWidth=.019
-  g.beginPath();g.arc(.156,.112,.088,0,tau);g.stroke()
-  t('P',.155,.11,.128,.109,'#252a26')
-  g.beginPath();g.moveTo(.083,.041);g.lineTo(.229,.183);g.stroke()
-  for(let [i,s] of ['MON-FRI','7:30AM-9:30AM','1PM - 3PM'].entries())t(s,.156,.247+.061*i,.051,.281,'#272927')
-  t('←',.07,.444,.093,.087,'#262a29')
-  t('→',.242,.444,.093,.087,'#262a29')
- })
- recordParcel(notice,0,0,.05,.05,false,2)
+ edwardRestriction(p,467.923,197.065,0)
  // Long red-tipped sprays interrupt the compact leaf mass on both
  // sides of the sign. Fold each leaf along its centre vein.
  const verts=[],tints=[],tris=[]
@@ -77,4 +64,20 @@
  canopy.setIndex(tris);canopy.computeVertexNormals()
  part(p,canopy,0,0,0,1,1,1,0xffffff,'tuft')
  seed=save
+}
+function edwardRestriction(p,x,z,y){
+ const notice=group(x,y,z,-pi/2,p)
+ post(notice,0,1.088,0,.026,2.197,0x918f87)
+ for(let i=0;i<31;i++)post(notice,0,.155+.059*i,.027,.006,.012,iron).rotation.x=pi/2
+ box(notice,0,2.117,.026,.319,.501,.019,0x8c877f)
+ sign(notice,0,2.117,.039,.312,.495,'#edece4',(g,t)=>{
+  g.strokeStyle='#ae3a2e';g.lineWidth=.019
+  g.beginPath();g.arc(.156,.112,.088,0,tau);g.stroke()
+  t('P',.155,.11,.128,.109,'#252a26')
+  g.beginPath();g.moveTo(.083,.041);g.lineTo(.229,.183);g.stroke()
+  for(let [i,s] of ['MON-FRI','7:30AM-9:30AM','1PM - 3PM'].entries())t(s,.156,.247+.061*i,.051,.281,'#272927')
+  t('←',.07,.444,.093,.087,'#262a29')
+  t('→',.242,.444,.093,.087,'#262a29')
+ })
+ recordParcel(notice,0,0,.05,.05,false,2)
 }
