@@ -26,6 +26,15 @@ let offset=0
 for(const cell of cells){
  const entry=current(cell[0],cell[1])
  check(entry.cell===cell&&entry.offset===offset,cell[0])
+ // The baked sphere should actually reach the tile in its name.
+ // A street-local face used to live at its parent's origin all the
+ // way across town. This check works for long ribbons as well.
+ const [key,,x,,z,radius]=cell
+ const [gx,gz,,lod]=key.split('_')
+ const size=lod==='2'?28:44
+ const dx=Math.max(0,Math.abs(x-(+gx+.5)*size)-size*.5)
+ const dz=Math.max(0,Math.abs(z-(+gz+.5)*size)-size*.5)
+ check(Math.hypot(dx,dz)<=radius+.001,'sphere misses its own tile '+key)
  offset+=cell[1]
 }
 check(offset===data.length,'last cell')

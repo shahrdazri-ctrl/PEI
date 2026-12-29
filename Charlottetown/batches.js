@@ -79,7 +79,7 @@ function fitCrossingSurface(o){
  return g
 }
 function finish(bake=false){
- const batches=new Map()
+ const batches=new Map(),extents=new T.Box3(),center=v()
  root.updateMatrixWorld();lockVehicles()
  if(!bake)for(const car of cars)if(!car.moving)terrain.onPlane(car.matrix,designs[car.kind])
  let vertexCount=0
@@ -88,10 +88,15 @@ function finish(bake=false){
   const {m,mallView}=o.userData
   if(!o.userData.geo)return
   const g=o.userData.geo=fitCrossingSurface(o)
-  const e=o.matrixWorld.elements,lod=classification(o)
+  const lod=classification(o)
   if(!bake)rememberFromAbove(o,lod)
   const unit=lod===2?28:44
-  const key=[Math.floor(e[12]/unit),Math.floor(e[14]/unit),m,lod,mallView||''].join('_')
+  // A face can be drawn in street coordinates hundreds of metres
+  // from its parent origin. Group it by its own transformed midpoint,
+  // without recentering its vertices or touching the source transform.
+  if(g===cube||g===cyl||g===plane)center.setFromMatrixPosition(o.matrixWorld)
+  else extents.setFromBufferAttribute(g.attributes.position).getCenter(center).applyMatrix4(o.matrixWorld)
+  const key=[Math.floor(center.x/unit),Math.floor(center.z/unit),m,lod,mallView||''].join('_')
   if(!batches.has(key))batches.set(key,{m,lod,mallView,points:0,indices:0,items:[]})
   const b=batches.get(key)
   b.items.push(o)
