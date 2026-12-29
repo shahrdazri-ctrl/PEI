@@ -202,6 +202,79 @@ def red_hoop(data):
                 errors.append(px-view[key][int(key in ('top', 'bottom'))])
     profile('Hoop outlines', errors, 74, 1.72, 4.01)
 
+def north_tree(data):
+    check(data, 'North trunk and visible forks', {
+        'Play maple north at low rail': (246.081, 2.266, 338.393),
+        'Play maple north at upper rail': (245.992, 2.682, 338.358),
+        'Play maple north fork sloping left': (245.505, 3.079, 338.406),
+        'Play maple north fork slot': (247.037, 3.891, 337.87),
+        'Maple beyond deck first split under the red fan': (247.178, 7.723, 338.66),
+        'Maple beyond deck dark lower fork behind posts': (244.849, 3.231, 338.523),
+        'Maple beyond deck lower fork centre above bark': (245.505, 3.079, 338.406),
+    }, 113, 7.36, 23.1)
+    check(data, 'Sunlit branches and crown', {
+        'Play maple north highest red patch': (242.244, 8.556, 339.198),
+        'Play maple north bright clump': (243.45, 11.089, 336.999),
+        'Play maple north end of bare twig': (247.996, 11.971, 338.06),
+        'Maple beyond deck tip above the sheds': (243.766, 7.385, 331.386),
+        'Maple beyond deck low copper bunch': (241.89, 7.009, 340.909),
+        'Maple beyond deck low green tongue': (242.075, 5.152, 333.515),
+        'Maple beyond deck low orange leaves at sloping wall': (242.053, 4.258, 338.707),
+        'Maple beyond deck end of sprays behind the small roof': (242.658, 3.345, 336.528),
+        'Maple beyond deck below highest red': (241.429, 8.257, 339.425),
+        'Maple beyond deck highest small tip at west': (244.522, 10.749, 338.556),
+        'Maple beyond deck highest bare point': (248.959, 12.393, 338.007),
+        'Maple beyond deck patch left of bare twig': (245.449, 10.336, 338.365),
+        'Maple beyond deck orange patch at top of arm': (242.395, 8.674, 339.649),
+        'Maple beyond deck red fan on high twig': (248.871, 11.8, 337.12),
+        'Maple beyond deck red fan far left': (247.909, 11.099, 337.242),
+        'Maple beyond deck fork on sunlit side': (241.944, 7.66, 340.076),
+        'Maple beyond deck copper spray in middle': (242.412, 7.795, 341.173),
+        'Maple beyond deck pale golden leaves at corner': (240.131, 5.776, 340.325),
+        'Maple beyond deck tip of upper fan': (241.295, 6.669, 338.581),
+        'Maple beyond deck middle of red leaves at far end': (242.141, 3.762, 337.636),
+        'Maple beyond deck outermost point of lower branch': (242.756, 3.155, 335.519),
+        'Maple beyond deck gap in lower limb': (244.696, 2.919, 333.966),
+        'Maple beyond deck end of uppermost dark spray': (245.15, 2.237, 334.588),
+    }, 163, 6.0, 20.17)
+    # One camera station for this silhouette before the brickwork
+    # eclipses it. These checks cannot constrain depth.
+    check(data, 'Single-station east outline', {
+        'Maple beyond deck nose below two shelves': (252.247, 7.409, 337.22),
+        'Maple beyond deck low leaf above white sign': (248.266, 3.252, 334.76),
+        'Maple beyond deck upper branch below wire': (252, 9.585, 337.22),
+        'Maple beyond deck east profile at low straight tip': (251.832, 8.474, 337.22),
+        'Maple beyond deck tip above the stair': (249.065, 2.558, 341.8),
+        'Maple beyond deck descending side leaf on right': (252.395, 6.335, 337.22),
+        'Maple beyond deck lowest bunch beside stair': (251.264, 4.732, 337.22),
+        'Maple beyond deck dark foliage above ramp': (246.851, 3.247, 342.68),
+        'Maple beyond deck hanging leaf to right of lime patch': (250.62, 11.199, 337.22),
+        'Maple beyond deck arm reaching for the tall wall': (250.168, 5.68, 337.22),
+        'Maple beyond deck spur over upper pines': (251.181, 10.353, 337.22),
+        'Maple beyond deck second point under spur': (250.575, 8.256, 337.22),
+    }, 44, 5.49, 19.04)
+
+
+def pendant(data):
+    # Hold one plumb line from the binding to the lowest point.
+    x, z = 245.717, 337.686
+    check(data, 'Pale shape, branch and eye', {
+        'Facing Grafton yellow pendant head': (x, 2.532, z),
+        'Facing Grafton yellow pendant foot': (x, 2.285, z),
+        'Maple beyond deck small dark bar above light centre': (x, 2.656, z),
+        'Maple beyond deck upper eye above light': (x, 2.58, z),
+        'Maple beyond deck left tip of dark bar above light': (245.44, 2.618, 337.714),
+        'Maple beyond deck right end of dark bar above light': (245.801, 2.659, 337.714),
+    }, 128, 3.45, 6.83)
+    a = np.arange(512)*np.pi/256
+    errors = []
+    for name, side in [('left', min), ('right', max)]:
+        picks = data['points'][f'Maple beyond deck {name} edge of light figure']
+        for cam in observations(data, [picks]):
+            u, _ = project(cam, x+.074*np.cos(a), 2.311, z+.074*np.sin(a))
+            errors.append(side(u)-cam[-2])
+    profile('Pale shape width', errors, 18, 3.21, 4.38)
+
 if __name__ == '__main__':
     survey = json.loads((ROOT/'measurements/simmonsYard.json').read_text())
     swing(survey)
@@ -209,3 +282,5 @@ if __name__ == '__main__':
     canopy(survey)
     timber(survey)
     red_hoop(survey)
+    north_tree(survey)
+    pendant(survey)

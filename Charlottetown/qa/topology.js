@@ -1835,6 +1835,54 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  if(!meets(...axis(euston,246.039,347.052),.035))throw Error('Missing trunk at the swing')
  console.log('Grafton play yard tree, six branch sections and hanging line')
 }
+// The tie at the foot of the platform uses both draped and rigid
+// coordinates. Test the final positions on both sides of the join.
+{
+ const inverse=euston.matrixWorld.clone().invert()
+ const datum=terrain.floor('simmonsRear.js')+1.2
+ const tie=new T.Vector3(245.717,2.656,337.686)
+ const marks=[[246.081,2.266,338.393,.265],[245.505,3.079,338.406,.151],
+  [...tie.toArray(),.023],[248.959,12.393,338.007,.009],
+  [247.996,11.971,338.06,.009],[240.131,5.776,340.325,.015]]
+ const found=marks.map(()=>0)
+ let band=0,cord=0,bark=0
+ root.traverse(o=>{
+  const {modelFile,geo,m,c}=o.userData
+  if(!geo)return
+  if(modelFile==='simmonsPendant.js'&&c===0x695d42){
+   const top=new T.Vector3(0,-.5,0).applyMatrix4(o.matrixWorld).applyMatrix4(inverse)
+   top.y-=1.2
+   if(top.distanceTo(tie)>.002)throw Error('Cord detached from branch '+top.distanceTo(tie))
+   cord++
+  }
+  if(modelFile!=='simmonsFork.js'||(m!=='bark'&&c!==0x695d42))return
+  const local=q=>{
+   q.applyMatrix4(o.matrixWorld)
+   q.y+=terrain.at(q.x,q.z)-datum
+   return q.applyMatrix4(inverse)
+  }
+  if(c===0x695d42){
+   const d=local(new T.Vector3()).distanceTo(tie)
+   if(d<.019||d>.022)throw Error('Loose binding on maple '+d)
+   band++
+   return
+  }
+  bark++
+  const data=geo.attributes.position
+  for(let i=0;i<data.count;i++){
+   const {x,y,z}=local(new T.Vector3().fromBufferAttribute(data,i))
+   if(!Number.isFinite(x+y+z)||y<.1||y>13.07)throw Error('Branch near play yard stair '+[x,y,z])
+   for(let j=0;j<marks.length;j++){
+    const [a,b,d,r]=marks[j]
+    if((x-a)**2+(y-b)**2+(z-d)**2<r*r)found[j]++
+   }
+  }
+ })
+ if(cord!==1||band!==12||bark!==1||found.some(n=>n<7))
+  throw Error('Maple by stair, cord and binding '+[cord,band,bark,...found])
+ if(!meets(...axis(euston,246.106,338.387),.035))throw Error('Missing trunk behind stair')
+ console.log('Grafton stair maple, near and far forks, pendant and tie')
+}
 // Take the ground contacts from the actual posts, count the deck
 // seams, then cross the footpath outside the fence in both directions.
 {
