@@ -147,3 +147,32 @@ function hostaClump(p,x,y,z,radius,h,tint,edge,qty=22){
  g.setIndex(ix);g.computeVertexNormals()
  part(p,g,x,y,z,1,1,1,0xffffff,'tuft')
 }
+
+function mapleLitter(p,scatter){
+ // Small curls of fallen leaves, including the ones caught in
+ // the joints of the gutter. Two sides meet along the midrib.
+ const verts=[],fields=[],idx=[]
+ function litter(x,z,h){
+  const a=range(0,tau),c=Math.cos(a),s=Math.sin(a)
+  const w=range(.031,.087),tint=new T.Color(pick([0x896a39,0xb88549,0xb6945c,0x9c7229,0xc6a070,0x906249]))
+  let start=verts.length/3
+  function pt(u,d,y,k){
+   verts.push(x+w*(c*u+s*d),h+w*y,z+w*(s*u-c*d))
+   fields.push(tint.r*k,tint.g*k,tint.b*k)
+  }
+  pt(0,0,0,.69)
+  for(const s of [-1,1]){
+   const j=verts.length/3
+   pt(-.63,0,.106,.74);pt(-.31,.439*s,.083,1.013)
+   pt(-.109,.231*s,.08,.94);pt(.219,.536*s,.126,1.146)
+   pt(.283,.211*s,.079,.924);pt(.759,0,.25,.999)
+   for(let k=0;k<5;k++)idx.push(start,j+k,j+k+1)
+  }
+ }
+ scatter(litter)
+ const leaves=new T.BufferGeometry()
+ leaves.setAttribute('position',new T.Float32BufferAttribute(verts,3))
+ leaves.setAttribute('fields',new T.Float32BufferAttribute(fields,3))
+ leaves.setIndex(idx);leaves.computeVertexNormals()
+ part(p,leaves,0,0,0,1,1,1,white,'tuft')
+}

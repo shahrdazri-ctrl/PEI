@@ -99,6 +99,12 @@ export function createRoadGrade(profile){
     lawn+=flat*(height(end)-2.56+4.004-height(u)-lawn)
    }
   }
+  // Kent rises from the ends of the accessible stalls to the
+  // sidewalk. Match both yellow separators without moving the lane.
+  if(v>250&&v<266&&u>173&&u<244)
+   lawn+=(.162+.079*ramp((u-208)/14))*ramp((u-173)/9)*(1-ramp((u-225)/19))*ramp((v-250)/5.2)*(1-ramp((v-257)/9))
+  if(v>236&&v<247&&u>203&&u<240)
+   lawn+=.136*ramp((u-203)/16)*(1-ramp((u-225)/15))*ramp((v-236)/5)*(1-ramp((v-242)/5))
   // The eastward descent slows near Edward. Hold the lawn by the two
   // doors and ease to the dock without changing the earlier deck at 305.
   if(u>377.42){
@@ -289,6 +295,10 @@ export function createRoadGrade(profile){
      lawn+=flatWeight*(${height(end).toFixed(8)}-2.56+4.004-datum-lawn);
     }
    }
+   if(v>250.&&v<266.&&u>173.&&u<244.)
+    lawn+=(.162+.079*smoothstep(208.,222.,u))*smoothstep(173.,182.,u)*(1.-smoothstep(225.,244.,u))*smoothstep(250.,255.2,v)*(1.-smoothstep(257.,266.,v));
+   if(v>236.&&v<247.&&u>203.&&u<240.)
+    lawn+=.136*smoothstep(203.,219.,u)*(1.-smoothstep(225.,240.,u))*smoothstep(236.,241.,v)*(1.-smoothstep(242.,247.,v));
    if(u>377.42){
     float descent=.026*clamp(u-377.42,0.,54.)+.014*clamp(u-431.42,0.,29.)+.006*clamp(u-460.42,0.,31.);
     float apron=smoothstep(392.,401.,u)*(1.-smoothstep(421.,438.,u))*smoothstep(198.,218.,v)*(1.-smoothstep(235.,241.,v));

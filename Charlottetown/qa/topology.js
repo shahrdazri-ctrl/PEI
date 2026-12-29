@@ -256,7 +256,7 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
     const [x,z]=axis(euston,u,v)
     return Math.abs(o.position.x-x)<69&&Math.abs(o.position.z-z)<69
    }))return
-  }else if(!['kentEast.js','edward.js'].includes(modelFile)||!['road','mark'].includes(m))return
+  }else if(!['kentEast.js','edward.js','kentWestRoad.js','kentParking.js'].includes(modelFile)||!['road','mark'].includes(m))return
   const vertices=Array.from({length:geo.attributes.position.count},(_,i)=>{
    const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
    q.y+=grade.at(q.x,q.z)
@@ -270,7 +270,7 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
    target.push([vertices[ix[i]],vertices[ix[i+1]],vertices[ix[i+2]]])
  })
  function top(triangles,x,z){
-  const ray=new T.Ray(new T.Vector3(x,3,z),new T.Vector3(0,-1,0)),hit=new T.Vector3()
+  const ray=new T.Ray(new T.Vector3(x,20,z),new T.Vector3(0,-1,0)),hit=new T.Vector3()
   let y=-Infinity
   for(const [a,b,c] of triangles)if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y)
   if(!Number.isFinite(y))throw Error('No graded surface at '+[x,z])
@@ -285,6 +285,26 @@ for(let dx of [-.324,0,.324])for(let z=252.77;z<254.27;z+=.05)
  }
  if(minimum<=0)throw Error('Kent parking lines below asphalt '+minimum)
  console.log('Kent parking paint minimum clearance',minimum)
+ // Test the actual graded faces on the rising parking row. The far
+ // ends of the stripes have to remain above the same asphalt the
+ // driver sees. A single triangle between curbs cuts through them.
+ let lo=Infinity,hi=-Infinity,tests=0
+ for(const [a,b,c,d] of [[192.739,256.147,188.977,251.219],[188.602,256.056,187.503,251.209],
+  [184.956,256,183.785,251.231],[183.156,255.948,182.115,251.21],[196.369,256.216,192.722,251.347],
+  [200.17,256.37,196.258,251.418],[204.668,256.61,200.796,251.499],[196.258,251.418,205.653,251.565],
+  [227.06,256.464,222.835,251.591],[223.538,256.378,219.505,251.661],
+  [218.71,243.446,218.767,241.43],[223.148,243.422,223.161,241.457]]){
+  for(let j=0;j<28;j++){
+   const t=(j+.5)/28
+   const [x,z]=axis(euston,a+(c-a)*t,b+(d-b)*t)
+   const gap=top(paint,x,z)-top(road,x,z)
+   lo=Math.min(lo,gap)
+   hi=Math.max(hi,gap)
+   tests++
+  }
+ }
+ if(lo<.003||hi>.026)throw Error('West Kent paint clearance '+[lo,hi])
+ console.log('West Kent paint clearance',tests,lo,hi)
  if(crossing.length<200)throw Error('Missing Edward bars or crosswalks')
  let low=Infinity,high=-Infinity
  for(let {x,z} of crossing){
@@ -667,6 +687,36 @@ for(let [x,z] of [[172.146,253.034],[180.48,241.173],[161.206,258.755],[161.187,
 for(let z=248;z<=255.5;z+=.16){
  checkDrive('Kent end bay',177.5+(z-256)*.211,z,Math.PI-.209)
  checkDrive('Kent end bay',181.5+(z-256)*.279,z,Math.PI-.273)
+}
+// The individual anchors occupy only the low ends of the stays.
+// Sweep through the painted gap in both directions and keep the
+// adjacent diagonal and accessible bays open to the curb.
+{
+ const before=access
+ for(const [x,slope] of [[185.66,.233],[190.837,.75],[194.492,.756],[198.548,.77],[203.225,.78]]){
+  for(let dx of [-.357,0,.357])for(let i=0;i<=84;i++){
+   const z=248.81+.074*i,u=x+(z-251.22)*slope+dx
+   for(let a of [0,Math.PI])checkDrive('By the Kent stays',u,z,a-Math.atan(slope))
+  }
+ }
+ for(let x=175;x<212;x+=.1)for(let d of [-1,1])checkDrive('Across Kent bay mouths',x,251.672,d*Math.PI/2)
+ for(const [x,z] of [[183.765,253.729],[183.558,253.201],[189.689,254.037],[189.37,253.934],[183.485,255.941]]){
+  checkDrive('Kent pole or anchor',x,z,0,false)
+  if(!meets(...axis(euston,x,z)))throw Error('Walked through Kent pole or anchor '+[x,z])
+ }
+ for(let x of [185.19,186.37,187.12])for(let z=251;z<=257;z+=.09)
+  if(meets(...axis(euston,x,z)))throw Error('Could not walk between Kent stays '+[x,z])
+ console.log(access-before,'Kent parking and anchor checks')
+}
+for(let [x,z] of [[135.343,251.719],[135.292,251.458],[224.091,241.493],[224.847,254.219]])
+ checkDrive('West Kent service poles',x,z,0,false)
+for(let x=132;x<=142;x+=.08){
+ if(meets(...axis(euston,x,252.548)))throw Error('Blocked sidewalk behind west pole '+x)
+ for(let a of [-1,1])checkDrive('West curb beside T',x,250.372,a*Math.PI/2)
+}
+for(let d of [-1,1])for(let j=0;j<=60;j++){
+ const t=j*Math.PI/120
+ checkDrive('Turn across painted restriction',221.26+d*5.36*(1-Math.sin(t)),242.007+5.36*Math.cos(t),-d*(Math.PI/2-t))
 }
 // The left track beside 158 leads up to the dark car. Both turning
 // directions should clear the dropped sidewalk and the blue sedan.

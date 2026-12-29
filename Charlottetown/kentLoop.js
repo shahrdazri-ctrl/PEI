@@ -13,7 +13,7 @@ const weKentCuts=[[-272.34,-6.114,7.366],[-261.54,-6.027,7.279],[-257.4,-5.891,7
  seed=137227
  const sections=kentLoopCuts.slice(0,-2).concat([[173.313,240.116,251.294],[173.676,240.099,251.991],
   [174.455,240.084,255.357],[174.863,240.078,256.019],[175.69,240.071,256.377],[180.5,240.06,256.46]])
- const k=curvingRoad(p,sections,0xa29995,.036,[false,false])
+ const k=curvingRoad(p,sections,0xa29995,.036,[false,false],[[],[]],14)
  const w=curvingRoad(weymouth,weKentCuts,0xa59e99,.0316,[false,false])
  const whiteLine=0xe3ded3
  const paint=(x,z,u,t,d=.105,c=whiteLine)=>ribbon(p,x,z,u,t,d,c,'mark',.046)
@@ -26,11 +26,9 @@ const weKentCuts=[[-272.34,-6.114,7.366],[-261.54,-6.027,7.279],[-257.4,-5.891,7
  paint(144.854,241.03,144.911,251.62,.442)
  paint(163.133,246.122,178.162,246.224)
  // The two spaces nearest the hydrant approach a right angle. The
- // yellow box reserves the next space around the pole and its stay.
+ // yellow separators and the stall between them follow in kentParking.
  paint(176.13,256.193,174.915,251.114)
  paint(179.418,256.319,178.53,251.26)
- paint(183.722,256.396,181.864,251.353,.129,0xe7b453)
- paint(181.864,251.353,183.75,251.34,.126,0xe7b453)
  // Short gravel drive alongside the white dormer house.
  const apron=[[182.275,186.423,240.183],[182.694,186.134,238.68],[182.446,185.743,236.358],
   [182.18,185.446,233.687],[182.062,185.174,231.91]]

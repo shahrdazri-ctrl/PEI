@@ -676,6 +676,37 @@ with sync_playwright() as pw:
             active,drift,distance,speed,retreat,reverse=result
             assert active and drift<.02 and lo<distance<hi
             assert speed==0 and reverse<0 and retreat<distance-1
+    if 'kentbays' in args.test or 'drive' in args.test:
+        # Start each bay in ordinary C mode. Brake with the nose inside
+        # the stripes. On the two obstacle lines keep applying power.
+        targets=[(185.66,.233,23),(190.837,.75,26),(194.492,.756,26),
+                 (198.548,.77,26),(203.225,.78,26),(183.558,0,52),(189.37,0,52)]
+        results=run("""return arg.map(([a,d,n])=>{
+          const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const v=250.24,u=a+d*(v-251.22)
+          const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+          st.lookAt(x,z,136.791612-Math.atan(d)*180/Math.PI)
+          st.enterCar()
+          const seat=st.status()
+          for(let j=0;j<n;j++)st.step(.05,1,0,false)
+          const approach=st.status()
+          for(let j=0;j<16;j++)st.step(.05,0,0,true)
+          const end=st.status()
+          for(let j=0;j<23;j++)st.step(.05,-1,0,false)
+          const back=st.status()
+          st.exitCar()
+          const signed=q=>((q.x-x)*(c*d+s)+(q.z-z)*(c-s*d))/Math.hypot(1,d)
+          return [seat.driving,Math.hypot(seat.x-x,seat.z-z),signed(end),approach.speed,
+                  end.speed,signed(back),back.speed]
+        })""", targets)
+        for (axis,slope,_),result in zip(targets,results):
+            print('Kent parking',axis,result,flush=True)
+            active,drift,distance,incoming,speed,retreat,reverse=result
+            assert active and drift<.02 and speed==0 and reverse<0 and retreat<distance-1.8
+            if slope:
+                assert incoming>4.8 and 3.81<distance/(1+slope**2)**.5<4.2
+            else:
+                assert incoming==0 and (.61<distance<1.2 if axis<185 else 1.14<distance<1.82)
     if 'collegeyard' in args.test or 'drive' in args.test:
         # Start in the lane beyond the pedestrian barrier. Pass the
         # crossover both ways and approach each measured obstacle.

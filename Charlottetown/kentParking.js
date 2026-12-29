@@ -6,9 +6,13 @@
  const p=euston,ivory=0xe4dfd7,yellow=0xefbd58,blue=0x5994c5
  function stripe(q,x,z,u,t,c=ivory,w=.104,y=.047){
   const dx=u-x,dz=t-z
-  patch(group((x+u)/2,0,(z+t)/2,-Math.atan2(dz,dx),q),0,0,Math.hypot(dx,dz),w,c,'mark',y)
+  const length=Math.hypot(dx,dz)
+  const n=q===p&&x<247&&x>173?Math.ceil(length/.39):1
+  const b=group((x+u)/2,0,(z+t)/2,-Math.atan2(dz,dx),q)
+  // Shared vertices at the slope changes keep the stripe continuous.
+  part(b,n>1?new T.PlaneGeometry(1,1,n,1):plane,0,y,0,length,w,1,c,'mark').rotation.x=-pi/2
  }
- function symbol(x,z,a,access){
+ function symbol(x,z,a,access,slash=1){
   const q=group(x,0,z,a,p)
   if(access)patch(q,0,0,1.412,1.412,0x385b91,'mark',.049)
   const r=access?.381:.578
@@ -22,7 +26,7 @@
    for(let seg of [[-.097,-.352,-.036,.065],[-.044,.05,.344,.05],[.32,.05,.476,.402],[.456,.4,.581,.343]])
     stripe(q,...seg,ivory,.079,.056)
   }else{
-   stripe(q,-.399,.399,.399,-.399,ivory,.085,.055)
+   stripe(q,-.399,slash*.399,.399,-slash*.399,ivory,.085,.055)
    for(let [x1,z1,x2,z2] of [[-.16,.36,-.16,-.36],[-.18,-.33,.152,-.33],[.15,-.33,.15,.013],[.15,.01,-.14,.01]])
     stripe(q,x1,z1,x2,z2,ivory,.081,.053)
   }
@@ -31,18 +35,50 @@
  const lane=x=>251.31+(x-180.5)*.0083
  const starts=[294.76,291.92,288.54,285.19,281.72,278.38,274.87,271.22,265.23,262.02,
   258.48,254.87,251.49,248.06,244.56,241.16,237.76,234.25,230.77,227.38,223.88,
-  220.33,216.78,213.42,209.96,205.67,200.61,196.68,192.49,188.99]
+  220.33,216.78,213.42,209.96]
  for(let [i,x] of starts.entries()){
-  const u=i===0?291.2:i===7?266.85:i===9?257.5:i===24?205.46:i===29?183.733:x-4.44
-  const clear=[0,8,9,28,29].includes(i)
+  if(i>=17&&i<=21)continue
+  const u=i===0?291.2:i===7?266.85:i===9?257.5:i===24?205.653:x-4.44
+  const clear=[0,8,9].includes(i)
   stripe(p,x,kerb(x)-.076,u,lane(u),clear?yellow:ivory,clear?.145:.107,i===15?.063:.048)
  }
- for(let [x,u,c] of [[257.5,260.79,yellow],[260.79,266.85,blue],[196.17,205.46,blue]])
+ for(let [x,u,c] of [[257.5,260.79,yellow],[260.79,266.85,blue]])
   stripe(p,x,lane(x),u,lane(u),c,.119)
- for(let [x,z] of [[265.77,254.32],[205.2,253.53],[200.11,253.65]])symbol(x,z,pi+.699,true)
+ // Beside the pole opposite the park the white circle has a
+ // diagonal stroke. There is a short yellow return over the white T.
+ symbol(137.911,250.934,-pi/2,false,-1)
+ stripe(p,135.996,249.96,135.62,249.953)
+ stripe(p,135.896,250.663,135.842,249.969)
+ stripe(p,135.891,250.659,135.996,249.962,yellow,.102,.051)
+ stripe(p,135.996,249.962,136.211,249.955,yellow,.098,.051)
+ // The circle opposite the drain marks the dropped driveway.
+ symbol(221.008,242.433,pi/2,false,-1)
+ for(let [u,z,w,t,dir] of [[218.71,243.446,218.767,241.43,1],[223.148,243.422,223.161,241.457,-1]]){
+  stripe(p,w,t,u,z,yellow,.095)
+  stripe(p,u,z,u+dir*.374,z,yellow,.1,.05)
+ }
+ grate(p,223.225,255.519,.221)
+ for(let row of [[233.922,256.551,229.715,251.781],[230.5,256.483,226.432,251.639],
+  [227.06,256.464,222.835,251.591],[223.538,256.378,219.505,251.661],
+  [220.077,256.35,216.012,251.622]])stripe(p,...row)
+ // Four oblique bays turn to a much steeper angle between the pole
+ // and the stays. White edges show outside the later yellow strips.
+ for(let row of [[204.668,256.61,200.796,251.499],[200.17,256.37,196.258,251.418],
+  [196.369,256.216,192.722,251.347]])stripe(p,...row)
+ stripe(p,196.258,251.418,205.653,251.565,blue,.121,.052)
+ for(let [a,b,c,d] of [
+  [[192.739,256.147],[188.977,251.219],[188.602,256.056],[187.503,251.209]],
+  [[184.956,256],[183.785,251.231],[183.156,255.948],[182.115,251.21]]]){
+  for(let [s,[x,z],[u,t]] of [[1,a,b],[-1,c,d]]){
+   stripe(p,x+s*.089,z,u+s*.092,t,ivory,.102,.049)
+   stripe(p,x,z,u,t,yellow,.104,.052)
+  }
+  stripe(p,...b,...d,yellow,.097,.053)
+ }
+ for(let [x,z] of [[265.77,254.32],[205.2,253.53],[200.092,253.546]])symbol(x,z,pi+.699,true)
  for(let [x,z] of [[293.8,253.93],[259.97,254.38]])symbol(x,z,.699,false)
  for(let [x,z,w,access] of [[184.12,241.54,4.57,false],[281.35,242.55,7.62,false],[250.04,242.44,7.38,true],
-  [243.67,242.61,5.36,false],[220.99,242.49,5.33,false]]){
+  [243.67,242.61,5.36,false]]){
   symbol(x,z,pi/2,access)
   for(let s of [-1,1]){
    const u=x+w*s*.5

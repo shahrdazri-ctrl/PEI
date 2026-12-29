@@ -32,24 +32,32 @@
   for(let k of [0,pi])beam(p,at(k),[x,at(k)[1],259.05],.021,iron)
   recordParcel(p,x+.444*s,259.05,.947,.06,false,2)
  }
- const south=[[301.83,256.34,10.38],[262.7,254.76,9.44],[224.84,254.19,9.83],[183.67,253.73,11.71]]
- const north=[[290.46,241.97,10.49],[265.98,241.8,10.56],[224.05,241.51,10.9],[192.83,238.7,10.63]]
+ const south=[[301.83,256.34,10.38],[262.7,254.76,9.44],[224.59,253.931,10.715],[183.42,253.621,10.808]]
+ const north=[[290.46,241.97,10.49],[265.98,241.8,10.56],[224.177,241.411,8.855],[192.83,238.7,10.63]]
  for(let line of [south,north])for(let [i,[x,z,h]] of line.entries()){
-  utility(p,x,z,h,line===north&&i===2,line===south&&i===3,line===north?1:-1)
-  if(i>0){
-   const [u,t,y]=line[i-1]
-   if(line===south){
-    // Heights at the four attachment points differ from pole heights.
-    const drop=[5.29,6.264,6.847,5.73]
-    for(let dh of [0,.052])serviceLine(p,[x,drop[i]+dh,z],[u,drop[i-1]+dh,t],.203,.013)
-   }else for(let a of [1.88,3.47,3.991,4.217]){
-    serviceLine(p,[x,h-a,z],[u,y-a,t],.317,.016)
+  // The last two south poles and the lamp opposite them are in
+  // kentTransformers and kentPoleRun. Meet their actual attachments.
+  if(i<2||line===north&&i===3)utility(p,x,z,h)
+  if(i===0||line===south&&i===3)continue
+  const [u,t,y]=line[i-1]
+  if(line===south){
+   const drop=[5.29,6.264,6.292]
+   for(let dh of [0,.052])serviceLine(p,[x,drop[i]+dh,z],[u,drop[i-1]+dh,t],.203,.013)
+   if(i===2)serviceLine(p,[224.676,5.688,253.963],[u,5.519,t],.326,.011)
+  }else if(i===1){
+   for(let a of [1.88,3.47,3.991,4.217])serviceLine(p,[x,h-a,z],[u,y-a,t],.317,.016)
+  }else{
+   const other=i===2?[u,y,t]:[x,h,z]
+   const bundle=i===2?[[5.773,4.13],[5.926,3.991],[6.104,3.47]]:[[5.836,4.921],[6.06,4.709],[6.118,4.486],[8.39,2.21],[8.733,1.88]]
+   for(const [height,offset] of bundle){
+    const [a,b,c]=other
+    serviceLine(p,[224.089+.011*height,height,241.491-.0139*height],[a,b-offset,c],.314,height>8?.012:.016)
    }
   }
  }
- for(let [i,j] of [[0,0],[1,1],[2,2],[3,3]]){
-  const [x,z,h]=north[i],[u,t,b]=south[j]
-  serviceLine(p,[x,h-1.978,z],[u,b-2.062,t],.196,.012)
+ for(let i of [0,1,3]){
+  const [x,z,h]=north[i],[u,t,b]=south[i]
+  serviceLine(p,[x,h-1.978,z],i===3?[183.274,7.362,253.477]:[u,b-2.062,t],.196,.012)
  }
  post(p,290.46,.683,241.97,.19,1.346,0xb1aba2)
  post(p,266.63,.942,241.79,.097,1.863,0xddd7cc)
@@ -60,8 +68,6 @@
  box(p,265.39,9.33,245.25,.326,.179,.691,iron)
  box(p,265.39,9.243,245.25,.292,.048,.611,white,'lamp')
  luminaire(p,265.39,9.01,245.25)
- beam(p,[183.67,9.18,253.73],[191.65,.026,254.94],.02,iron)
- beam(p,[189.09,2.96,254.55],[191.65,.026,254.94],.045,0xedc42a)
  // Concrete edging shields the street-side vaults.
  box(p,294.054,.214,259.19,6.453,.386,.198,0xc2b4a1,'cement')
  box(p,294.77,.549,259.877,1.993,.883,.878,0xa4a6a0)

@@ -62,11 +62,24 @@
  }
  slabs(224.782,225.149,224.456,230.787,1.066,6,0xcab59d)
  slabs(224.456,230.787,225.96,232.629,1.066,3,0xcab59d)
- const marker=group(224.05,0,241.51,-.18,p)
- box(marker,0,1.79,.172,.338,.551,.042,0xd6d4c9)
- decal(marker,0,1.81,.197,.32,.51,'Ⓟ','#efece3','#a32d2f')
- beam(marker,[-.091,1.898,.201],[.093,1.729,.201],.014,0xac3029)
- box(marker,0,1.258,.14,.132,.337,.078,0xc4bfb2)
- for(let dh of [0,.074])serviceLine(p,[219.649,5.169+dh,231.214],[224.05,6.683+dh,241.51],.28,.013)
+ const marker=group(224.09,0,241.482,-.18,p)
+ box(marker,0,1.881,.162,.344,.57,.037,0xd6d4c9)
+ sign(marker,0,1.881,.186,.337,.558,'#efeee8',(g,t)=>{
+  t('P',.168,.129,.155,.144,'#272426')
+  g.strokeStyle='#bd2c25'
+  g.lineWidth=.019
+  g.beginPath()
+  g.arc(.168,.129,.098,0,2*pi)
+  g.stroke()
+  g.beginPath()
+  g.moveTo(.098,.059)
+  g.lineTo(.238,.199)
+  g.stroke()
+  t('DRIVEWAY',.169,.322,.043,.288,'#373633')
+ })
+ post(marker,.17,1.158,.114,.034,.523,0xb9b8ac)
+ box(marker,.19,1.21,.14,.086,.148,.061,0xddd9c8)
+ for(let y of [.991,1.436,1.687])post(marker,0,y,0,.156,.023,0x756c5b)
+ for(let dh of [0,.074])serviceLine(p,[219.649,5.169+dh,231.214],[224.158,6.093+dh,241.403],.28,.013)
  seed=save
 }
