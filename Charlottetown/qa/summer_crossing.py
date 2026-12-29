@@ -111,11 +111,10 @@ def local(positions):
                             s*(x-283.12)+c*(z-401.31)))
 
 
-def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument('--list', action='store_true', help='Show each local X, Y, Z and per-axis pixel RMS')
-    args = parser.parse_args()
-    data = json.loads((root/'measurements/summerCrossing.json').read_text())
+def survey(name, args, min_stations, min_points, min_observations):
+    """Check a local survey without changing the shared panorama network."""
+    print(name)
+    data = json.loads((root/'measurements'/f'{name}.json').read_text())
     picks, stations = data['points'], data['stations']
     xyz, offsets, residuals = refine(picks, stations)
     coords = dict(zip(picks, local(xyz)))
@@ -131,11 +130,21 @@ def main():
     overall = np.sqrt(np.mean(errors**2))
     print(f'{len(stations)} stations, {len(picks)} points, {len(errors)} observations')
     print(f'Per-axis RMS {overall:.2f}px, median landmark {np.median(rms):.2f}px, worst {np.max(rms):.2f}px')
-    # Absolute heights and the tops of trees are less certain than the
-    # separation between objects on the same side of the intersection.
-    assert len(stations) >= 11 and len(picks) >= 143 and len(errors) >= 1453
+    assert len(stations) >= min_stations and len(picks) >= min_points
+    assert len(errors) >= min_observations
+    assert set(range(len(stations))) == {r[0] for rows in picks.values() for r in rows}
     assert overall < 3.2 and np.max(rms) < 5 and np.median(rms) < 2.7
     assert np.max(np.abs(offsets[:, :2])) < .75
+    return coords
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--list', action='store_true', help='Show each local X, Y, Z and per-axis pixel RMS')
+    args = parser.parse_args()
+    coords = survey('summerCrossing', args, 11, 143, 1453)
+    # Absolute heights and the tops of trees are less certain than the
+    # separation between objects on the same side of the intersection.
     for name, x, z in [('Crossing pole at base', -123.84, -5.79),
                        ('Crossing west stop post foot', -132.826, -9.019),
                        ('Crossing white fence corner post', -133.403, 4.078),
@@ -145,6 +154,20 @@ def main():
                        ('Drive rear hub facing lawn', -137.57, 28.98),
                        ('Gate top of arch above wreath', -139.178, 27.716)]:
         assert np.linalg.norm(coords[name][[0, 2]] - [x, z]) < .19, name
+
+    house = survey('princeHoney', args, 7, 78, 970)
+    for name, x, z in [('porch tip', -159.38, -12.08),
+                       ('sill beside door', -159.42, -13.15),
+                       ('left rear hub', -153.29, -11.35),
+                       ('right front hub', -151.92, -14.21),
+                       ('drive meter', -154.29, -15.01),
+                       ('last paver before sidewalk', -159.28, -6.65),
+                       ('end bin foot', -152.22, -20.6)]:
+        assert np.linalg.norm(house['Honey '+name][[0, 2]] - [x, z]) < .16, name
+    # The gutter cover ties the height of each wheel to the street.
+    # Avoid fixing the height of the whole block from this short span.
+    for side in ['left rear', 'right front']:
+        assert abs(house['Honey '+side+' hub'][1] - house['Honey lid'][1] - .55) < .09
 
 
 if __name__ == '__main__':

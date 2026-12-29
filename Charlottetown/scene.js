@@ -432,6 +432,7 @@ await progress('Placing Summer and Pond streets', 0.64)
 // INCLUDE summerCrossing
 // INCLUDE summerSide
 // INCLUDE summerBlue
+// INCLUDE honeyPrince
 // INCLUDE pondShops
 // INCLUDE pond
 // INCLUDE pondRise

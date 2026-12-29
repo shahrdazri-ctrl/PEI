@@ -370,6 +370,30 @@ with sync_playwright() as pw:
             for moving,shift,up,dx,back,dz in samples:
                 assert moving and shift<.02 and 4.5<up<5.9 and back<-.32
                 assert max(abs(dx),abs(dz))<.03
+    if {'summerturn','drive','honey'}.intersection(args.test):
+        # The white sedan sits to the left when looking in. Start on
+        # the same dropped curb and either meet its rear bumper or
+        # slip by on the other side. Reverse back into the travel lane.
+        trials=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+            return [-152.6,-150.689].flatMap(x=>[false,true].map(exact=>{
+              const X=283.12+c*x-s*5.991,Z=401.31-s*x-c*5.991
+              st.lookAt(X,Z,245.573)
+              st.enterCar(exact)
+              const start=st.status()
+              for(let i=0;i<91;i++)st.step(.05,1,0,false)
+              const stop=st.status()
+              let count=0
+              while(st.status().z<Z+4.65 && count++<125)st.step(.05,-1,0,false)
+              const back=st.status()
+              st.exitCar()
+              return [x,exact,start.driving,Math.hypot(start.x-X,start.z-Z),Z-stop.z,
+                      stop.speed,back.z-Z,back.speed]
+            }))""")
+        print('137 Upper Prince, bumper, narrow pass and reversing to the lane',trials,flush=True)
+        for x,exact,active,snap,distance,speed,back,reverse in trials:
+            assert active and snap<.02
+            assert abs(distance-(2.32 if x<-151 else 15.68))<.28 and speed==0
+            assert 4.64<back<4.99 and reverse<-3
     if {'summerdrive','summerturn','drive','updrive'}.intersection(args.test):
         # Two actual approaches from the pavers on Upper Prince, one
         # clear of the stairs by the second green door and one facing it.

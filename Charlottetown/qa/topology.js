@@ -203,6 +203,39 @@ function driverOverlap(car,obstacle){
  console.log(access-start,'Summer asphalt, parking access and obstacle checks')
 }
 
+// At 137 the sedan is parked nose in. The strip on the right
+// is just wide enough for a slow pass with some body overhang.
+// All four tyres of the parked car belong on the flat middle run.
+{
+ const begin=access
+ for(let a of [0,Math.PI]){
+  for(let x of [-153.697,-153.256,-152.659,-151.78,-151.245,-150.731,-150.623]){
+   const right=x>-150.8
+   for(let z=-1;z>=(right?-21.41:-8.19);z-=.04){
+    checkDrive('137 approach',x,z,a,true,upperPrince)
+    const pt=axis(upperPrince,x,z)
+    if(!surfaceAt(...pt)||!canVisit(...pt))throw Error('137 missing ground '+[x,z])
+   }
+   checkDrive('137 parked car or drive end',x,right?-22.24:-8.65,a,false,upperPrince)
+  }
+  for(let [x,z] of [[-149.461,-5.496],[-152.26,-20.64],[-153.03,-20.75],[-153.87,-19.57],[-154.2,-18.53]]){
+   if(!meets(...axis(upperPrince,x,z)))throw Error('137 missing obstacle '+[x,z])
+   checkDrive('137 physical contact',x,z,a,false,upperPrince)
+  }
+ }
+ const sedan=cars.find(car=>car.modelFile==='honeyPrince.js')
+ const [,width,radius,base]=designs[sedan.kind]
+ for(let side of [-1,1])for(let end of [-1,1]){
+  const hub=sedan.q.localToWorld(new T.Vector3(.89*side*width,radius,end*base*.5))
+  const gap=hub.y-radius-pavingHeight(hub.x,hub.z)
+  if(!Number.isFinite(gap)||Math.abs(gap)>.01)throw Error('137 tyre clearance '+gap)
+  if(side===end)continue
+  const measured=axis(upperPrince,...(end>0?[-151.92,-14.21]:[-153.29,-11.35]))
+  if(Math.hypot(hub.x-measured[0],hub.z-measured[1])>.055)throw Error('137 hub position')
+ }
+ console.log(access-begin,'checks at the white sedan opposite the pickets')
+}
+
 // At Orlebar, a square bumper clipped the house by 7 mm on one step
 // of the late turn. The bevel clears it. A slightly later turn hits it.
 for(const [x,z,deg,clear] of [[-401.428811,597.88011,7.000189,true],[-401.208603,597.717665,5.595524,false]]){
