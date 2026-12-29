@@ -35,6 +35,7 @@ function surfaceAt(x,z){
 }
 function capturePaving(o,geo,m){
  if(o.userData.paved===false)return
+ if(o.userData.driveways)return captureDriveway(o,geo)
  // 'washed' is the lighter asphalt used in shopping centre lots.
  // Wide, low concrete aprons also carry cars. Exclude raised promenade
  // slabs, narrow paths and the brick walk at the Royal Bank.
@@ -58,22 +59,41 @@ function capturePaving(o,geo,m){
   a.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld)
   b.fromBufferAttribute(pos,j).applyMatrix4(o.matrixWorld)
   c.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld)
-  if(Math.max(a.y,b.y,c.y)>2.5||Math.min(a.y,b.y,c.y)<-.65)continue
-  const u=b.x-a.x,w=b.z-a.z,r=c.x-a.x,s=c.z-a.z,d=u*s-w*r
-  // Discard near-vertical faces, gravel flecks and small repair decals.
-  if(Math.abs(d)<.003||Math.hypot(w*(c.y-a.y)-s*(b.y-a.y),u*(c.y-a.y)-r*(b.y-a.y))>.62*Math.abs(d))continue
-  const x0=Math.ceil(Math.min(a.x,b.x,c.x)*pitchCells-.5),x1=Math.floor(Math.max(a.x,b.x,c.x)*pitchCells-.5)
-  const z0=Math.ceil(Math.min(a.z,b.z,c.z)*pitchCells-.5),z1=Math.floor(Math.max(a.z,b.z,c.z)*pitchCells-.5)
-  for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){
-   const dx=(i+.5)/pitchCells-a.x,dz=(j+.5)/pitchCells-a.z
-   const f=(dx*s-dz*r)/d,g=(dz*u-dx*w)/d
-   if(f< -1e-6||g< -1e-6||f+g>1.000001)continue
-   if(checkAsphalt&&ta*(1-f-g)+tb*f+tc*g<.571)continue
-   const key=surfaceTile(i,j),index=surfaceIndex(i,j)
-   let tile=paving.get(key)
-   if(!tile)paving.set(key,tile=new Uint16Array(tileWidth*tileWidth))
-   tile[index]=Math.max(tile[index],Math.round(1000*(1+a.y+f*(b.y-a.y)+g*(c.y-a.y))))
-  }
+  paveTriangle(a,b,c,checkAsphalt,ta,tb,tc)
+ }
+}
+// At an entrance include the lowered part of the walk in the same
+// height grid as the asphalt. Clip along local X before transforming.
+// Points 0 and 3 of the top face are at the curb. 1 and 2 are uphill.
+function captureDriveway(o,geo){
+ const pos=geo.attributes.position,left=pos.getX(0),width=pos.getX(3)-left
+ function at(x,i,j){
+  const q=v().fromBufferAttribute(pos,i)
+  q.lerp(v().fromBufferAttribute(pos,j),(x-left)/width)
+  return q.applyMatrix4(o.matrixWorld)
+ }
+ for(const [l,r] of o.userData.driveways){
+  const a=at(l,0,3),b=at(l,1,2),c=at(r,1,2),d=at(r,0,3)
+  paveTriangle(a,b,c)
+  paveTriangle(a,c,d)
+ }
+}
+function paveTriangle(a,b,c,checkAsphalt=false,ta=0,tb=0,tc=0){
+ if(Math.max(a.y,b.y,c.y)>2.5||Math.min(a.y,b.y,c.y)<-.65)return
+ const u=b.x-a.x,w=b.z-a.z,r=c.x-a.x,s=c.z-a.z,d=u*s-w*r
+ // Discard near-vertical faces, gravel flecks and small repair decals.
+ if(Math.abs(d)<.003||Math.hypot(w*(c.y-a.y)-s*(b.y-a.y),u*(c.y-a.y)-r*(b.y-a.y))>.62*Math.abs(d))return
+ const x0=Math.ceil(Math.min(a.x,b.x,c.x)*pitchCells-.5),x1=Math.floor(Math.max(a.x,b.x,c.x)*pitchCells-.5)
+ const z0=Math.ceil(Math.min(a.z,b.z,c.z)*pitchCells-.5),z1=Math.floor(Math.max(a.z,b.z,c.z)*pitchCells-.5)
+ for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){
+  const dx=(i+.5)/pitchCells-a.x,dz=(j+.5)/pitchCells-a.z
+  const f=(dx*s-dz*r)/d,g=(dz*u-dx*w)/d
+  if(f< -1e-6||g< -1e-6||f+g>1.000001)continue
+  if(checkAsphalt&&ta*(1-f-g)+tb*f+tc*g<.571)continue
+  const key=surfaceTile(i,j),index=surfaceIndex(i,j)
+  let tile=paving.get(key)
+  if(!tile)paving.set(key,tile=new Uint16Array(tileWidth*tileWidth))
+  tile[index]=Math.max(tile[index],Math.round(1000*(1+a.y+f*(b.y-a.y)+g*(c.y-a.y))))
  }
 }
 // Allow the body to overhang a curb and cross a sidewalk at a driveway.

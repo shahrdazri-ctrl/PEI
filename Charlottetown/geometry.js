@@ -38,5 +38,5 @@ function shade(p,x,z,w,d){patch(p,x,z,w,d,0xffffff,'shade',.047)}
 function face(p,points,c,m='plain'){
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3));let ix=[]
  for(let i=2;i<points.length;i++)ix.push(0,i-1,i)
- g.setIndex(ix);g.computeVertexNormals();part(p,g,0,0,0,1,1,1,c,m)
+ g.setIndex(ix);g.computeVertexNormals();return part(p,g,0,0,0,1,1,1,c,m)
 }

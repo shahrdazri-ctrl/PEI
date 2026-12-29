@@ -5,6 +5,7 @@ import turns from './turns.js'
 import {steeringTest} from './steering.js'
 import {createRoadGrade} from '../src/roadGrade.js'
 import pavement from './pavement.js'
+import drivewayTest from './driveways.js'
 import fs from 'node:fs'
 import * as T from 'three'
 import {geometrySection, include} from '../sourceFiles.js'
@@ -36,6 +37,7 @@ const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.k
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
 let bad=0
+drivewayTest(root,surfaceAt,vehicleClear)
 // The inspection shortcut and the Street View register must agree about
 // every model file which supplies triangles to the static scene.
 const named=new Set(JSON.parse(fs.readFileSync('assets/observations.json')).groups.flatMap(row=>row[2]?row[2].split(', '):[]))

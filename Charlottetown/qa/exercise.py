@@ -340,6 +340,36 @@ with sync_playwright() as pw:
                 assert moving and low==0 and -401.6<x<-401 and 597.5<z<598.1
             for moving,x,z,low in trials:
                 assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3]
+    if {'curbcuts','drive'}.intersection(args.test):
+        # Start on the concrete itself. Neither the ordinary start nor
+        # Shift+C should translate the car back to the nearest street.
+        for name,X,Z,h in [
+            ('University',172.7847,243.1066,246.4324),
+            ('Summer',159.0178,184.7633,335),
+            ('Walthen',85.4093,478.4506,64.4442),
+            ('Upper Prince',240.0578,396.7167,245.573),
+        ]:
+            samples=run("""const [X,Z,h]=arg
+              const a=(h-245)*Math.PI/180,c=Math.cos(a),s=Math.sin(a)
+              return [false,true].map(exact=>{
+                st.lookAt(X,Z,h)
+                st.enterCar(exact)
+                const initial=st.status()
+                const along=p=>(p.x-X)*s-(p.z-Z)*c
+                const across=p=>(p.x-X)*c+(p.z-Z)*s
+                for(let i=0;i<30;i++)st.step(.05,1,0,false)
+                const ahead=st.status()
+                for(let i=0;i<20;i++)st.step(.05,0,0,true)
+                for(let i=0;i<48;i++)st.step(.05,-1,0,false)
+                const back=st.status()
+                st.exitCar()
+                return [initial.driving,Math.hypot(initial.x-X,initial.z-Z),
+                        along(ahead),across(ahead),along(back),across(back)]
+              })""",[X,Z,h])
+            print(name,'starts on dropped crossing',samples,flush=True)
+            for moving,shift,up,dx,back,dz in samples:
+                assert moving and shift<.02 and 4.5<up<5.9 and back<-.32
+                assert max(abs(dx),abs(dz))<.03
     if 'service' in args.test or 'drive' in args.test:
         # The eastern track used to stop at the angled corner of the
         # first bin. Start in the cut and reverse out after contact.

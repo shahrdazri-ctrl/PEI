@@ -86,7 +86,13 @@ function drivewayPath(p,a,b,z,width,driveways=[],gaps=[],height=.117){
   if(gaps.some(([s,e])=>(l+r)*.5>s&&(l+r)*.5<e))continue
   let yl=lip(l),yr=lip(r),tone=pick([0xd9cbbb,0xdccfbe,0xe2d8c6,0xe1d0ba,0xd9cdb7])
   let outerAt=y=>.063+y*.59
-  face(p,[[l,yl,inner],[l,outerAt(yl),outer],[r,outerAt(yr),outer],[r,yr,inner]],tone,'cement')
+  const slab=face(p,[[l,yl,inner],[l,outerAt(yl),outer],[r,outerAt(yr),outer],[r,yr,inner]],tone,'cement')
+  // Clip each dropped crossing to the concrete that actually exists.
+  // Bridge a 13 mm joint, but leave gaps and full-height sections alone.
+  for(const [s,e] of driveways){
+   const low=Math.max(l,s),high=Math.min(l+d,e)
+   if(high-low>.003)(slab.userData.driveways??=[]).push([low,high])
+  }
   for(let j of [0,1]){
    let w=j?outer:inner
    face(p,[[l,.008,w],[l,j?outerAt(yl):yl,w],[r,j?outerAt(yr):yr,w],[r,.008,w]],0xb8ab98,'cement')
