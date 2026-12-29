@@ -1502,9 +1502,10 @@ checkDrive('Weymouth parking',169,74,0)
 checkDrive('College fence',250.5,90,0,false)
 checkDrive('Beyond the district',1000,800,0,false)
 console.log(access,'apron, aisle, turn and boundary checks')
-const steering=steeringTest(content('wheelman'),{vehicleClear,nearestSegment,followLane,pavingHeight,terrain,routes,designs,startOffset})
+const steering=steeringTest(content('wheelman'),{vehicleClear,nearestSegment,followLane,pavingHeight,terrain,routes,designs,startOffset},
+ process.argv.includes('--turn-rates')?[20,30,60]:[30])
 bad+=turns(routes,vehicleClear,process.argv.includes('--turns'),steering.check)
-console.log(steering.count(),'powered turns from lane and centre starts with early, normal and late steering')
+console.log(steering.count(),'constant-speed and',steering.held(),'held-throttle turns with early, normal and late steering')
 if(process.argv.includes('--bounds')){
  const envelopes=parcels.filter(a=>a.a>2.11&&a.b>2.11)
  for(let [i,a] of envelopes.entries())for(let b of envelopes.slice(i+1)){
