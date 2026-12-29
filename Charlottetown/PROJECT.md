@@ -1,8 +1,8 @@
 # Charlottetown, from Maloney Drive to Holland College
 
-**A field guide to the Three.js project at version 3.23.0**
+**A field guide to the Three.js project at version 3.24.0**
 
-[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
+[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/24f9f9c95f6cb0f9490f65c87ba873f6a926fcd0/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
 
 ![The starting view toward the light-blue house on Maloney Drive in the Three.js scene](guide/home.jpg)
 
@@ -16,7 +16,7 @@ The longer-term aim is to build Charlottetown street by street with the visual d
 
 ## Visit the city
 
-Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
+Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/24f9f9c95f6cb0f9490f65c87ba873f6a926fcd0/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
 
 * **Walk** with W A S D and drag to look. Start by moving a few steps left and right. Watch the entrance move relative to the trees, then compare the side of the roof.
 * **Travel** with **M**. Search for a place from the table below or choose **Play** for a tour. Use **B** for the overhead view and click a modeled road to return to street level. The overhead view comes from this same Three.js scene.
@@ -51,7 +51,7 @@ The first column links to the full table for that camera street. The last column
 | [Cumberland Street](street-view/cumberland-street.csv) | 225 m | 28 | 107 | 6,342 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
 | [Kent Street](street-view/kent-street.csv) | 385 m | 35 | 178 | 9,827 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
 | [Edward Street](street-view/edward-street.csv) | 73 m | 6 | 40 | 1,986 | [Edward Street at Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=By7F3nJthWUqyarzn8YB0Q&heading=134&pitch=-7&fov=87.84) |
-| [Grafton Street](street-view/grafton-street.csv) | 214 m | 21 | 39 | 2,463 | [College lane from the Grafton entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=A830HZr2hjzexo30zQgZbw&heading=332&pitch=1&fov=100) |
+| [Grafton Street](street-view/grafton-street.csv) | 214 m | 21 | 179 | 15,808 | [College lane from the Grafton entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=A830HZr2hjzexo30zQgZbw&heading=332&pitch=1&fov=100) |
 
 [Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv) and [Gay Avenue](street-view/gay-avenue.csv) supply 21 more camera positions and four more reference rows. They help check the ends and backs of nearby blocks.
 
@@ -117,6 +117,62 @@ Across the block, the [Holland College lot](https://www.google.com/maps/@?api=1&
 
 ## Where work stopped
 
+### Down the Grafton path
+
+| [West Wing and the drop in the lawn](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=303&pitch=12&fov=87.17) | [College play yard from Grafton Street](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-8xuxVgYjHyT2gmc0vwCw&heading=273&pitch=10&fov=80.73) |
+| --- | --- |
+| ![How the level window course meets the fall of the grass](guide/grafton-west-grade.jpg) | ![Looking up past the fence into the play yard](guide/grafton-fence.jpg) |
+
+Stand on the sidewalk with West Wing to your left. The brick courses carry straight across the slope. The short windows at the bottom grow taller as the grass drops away. Follow the [path](simmonsLower.js) into the hollow.
+
+| [Two scored strips climbing away from Grafton](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=343.67&pitch=-11.6&fov=31.6) | [Double doors with low yellow board](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=324.208&pitch=-2.1&fov=25.58) |
+| --- | --- |
+| ![Two scored strips beside the sloping path](guide/grafton-score.jpg) | ![The low yellow board beneath the glass doors](guide/grafton-doors.jpg) |
+
+Watch the two scored strips change direction at the joints. Walk down to the [paired doors](simmonsGlazing.js) and turn back to see the curve in the retaining wall. The small notices on the glass are visible as shapes. Their print was too small to read from the street.
+
+| [Turn at the exposed stair below the two wall lights](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=313.18&pitch=1.14&fov=25.5) | [From the stair to the wall beyond the guard](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=322.5&pitch=5.59&fov=31.02) |
+| --- | --- |
+| ![View along the exposed flight](guide/grafton-return.jpg) | ![Windows and bridge with the stair in front](guide/grafton-bridge.jpg) |
+
+Take the steps back up. Look across the court for the [tree](simmonsCourtyard.js) that hangs down in front of the windows. The [terrace](simmonsTerrace.js) joins the upper flight to the brown door. The ends of the court are partly hidden by brick and foliage.
+
+| [Shingled roof and two grey doors below the terrace](https://www.google.com/maps/@?api=1&map_action=pano&pano=fQPtcZ7yew7MRgEF-BBVig&heading=344.71&pitch=-0.78&fov=25.5) | [Blue fabric below the tilted ring](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-8xuxVgYjHyT2gmc0vwCw&heading=283.58&pitch=-0.47&fov=25.5) |
+| --- | --- |
+| ![Two framed doors beneath a small gable](guide/grafton-gable.jpg) | ![Fold of the blue fabric under the ring](guide/grafton-fabric.jpg) |
+
+Along the timber fence, two grey doors sit below one of the sloping roofs. Look between the posts for the blue fabric below the ring. Compare the tilt of the ring to the line of the [swing frame](simmonsSwing.js).
+
+| [Red hoop seen edge on beside the first post](https://www.google.com/maps/@?api=1&map_action=pano&pano=mmNFoqGwdv8XZFS6rl-cAw&heading=9.11&pitch=-1.59&fov=25.5) | [Red rim above the timber beside the stair](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-8xuxVgYjHyT2gmc0vwCw&heading=302.15&pitch=-2.04&fov=25.5) |
+| --- | --- |
+| ![Edge of the hoop above the timber rail](guide/grafton-hoop.jpg) | ![Red edge of a vessel beside the timber](guide/grafton-vessel.jpg) |
+
+The [timber platform](simmonsDeck.js) rises in front of the steps. Look through its rails for the red rim of a separate [vessel](simmonsTub.js). Only part of the shape shows through the wood.
+
+| [Two sets of three openings beside the slide](https://www.google.com/maps/@?api=1&map_action=pano&pano=ioEcLOhlShb86gQw48_P3Q&heading=329.79&pitch=-1.55&fov=25.5) | [Orange spots below the first fork](https://www.google.com/maps/@?api=1&map_action=pano&pano=ioEcLOhlShb86gQw48_P3Q&heading=315.64&pitch=-6.67&fov=25.5) |
+| --- | --- |
+| ![Six low openings in a timber wall](guide/grafton-shelter.jpg) | ![Marked bark beside the corner of the fence](guide/grafton-maple.jpg) |
+
+Walk back along Grafton to the [marked maple](simmonsDotted.js). The orange spots appear on two faces of the fork. Behind it, the [open shelter](simmonsCabin.js) sits just inside the fence. Its six openings frame patches of brick and tree canopy.
+
+| [Recessed sashes above the shelter](https://www.google.com/maps/@?api=1&map_action=pano&pano=ioEcLOhlShb86gQw48_P3Q&heading=334.47&pitch=6.4&fov=25.5) | [Two angled fittings and the loose wire](https://www.google.com/maps/@?api=1&map_action=pano&pano=ioEcLOhlShb86gQw48_P3Q&heading=343.88&pitch=4.44&fov=25.5) |
+| --- | --- |
+| ![Upper window lights and terracotta wall above the hut](guide/grafton-sashes.jpg) | ![Wire loop and two small wall lights](guide/grafton-repair.jpg) |
+
+Look through the branches toward the [west wall](simmonsVocationalWest.js). Two small fittings point away from the corner. The sloping length of wire and the tops of the windows are hard to see together from a single position.
+
+| [Five low lights on the Vocational Wing](https://www.google.com/maps/@?api=1&map_action=pano&pano=LhTdKsz9AGWNl_nSLQpOHQ&heading=295.21&pitch=-1.78&fov=25.5) | [Orange behind the fourth pane](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-8xuxVgYjHyT2gmc0vwCw&heading=331.01&pitch=-2.4&fov=25.5) |
+| --- | --- |
+| ![Patterns behind the lowest group of windows](guide/grafton-lights.jpg) | ![Orange shape seen past a different glazing bar from the side](guide/grafton-oblique.jpg) |
+
+Step sideways in front of the [first five windows](simmonsVocationalBank.js). The orange shape moves behind the glazing bars as you go by. Its position comes from the change between photographs. The exact object and the rest of the room are unresolved.
+
+| [Three independent sills and dark last sash](https://www.google.com/maps/@?api=1&map_action=pano&pano=42AGW_8kpnZVRpPf2-lgVg&heading=271.4&pitch=15.92&fov=25.5) | [Roundel on the Grafton stone pier](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-8xuxVgYjHyT2gmc0vwCw&heading=314.73&pitch=27.46&fov=25.5) |
+| --- | --- |
+| ![Three sills and the drawn shades](guide/grafton-sills.jpg) | ![Disc beneath the projecting cap of the stone pier](guide/grafton-roundel.jpg) |
+
+At the top of the wall three narrow keys sit over three separate sills. Turn left to find the disc at the top of the [stone pier](simmonsVocationalPier.js). Continue east along the pavement to reach the edge of this pass.
+
 ### The walk from 140 Weymouth
 
 | [Lanterns at 140 Weymouth Street](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=48&pitch=-8.8&fov=52.36) | [Paired benches inside the Performance Hall gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=46.72&pitch=-2.9&fov=25.59) |
@@ -147,7 +203,7 @@ Back on Weymouth, look along the pavement past the mailboxes. Step into the shel
 | --- | --- |
 | ![Grafton steps and the tall wall above the lower lawn](guide/west-wing.jpg) | ![West Wing entrance below the divided transom](guide/west-transom.jpg) |
 
-Climb the steps up to West Wing. On the far side of the building the grass falls away, exposing the lower windows. The next work follows that slope to the recessed entrance beside the play yard.
+Climb the steps up to West Wing. On the far side of the building the grass falls away, exposing the lower windows. Follow that slope to the [recessed entrance beside the play yard](#down-the-grafton-path).
 
 ### Turning at Summer
 
@@ -446,15 +502,15 @@ The [ADL and Longworth notebook](continuation/README.md) preserves 55 camera set
 
 A useful test of the project is whether someone can ask “Why is that there?” and reach the right photograph. [Model-references.md](Model-references.md) starts from a JavaScript file. [Street-View.csv](Street-View.csv) starts from any observed subject. [Camera-positions.csv](Camera-positions.csv) preserves the sequence and local position of each panorama. The specific Street View links have a panorama ID, heading, pitch and horizontal field of view. An adjacent model link preserves the vertical angle used in 3D. Windows, wires, gutters and a vehicle roof may all be measured in a single photograph.
 
-| Record at 3.23.0 | What is counted |
+| Record at 3.24.0 | What is counted |
 | --- | --- |
 | 637 camera positions | Unique panorama IDs on 25 camera streets, including approaches beyond the visible road. |
-| 931 street-level presets | [places.json](places.json) has 932 entries including the overhead option `From above` at index 4. |
-| 52,682 directed reference rows | 45,909 recorded angles, 4,742 review angles, 1,085 additional angles, 931 named views and 15 level measurement frames. |
-| 6,971 distinct Maps URLs | A single URL can support many features. There are 7,137 distinct model view strings since wide Google links are capped at 100° horizontally. |
-| 727 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
+| 1,071 street-level presets | [places.json](places.json) has 1,072 entries including the overhead option `From above` at index 4. |
+| 66,027 directed reference rows | 58,257 recorded angles, 5,601 review angles, 1,083 additional angles, 1,071 named views and 15 level measurement frames. |
+| 7,927 distinct Maps URLs | A single URL can support many features. There are 8,204 distinct model view strings since wide Google links are capped at 100° horizontally. |
+| 767 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
 | 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
-| 5,065 fitted individual points | [103 measurement files](measurements/) with 41,306 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
+| 6,087 fitted individual points | [106 measurement files](measurements/) with 53,654 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
 | 730 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 
 The grade and point fits describe consistency between views. Street View imagery can contain stitching errors, changing dates, moving objects and privacy blurs. Camera heights vary. An estimate with three decimal places carries that precision for repeatable joins, with no implication of millimetre accuracy. No measured property lines, floor plans or survey controls support the model. Interiors, inaccessible rear areas and hidden roof faces are outside the reliable coverage. The project cannot substantiate an inch-by-inch match.
@@ -463,9 +519,9 @@ The grade and point fits describe consistency between views. Street View imagery
 
 The [JavaScript entry point](src/main.js) creates a Three.js scene, perspective camera and WebGL renderer. The [scene assembly](scene.js) builds the district in shared street coordinates. Small [geometry helpers](geometry.js) create the posts, boards, faces, rails, panes and fittings. The [batching code](batches.js) groups these parts spatially to reduce draw calls and keeps enough ownership data to find the source of a selected surface.
 
-Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [637 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.23.0 light data covers 3,812 geometry cells and 17,595,535 vertex samples.
+Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [637 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.24.0 light data covers 4,003 geometry cells and 18,221,656 vertex samples.
 
-The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 36 crossings, 92 bends, 4,499 positions along turns, 35,992 lateral offsets, 26,733 driving samples and 154,701 apron, aisle, turn and boundary samples, with 711 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
+The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 36 crossings, 92 bends, 4,499 positions along turns, 35,992 lateral offsets, 26,733 driving samples and 155,271 apron, aisle, turn and boundary samples, with 736 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
 
 ## Project history
 
@@ -490,6 +546,7 @@ The [navigation grid](navGrid.js) describes walkable space and road connections 
 | [3.19.0 Edward and Ghiz Park](https://github.com/shahrdazri-ctrl/PEI/commit/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926) | Cedar duplex, two paved approaches, park gates and the roadbed beside the residence. |
 | [3.22.0 Grafton drive](https://github.com/shahrdazri-ctrl/PEI/commit/ead80c55f695b8910ec80a4277df8ccb8b2153e1) | Traffic lights, connected campus lane, pickup and loading courts, arched entrance and bus shelter. |
 | [3.23.0 Performance Hall](https://github.com/shahrdazri-ctrl/PEI/commit/821e25340a8b237e8dd901a5f419b0bfcc19197c) | West Wing, the walk from 140 Weymouth, Summer Street grades, Gospel Hall and parking starts. |
+| [3.24.0 Lower court](https://github.com/shahrdazri-ctrl/PEI/commit/24f9f9c95f6cb0f9490f65c87ba873f6a926fcd0) | Grafton path, stairs and terrace, play yard, marked maple and first Vocational Wing windows. |
 | [3.21.0 Campus walks](https://github.com/shahrdazri-ctrl/PEI/commit/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc) | Residence court, Cumberland crossing, science walk, drivable service lane and more turning room at Gerald. |
 | [3.20.0 North Edward](https://github.com/shahrdazri-ctrl/PEI/commit/d7586f57dd28b1e22c110ce7749727a566cb51d6) | Three houses, two gravel pads on Kent, seven parked cars, a longer north approach and exact starts on clear pavement. |
 
