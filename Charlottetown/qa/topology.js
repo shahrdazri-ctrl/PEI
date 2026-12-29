@@ -1743,6 +1743,98 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  console.log('Both gables, 17 ridge points and clear edge of lower walk')
 }
 
+// Stand clear of each swing leg at the grass. The projected spread
+// above the fence and the tangents of the rim are in play_yard.py.
+{
+ const feet=[],tube=[],print=[]
+ const local=euston.matrixWorld.clone().invert()
+ const datum=terrain.floor('simmonsSwing.js')+1.2
+ root.traverse(o=>{
+  const {geo,modelFile}=o.userData
+  if(!geo)return
+  if(modelFile==='simmonsSwing.js'&&o.scale.y>2){
+   const ends=[-.5,.5].map(y=>new T.Vector3(0,y,0).applyMatrix4(o.matrixWorld))
+   ends.sort((a,b)=>a.y-b.y)
+   if(ends[1].y-ends[0].y<.02)tube.push(...ends)
+   else feet.push(ends)
+  }
+  // Average the inner edge of each central disc on the actual pleat.
+  if(modelFile==='simmonsFabric.js'&&o.userData.c===0x596f96){
+   const p=new T.Vector3(),a=geo.getAttribute('position')
+   for(let i=0;i<24;i++)p.add(new T.Vector3().fromBufferAttribute(a,i))
+   print.push(p.multiplyScalar(1/24).applyMatrix4(o.matrixWorld).applyMatrix4(local))
+  }
+ })
+ if(tube.length!==2||feet.length!==4)throw Error('Swing count '+[tube.length,feet.length])
+ tube.sort((a,b)=>a.y-b.y)
+ for(const [i,[x,y,z]] of [[248.244,2.606,351.804],[248.168,2.616,349.182]].entries()){
+  const point=new T.Vector3(x,y+1.2,z).applyMatrix4(euston.matrixWorld)
+  if(point.distanceTo(tube[i])>.002)throw Error('Swing pivot '+point.toArray())
+ }
+ for(const [base,neck] of feet){
+  const t=(terrain.at(base.x,base.z)-datum+1.2-base.y)/(neck.y-base.y)
+  const p=base.clone().lerp(neck,t)
+  if(t<=0||t>.11||!meets(p.x,p.z,.041))throw Error('Swing foot '+[p.x,p.z,t])
+ }
+ const centres=[[244.152,2.329,347.757],[244.381,2.338,347.995],
+  [244.238,2.153,347.869],[244.452,2.134,348.031],
+  [244.328,2.015,347.944],[244.525,1.932,348.011]]
+ for(const [x,y,z] of centres){
+  const point=new T.Vector3(x,y+1.2,z)
+  if(!print.some(p=>p.distanceTo(point)<.006))throw Error('Cloth centre '+[x,y,z])
+ }
+ console.log('Swing pivots, four feet and six motifs on the curved cloth')
+}
+// Temporary triangulation errors in the photographs must not leave
+// the end of the bridle in the air after draping the tree over the grade.
+{
+ const inverse=euston.matrixWorld.clone().invert()
+ const datum=terrain.floor('simmonsSwing.js')+1.2
+ const marks=[[246.017,2.28,347.018],[245.994,2.664,347.002],
+  [245.634,2.795,347.073],[245.421,2.915,347.444],
+  [244.417,2.936,347.508],[247.116,12.766,345.581]]
+ let bark=0,band=0,rope=0
+ const found=marks.map(()=>0)
+ const tie=new T.Vector3(...marks[4])
+ root.traverse(o=>{
+  const {modelFile,geo,m,c}=o.userData
+  if(!geo)return
+  if(modelFile==='simmonsFabric.js'&&c===0x6e654f){
+   for(const y of [-.5,.5]){
+    const q=new T.Vector3(0,y,0).applyMatrix4(o.matrixWorld).applyMatrix4(inverse)
+    q.y-=1.2
+    if(q.distanceTo(tie)<.002)rope++
+   }
+  }
+  if(modelFile!=='simmonsBower.js')return
+  if(m!=='bark'&&c!==0x756a52)return
+  const local=q=>{
+   q.applyMatrix4(o.matrixWorld)
+   q.y+=terrain.at(q.x,q.z)-datum
+   return q.applyMatrix4(inverse)
+  }
+  if(c===0x756a52){
+   const d=local(new T.Vector3()).distanceTo(tie)
+   if(d<.042||d>.053)throw Error('Tie on branch '+d)
+   band++
+   return
+  }
+  bark++
+  const data=geo.attributes.position
+  for(let i=0;i<data.count;i++){
+   const {x,y,z}=local(new T.Vector3().fromBufferAttribute(data,i))
+   if(!Number.isFinite(x+y+z)||y<.12||y>13.31)throw Error('Yard branch height '+[x,y,z])
+   for(let j=0;j<marks.length;j++){
+    const [a,b,d]=marks[j]
+    if((x-a)**2+(y-b)**2+(z-d)**2<[.21,.21,.08,.08,.056,.016][j]**2)found[j]++
+   }
+  }
+ })
+ if(rope!==1||band!==36||bark!==1||found.some(n=>n<7))
+  throw Error('Maple, line and binding '+[rope,band,bark,...found])
+ if(!meets(...axis(euston,246.039,347.052),.035))throw Error('Missing trunk at the swing')
+ console.log('Grafton play yard tree, six branch sections and hanging line')
+}
 // Check every span of the timber fence in the navigator, including
 // the two doglegs on the college side. Look through the cut geometry
 // at plank height. An uncut backing panel would close all these bores.

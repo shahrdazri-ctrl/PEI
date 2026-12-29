@@ -307,3 +307,85 @@ function leaves(){
  twigs.length=0
 }
 
+
+// Use the heights of individual forks in the caller's survey frame.
+// Bark and leaf sprays receive the ground height later in the batcher.
+// Compensate at each branch so the ground can fall away beneath it.
+function surveyMaple(frame,x,z,datum,rad){
+ const p=group(x,0,z,0,frame),[u,w]=axis(frame,x,z)
+ const old=treeSeed(u,w),b=trunk(u,w)
+ const soil=terrain.at(u,w)-datum
+ const add=(a,x,y,z)=>[a[0]+x,a[1]+y,a[2]+z]
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+ function point(a){
+  const q=frame.localToWorld(v(...a))
+  const h=terrain.at(q.x,q.z)-datum
+  q.y-=soil+(h-soil)*softstep(.035,.382,a[1]-soil)
+  return q
+ }
+ function arm(path,radii,n=7){
+  b.woodPath(path.map(point),radii,n)
+  return path
+ }
+ function foot(path,radii,n=14){
+  const stem=arm([[x,soil-.159,z],[x,soil+.053,z],...path],
+   [1.483*rad,1.268*rad,...radii],n)
+  for(let i=0;i<9;i++){
+   const a=tau*i/9+range(-.17,.17),l=rad*range(1.83,3.34)
+   const step=(t,h)=>[x+Math.cos(a+t*.136)*t*l,soil+h,z+Math.sin(a+t*.136)*t*l]
+   arm([stem[2],step(.441,.121),step(.78,.046),step(1,-.087)],
+    [.32*rad,.418*rad,.261*rad,.042*rad],6)
+  }
+  return path
+ }
+ function plume(from,to,width,c,count=8){
+  const end=point(to),stem=point(from),phase=range(0,tau)
+  sprays.push([end.x,end.y,end.z,width,.73*width,width,c])
+  const light=.705+Math.min(.618,(to[1]-soil)*.046)
+  for(let i=0;i<count;i++){
+   const a=phase+2.39996*i,d=width*range(.67,1.15),h=range(-.614,.891)
+   const edge=point(add(to,d*Math.cos(a),h*width,d*Math.sin(a)))
+   const fork=end.clone().lerp(stem,i%3?range(.029,.181):range(.272,.527))
+   pushFrond(fork,edge,width*range(1.22,1.86),c,light*range(.733,1.43)+.32*h,0,range(-1.54,1.54))
+  }
+ }
+ // Each head grows from one of the hand-placed arms. Distribute the
+ // smaller leaves along staggered forks, leaving windows between heads.
+ function fan(from,to,width,c,n=6){
+  const phase=range(0,tau),k=Math.min(.066,.012+.014*v(...from).distanceTo(v(...to)))
+  const mid=add(mix(from,to,.539),range(-.16,.175),-.143*width,range(-.154,.169))
+  arm([from,mid,to],[k,k*.644,.006],5)
+  plume(mid,to,width*.596,c)
+  for(let j=0;j<n;j++){
+   const a=phase+j*2.39996,d=width*range(.447,.845)
+   const tip=add(to,d*Math.cos(a),width*range(-.458,.426),d*Math.sin(a))
+   const t=mix(mid,to,range(.017,.664))
+   const elbow=add(mix(t,tip,.568),-.121*d*Math.sin(a),width*range(-.169,.107),.12*d*Math.cos(a))
+   arm([t,elbow,tip],[k*.513,.01,.0038],4)
+   plume(elbow,tip,width*range(.389,.565),c)
+  }
+ }
+ function twig(from,to,n=7){
+  const elbow=add(mix(from,to,.47),range(-.141,.165),-.11,range(-.151,.151))
+  arm([from,elbow,to],[.021,.011,.0036],5)
+  for(let i=0;i<n;i++){
+   const a=i*2.4,t=mix(elbow,to,range(.032,.998)),d=range(.139,.502)
+   arm([t,add(t,d*Math.cos(a),d*range(.19,.95),d*Math.sin(a))],[.007,.0019],4)
+  }
+ }
+ function finish(spread,litterCount){
+  const geo=b.place().userData.geo
+  recordParcel(p,0,0,rad*2.222,rad*1.553,false,2)
+  recordParcel(p,0,0,rad*1.594,rad*2.265,false,2)
+  shade(p,0,0,rad*9.71,rad*9.29)
+  mapleLitter(p,leaf=>{
+   for(let j=0;j<litterCount;j++){
+    const a=range(0,tau),d=range(1.359*rad,spread)
+    leaf(d*Math.cos(a),d*Math.sin(a),.008)
+   }
+  })
+  seed=old
+  return geo
+ }
+ return {arm,foot,point,fan,plume,twig,finish,soil}
+}
