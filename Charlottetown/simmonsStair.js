@@ -124,7 +124,5 @@
  // The cast base of the last tread closes against the bridge slab.
  box(p,turn-.013,2.542,320.341,.026,1.204,1.767,dull,'cement')
  recordParcel(p,231.5,318.502,.069,1.654,false,2)
- recordParcel(p,244.731,wall,18.074,.117,false,2)
- recordParcel(p,253.706,319.078,.111,3.402,false,2)
  seed=old
 }

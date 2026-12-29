@@ -1643,6 +1643,44 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(!meets(...axis(euston,x,z)))throw Error('Missing stair wall at '+[x,z])
  }
  console.log('Six terrace approaches, two flights of steps and three deck lines')
+ // The old back edge of the landing opened into a second court.
+ // Sweep the whole level, including the short cut across that edge.
+ let count=0
+ function level(x,z){
+  const y=height(x,z)
+  if(Math.abs(y-3.334)>.001)throw Error('Uneven court behind the exit '+[x,z,y])
+  count++
+ }
+ for(let z=293.88;z<320.106;z+=.213){
+  const bound=z<301.434?238.344:z>318.817&&z<319.584?236.12:235.869
+  const east=z<297.917?254.24+.096*(z-293.753):Math.min(254.698,255.131-.02161*(z-297.758)-.477)
+  for(let x=bound;x<east;x+=.172){
+   if(z<295.185-.0874*(x-239))continue
+   level(x,z)
+  }
+ }
+ for(const offset of [-.194,0,.194]){
+  for(let z=319.89;z>301.472;z-=.037)level(236.417+offset,z)
+  for(let z=319.89;z>294.48;z-=.037)level(246.702+offset,z)
+  for(let z=319.89;z>293.926;z-=.037)level(253.96+offset,z)
+ }
+ // A continuous barrier at the walls, the wire and the parapet.
+ const solid=(x,z)=>{
+  if(!meets(...axis(euston,x,z),.105))throw Error('Opening by terrace '+[x,z])
+ }
+ for(let x=235.508;x<254.939;x+=.042)solid(x,x<237.973?301.082:294.709-.0874*(x-239))
+ for(let z=294.853;z<301.099;z+=.033)solid(237.973,z)
+ for(let z=301.095;z<317.73;z+=.033)solid(235.49,z)
+ for(let z=293.76;z<297.9;z+=.033)solid(254.738+.0966*(z-293.753),z)
+ for(let z=297.853;z<321.145;z+=.033)solid(z>317.09?254.716:255.131-.02161*(z-297.758),z)
+ // The concrete terrace carries pedestrians only. The corner below
+ // and the brick on Grafton stay solid for the player and vehicles.
+ for(let x=254.72;x<264.32;x+=.053)solid(x,317.097+.0216*(x-254.713))
+ for(const [x,z] of [[238.5,301.55],[246.709,297.104],[253.96,318.33],[247,316.994]]){
+  const [u,v]=axis(euston,x,z)
+  if(vehicleClear(u,v,0))throw Error('Vehicle on upper terrace '+[x,z])
+ }
+ console.log(count,'level points from the landing to the brown door, mesh and corner')
 }
 {
  // Follow the grass behind the return, around the unit projecting

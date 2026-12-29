@@ -400,6 +400,12 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE simmonsRecess
 // INCLUDE simmonsPatch
 // INCLUDE simmonsCourtyard
+// INCLUDE simmonsTerrace
+// INCLUDE simmonsPale
+// INCLUDE simmonsCourtEnd
+// INCLUDE simmonsCourtWing
+// INCLUDE simmonsCourtCorner
+// INCLUDE simmonsCourtRoof
 // INCLUDE simmonsDirections
 // INCLUDE simmonsMaples
 // INCLUDE simmonsWest

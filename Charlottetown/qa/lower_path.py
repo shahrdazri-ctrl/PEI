@@ -26,7 +26,7 @@ const strip=k=>Array.from({length:385},(_,i)=>{
  return [u,lowerWalk(u,v),v,height(u,v)]
 })
 const samples=[]
-for(let u=207;u<=266;u+=.75)for(let v=304.5;v<=361.5;v+=.75)
+for(let u=207;u<=266;u+=.75)for(let v=286;v<=361.5;v+=.75)
  samples.push([u,v,height(u,v)])
 console.log(JSON.stringify({lines:[-1,0,1].map(strip),samples}))
 """

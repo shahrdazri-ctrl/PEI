@@ -78,6 +78,9 @@ def campus_drop(u,v):
         cut=ramp((u-207.26)/5.1)*(1-ramp((u-228.1)/2.32))*ramp((v-305)/10)*(1-ramp((v-335.055)/3.945))
         shelf=2.404-.0047*(v-318)-.0045*(u-218)+.169*(1-ramp(((u-222.13)**2+(v-326.42)**2)**.5/2.626))
         lawn+=cut*(2.56+.0112351*(302.974-u)-shelf-lawn)
+    if 230<u<259 and 286<v<316:
+        deck=ramp((u-230)/4.6)*(1-ramp((u-255.41)/3.59))*ramp((v-286)/6)*(1-ramp((v-311)/5))
+        lawn+=deck*max(0,2.56+.0112351*(302.974-u)-2.718-lawn)
     if 223.6<u<266 and 306<v<361.43:
         # Path east of West Wing. Preserve the opposite sign of drop.
         def bend(delta,w):

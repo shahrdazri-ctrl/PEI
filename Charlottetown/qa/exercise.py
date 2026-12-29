@@ -1009,6 +1009,10 @@ with sync_playwright() as pw:
               [232.617+offset,318.498+offset],[232.617+offset,318.144]]
             walks.push(route)
           }
+          // Round the step in the wall before approaching the triples.
+          walks.push([[236.426,319.876],[236.426,301.581],[238.587,301.581],[243.889,299.432],
+            [246.705,294.51],[249.637,305.718],[253.984,296.521],
+            [254.049,319.789],[236.426,319.876]])
           walks.push([[227.547,358.31],[227.84,343.413],[225.41,338.923],
             [224.547,333.414],[214.671,332.175],[213.742,329.456],[213.746,319.021],
             [213.586,317.185],[217.995,317.634],[223.438,318.037],[229.176,318.53],
@@ -1030,8 +1034,8 @@ with sync_playwright() as pw:
             }
             return drift
           })""")
-        print('Grafton exit, rear court and lower doors, round trips', result,flush=True)
-        assert len(result)==9 and max(result)<.023
+        print('Grafton exit, two courts and lower doors, round trips', result,flush=True)
+        assert len(result)==10 and max(result)<.023
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],

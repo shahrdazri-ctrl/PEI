@@ -265,8 +265,18 @@ near(actual(337,354)-actual(337,352),-.02,.002)
 for(const file of ['simmonsWing','simmonsEast','simmonsGrafton','simmonsDirections'])
  near(terrain.floor(file+'.js'),actual(end)-3.94)
 near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
-for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail','simmonsBeds'])
+for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail','simmonsBeds',
+ 'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
+ 'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
+ 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
+// The cut behind the landing is hidden by the deck. No soil or
+// grass can come through the walking surface at 3.334 m.
+for(let x=235.49;x<254.72;x+=.179){
+ const z=x<237.973?301.086:294.709-.0874*(x-239)
+ for(let t=z;t<317.72;t+=.209)
+  assert.ok(actual(x,t)-actual(end)+2.56<3.04,'Soil under terrace at '+[x,t])
+}
 for(let [u,v,y] of [[183.27,335.4,4.076],[203,346,3.926],[223.33,344,2.334]])
  near(actual(u,v)-actual(end)+2.56,y,.012)
 for(let u of [183,199,203,209,217,223])
