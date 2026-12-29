@@ -1883,6 +1883,57 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  if(!meets(...axis(euston,246.106,338.387),.035))throw Error('Missing trunk behind stair')
  console.log('Grafton stair maple, near and far forks, pendant and tie')
 }
+// The pale loops and red rim line up from only one station. Check
+// their real separation as well as the contact with the ground.
+{
+ const local=euston.matrixWorld.clone().invert()
+ const datum=terrain.floor('simmonsTub.js')+1.2
+ let posts=0,blue=0,red=0,strokes=0
+ const rim=[Infinity,-Infinity,Infinity,-Infinity]
+ root.traverse(o=>{
+  const {modelFile,geo,c}=o.userData
+  if(!geo||!['simmonsTub.js','simmonsChalk.js'].includes(modelFile))return
+  if(c===0x60503e){
+   const foot=new T.Vector3(0,-.5,0).applyMatrix4(o.matrixWorld)
+   const ground=terrain.at(foot.x,foot.z)-datum
+   foot.applyMatrix4(local)
+   if(Math.abs(foot.y-1.2-ground+.047)>.001)throw Error('Timber support above grade '+foot.toArray())
+   posts++
+   return
+  }
+  const paint=modelFile==='simmonsChalk.js'
+  if(!paint&&![0x924637,0x853427,0x1c3462].includes(c))return
+  const data=geo.attributes.position
+  let low=Infinity
+  for(let i=0;i<data.count;i++){
+   const v=new T.Vector3().fromBufferAttribute(data,i).applyMatrix4(o.matrixWorld).applyMatrix4(local)
+   v.y-=1.2
+   const {x,y,z}=v
+   if(!Number.isFinite(x+y+z))throw Error('Invalid point beside yard stair')
+   low=Math.min(low,y)
+   if(paint){
+    if(x<248.44||x>249.98||y<.6||y>2.14||z<321.3459||z>321.3521)
+     throw Error('Wall marking off formwork '+v.toArray())
+    strokes++
+   }else if(c===0x924637){
+    const r=Math.hypot(x-248.204,z-337.711)
+    rim[0]=Math.min(rim[0],r);rim[1]=Math.max(rim[1],r)
+    rim[2]=Math.min(rim[2],y);rim[3]=Math.max(rim[3],y)
+   }
+  }
+  if(c===0x853427||c===0x1c3462){
+   if(Math.abs(low-.866)>.001)throw Error('Object off the timber base '+low)
+   if(c===0x853427)red++
+   else blue++
+  }
+ })
+ if(posts!==9||red!==1||blue!==1||strokes!==183*4||
+  [.212,.259,1.762,1.806].some((v,i)=>Math.abs(v-rim[i])>.001))
+  throw Error('Grafton boards, rim and wall marks '+[posts,red,blue,strokes,...rim])
+ for(const [x,z]of [[247.782,337.865],[248.204,337.711],[250.471,337.94]])
+  if(!meets(...axis(euston,x,z),.035))throw Error('Missing low obstruction by timber '+[x,z])
+ console.log('Grafton timber supports, red rim, cream end and wall markings')
+}
 // Take the ground contacts from the actual posts, count the deck
 // seams, then cross the footpath outside the fence in both directions.
 {

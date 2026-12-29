@@ -275,6 +275,78 @@ def pendant(data):
             errors.append(side(u)-cam[-2])
     profile('Pale shape width', errors, 18, 3.21, 4.38)
 
+
+def timber_box(data):
+    def plane(name, x, y, z):
+        key = 'Red vessel '+name
+        assert data['planePicks'][key]['planeZ'] == z
+        return key, (x, y, z)
+
+    check(data, 'Red rim, cap and dark tip', {
+        'Red vessel rolled rim centre': (248.204, 1.779, 337.711),
+        'Red vessel dark tip on right': (248.301, 1.839, 337.651),
+        'Red vessel upper edge of raised end': (248.113, 1.942, 337.659),
+        'Red vessel sloped cap': (247.984, 1.884, 337.644),
+        'Red vessel foot at wood': (248.204, 1.38, 337.746),
+        'Red vessel bright patch below rim': (248.178, 1.43, 338.008),
+    }, 144, 1.25, 4.05)
+    # A silhouette pick rotates around the body as the camera moves.
+    # Use the projected tangents of the mesh at each change of radius.
+    errors = []
+    theta = np.arange(1024)*np.pi/512
+    for l, r, y, radius in [('rim left', 'rim right', 1.777, .259),
+                            ('left side below rim', 'right side below rim', 1.697, .202),
+                            ('left shoulder', 'right shoulder', 1.546, .296),
+                            ('left end of foot', 'right end of foot', 1.387, .297)]:
+        for name, side in [(l, np.argmin), (r, np.argmax)]:
+            picks = data['points']['Red vessel '+name]
+            for cam in observations(data, [picks]):
+                u, v = project(cam, 248.204+radius*np.cos(theta), y, 337.711+radius*np.sin(theta))
+                j = side(u)
+                errors.append(np.hypot(u[j]-cam[-2], v[j]-cam[-1]))
+    profile('Four pairs of side tangents', errors, 138, 1.07, 2.55)
+    check(data, 'Timber and blue end', {
+        'Red vessel timber left corner': (247.969, 1.381, 338.048),
+        'Red vessel timber middle post': (248.262, 1.389, 338.054),
+        'Red vessel timber right corner': (249.555, 1.422, 337.96),
+        'Red vessel top edge of grey arc': (247.773, 1.539, 337.753),
+        'Red vessel left edge of arc at white block': (247.648, 1.415, 337.802),
+        'Red vessel right side of arc': (247.905, 1.415, 337.782),
+        'Red vessel cream front left corner': (247.665, 1.445, 338.002),
+        'Red vessel cream front right corner': (247.916, 1.445, 337.982),
+        'Red vessel lower edge of cream face': (247.792, 1.242, 337.997),
+    }, 129, 1.47, 3.36)
+    cuts = dict(plane(n, x, y, 338.008) for n, x, y in [
+        ('low corner of blue', 247.917, .969), ('yellow patch', 247.897, .938)])
+    cuts.update(plane(n, x, y, 338.06) for n, x, y in [
+        ('end of bottom board', 249.555, .878), ('bottom of middle post', 248.262, .845),
+        ('white top left', 249.546, 1.319), ('white far right', 249.814, 1.319),
+        ('white edge at support', 249.678, 1.04), ('underside of rail', 249.68, .884),
+        ('pink left', 249.774, .92), ('pink right', 250.238, .945),
+        ('pink low', 249.867, .827), ('rail end at right', 250.575, .881),
+        ('low dark edge', 250.555, .817), ('upper edge of pale bar at deep stop', 250.174, 1.009)])
+    check(data, 'Outline beyond swing leg', cuts, 109, 1.94, 6.08)
+
+
+def rings(data):
+    # One camera sees the markings between two of the shed roofs.
+    # Use the front of the ribbed wall as the common drawing plane.
+    targets = {
+        'top': (249.212, 2.052), 'left': (248.534, 1.406), 'centre': (249.212, 1.406),
+        'right': (249.89, 1.406), 'bottom': (249.212, .76),
+        'inner top': (249.155, 1.836), 'inner left': (248.784, 1.456),
+        'inner right': (249.526, 1.456), 'inner foot': (249.155, 1.076),
+        'mark northwest': (248.865, 1.81), 'mark east': (249.62, 1.606),
+        'mark southwest': (248.952, 1.302), 'central strokes left': (248.961, 1.478),
+        'central strokes right': (249.356, 1.677), 'change in tone at top': (249.019, 2.062),
+        'inner short band head': (249.302, 1.578), 'inner short band end': (249.099, 1.51),
+        'inner short band edge': (249.049, 1.413),
+    }
+    check(data, 'Pale rings beside grille', {
+        'Pale rings on formwork '+name: (x, y, 321.346) for name, (x, y) in targets.items()
+    }, 151, 1.12, 4.85)
+
+
 if __name__ == '__main__':
     survey = json.loads((ROOT/'measurements/simmonsYard.json').read_text())
     swing(survey)
@@ -284,3 +356,5 @@ if __name__ == '__main__':
     red_hoop(survey)
     north_tree(survey)
     pendant(survey)
+    timber_box(survey)
+    rings(survey)
