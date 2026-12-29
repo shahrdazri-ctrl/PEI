@@ -8,7 +8,7 @@
   const p=group(x,1.2,z,-pi/2+angle,euston),length=end-z
   const windows=high=>starts.map((left,i)=>{
    const w=widths[i],shade=blinds[high][i]
-   return [left-z+w/2,w,[1,1],typeof shade==='number'?[shade,shade]:shade]
+   return [left-z+w/2,w,[1,1],typeof shade==='number'?[shade,shade]:shade,'roller']
   })
   const [a,b]=sills
   simmonsWall(p,0,length,4.331,cap,[[a,2.647,windows(0)],[b,2.648,windows(1),true]])
@@ -42,14 +42,20 @@
   box(p,length/2,13.611,-d/2-.244,length,.118,d,0x786e64)
   recordParcel(p,length/2,-d/2-.238,length,d)
  }
+ // Light from behind the dark upper lights makes the individual
+ // blind edges visible. On the south wing the last three pairs have gaps
+ // above and below. Downstairs the third and fourth extend past
+ // the meeting rail. See measurements/simmonsBeds.json.
  lowWing(194.266,279.394,-.0073,297.154,
   [280.102,282.058,283.988,285.933,289.135,291.098,293.039,294.99],
   [1.412,1.395,1.416,1.405,1.438,1.411,1.413,1.402],
-  [[0,0,0,0,0,[.571,.617],1.617,1.602],[0,0,0,0,1.619,1.624,[0,.306],1.612]],
+  [[0,0,0,0,0,[.571,.617],1.617,1.602],[1.084,1.606,1.608,.811,2.143,1.952,[0,.306],1.612]],
   [5.395,9.503],8.595,13.851)
  lowWing(193.788,317.315,.0093,335.38,
   [318.236,320.166,322.108,324.046,327.221,329.163,331.112,333.089],
   [1.418,1.419,1.427,1.403,1.414,1.408,1.424,1.416],
-  [[0,0,0,0,1.611,1.604,1.61,[1.612,1.595]],[[1.62,1.616],1.609,1.612,1.602,[1.617,1.608],0,0,0]],
+  [[1.607,1.61,2.008,2.514,1.611,1.604,1.61,[1.612,1.595]],
+   [1.288,1.609,1.612,1.602,[.924,.929],[[.907,.386],[.911,.388]],
+    [[1.117,.321],[1.11,.334]],[[1.084,.316],[1.096,.327]]]],
   [5.386,9.537],8.589,13.814)
 }

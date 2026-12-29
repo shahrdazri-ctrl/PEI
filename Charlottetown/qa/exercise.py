@@ -634,6 +634,31 @@ with sync_playwright() as pw:
         print('Charge and pickup bay approach',result,flush=True)
         for active,distance,speed,retreat,reverse in result:
             assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'hallbeds' in args.test or 'walk' in args.test:
+        # Pass the woody shrub on either side, cross the low leaves
+        # and walk up to the post from the open side of the tablet.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const world=(u,v)=>[-445.95+c*u+s*v,544.9-s*u+c*v]
+          const step=([x,z])=>{
+            const from=st.status()
+            st.checkMove(from.z-z,x-from.x)
+            const at=st.status()
+            return Math.hypot(x-at.x,z-at.z)
+          }
+          return [-1,1].map(side=>{
+            const x=189.684+side*1.245
+            const route=[[189.667,280.79],[x,280.79],[x,282.46],
+                         [x,283.96],[x,285.47],[189.667,285.47]].map(pair=>world(...pair))
+            st.lookAt(...route[0],245)
+            const approach=Math.max(...route.map(step))
+            const gap=step(world(189.667,283.967))
+            const back=Math.max(...route.reverse().map(step))
+            return [approach,gap,back]
+          })""")
+        print('North lawn to plaque and return',result,flush=True)
+        for approach,gap,back in result:
+            assert max(approach,back)<.023 and .35<gap<.72
+
     if 'forecourt' in args.test or 'walk' in args.test:
         # Follow the two sides of the path, including the transition
         # from the sidewalk into the curved brick apron.

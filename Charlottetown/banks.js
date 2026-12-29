@@ -130,7 +130,7 @@ function clippedShrub(p,x,y,z,w,h,d,col,roundness=.637){
  part(p,g,x,y,z,1,1,1,0xffffff,'tuft')
 }
 // Broad, folded leaves radiate out and dip near their tips.
-function hostaClump(p,x,y,z,radius,h,tint,edge,qty=22){
+function hostaClump(p,x,y,z,radius,h,tint,edge,qty=22,material='tuft'){
  const pts=[],fields=[],ix=[]
  for(let j=0;j<qty;j++){
   const a=j*2.4,f=(j+.5)/qty,k=h*(.46+.54*f)
@@ -152,7 +152,7 @@ function hostaClump(p,x,y,z,radius,h,tint,edge,qty=22){
  g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
  g.setAttribute('fields',new T.Float32BufferAttribute(fields,3))
  g.setIndex(ix);g.computeVertexNormals()
- part(p,g,x,y,z,1,1,1,0xffffff,'tuft')
+ part(p,g,x,y,z,1,1,1,0xffffff,material)
 }
 
 function mapleLitter(p,scatter){

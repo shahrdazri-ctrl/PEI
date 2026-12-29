@@ -33,9 +33,13 @@
  simmonsBand(q,0,w+.051,14.351,.192,.241)
  for(let x of [3.092,8.017])simmonsPier(q,x,.719,4.773,14.307)
  simmonsArch(q,5.536,1.62,9.195)
- post(q,9.203,4.821,.207,.124,.796,iron)
- beam(q,[9.203,5.198,.208],[9.203,5.284,.146],.12,iron)
- beam(q,[9.203,5.284,.146],[9.203,5.284,-.006],.102,iron)
+ // The bottom of the elbow just clears the toe of the return.
+ // This wing has a separate datum 359 mm below the main hall.
+ post(q,9.431,4.603,.132,.119,.873,iron)
+ for(let h of [4.475,4.954])post(q,9.431,h,.132,.129,.041,0x29262a)
+ beam(q,[9.431,4.972,.132],[9.431,5.046,.077],.113,iron)
+ beam(q,[9.431,5.046,.077],[9.431,5.046,-.006],.108,iron)
+ recordParcel(q,9.431,.132,.253,.253,false,2)
  const c=group(10.592,12.166,.043,.724,q)
  box(c,0,0,.139,.174,.271,.139,0xeee9de)
  box(c,0,-.107,.167,.246,.074,.277,0xb3b1a9)

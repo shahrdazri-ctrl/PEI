@@ -941,6 +941,43 @@ for(let x=163;x<166.28;x+=.05){
  console.log('Checked seven lawn lights and',tips,'garden sprays')
 }
 
+// The low groundcover should stay permeable. The two pipe bends,
+// plaque and woody core of the north shrub are physical obstacles.
+{
+ const at=(x,z)=>axis(euston,x,z)
+ const datum=terrain.floor('simmonsBeds.js')+1.2
+ for(const [x,z] of [[189.667,283.967],[189.716,282.466],[185.367,279.068],[184.538,335.238]]){
+  if(!meets(...at(x,z),.013))throw Error('Missing obstacle on hall lawn '+[x,z])
+ }
+ let near=0
+ for(const [u,w] of [[189.667,283.967],[189.716,282.466],[192.62,300.862],[192.784,314.892]]){
+  const [x,z]=at(u,w)
+  if(surfaceAt(x,z))throw Error('Planting bed registered as pavement')
+  const y=terrain.at(x,z)-datum
+  if(y<3.82||y>4.31)throw Error('Loose soil above campus grade '+[u,w,y])
+ }
+ for(let side of [-1,1]){
+  for(let j=0;j<=80;j++){
+   const pt=at(189.684+side*1.245,280.79+5.262*j/80)
+   if(meets(...pt)||!canVisit(...pt))throw Error('Blocked path beside plaque')
+   near++
+  }
+ }
+ for(const [u,w] of [[189.667,284.712],[189.702,280.58],[190.97,303.426],[191.56,300.438],[192.522,316.19]]){
+  if(meets(...at(u,w))||!canVisit(...at(u,w)))throw Error('Low foliage blocks hall lawn '+[u,w])
+ }
+ let sprays=0
+ const [x,z]=at(189.716,282.466)
+ for(const [q,d,,,,kind] of twigs){
+  if(kind!==2||Math.hypot(q.x-x,q.z-z)>2.555)continue
+  const h=q.y+d.y+terrain.at(q.x,q.z)-datum
+  if(h<3.73||h>6.257)throw Error('Floating north shrub '+h)
+  sprays++
+ }
+ if(sprays<100)throw Error('Missing north shrub shoots')
+ console.log('Hall plaque and shrub',near,'clear approaches and',sprays,'leaf sprays')
+}
+
 // Only the trunks obstruct a person on the grass. The long
 // horizontal branches do not close the gate and the gap by the
 // northern lamp stays clear, including on the downhill approach.

@@ -1,6 +1,6 @@
 // Narrow ribbon leaves. The outer tier bends under its own weight while
 // the upright centre stays compact. Colour is baked along each blade.
-function fountainGrass(q,x,z,h,radius,palette=[0x63742d,0x89983f,0x4d6831,0xb5a452],count=233){
+function fountainGrass(q,x,z,h,radius,palette=[0x63742d,0x89983f,0x4d6831,0xb5a452],count=233,material='tuft'){
  const xyz=[],colour=[],ix=[]
  for(let i=0;i<count;i++){
   let a=i*2.39996+range(-.108,.108),dx=Math.sin(a),dz=Math.cos(a),t=Math.sqrt(r())
@@ -25,6 +25,6 @@ function fountainGrass(q,x,z,h,radius,palette=[0x63742d,0x89983f,0x4d6831,0xb5a4
  g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
  g.setAttribute('fields',new T.Float32BufferAttribute(colour,3))
  g.setIndex(ix);g.computeVertexNormals()
- part(q,g,x,0,z,1,1,1,0xffffff,'tuft')
+ part(q,g,x,0,z,1,1,1,0xffffff,material)
  shade(q,x,z,radius*2.311,radius*2.211)
 }

@@ -34,12 +34,16 @@ function simmonsSash(p,x,y,w,h,panes=[1,1],blinds=[],key=false,recess=false){
   if(recess){
    const tint=y>9?0x25343d:0x131b22
    for(const [lo,hi,z] of [[.022,rail,-.138],[rail,h-.015,-.131]])
-    part(a,plane,u,(lo+hi)/2,z,width-.036,hi-lo,1,tint,'displayGlass')
+    part(a,plane,u,(lo+hi)/2,recess==='roller'?-.096:z,width-.036,hi-lo,1,tint,'displayGlass')
   }else part(a,plane,u,h/2,-.131,width-.036,h-.03,1,h<2?0x1f2832:y>9?0x27384b:0x171f2b,'glass')
   const [drop,start]=Array.isArray(blinds[i])?blinds[i]:[blinds[i]||0,0]
   if(drop>0){
-   box(a,u,h-(drop+start)*.5,-.12,width-.054,drop-start,.012,i%2?0x687380:0x707980)
-   for(let j=1;j<(drop-start)/.088;j++)box(a,u,h-start-j*.088,-.11,width-.074,.006,.007,0x505458)
+   // Paired roller shades on the low wings sit behind the glazing.
+   // The reflected light continues across the fabric and the hem.
+   const roller=recess==='roller'
+   const fabric=roller?(i%2?0x8094a0:0x788e99):(i%2?0x687380:0x707980)
+   box(a,u,h-(drop+start)*.5,-.12,width-.054,drop-start,.012,fabric)
+   for(let j=1;j<(drop-start)/.088;j++)box(a,u,h-start-j*.088,-.11,width-.074,.006,.007,roller?0x667984:0x505458)
    box(a,u,h-drop,-.106,width-.062,.018,.022,0x949391)
   }
   if(i)box(a,left,h*.5,-.065,recess?.096:.079,h,.098,frame)
