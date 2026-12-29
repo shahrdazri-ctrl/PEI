@@ -242067,6 +242067,10690 @@
       306.186
     ]
   },
+  "simmonsVocational/Vocational west left of pale pier": {
+    "position": [
+      -695.922,
+      -895.599,
+      -0.897
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        2.33,
+        2.59
+      ],
+      [
+        -1.54,
+        0.48
+      ],
+      [
+        -0.85,
+        -7.45
+      ],
+      [
+        -0.52,
+        0.83
+      ],
+      [
+        1.13,
+        2.49
+      ],
+      [
+        -2.14,
+        -7.29
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.029,
+      2.953,
+      347.039
+    ]
+  },
+  "simmonsVocational/Vocational west right of pale pier": {
+    "position": [
+      -695.673,
+      -896.42,
+      -0.899
+    ],
+    "rmsPowerPx": 3.15,
+    "offsetsPx": [
+      [
+        3.4,
+        2.78
+      ],
+      [
+        -2.8,
+        0.63
+      ],
+      [
+        -2.76,
+        -6.43
+      ],
+      [
+        1.67,
+        -0.71
+      ],
+      [
+        -0.1,
+        0.91
+      ],
+      [
+        1.31,
+        2.34
+      ],
+      [
+        -2.55,
+        -6.66
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.886,
+      2.951,
+      347.059
+    ]
+  },
+  "simmonsVocational/Grafton pier top of coping at west end": {
+    "position": [
+      -696.247,
+      -894.354,
+      8.794
+    ],
+    "rmsPowerPx": 2.49,
+    "offsetsPx": [
+      [
+        1.11,
+        -0.83
+      ],
+      [
+        -0.46,
+        0.63
+      ],
+      [
+        -5.26,
+        0.58
+      ],
+      [
+        4.38,
+        -0.16
+      ],
+      [
+        1.22,
+        -0.37
+      ],
+      [
+        -5.17,
+        0.19
+      ],
+      [
+        4.47,
+        -0.11
+      ],
+      [
+        1.18,
+        0.04
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      253.745,
+      12.645,
+      346.959
+    ]
+  },
+  "simmonsVocational/Grafton pier lip of coping": {
+    "position": [
+      -696.249,
+      -894.358,
+      8.575
+    ],
+    "rmsPowerPx": 3.04,
+    "offsetsPx": [
+      [
+        1.33,
+        0.16
+      ],
+      [
+        0.38,
+        1.13
+      ],
+      [
+        -0.04,
+        -7.3
+      ],
+      [
+        -5.44,
+        0.97
+      ],
+      [
+        4.54,
+        0.31
+      ],
+      [
+        1.38,
+        -0.03
+      ],
+      [
+        -5.17,
+        1.34
+      ],
+      [
+        5.12,
+        -0.03
+      ],
+      [
+        1.36,
+        0.45
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.748,
+      12.425,
+      346.962
+    ]
+  },
+  "simmonsVocational/Grafton pier top brick at the arris": {
+    "position": [
+      -696.191,
+      -894.4,
+      8.546
+    ],
+    "rmsPowerPx": 2.97,
+    "offsetsPx": [
+      [
+        2.28,
+        0.51
+      ],
+      [
+        -0.32,
+        1.83
+      ],
+      [
+        -0.78,
+        -6.99
+      ],
+      [
+        -5.65,
+        0.13
+      ],
+      [
+        3.97,
+        0.1
+      ],
+      [
+        0.33,
+        0.79
+      ],
+      [
+        -5.73,
+        0.49
+      ],
+      [
+        4.18,
+        -0.25
+      ],
+      [
+        1.08,
+        0.64
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.805,
+      12.396,
+      346.92
+    ]
+  },
+  "simmonsVocational/Grafton pier raised shoulder top left": {
+    "position": [
+      -695.96,
+      -895.54,
+      8.798
+    ],
+    "rmsPowerPx": 2.56,
+    "offsetsPx": [
+      [
+        1.1,
+        -0.85
+      ],
+      [
+        -0.5,
+        0.44
+      ],
+      [
+        -5.41,
+        0.38
+      ],
+      [
+        3.71,
+        -0.52
+      ],
+      [
+        -4.51,
+        0.23
+      ],
+      [
+        3.62,
+        -0.2
+      ],
+      [
+        3.4,
+        0.99
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      254.961,
+      12.649,
+      347.057
+    ]
+  },
+  "simmonsVocational/Grafton pier raised shoulder top right": {
+    "position": [
+      -695.643,
+      -896.389,
+      8.846
+    ],
+    "rmsPowerPx": 2.73,
+    "offsetsPx": [
+      [
+        -0.33,
+        0.77
+      ],
+      [
+        0.1,
+        2.65
+      ],
+      [
+        0.96,
+        -6.01
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.866,
+      12.696,
+      347.021
+    ]
+  },
+  "simmonsVocational/Grafton pier raised shoulder lip left": {
+    "position": [
+      -695.969,
+      -895.535,
+      8.58
+    ],
+    "rmsPowerPx": 3.19,
+    "offsetsPx": [
+      [
+        2.03,
+        -0.13
+      ],
+      [
+        0.14,
+        1.02
+      ],
+      [
+        -0.6,
+        -7.48
+      ],
+      [
+        -5.63,
+        1.25
+      ],
+      [
+        3.87,
+        0.29
+      ],
+      [
+        -4.94,
+        1.45
+      ],
+      [
+        3.88,
+        0.21
+      ],
+      [
+        3.23,
+        0.89
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.953,
+      12.431,
+      347.064
+    ]
+  },
+  "simmonsVocational/Grafton pier raised shoulder lip right": {
+    "position": [
+      -695.693,
+      -896.433,
+      8.584
+    ],
+    "rmsPowerPx": 2.97,
+    "offsetsPx": [
+      [
+        1.97,
+        0.67
+      ],
+      [
+        -0.31,
+        1.1
+      ],
+      [
+        -0.14,
+        -7.37
+      ],
+      [
+        -5.38,
+        0.83
+      ],
+      [
+        3.52,
+        -0.1
+      ],
+      [
+        -4.33,
+        1.04
+      ],
+      [
+        3.69,
+        -0.39
+      ],
+      [
+        1.83,
+        1.46
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.893,
+      12.435,
+      347.083
+    ]
+  },
+  "simmonsVocational/Grafton pier stone at left of roundel": {
+    "position": [
+      -695.937,
+      -895.625,
+      8.549
+    ],
+    "rmsPowerPx": 3.16,
+    "offsetsPx": [
+      [
+        1.7,
+        1.38
+      ],
+      [
+        0.14,
+        1.32
+      ],
+      [
+        -0.66,
+        -7.35
+      ],
+      [
+        -4.45,
+        0.26
+      ],
+      [
+        4.13,
+        -0.08
+      ],
+      [
+        -4.87,
+        0.87
+      ],
+      [
+        4.16,
+        -0.15
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.048,
+      12.4,
+      347.061
+    ]
+  },
+  "simmonsVocational/Grafton pier stone at right of roundel": {
+    "position": [
+      -695.677,
+      -896.427,
+      8.554
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        2.46,
+        0.76
+      ],
+      [
+        -0.03,
+        1.61
+      ],
+      [
+        -1.29,
+        -7.4
+      ],
+      [
+        -4.95,
+        0.83
+      ],
+      [
+        3.66,
+        -0.16
+      ],
+      [
+        -5.44,
+        1.01
+      ],
+      [
+        4.22,
+        -0.08
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.892,
+      12.404,
+      347.065
+    ]
+  },
+  "simmonsVocational/Grafton pier top of roundel": {
+    "position": [
+      -695.826,
+      -896.019,
+      8.376
+    ],
+    "rmsPowerPx": 3.22,
+    "offsetsPx": [
+      [
+        1.77,
+        0.12
+      ],
+      [
+        -0.75,
+        3.62
+      ],
+      [
+        -0.12,
+        -7.17
+      ],
+      [
+        -4.76,
+        0.51
+      ],
+      [
+        3.59,
+        -0.05
+      ],
+      [
+        -4.49,
+        -0.27
+      ],
+      [
+        4.54,
+        0.33
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.458,
+      12.227,
+      347.079
+    ]
+  },
+  "simmonsVocational/Grafton pier left tangent to roundel": {
+    "position": [
+      -695.904,
+      -895.778,
+      8.106
+    ],
+    "rmsPowerPx": 3.06,
+    "offsetsPx": [
+      [
+        1.24,
+        0.39
+      ],
+      [
+        -0.09,
+        2.71
+      ],
+      [
+        -0.22,
+        -6.94
+      ],
+      [
+        -4.24,
+        0.61
+      ],
+      [
+        3.8,
+        0.07
+      ],
+      [
+        -4.25,
+        0.08
+      ],
+      [
+        4.83,
+        -0.01
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.204,
+      11.956,
+      347.078
+    ]
+  },
+  "simmonsVocational/Grafton pier foot of roundel": {
+    "position": [
+      -695.82,
+      -896.017,
+      7.828
+    ],
+    "rmsPowerPx": 3.17,
+    "offsetsPx": [
+      [
+        1.9,
+        1.04
+      ],
+      [
+        -1.2,
+        1.4
+      ],
+      [
+        -0.72,
+        -7.94
+      ],
+      [
+        -5.19,
+        0.12
+      ],
+      [
+        2.68,
+        -0.56
+      ],
+      [
+        -5.65,
+        -0.76
+      ],
+      [
+        4.25,
+        -0.24
+      ],
+      [
+        0.69,
+        2.0
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.458,
+      11.678,
+      347.073
+    ]
+  },
+  "simmonsVocational/Grafton pier right tangent to roundel": {
+    "position": [
+      -695.744,
+      -896.265,
+      8.103
+    ],
+    "rmsPowerPx": 3.4,
+    "offsetsPx": [
+      [
+        2.5,
+        0.42
+      ],
+      [
+        -0.36,
+        2.69
+      ],
+      [
+        -1.24,
+        -7.62
+      ],
+      [
+        -5.11,
+        0.3
+      ],
+      [
+        3.41,
+        -0.45
+      ],
+      [
+        -5.69,
+        0.73
+      ],
+      [
+        4.13,
+        0.32
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.716,
+      11.954,
+      347.078
+    ]
+  },
+  "simmonsVocational/Grafton pier left of cornice": {
+    "position": [
+      -695.964,
+      -895.544,
+      7.588
+    ],
+    "rmsPowerPx": 2.91,
+    "offsetsPx": [
+      [
+        0.73,
+        0.16
+      ],
+      [
+        0.33,
+        1.6
+      ],
+      [
+        0.21,
+        -7.32
+      ],
+      [
+        -5.55,
+        -0.13
+      ],
+      [
+        4.08,
+        0.2
+      ],
+      [
+        -5.63,
+        0.68
+      ],
+      [
+        4.14,
+        -0.35
+      ],
+      [
+        2.43,
+        -2.31
+      ],
+      [
+        -0.61,
+        0.62
+      ],
+      [
+        0.5,
+        1.75
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      254.963,
+      11.438,
+      347.062
+    ]
+  },
+  "simmonsVocational/Grafton pier right of cornice": {
+    "position": [
+      -695.663,
+      -896.461,
+      7.588
+    ],
+    "rmsPowerPx": 2.95,
+    "offsetsPx": [
+      [
+        0.89,
+        0.19
+      ],
+      [
+        -0.09,
+        1.83
+      ],
+      [
+        -0.51,
+        -7.61
+      ],
+      [
+        -6.8,
+        -0.51
+      ],
+      [
+        2.76,
+        0.94
+      ],
+      [
+        -5.76,
+        -0.13
+      ],
+      [
+        4.14,
+        -0.26
+      ],
+      [
+        1.15,
+        -1.11
+      ],
+      [
+        0.87,
+        0.44
+      ],
+      [
+        -0.4,
+        1.64
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.929,
+      11.439,
+      347.063
+    ]
+  },
+  "simmonsVocational/Grafton pier left under cornice": {
+    "position": [
+      -695.918,
+      -895.609,
+      7.332
+    ],
+    "rmsPowerPx": 3.04,
+    "offsetsPx": [
+      [
+        1.88,
+        0.15
+      ],
+      [
+        -0.1,
+        1.5
+      ],
+      [
+        -1.47,
+        -8.18
+      ],
+      [
+        -5.25,
+        0.04
+      ],
+      [
+        2.95,
+        0.35
+      ],
+      [
+        -5.86,
+        -0.33
+      ],
+      [
+        4.29,
+        0.15
+      ],
+      [
+        0.52,
+        0.31
+      ],
+      [
+        -0.32,
+        1.48
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.04,
+      11.182,
+      347.039
+    ]
+  },
+  "simmonsVocational/Grafton pier right under cornice": {
+    "position": [
+      -695.648,
+      -896.402,
+      7.34
+    ],
+    "rmsPowerPx": 3.05,
+    "offsetsPx": [
+      [
+        2.46,
+        0.54
+      ],
+      [
+        0.17,
+        1.92
+      ],
+      [
+        -1.7,
+        -7.21
+      ],
+      [
+        -6.27,
+        -0.48
+      ],
+      [
+        2.37,
+        -0.34
+      ],
+      [
+        -6.21,
+        -0.19
+      ],
+      [
+        3.84,
+        -0.41
+      ],
+      [
+        0.09,
+        0.19
+      ],
+      [
+        -0.59,
+        1.76
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.877,
+      11.191,
+      347.03
+    ]
+  },
+  "simmonsVocational/Grafton pier first exposed joint left": {
+    "position": [
+      -695.863,
+      -895.572,
+      6.01
+    ],
+    "rmsPowerPx": 1.83,
+    "offsetsPx": [
+      [
+        0.29,
+        0.87
+      ],
+      [
+        0.9,
+        0.51
+      ],
+      [
+        -0.3,
+        -5.34
+      ],
+      [
+        -0.95,
+        0.16
+      ],
+      [
+        0.44,
+        1.32
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.021,
+      9.86,
+      346.975
+    ]
+  },
+  "simmonsVocational/Grafton pier first exposed joint right": {
+    "position": [
+      -695.589,
+      -896.351,
+      6.028
+    ],
+    "rmsPowerPx": 1.93,
+    "offsetsPx": [
+      [
+        1.02,
+        1.05
+      ],
+      [
+        0.32,
+        0.21
+      ],
+      [
+        0.2,
+        -5.09
+      ],
+      [
+        -1.52,
+        -0.62
+      ],
+      [
+        0.28,
+        2.5
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.847,
+      9.879,
+      346.958
+    ]
+  },
+  "simmonsVocational/Grafton pier first short shaft joint left": {
+    "position": [
+      -695.908,
+      -895.597,
+      0.487
+    ],
+    "rmsPowerPx": 1.16,
+    "offsetsPx": [
+      [
+        1.5,
+        0.53
+      ],
+      [
+        0.77,
+        -0.02
+      ],
+      [
+        -1.94,
+        0.13
+      ],
+      [
+        0.04,
+        0.55
+      ],
+      [
+        -1.78,
+        -1.75
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.03,
+      4.337,
+      347.026
+    ]
+  },
+  "simmonsVocational/Grafton pier first short shaft joint right": {
+    "position": [
+      -695.655,
+      -896.393,
+      0.487
+    ],
+    "rmsPowerPx": 1.31,
+    "offsetsPx": [
+      [
+        0.8,
+        -0.29
+      ],
+      [
+        0.59,
+        1.2
+      ],
+      [
+        -1.65,
+        -0.94
+      ],
+      [
+        1.03,
+        1.27
+      ],
+      [
+        -2.32,
+        -1.76
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.866,
+      4.337,
+      347.034
+    ]
+  },
+  "simmonsVocational/Grafton pier first joint above belt left": {
+    "position": [
+      -695.908,
+      -895.598,
+      -0.387
+    ],
+    "rmsPowerPx": 1.35,
+    "offsetsPx": [
+      [
+        1.41,
+        0.72
+      ],
+      [
+        -0.33,
+        -0.19
+      ],
+      [
+        0.74,
+        -1.43
+      ],
+      [
+        -1.52,
+        -0.57
+      ],
+      [
+        0.02,
+        3.01
+      ],
+      [
+        -1.77,
+        -1.34
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.032,
+      3.463,
+      347.026
+    ]
+  },
+  "simmonsVocational/Grafton pier first joint above belt right": {
+    "position": [
+      -695.664,
+      -896.399,
+      -0.387
+    ],
+    "rmsPowerPx": 1.81,
+    "offsetsPx": [
+      [
+        1.16,
+        1.84
+      ],
+      [
+        -1.32,
+        -2.41
+      ],
+      [
+        0.3,
+        -0.35
+      ],
+      [
+        -0.55,
+        -1.82
+      ],
+      [
+        1.36,
+        3.49
+      ],
+      [
+        -2.98,
+        -0.62
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.869,
+      3.463,
+      347.044
+    ]
+  },
+  "simmonsVocational/Grafton pier below belt left": {
+    "position": [
+      -696.017,
+      -895.535,
+      -1.386
+    ],
+    "rmsPowerPx": 2.88,
+    "offsetsPx": [
+      [
+        0.9,
+        0.96
+      ],
+      [
+        -0.18,
+        -1.04
+      ],
+      [
+        0.23,
+        1.74
+      ],
+      [
+        -0.53,
+        0.59
+      ],
+      [
+        -2.14,
+        -8.02
+      ],
+      [
+        1.66,
+        -0.79
+      ],
+      [
+        -5.46,
+        2.74
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      254.938,
+      2.465,
+      347.11
+    ]
+  },
+  "simmonsVocational/Grafton pier below belt right": {
+    "position": [
+      -695.71,
+      -896.485,
+      -1.38
+    ],
+    "rmsPowerPx": 3.04,
+    "offsetsPx": [
+      [
+        4.16,
+        0.85
+      ],
+      [
+        0.25,
+        -0.25
+      ],
+      [
+        0.29,
+        1.95
+      ],
+      [
+        -0.67,
+        1.15
+      ],
+      [
+        -3.28,
+        -6.69
+      ],
+      [
+        -0.6,
+        -1.99
+      ],
+      [
+        -0.53,
+        -5.25
+      ],
+      [
+        -0.9,
+        0.04
+      ],
+      [
+        -6.24,
+        3.88
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.936,
+      2.47,
+      347.115
+    ]
+  },
+  "simmonsVocational/Grafton pier joint below belt left": {
+    "position": [
+      -696.013,
+      -895.553,
+      -2.066
+    ],
+    "rmsPowerPx": 3.9,
+    "offsetsPx": [
+      [
+        -0.27,
+        3.59
+      ],
+      [
+        -0.92,
+        -8.7
+      ],
+      [
+        2.46,
+        2.49
+      ],
+      [
+        -0.05,
+        2.43
+      ],
+      [
+        -1.46,
+        -8.51
+      ],
+      [
+        -0.6,
+        -0.32
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.956,
+      1.785,
+      347.112
+    ]
+  },
+  "simmonsVocational/Grafton pier joint below belt right": {
+    "position": [
+      -695.697,
+      -896.474,
+      -2.073
+    ],
+    "rmsPowerPx": 3.69,
+    "offsetsPx": [
+      [
+        3.84,
+        1.47
+      ],
+      [
+        -1.55,
+        -8.24
+      ],
+      [
+        0.73,
+        3.29
+      ],
+      [
+        -0.12,
+        3.68
+      ],
+      [
+        -3.17,
+        -7.6
+      ],
+      [
+        -0.07,
+        -2.52
+      ],
+      [
+        -1.76,
+        1.12
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.93,
+      1.778,
+      347.099
+    ]
+  },
+  "simmonsVocational/Grafton pier southwest corner of cross course": {
+    "position": [
+      -696.213,
+      -894.396,
+      3.175
+    ],
+    "rmsPowerPx": 2.43,
+    "offsetsPx": [
+      [
+        0.19,
+        -0.22
+      ],
+      [
+        -1.5,
+        1.05
+      ],
+      [
+        1.82,
+        0.58
+      ],
+      [
+        0.21,
+        1.57
+      ],
+      [
+        -1.3,
+        -6.92
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      253.795,
+      7.025,
+      346.94
+    ]
+  },
+  "simmonsVocational/Grafton pier joint at course left": {
+    "position": [
+      -695.871,
+      -895.575,
+      3.161
+    ],
+    "rmsPowerPx": 2.4,
+    "offsetsPx": [
+      [
+        -0.32,
+        0.74
+      ],
+      [
+        0.98,
+        0.18
+      ],
+      [
+        0.18,
+        1.35
+      ],
+      [
+        -1.29,
+        -0.65
+      ],
+      [
+        0.96,
+        1.47
+      ],
+      [
+        -0.38,
+        -7.78
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.021,
+      7.012,
+      346.984
+    ]
+  },
+  "simmonsVocational/Vocational wing top of coping facing hill": {
+    "position": [
+      -686.294,
+      -890.284,
+      8.604
+    ],
+    "rmsPowerPx": 0.82,
+    "offsetsPx": [
+      [
+        -0.02,
+        1.01
+      ],
+      [
+        -0.21,
+        -1.5
+      ],
+      [
+        0.56,
+        0.93
+      ],
+      [
+        -0.47,
+        -0.8
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      252.988,
+      12.455,
+      336.232
+    ]
+  },
+  "simmonsVocational/Vocational wing bottom of cap facing hill": {
+    "position": [
+      -686.297,
+      -890.283,
+      8.375
+    ],
+    "rmsPowerPx": 0.84,
+    "offsetsPx": [
+      [
+        -0.06,
+        0.78
+      ],
+      [
+        -0.22,
+        -1.7
+      ],
+      [
+        0.58,
+        1.13
+      ],
+      [
+        -0.43,
+        -0.58
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      252.986,
+      12.225,
+      336.235
+    ]
+  },
+  "simmonsVocational/Vocational wing northwest brick arris": {
+    "position": [
+      -686.109,
+      -890.527,
+      8.407
+    ],
+    "rmsPowerPx": 0.63,
+    "offsetsPx": [
+      [
+        0.26,
+        0.69
+      ],
+      [
+        -0.32,
+        -1.4
+      ],
+      [
+        0.12,
+        0.69
+      ],
+      [
+        -0.16,
+        -0.25
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      253.277,
+      12.257,
+      336.133
+    ]
+  },
+  "simmonsVocational/Vocational lighting centre of low white tip": {
+    "position": [
+      -696.124,
+      -894.225,
+      0.139
+    ],
+    "rmsPowerPx": 0.55,
+    "offsetsPx": [
+      [
+        0.39,
+        0.21
+      ],
+      [
+        0.2,
+        -0.06
+      ],
+      [
+        -1.05,
+        -0.23
+      ],
+      [
+        -0.26,
+        -0.24
+      ],
+      [
+        1.07,
+        0.76
+      ],
+      [
+        -0.36,
+        -0.48
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.661,
+      3.99,
+      346.802
+    ]
+  },
+  "simmonsVocational/Vocational lighting heel of low tip": {
+    "position": [
+      -696.128,
+      -894.281,
+      0.162
+    ],
+    "rmsPowerPx": 0.6,
+    "offsetsPx": [
+      [
+        0.73,
+        -0.11
+      ],
+      [
+        0.58,
+        -0.32
+      ],
+      [
+        -0.29,
+        0.2
+      ],
+      [
+        -0.28,
+        -0.51
+      ],
+      [
+        0.33,
+        1.14
+      ],
+      [
+        -1.13,
+        -0.45
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.713,
+      4.012,
+      346.823
+    ]
+  },
+  "simmonsVocational/Vocational lighting top of outlet": {
+    "position": [
+      -696.179,
+      -894.353,
+      0.23
+    ],
+    "rmsPowerPx": 0.32,
+    "offsetsPx": [
+      [
+        0.07,
+        0.07
+      ],
+      [
+        -0.1,
+        -0.45
+      ],
+      [
+        0.22,
+        0.38
+      ],
+      [
+        -0.58,
+        0.11
+      ],
+      [
+        -0.21,
+        0.16
+      ],
+      [
+        0.57,
+        -0.3
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.764,
+      4.081,
+      346.894
+    ]
+  },
+  "simmonsVocational/Vocational lighting base of outlet": {
+    "position": [
+      -696.171,
+      -894.354,
+      0.105
+    ],
+    "rmsPowerPx": 0.64,
+    "offsetsPx": [
+      [
+        0.12,
+        0.02
+      ],
+      [
+        0.08,
+        -0.55
+      ],
+      [
+        -0.1,
+        1.92
+      ],
+      [
+        -0.42,
+        -0.35
+      ],
+      [
+        0.12,
+        -0.64
+      ],
+      [
+        0.16,
+        -0.35
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.768,
+      3.955,
+      346.886
+    ]
+  },
+  "simmonsVocational/Vocational lighting centre of high tip": {
+    "position": [
+      -696.103,
+      -894.226,
+      0.494
+    ],
+    "rmsPowerPx": 0.26,
+    "offsetsPx": [
+      [
+        0.32,
+        -0.14
+      ],
+      [
+        0.17,
+        0.44
+      ],
+      [
+        -0.23,
+        0.22
+      ],
+      [
+        -0.01,
+        -0.41
+      ],
+      [
+        -0.24,
+        -0.08
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.668,
+      4.345,
+      346.782
+    ]
+  },
+  "simmonsVocational/Vocational lighting heel of high fitting": {
+    "position": [
+      -696.094,
+      -894.282,
+      0.499
+    ],
+    "rmsPowerPx": 1.05,
+    "offsetsPx": [
+      [
+        0.54,
+        -0.25
+      ],
+      [
+        -0.35,
+        -0.78
+      ],
+      [
+        0.01,
+        -0.24
+      ],
+      [
+        0.07,
+        2.79
+      ],
+      [
+        -0.38,
+        -1.38
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.723,
+      4.349,
+      346.792
+    ]
+  },
+  "simmonsVocational/Vocational lighting bulb above junction": {
+    "position": [
+      -696.088,
+      -894.255,
+      0.535
+    ],
+    "rmsPowerPx": 0.53,
+    "offsetsPx": [
+      [
+        0.49,
+        -0.53
+      ],
+      [
+        0.32,
+        -0.3
+      ],
+      [
+        -0.08,
+        -0.54
+      ],
+      [
+        0.03,
+        1.05
+      ],
+      [
+        -0.81,
+        0.29
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      253.7,
+      4.386,
+      346.777
+    ]
+  },
+  "simmonsVocational/Vocational pier base left corner foot of brick": {
+    "position": [
+      -696.221,
+      -894.345,
+      -3.389
+    ],
+    "rmsPowerPx": 2.51,
+    "offsetsPx": [
+      [
+        0.43,
+        3.64
+      ],
+      [
+        -0.44,
+        0.47
+      ],
+      [
+        -1.25,
+        -6.64
+      ],
+      [
+        1.23,
+        -1.06
+      ],
+      [
+        0.05,
+        -0.76
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.744,
+      0.461,
+      346.932
+    ]
+  },
+  "simmonsVocational/Vocational pier base left corner at lawn": {
+    "position": [
+      -696.266,
+      -894.371,
+      -3.604
+    ],
+    "rmsPowerPx": 2.48,
+    "offsetsPx": [
+      [
+        0.9,
+        3.27
+      ],
+      [
+        -1.59,
+        0.21
+      ],
+      [
+        -0.91,
+        -6.57
+      ],
+      [
+        1.72,
+        -0.58
+      ],
+      [
+        0.34,
+        -0.25
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.754,
+      0.247,
+      346.982
+    ]
+  },
+  "simmonsVocational/Vocational pier base foot of brick against pier": {
+    "position": [
+      -695.988,
+      -895.514,
+      -3.408
+    ],
+    "rmsPowerPx": 2.65,
+    "offsetsPx": [
+      [
+        0.05,
+        2.32
+      ],
+      [
+        0.3,
+        0.92
+      ],
+      [
+        -0.93,
+        -6.97
+      ],
+      [
+        0.38,
+        -0.58
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.927,
+      0.442,
+      347.076
+    ]
+  },
+  "simmonsVocational/Vocational pier base left stone on ground": {
+    "position": [
+      -695.992,
+      -895.524,
+      -3.703
+    ],
+    "rmsPowerPx": 3.23,
+    "offsetsPx": [
+      [
+        0.1,
+        2.58
+      ],
+      [
+        0.22,
+        1.44
+      ],
+      [
+        -0.9,
+        -8.39
+      ],
+      [
+        0.25,
+        -1.79
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.935,
+      0.147,
+      347.083
+    ]
+  },
+  "simmonsVocational/Vocational pier base left end of stone joint": {
+    "position": [
+      -695.986,
+      -895.519,
+      -3.41
+    ],
+    "rmsPowerPx": 2.58,
+    "offsetsPx": [
+      [
+        0.2,
+        2.52
+      ],
+      [
+        -0.07,
+        0.74
+      ],
+      [
+        -0.68,
+        -6.72
+      ],
+      [
+        0.47,
+        -0.66
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.932,
+      0.44,
+      347.075
+    ]
+  },
+  "simmonsVocational/Vocational pier base right end of stone joint": {
+    "position": [
+      -695.684,
+      -896.47,
+      -3.406
+    ],
+    "rmsPowerPx": 2.56,
+    "offsetsPx": [
+      [
+        0.09,
+        3.59
+      ],
+      [
+        0.69,
+        0.6
+      ],
+      [
+        -2.2,
+        -6.62
+      ],
+      [
+        0.08,
+        -1.01
+      ],
+      [
+        1.2,
+        -0.68
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.93,
+      0.444,
+      347.086
+    ]
+  },
+  "simmonsVocational/Vocational pier base right stone on ground": {
+    "position": [
+      -695.674,
+      -896.465,
+      -3.726
+    ],
+    "rmsPowerPx": 2.95,
+    "offsetsPx": [
+      [
+        -0.06,
+        4.27
+      ],
+      [
+        1.03,
+        1.68
+      ],
+      [
+        -2.12,
+        -7.0
+      ],
+      [
+        -0.26,
+        -2.65
+      ],
+      [
+        0.8,
+        -1.92
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.929,
+      0.124,
+      347.075
+    ]
+  },
+  "simmonsVocational/Vocational pier base foot of brick against outer pier": {
+    "position": [
+      -695.591,
+      -896.454,
+      -3.399
+    ],
+    "rmsPowerPx": 2.7,
+    "offsetsPx": [
+      [
+        -0.06,
+        3.21
+      ],
+      [
+        0.86,
+        1.63
+      ],
+      [
+        -1.81,
+        -7.16
+      ],
+      [
+        0.09,
+        -1.78
+      ],
+      [
+        0.52,
+        -1.18
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      255.944,
+      0.451,
+      346.992
+    ]
+  },
+  "simmonsVocational/Vocational pier base repair raised end": {
+    "position": [
+      -695.984,
+      -895.51,
+      -3.638
+    ],
+    "rmsPowerPx": 3.24,
+    "offsetsPx": [
+      [
+        -0.08,
+        2.78
+      ],
+      [
+        0.41,
+        0.31
+      ],
+      [
+        -0.75,
+        -7.37
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.925,
+      0.212,
+      347.07
+    ]
+  },
+  "simmonsVocational/Vocational pier base repair middle": {
+    "position": [
+      -696.148,
+      -894.991,
+      -3.625
+    ],
+    "rmsPowerPx": 3.12,
+    "offsetsPx": [
+      [
+        0.67,
+        1.6
+      ],
+      [
+        -1.78,
+        1.34
+      ],
+      [
+        1.16,
+        -7.0
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      254.38,
+      0.225,
+      347.064
+    ]
+  },
+  "simmonsVocational/Vocational pier base left of black patch": {
+    "position": [
+      -696.165,
+      -894.435,
+      -3.621
+    ],
+    "rmsPowerPx": 3.16,
+    "offsetsPx": [
+      [
+        0.96,
+        1.6
+      ],
+      [
+        -2.88,
+        1.24
+      ],
+      [
+        1.97,
+        -6.53
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.847,
+      0.229,
+      346.906
+    ]
+  },
+  "simmonsVocational/Vocational pier base light stain across patch": {
+    "position": [
+      -696.08,
+      -894.751,
+      -3.559
+    ],
+    "rmsPowerPx": 0.48,
+    "offsetsPx": [
+      [
+        0.02,
+        0.62
+      ],
+      [
+        -0.06,
+        -0.74
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      254.173,
+      0.292,
+      346.924
+    ]
+  },
+  "simmonsVocational/Vocational pier base foot of metal fence at brick": {
+    "position": [
+      -696.319,
+      -894.393,
+      -3.593
+    ],
+    "rmsPowerPx": 2.86,
+    "offsetsPx": [
+      [
+        0.27,
+        4.48
+      ],
+      [
+        0.02,
+        -0.02
+      ],
+      [
+        -1.46,
+        -7.59
+      ],
+      [
+        0.28,
+        -0.89
+      ],
+      [
+        0.73,
+        -0.63
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      253.759,
+      0.258,
+      347.04
+    ]
+  },
+  "simmonsVocational/Vocational first low sash upper left corner": {
+    "position": [
+      -695.315,
+      -897.222,
+      -1.385
+    ],
+    "rmsPowerPx": 3.25,
+    "offsetsPx": [
+      [
+        1.75,
+        2.93
+      ],
+      [
+        2.51,
+        1.24
+      ],
+      [
+        -2.07,
+        -7.07
+      ],
+      [
+        0.5,
+        -1.78
+      ],
+      [
+        -1.16,
+        1.93
+      ],
+      [
+        -2.95,
+        -6.14
+      ],
+      [
+        0.43,
+        3.16
+      ],
+      [
+        -2.14,
+        0.47
+      ],
+      [
+        2.09,
+        2.45
+      ],
+      [
+        -2.23,
+        -8.26
+      ],
+      [
+        -0.12,
+        -2.27
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.76,
+      2.466,
+      346.969
+    ]
+  },
+  "simmonsVocational/Vocational first low sash lower left corner": {
+    "position": [
+      -695.308,
+      -897.2,
+      -3.411
+    ],
+    "rmsPowerPx": 2.76,
+    "offsetsPx": [
+      [
+        -0.69,
+        2.96
+      ],
+      [
+        2.65,
+        1.4
+      ],
+      [
+        -3.22,
+        -5.22
+      ],
+      [
+        0.52,
+        -0.22
+      ],
+      [
+        0.92,
+        -1.67
+      ],
+      [
+        -0.44,
+        1.81
+      ],
+      [
+        1.62,
+        0.63
+      ],
+      [
+        -2.74,
+        -6.92
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.741,
+      0.44,
+      346.957
+    ]
+  },
+  "simmonsVocational/Vocational first low sash upper right corner": {
+    "position": [
+      -694.146,
+      -900.888,
+      -1.39
+    ],
+    "rmsPowerPx": 3.23,
+    "offsetsPx": [
+      [
+        -0.78,
+        -2.56
+      ],
+      [
+        1.99,
+        -1.56
+      ],
+      [
+        -5.89,
+        2.34
+      ],
+      [
+        0.18,
+        3.01
+      ],
+      [
+        1.26,
+        1.45
+      ],
+      [
+        2.37,
+        1.98
+      ],
+      [
+        -2.91,
+        -8.84
+      ],
+      [
+        0.6,
+        -2.07
+      ],
+      [
+        -0.54,
+        3.05
+      ],
+      [
+        0.49,
+        -1.49
+      ],
+      [
+        0.91,
+        1.89
+      ],
+      [
+        -2.72,
+        -7.69
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.608,
+      2.46,
+      347.005
+    ]
+  },
+  "simmonsVocational/Vocational first low sash lower right corner": {
+    "position": [
+      -694.141,
+      -900.886,
+      -3.402
+    ],
+    "rmsPowerPx": 3.01,
+    "offsetsPx": [
+      [
+        -0.7,
+        -0.17
+      ],
+      [
+        2.53,
+        -1.86
+      ],
+      [
+        -2.04,
+        3.39
+      ],
+      [
+        1.2,
+        2.02
+      ],
+      [
+        3.06,
+        0.35
+      ],
+      [
+        -2.9,
+        -8.23
+      ],
+      [
+        0.77,
+        -1.65
+      ],
+      [
+        -2.63,
+        2.32
+      ],
+      [
+        1.36,
+        1.3
+      ],
+      [
+        2.51,
+        0.51
+      ],
+      [
+        -2.94,
+        -6.88
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.607,
+      0.449,
+      347.0
+    ]
+  },
+  "simmonsVocational/Vocational first low sash left of white rail": {
+    "position": [
+      -695.307,
+      -897.215,
+      -2.718
+    ],
+    "rmsPowerPx": 2.99,
+    "offsetsPx": [
+      [
+        -0.11,
+        2.54
+      ],
+      [
+        2.26,
+        2.01
+      ],
+      [
+        -2.66,
+        -7.46
+      ],
+      [
+        0.39,
+        -1.04
+      ],
+      [
+        -0.12,
+        -1.71
+      ],
+      [
+        -1.3,
+        1.69
+      ],
+      [
+        2.07,
+        1.44
+      ],
+      [
+        -1.88,
+        -6.79
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.756,
+      1.133,
+      346.96
+    ]
+  },
+  "simmonsVocational/Vocational first low sash first mullion at rail": {
+    "position": [
+      -695.007,
+      -897.819,
+      -2.721
+    ],
+    "rmsPowerPx": 2.95,
+    "offsetsPx": [
+      [
+        2.3,
+        3.0
+      ],
+      [
+        1.9,
+        1.13
+      ],
+      [
+        -3.32,
+        -7.75
+      ],
+      [
+        -0.39,
+        -1.87
+      ],
+      [
+        0.16,
+        -1.49
+      ],
+      [
+        -1.83,
+        0.78
+      ],
+      [
+        -0.03,
+        2.52
+      ],
+      [
+        -1.51,
+        0.07
+      ],
+      [
+        2.14,
+        1.69
+      ],
+      [
+        -3.7,
+        -7.75
+      ],
+      [
+        -0.21,
+        -1.22
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.423,
+      1.129,
+      346.864
+    ]
+  },
+  "simmonsVocational/Vocational first low sash second mullion at rail": {
+    "position": [
+      -694.804,
+      -898.411,
+      -2.715
+    ],
+    "rmsPowerPx": 3.19,
+    "offsetsPx": [
+      [
+        -2.54,
+        -7.87
+      ],
+      [
+        0.3,
+        -1.87
+      ],
+      [
+        1.44,
+        -1.27
+      ],
+      [
+        -0.26,
+        2.5
+      ],
+      [
+        0.65,
+        3.66
+      ],
+      [
+        -1.0,
+        1.41
+      ],
+      [
+        3.15,
+        2.49
+      ],
+      [
+        -3.37,
+        -7.41
+      ],
+      [
+        0.08,
+        -1.2
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.048,
+      1.135,
+      346.856
+    ]
+  },
+  "simmonsVocational/Vocational first low sash third mullion at rail": {
+    "position": [
+      -694.419,
+      -899.618,
+      -2.732
+    ],
+    "rmsPowerPx": 3.79,
+    "offsetsPx": [
+      [
+        -2.98,
+        -8.26
+      ],
+      [
+        0.77,
+        -2.18
+      ],
+      [
+        0.21,
+        2.8
+      ],
+      [
+        1.26,
+        0.5
+      ],
+      [
+        2.96,
+        1.47
+      ],
+      [
+        -3.54,
+        -7.61
+      ],
+      [
+        1.22,
+        -1.1
+      ],
+      [
+        -0.46,
+        2.64
+      ],
+      [
+        -3.69,
+        3.94
+      ],
+      [
+        3.51,
+        2.51
+      ],
+      [
+        -2.84,
+        -8.75
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.316,
+      1.119,
+      346.867
+    ]
+  },
+  "simmonsVocational/Vocational first low sash fourth mullion at rail": {
+    "position": [
+      -694.258,
+      -900.214,
+      -2.733
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        -1.23,
+        -2.22
+      ],
+      [
+        1.84,
+        -1.68
+      ],
+      [
+        -1.68,
+        1.83
+      ],
+      [
+        0.71,
+        0.51
+      ],
+      [
+        2.43,
+        1.02
+      ],
+      [
+        -4.04,
+        -8.31
+      ],
+      [
+        2.99,
+        -1.52
+      ],
+      [
+        -1.09,
+        2.03
+      ],
+      [
+        0.81,
+        4.9
+      ],
+      [
+        1.93,
+        1.51
+      ],
+      [
+        -2.55,
+        -8.63
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.932,
+      1.117,
+      346.901
+    ]
+  },
+  "simmonsVocational/Vocational first low sash right of white rail": {
+    "position": [
+      -694.149,
+      -900.887,
+      -2.728
+    ],
+    "rmsPowerPx": 3.43,
+    "offsetsPx": [
+      [
+        -0.26,
+        -1.97
+      ],
+      [
+        3.01,
+        -1.5
+      ],
+      [
+        -1.34,
+        2.26
+      ],
+      [
+        0.09,
+        1.6
+      ],
+      [
+        3.29,
+        -0.03
+      ],
+      [
+        -3.26,
+        -9.17
+      ],
+      [
+        0.41,
+        -1.64
+      ],
+      [
+        -1.47,
+        2.48
+      ],
+      [
+        1.22,
+        5.04
+      ],
+      [
+        1.81,
+        1.09
+      ],
+      [
+        -3.35,
+        -8.66
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.605,
+      1.122,
+      347.007
+    ]
+  },
+  "simmonsVocational/Vocational first low sash stone below left jamb": {
+    "position": [
+      -695.284,
+      -897.231,
+      -3.457
+    ],
+    "rmsPowerPx": 2.65,
+    "offsetsPx": [
+      [
+        0.1,
+        2.85
+      ],
+      [
+        2.5,
+        0.47
+      ],
+      [
+        -4.77,
+        -7.18
+      ],
+      [
+        -0.28,
+        -1.02
+      ],
+      [
+        0.04,
+        -1.61
+      ],
+      [
+        -1.51,
+        0.98
+      ],
+      [
+        1.51,
+        0.11
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.778,
+      0.393,
+      346.943
+    ]
+  },
+  "simmonsVocational/Vocational first low sash stone below right jamb": {
+    "position": [
+      -694.2,
+      -900.841,
+      -3.466
+    ],
+    "rmsPowerPx": 1.68,
+    "offsetsPx": [
+      [
+        -1.78,
+        -1.27
+      ],
+      [
+        1.75,
+        -2.25
+      ],
+      [
+        -2.41,
+        1.96
+      ],
+      [
+        1.9,
+        0.54
+      ],
+      [
+        1.24,
+        -0.62
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.546,
+      0.385,
+      347.042
+    ]
+  },
+  "simmonsVocational/Vocational first low sash first vertical above rail": {
+    "position": [
+      -695.087,
+      -897.525,
+      -1.476
+    ],
+    "rmsPowerPx": 2.93,
+    "offsetsPx": [
+      [
+        1.05,
+        4.04
+      ],
+      [
+        1.09,
+        0.44
+      ],
+      [
+        -6.59,
+        -7.84
+      ],
+      [
+        0.3,
+        -1.38
+      ],
+      [
+        -1.85,
+        -2.01
+      ],
+      [
+        0.74,
+        2.54
+      ],
+      [
+        0.65,
+        1.56
+      ],
+      [
+        -1.22,
+        -2.66
+      ],
+      [
+        1.55,
+        0.79
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.118,
+      2.374,
+      346.848
+    ]
+  },
+  "simmonsVocational/Vocational first low sash first intersection up": {
+    "position": [
+      -695.096,
+      -897.529,
+      -2.293
+    ],
+    "rmsPowerPx": 2.88,
+    "offsetsPx": [
+      [
+        0.76,
+        2.42
+      ],
+      [
+        0.64,
+        3.3
+      ],
+      [
+        -7.02,
+        -6.49
+      ],
+      [
+        -0.05,
+        -2.74
+      ],
+      [
+        -1.71,
+        1.38
+      ],
+      [
+        1.18,
+        0.43
+      ],
+      [
+        -0.86,
+        -2.24
+      ],
+      [
+        1.87,
+        -0.53
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.12,
+      1.558,
+      346.857
+    ]
+  },
+  "simmonsVocational/Vocational first low sash second intersection up": {
+    "position": [
+      -695.105,
+      -897.533,
+      -1.879
+    ],
+    "rmsPowerPx": 3.11,
+    "offsetsPx": [
+      [
+        1.12,
+        3.13
+      ],
+      [
+        0.41,
+        2.9
+      ],
+      [
+        -7.45,
+        -6.99
+      ],
+      [
+        -0.47,
+        -2.94
+      ],
+      [
+        -1.05,
+        -1.47
+      ],
+      [
+        1.7,
+        0.58
+      ],
+      [
+        -6.78,
+        0.35
+      ],
+      [
+        1.12,
+        1.08
+      ],
+      [
+        -0.5,
+        -1.66
+      ],
+      [
+        1.44,
+        0.21
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.12,
+      1.971,
+      346.868
+    ]
+  },
+  "simmonsVocational/Vocational first low sash shade left foot": {
+    "position": [
+      -695.163,
+      -897.291,
+      -2.68
+    ],
+    "rmsPowerPx": 2.69,
+    "offsetsPx": [
+      [
+        -1.25,
+        0.97
+      ],
+      [
+        1.22,
+        0.69
+      ],
+      [
+        -2.85,
+        -8.14
+      ],
+      [
+        0.07,
+        -1.52
+      ],
+      [
+        0.27,
+        0.65
+      ],
+      [
+        1.45,
+        1.75
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.872,
+      1.17,
+      346.847
+    ]
+  },
+  "simmonsVocational/Vocational first low sash shade middle foot": {
+    "position": [
+      -694.78,
+      -898.479,
+      -2.68
+    ],
+    "rmsPowerPx": 3.61,
+    "offsetsPx": [
+      [
+        -6.2,
+        -7.91
+      ],
+      [
+        0.1,
+        -1.27
+      ],
+      [
+        0.93,
+        3.23
+      ],
+      [
+        -1.99,
+        -0.14
+      ],
+      [
+        3.25,
+        1.23
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.121,
+      1.17,
+      346.854
+    ]
+  },
+  "simmonsVocational/Vocational first low sash sill below first light": {
+    "position": [
+      -695.253,
+      -897.727,
+      -3.345
+    ],
+    "rmsPowerPx": 2.49,
+    "offsetsPx": [
+      [
+        0.85,
+        3.74
+      ],
+      [
+        2.77,
+        1.98
+      ],
+      [
+        -3.8,
+        -5.22
+      ],
+      [
+        -0.76,
+        1.94
+      ],
+      [
+        -2.22,
+        0.99
+      ],
+      [
+        0.56,
+        -0.94
+      ],
+      [
+        -2.31,
+        -1.85
+      ],
+      [
+        -1.7,
+        -2.79
+      ],
+      [
+        3.37,
+        1.24
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.259,
+      0.505,
+      347.069
+    ]
+  },
+  "simmonsVocational/Vocational first low sash joint over centre": {
+    "position": [
+      -695.005,
+      -898.406,
+      -1.364
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        -0.31,
+        -9.3
+      ],
+      [
+        -3.46,
+        -1.92
+      ],
+      [
+        3.33,
+        1.66
+      ],
+      [
+        -5.54,
+        2.44
+      ],
+      [
+        0.17,
+        1.61
+      ],
+      [
+        -1.18,
+        0.28
+      ],
+      [
+        1.8,
+        0.19
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.982,
+      2.486,
+      347.045
+    ]
+  },
+  "simmonsVocational/Vocational first low sash joint below left sash": {
+    "position": [
+      -695.26,
+      -897.723,
+      -3.565
+    ],
+    "rmsPowerPx": 2.93,
+    "offsetsPx": [
+      [
+        -0.6,
+        -0.06
+      ],
+      [
+        2.82,
+        1.91
+      ],
+      [
+        -4.34,
+        -8.97
+      ],
+      [
+        -1.14,
+        -1.35
+      ],
+      [
+        0.27,
+        2.49
+      ],
+      [
+        -1.6,
+        -1.43
+      ],
+      [
+        -0.29,
+        2.56
+      ],
+      [
+        2.36,
+        -0.39
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.253,
+      0.286,
+      347.074
+    ]
+  },
+  "simmonsVocational/Vocational first low sash joint below second sash": {
+    "position": [
+      -694.909,
+      -898.734,
+      -3.567
+    ],
+    "rmsPowerPx": 4.18,
+    "offsetsPx": [
+      [
+        -4.93,
+        -9.65
+      ],
+      [
+        0.77,
+        -0.38
+      ],
+      [
+        -0.72,
+        6.0
+      ],
+      [
+        -0.18,
+        -2.46
+      ],
+      [
+        3.34,
+        1.6
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.323,
+      0.284,
+      347.057
+    ]
+  },
+  "simmonsVocational/Vocational first low sash joint below middle": {
+    "position": [
+      -694.617,
+      -899.564,
+      -3.54
+    ],
+    "rmsPowerPx": 4.75,
+    "offsetsPx": [
+      [
+        -2.5,
+        -10.63
+      ],
+      [
+        -0.03,
+        -0.4
+      ],
+      [
+        -2.61,
+        8.45
+      ],
+      [
+        1.1,
+        -2.99
+      ],
+      [
+        3.93,
+        1.55
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.203,
+      0.31,
+      347.038
+    ]
+  },
+  "simmonsVocational/Vocational first main sash lower left outer frame": {
+    "position": [
+      -695.35,
+      -896.957,
+      0.126
+    ],
+    "rmsPowerPx": 3.32,
+    "offsetsPx": [
+      [
+        1.76,
+        1.0
+      ],
+      [
+        -0.48,
+        0.92
+      ],
+      [
+        1.27,
+        1.92
+      ],
+      [
+        -1.84,
+        -7.34
+      ],
+      [
+        -1.86,
+        0.78
+      ],
+      [
+        1.35,
+        2.07
+      ],
+      [
+        -2.16,
+        -8.44
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.497,
+      3.976,
+      346.92
+    ]
+  },
+  "simmonsVocational/Vocational first main sash sill left corner": {
+    "position": [
+      -695.4,
+      -896.872,
+      0.131
+    ],
+    "rmsPowerPx": 3.29,
+    "offsetsPx": [
+      [
+        1.79,
+        0.87
+      ],
+      [
+        -0.87,
+        0.91
+      ],
+      [
+        1.7,
+        1.73
+      ],
+      [
+        -1.71,
+        -8.07
+      ],
+      [
+        -1.12,
+        1.21
+      ],
+      [
+        0.17,
+        1.99
+      ],
+      [
+        -1.3,
+        -7.98
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.4,
+      3.981,
+      346.941
+    ]
+  },
+  "simmonsVocational/Vocational first main sash bottom of sill left": {
+    "position": [
+      -695.399,
+      -896.876,
+      0.01
+    ],
+    "rmsPowerPx": 3.27,
+    "offsetsPx": [
+      [
+        1.9,
+        0.94
+      ],
+      [
+        -1.29,
+        1.58
+      ],
+      [
+        1.69,
+        2.05
+      ],
+      [
+        -1.88,
+        -8.09
+      ],
+      [
+        -0.89,
+        0.29
+      ],
+      [
+        0.38,
+        1.86
+      ],
+      [
+        -1.52,
+        -7.64
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.405,
+      3.861,
+      346.941
+    ]
+  },
+  "simmonsVocational/Vocational first main sash shadow of crack on sill": {
+    "position": [
+      -695.161,
+      -897.571,
+      0.036
+    ],
+    "rmsPowerPx": 4.15,
+    "offsetsPx": [
+      [
+        1.46,
+        2.03
+      ],
+      [
+        -1.86,
+        0.55
+      ],
+      [
+        2.56,
+        3.1
+      ],
+      [
+        -10.07,
+        -7.31
+      ],
+      [
+        -1.3,
+        -0.76
+      ],
+      [
+        2.76,
+        1.82
+      ],
+      [
+        -1.54,
+        -6.68
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.139,
+      3.887,
+      346.933
+    ]
+  },
+  "simmonsVocational/Vocational first main sash left edge at rail": {
+    "position": [
+      -695.338,
+      -896.958,
+      1.233
+    ],
+    "rmsPowerPx": 3.93,
+    "offsetsPx": [
+      [
+        2.29,
+        1.92
+      ],
+      [
+        -0.54,
+        2.06
+      ],
+      [
+        1.97,
+        2.81
+      ],
+      [
+        -2.06,
+        -7.6
+      ],
+      [
+        -1.18,
+        -7.15
+      ],
+      [
+        -1.65,
+        1.38
+      ],
+      [
+        1.76,
+        1.72
+      ],
+      [
+        -1.76,
+        -8.63
+      ],
+      [
+        -1.37,
+        0.89
+      ],
+      [
+        2.25,
+        3.57
+      ],
+      [
+        -1.93,
+        -9.36
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.502,
+      5.083,
+      346.909
+    ]
+  },
+  "simmonsVocational/Vocational first main sash first mullion at rail": {
+    "position": [
+      -695.004,
+      -897.593,
+      1.242
+    ],
+    "rmsPowerPx": 3.77,
+    "offsetsPx": [
+      [
+        1.18,
+        1.51
+      ],
+      [
+        -1.63,
+        0.73
+      ],
+      [
+        2.41,
+        4.37
+      ],
+      [
+        -0.49,
+        -7.44
+      ],
+      [
+        -1.09,
+        -7.36
+      ],
+      [
+        1.63,
+        1.45
+      ],
+      [
+        -1.94,
+        1.3
+      ],
+      [
+        2.36,
+        3.6
+      ],
+      [
+        -2.46,
+        -7.69
+      ],
+      [
+        -2.44,
+        -8.46
+      ],
+      [
+        0.25,
+        2.27
+      ],
+      [
+        -1.68,
+        0.81
+      ],
+      [
+        3.28,
+        2.02
+      ],
+      [
+        -2.6,
+        -7.25
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.209,
+      5.093,
+      346.79
+    ]
+  },
+  "simmonsVocational/Vocational first main sash second mullion at rail": {
+    "position": [
+      -694.813,
+      -898.284,
+      1.242
+    ],
+    "rmsPowerPx": 3.98,
+    "offsetsPx": [
+      [
+        0.48,
+        -0.04
+      ],
+      [
+        7.28,
+        6.59
+      ],
+      [
+        -1.73,
+        -4.96
+      ],
+      [
+        -0.77,
+        -5.64
+      ],
+      [
+        0.23,
+        2.05
+      ],
+      [
+        -1.68,
+        0.18
+      ],
+      [
+        1.49,
+        4.63
+      ],
+      [
+        -1.86,
+        -7.87
+      ],
+      [
+        -1.96,
+        -7.69
+      ],
+      [
+        0.8,
+        2.55
+      ],
+      [
+        -2.95,
+        1.25
+      ],
+      [
+        1.69,
+        2.71
+      ],
+      [
+        -1.2,
+        -8.19
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.926,
+      5.093,
+      346.825
+    ]
+  },
+  "simmonsVocational/Vocational first main sash third mullion at rail": {
+    "position": [
+      -694.367,
+      -899.676,
+      1.241
+    ],
+    "rmsPowerPx": 3.5,
+    "offsetsPx": [
+      [
+        0.41,
+        -5.07
+      ],
+      [
+        1.37,
+        -3.43
+      ],
+      [
+        0.06,
+        2.32
+      ],
+      [
+        -0.84,
+        2.25
+      ],
+      [
+        1.09,
+        2.48
+      ],
+      [
+        -1.43,
+        -8.8
+      ],
+      [
+        -1.32,
+        0.85
+      ],
+      [
+        0.15,
+        0.99
+      ],
+      [
+        -1.6,
+        -8.33
+      ],
+      [
+        1.92,
+        3.3
+      ],
+      [
+        -0.89,
+        2.97
+      ],
+      [
+        3.31,
+        2.2
+      ],
+      [
+        -1.89,
+        -7.93
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.387,
+      5.091,
+      346.836
+    ]
+  },
+  "simmonsVocational/Vocational first main sash left outside frame at head": {
+    "position": [
+      -695.324,
+      -896.949,
+      2.816
+    ],
+    "rmsPowerPx": 2.91,
+    "offsetsPx": [
+      [
+        0.52,
+        0.83
+      ],
+      [
+        -1.04,
+        -0.32
+      ],
+      [
+        1.59,
+        0.98
+      ],
+      [
+        -1.14,
+        -7.27
+      ],
+      [
+        0.7,
+        1.57
+      ],
+      [
+        -0.62,
+        1.69
+      ],
+      [
+        0.76,
+        1.74
+      ],
+      [
+        -1.22,
+        -8.01
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.498,
+      6.666,
+      346.893
+    ]
+  },
+  "simmonsVocational/Vocational first main sash outer edge of left skew": {
+    "position": [
+      -695.345,
+      -896.863,
+      3.186
+    ],
+    "rmsPowerPx": 2.71,
+    "offsetsPx": [
+      [
+        1.38,
+        2.08
+      ],
+      [
+        -2.2,
+        -1.06
+      ],
+      [
+        0.86,
+        1.61
+      ],
+      [
+        -1.7,
+        -6.85
+      ],
+      [
+        0.01,
+        1.24
+      ],
+      [
+        1.61,
+        2.29
+      ],
+      [
+        -1.1,
+        -5.2
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.409,
+      7.037,
+      346.886
+    ]
+  },
+  "simmonsVocational/Vocational first main sash lower left of blind": {
+    "position": [
+      -695.126,
+      -897.073,
+      1.027
+    ],
+    "rmsPowerPx": 4.42,
+    "offsetsPx": [
+      [
+        5.19,
+        2.07
+      ],
+      [
+        -1.53,
+        -0.43
+      ],
+      [
+        7.62,
+        2.06
+      ],
+      [
+        -3.44,
+        -7.92
+      ],
+      [
+        -2.44,
+        1.09
+      ],
+      [
+        2.58,
+        2.87
+      ],
+      [
+        -4.77,
+        -7.55
+      ],
+      [
+        -2.25,
+        0.57
+      ],
+      [
+        1.07,
+        2.36
+      ],
+      [
+        -6.12,
+        -8.3
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.678,
+      4.877,
+      346.743
+    ]
+  },
+  "simmonsVocational/Vocational first main sash lower right of blind": {
+    "position": [
+      -694.984,
+      -897.429,
+      1.036
+    ],
+    "rmsPowerPx": 3.39,
+    "offsetsPx": [
+      [
+        -2.69,
+        2.44
+      ],
+      [
+        -1.48,
+        1.37
+      ],
+      [
+        1.84,
+        1.33
+      ],
+      [
+        0.24,
+        -7.32
+      ],
+      [
+        1.5,
+        0.98
+      ],
+      [
+        0.73,
+        3.48
+      ],
+      [
+        0.06,
+        -6.37
+      ],
+      [
+        -2.01,
+        -7.19
+      ],
+      [
+        0.93,
+        1.25
+      ],
+      [
+        1.57,
+        2.99
+      ],
+      [
+        -0.1,
+        -7.12
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.06,
+      4.887,
+      346.72
+    ]
+  },
+  "simmonsVocational/Vocational first main sash lower left of adjacent blind": {
+    "position": [
+      -694.89,
+      -897.692,
+      1.024
+    ],
+    "rmsPowerPx": 4.21,
+    "offsetsPx": [
+      [
+        1.65,
+        1.72
+      ],
+      [
+        -1.9,
+        0.39
+      ],
+      [
+        5.72,
+        1.82
+      ],
+      [
+        -3.16,
+        -7.43
+      ],
+      [
+        2.77,
+        2.19
+      ],
+      [
+        -2.42,
+        1.68
+      ],
+      [
+        3.0,
+        2.77
+      ],
+      [
+        -3.74,
+        -7.76
+      ],
+      [
+        -3.78,
+        -7.9
+      ],
+      [
+        -3.37,
+        0.79
+      ],
+      [
+        3.49,
+        2.69
+      ],
+      [
+        -3.89,
+        -8.89
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.339,
+      4.874,
+      346.713
+    ]
+  },
+  "simmonsVocational/Vocational first main sash lower edge of inner frame": {
+    "position": [
+      -695.199,
+      -897.055,
+      0.281
+    ],
+    "rmsPowerPx": 3.33,
+    "offsetsPx": [
+      [
+        1.69,
+        1.64
+      ],
+      [
+        -0.39,
+        0.97
+      ],
+      [
+        2.57,
+        0.82
+      ],
+      [
+        -1.9,
+        -7.99
+      ],
+      [
+        -2.0,
+        1.59
+      ],
+      [
+        0.66,
+        1.58
+      ],
+      [
+        -2.5,
+        -7.61
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.637,
+      4.131,
+      346.807
+    ]
+  },
+  "simmonsVocational/Vocational first main sash left corner of upper inside rebate": {
+    "position": [
+      -695.202,
+      -897.032,
+      2.7
+    ],
+    "rmsPowerPx": 3.17,
+    "offsetsPx": [
+      [
+        1.37,
+        0.43
+      ],
+      [
+        -1.64,
+        0.23
+      ],
+      [
+        2.47,
+        0.54
+      ],
+      [
+        -1.84,
+        -8.49
+      ],
+      [
+        0.77,
+        1.49
+      ],
+      [
+        -1.07,
+        1.34
+      ],
+      [
+        0.65,
+        2.86
+      ],
+      [
+        -2.02,
+        -7.45
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.615,
+      6.55,
+      346.804
+    ]
+  },
+  "simmonsVocational/Vocational first main sash head of first mullion": {
+    "position": [
+      -695.005,
+      -897.591,
+      2.836
+    ],
+    "rmsPowerPx": 2.98,
+    "offsetsPx": [
+      [
+        0.01,
+        1.77
+      ],
+      [
+        -1.44,
+        -1.53
+      ],
+      [
+        2.14,
+        0.88
+      ],
+      [
+        -1.79,
+        -7.02
+      ],
+      [
+        0.73,
+        1.47
+      ],
+      [
+        -0.67,
+        1.32
+      ],
+      [
+        1.99,
+        2.64
+      ],
+      [
+        -2.16,
+        -7.52
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.207,
+      6.686,
+      346.791
+    ]
+  },
+  "simmonsVocational/Vocational first main sash first thin upright": {
+    "position": [
+      -695.107,
+      -897.275,
+      2.693
+    ],
+    "rmsPowerPx": 3.31,
+    "offsetsPx": [
+      [
+        0.21,
+        0.07
+      ],
+      [
+        -1.07,
+        1.95
+      ],
+      [
+        1.89,
+        2.03
+      ],
+      [
+        -1.54,
+        -8.48
+      ],
+      [
+        1.23,
+        -0.18
+      ],
+      [
+        -1.28,
+        1.12
+      ],
+      [
+        2.07,
+        2.23
+      ],
+      [
+        -3.22,
+        -7.99
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.876,
+      6.543,
+      346.789
+    ]
+  },
+  "simmonsVocational/Vocational first main sash first narrow top crossing": {
+    "position": [
+      -695.107,
+      -897.274,
+      2.221
+    ],
+    "rmsPowerPx": 3.19,
+    "offsetsPx": [
+      [
+        0.93,
+        0.86
+      ],
+      [
+        -0.75,
+        1.65
+      ],
+      [
+        2.38,
+        0.13
+      ],
+      [
+        -1.35,
+        -8.86
+      ],
+      [
+        0.27,
+        0.67
+      ],
+      [
+        -1.45,
+        0.87
+      ],
+      [
+        1.79,
+        2.65
+      ],
+      [
+        -3.47,
+        -6.81
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.874,
+      6.071,
+      346.788
+    ]
+  },
+  "simmonsVocational/Vocational first main sash first narrow second crossing": {
+    "position": [
+      -695.111,
+      -897.28,
+      1.745
+    ],
+    "rmsPowerPx": 3.14,
+    "offsetsPx": [
+      [
+        3.12,
+        2.24
+      ],
+      [
+        -1.18,
+        -5.75
+      ],
+      [
+        -0.06,
+        0.82
+      ],
+      [
+        -1.26,
+        1.61
+      ],
+      [
+        1.34,
+        1.78
+      ],
+      [
+        -2.98,
+        -7.11
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.879,
+      5.595,
+      346.794
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash left side at threshold": {
+    "position": [
+      -695.296,
+      -896.932,
+      4.296
+    ],
+    "rmsPowerPx": 3.22,
+    "offsetsPx": [
+      [
+        -0.68,
+        0.39
+      ],
+      [
+        0.67,
+        1.7
+      ],
+      [
+        0.54,
+        1.64
+      ],
+      [
+        -0.14,
+        -7.63
+      ],
+      [
+        1.1,
+        1.02
+      ],
+      [
+        -0.85,
+        1.58
+      ],
+      [
+        -0.03,
+        1.71
+      ],
+      [
+        1.49,
+        2.32
+      ],
+      [
+        0.02,
+        -7.8
+      ],
+      [
+        -0.2,
+        -8.11
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.49,
+      8.147,
+      346.862
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash right side at threshold": {
+    "position": [
+      -694.982,
+      -897.921,
+      4.295
+    ],
+    "rmsPowerPx": 2.9,
+    "offsetsPx": [
+      [
+        -1.53,
+        0.79
+      ],
+      [
+        -0.28,
+        -0.01
+      ],
+      [
+        1.72,
+        0.72
+      ],
+      [
+        -1.12,
+        -6.83
+      ],
+      [
+        1.89,
+        0.49
+      ],
+      [
+        -0.64,
+        2.02
+      ],
+      [
+        0.21,
+        0.5
+      ],
+      [
+        2.28,
+        2.26
+      ],
+      [
+        -1.68,
+        -7.15
+      ],
+      [
+        -1.12,
+        -0.32
+      ],
+      [
+        0.33,
+        1.77
+      ],
+      [
+        2.52,
+        2.18
+      ],
+      [
+        -1.8,
+        -8.48
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.528,
+      8.145,
+      346.872
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash left sill corner": {
+    "position": [
+      -695.364,
+      -896.87,
+      4.292
+    ],
+    "rmsPowerPx": 3.55,
+    "offsetsPx": [
+      [
+        -0.28,
+        0.85
+      ],
+      [
+        0.62,
+        2.6
+      ],
+      [
+        1.15,
+        2.48
+      ],
+      [
+        -0.3,
+        -7.51
+      ],
+      [
+        -1.57,
+        0.74
+      ],
+      [
+        0.33,
+        1.54
+      ],
+      [
+        2.08,
+        2.57
+      ],
+      [
+        0.23,
+        -8.0
+      ],
+      [
+        -0.04,
+        -8.62
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.41,
+      8.143,
+      346.907
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash right sill corner": {
+    "position": [
+      -694.989,
+      -898.023,
+      4.289
+    ],
+    "rmsPowerPx": 2.9,
+    "offsetsPx": [
+      [
+        -1.48,
+        0.53
+      ],
+      [
+        2.17,
+        2.58
+      ],
+      [
+        -0.83,
+        -6.14
+      ],
+      [
+        1.17,
+        2.36
+      ],
+      [
+        -0.96,
+        0.08
+      ],
+      [
+        -0.27,
+        0.11
+      ],
+      [
+        1.56,
+        3.21
+      ],
+      [
+        -0.99,
+        -6.1
+      ],
+      [
+        0.97,
+        1.25
+      ],
+      [
+        -0.14,
+        0.44
+      ],
+      [
+        -1.87,
+        -8.23
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.623,
+      8.139,
+      346.91
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash sill base at left end": {
+    "position": [
+      -695.354,
+      -896.869,
+      4.186
+    ],
+    "rmsPowerPx": 3.58,
+    "offsetsPx": [
+      [
+        -0.32,
+        2.45
+      ],
+      [
+        0.47,
+        2.49
+      ],
+      [
+        1.78,
+        2.49
+      ],
+      [
+        0.29,
+        -6.8
+      ],
+      [
+        -1.16,
+        1.15
+      ],
+      [
+        0.78,
+        1.8
+      ],
+      [
+        0.75,
+        -7.7
+      ],
+      [
+        0.35,
+        -8.36
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.412,
+      8.036,
+      346.897
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash sill base at right end": {
+    "position": [
+      -694.988,
+      -898.021,
+      4.179
+    ],
+    "rmsPowerPx": 3.17,
+    "offsetsPx": [
+      [
+        -1.51,
+        0.53
+      ],
+      [
+        1.53,
+        2.99
+      ],
+      [
+        -0.75,
+        -6.97
+      ],
+      [
+        1.01,
+        2.36
+      ],
+      [
+        -0.45,
+        0.51
+      ],
+      [
+        1.52,
+        2.88
+      ],
+      [
+        -0.98,
+        -6.55
+      ],
+      [
+        1.17,
+        0.44
+      ],
+      [
+        -0.54,
+        1.21
+      ],
+      [
+        -1.98,
+        -8.32
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.621,
+      8.03,
+      346.908
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash end of narrow dark reveal": {
+    "position": [
+      -694.855,
+      -897.833,
+      4.432
+    ],
+    "rmsPowerPx": 5.17,
+    "offsetsPx": [
+      [
+        -4.91,
+        6.3
+      ],
+      [
+        -5.78,
+        3.73
+      ],
+      [
+        4.72,
+        -5.02
+      ],
+      [
+        5.3,
+        -5.2
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      257.484,
+      8.283,
+      346.724
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash foot of blind left": {
+    "position": [
+      -695.049,
+      -897.006,
+      4.669
+    ],
+    "rmsPowerPx": 3.49,
+    "offsetsPx": [
+      [
+        1.03,
+        0.62
+      ],
+      [
+        -1.1,
+        1.12
+      ],
+      [
+        2.48,
+        2.57
+      ],
+      [
+        0.4,
+        -6.76
+      ],
+      [
+        1.36,
+        1.2
+      ],
+      [
+        -1.0,
+        1.01
+      ],
+      [
+        -0.53,
+        1.49
+      ],
+      [
+        1.71,
+        2.8
+      ],
+      [
+        -1.89,
+        -7.88
+      ],
+      [
+        -2.72,
+        -9.49
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.638,
+      8.52,
+      346.65
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash foot of blind right": {
+    "position": [
+      -694.832,
+      -897.674,
+      4.67
+    ],
+    "rmsPowerPx": 2.76,
+    "offsetsPx": [
+      [
+        -3.89,
+        0.34
+      ],
+      [
+        1.29,
+        -0.04
+      ],
+      [
+        0.63,
+        1.52
+      ],
+      [
+        1.32,
+        -6.09
+      ],
+      [
+        0.2,
+        0.92
+      ],
+      [
+        -1.31,
+        1.31
+      ],
+      [
+        1.21,
+        0.49
+      ],
+      [
+        -0.23,
+        2.38
+      ],
+      [
+        1.72,
+        -6.46
+      ],
+      [
+        1.47,
+        1.91
+      ],
+      [
+        0.05,
+        1.09
+      ],
+      [
+        1.19,
+        -7.76
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.34,
+      8.521,
+      346.652
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash centre of crack": {
+    "position": [
+      -695.107,
+      -897.575,
+      4.201
+    ],
+    "rmsPowerPx": 3.48,
+    "offsetsPx": [
+      [
+        -2.27,
+        1.8
+      ],
+      [
+        0.56,
+        2.41
+      ],
+      [
+        2.53,
+        3.06
+      ],
+      [
+        0.69,
+        -7.76
+      ],
+      [
+        -1.7,
+        0.65
+      ],
+      [
+        1.1,
+        -0.07
+      ],
+      [
+        3.01,
+        2.99
+      ],
+      [
+        0.08,
+        -7.48
+      ],
+      [
+        -1.86,
+        -6.67
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.16,
+      8.052,
+      346.883
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash left end of next sill": {
+    "position": [
+      -694.921,
+      -898.238,
+      4.287
+    ],
+    "rmsPowerPx": 3.62,
+    "offsetsPx": [
+      [
+        -0.85,
+        1.09
+      ],
+      [
+        2.29,
+        2.86
+      ],
+      [
+        -1.33,
+        -8.34
+      ],
+      [
+        -1.27,
+        0.67
+      ],
+      [
+        0.61,
+        1.54
+      ],
+      [
+        3.49,
+        1.91
+      ],
+      [
+        0.04,
+        -8.05
+      ],
+      [
+        -0.73,
+        1.46
+      ],
+      [
+        0.74,
+        1.54
+      ],
+      [
+        -0.76,
+        -9.18
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.848,
+      8.137,
+      346.913
+    ]
+  },
+  "simmonsVocational/Vocational first upper sash left frame of second sash": {
+    "position": [
+      -694.864,
+      -898.309,
+      4.285
+    ],
+    "rmsPowerPx": 3.69,
+    "offsetsPx": [
+      [
+        -1.13,
+        0.84
+      ],
+      [
+        1.8,
+        1.95
+      ],
+      [
+        -1.3,
+        -9.34
+      ],
+      [
+        2.32,
+        1.33
+      ],
+      [
+        -0.39,
+        1.44
+      ],
+      [
+        0.26,
+        1.19
+      ],
+      [
+        3.32,
+        1.59
+      ],
+      [
+        -1.11,
+        -8.73
+      ],
+      [
+        -1.0,
+        1.93
+      ],
+      [
+        -0.02,
+        0.72
+      ],
+      [
+        -1.88,
+        -9.56
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.933,
+      8.136,
+      346.881
+    ]
+  },
+  "simmonsVocational/Grafton upper head head at left": {
+    "position": [
+      -695.305,
+      -896.943,
+      7.001
+    ],
+    "rmsPowerPx": 3.27,
+    "offsetsPx": [
+      [
+        -0.23,
+        0.79
+      ],
+      [
+        1.4,
+        2.91
+      ],
+      [
+        1.33,
+        1.88
+      ],
+      [
+        0.08,
+        -8.12
+      ],
+      [
+        -0.17,
+        2.46
+      ],
+      [
+        0.74,
+        2.38
+      ],
+      [
+        -0.77,
+        1.42
+      ],
+      [
+        1.15,
+        2.21
+      ],
+      [
+        -0.36,
+        -6.21
+      ],
+      [
+        -0.51,
+        -7.09
+      ],
+      [
+        -0.54,
+        -8.75
+      ],
+      [
+        -0.86,
+        0.48
+      ],
+      [
+        1.22,
+        2.33
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.498,
+      10.851,
+      346.873
+    ]
+  },
+  "simmonsVocational/Grafton upper head head at right": {
+    "position": [
+      -694.977,
+      -897.927,
+      7.004
+    ],
+    "rmsPowerPx": 2.93,
+    "offsetsPx": [
+      [
+        0.46,
+        0.24
+      ],
+      [
+        1.06,
+        2.1
+      ],
+      [
+        -0.37,
+        -7.33
+      ],
+      [
+        -1.35,
+        2.12
+      ],
+      [
+        -0.27,
+        2.53
+      ],
+      [
+        -0.52,
+        0.73
+      ],
+      [
+        0.97,
+        1.66
+      ],
+      [
+        -0.61,
+        -6.62
+      ],
+      [
+        -0.22,
+        1.06
+      ],
+      [
+        1.81,
+        2.4
+      ],
+      [
+        -0.65,
+        -5.73
+      ],
+      [
+        -1.09,
+        -8.15
+      ],
+      [
+        -0.43,
+        1.08
+      ],
+      [
+        1.48,
+        2.31
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.536,
+      10.854,
+      346.869
+    ]
+  },
+  "simmonsVocational/Grafton upper head left tip of skew": {
+    "position": [
+      -695.343,
+      -896.858,
+      7.332
+    ],
+    "rmsPowerPx": 3.64,
+    "offsetsPx": [
+      [
+        -1.05,
+        0.85
+      ],
+      [
+        0.18,
+        1.93
+      ],
+      [
+        1.42,
+        3.46
+      ],
+      [
+        0.47,
+        -7.78
+      ],
+      [
+        -0.55,
+        3.03
+      ],
+      [
+        1.36,
+        2.97
+      ],
+      [
+        2.51,
+        3.01
+      ],
+      [
+        -1.05,
+        -6.52
+      ],
+      [
+        -1.25,
+        -8.04
+      ],
+      [
+        0.49,
+        -9.25
+      ],
+      [
+        -0.69,
+        1.88
+      ],
+      [
+        1.15,
+        0.94
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.406,
+      11.183,
+      346.882
+    ]
+  },
+  "simmonsVocational/Grafton upper head right tip of skew": {
+    "position": [
+      -694.967,
+      -898.031,
+      7.339
+    ],
+    "rmsPowerPx": 2.94,
+    "offsetsPx": [
+      [
+        0.13,
+        1.4
+      ],
+      [
+        1.35,
+        2.99
+      ],
+      [
+        -1.35,
+        -5.8
+      ],
+      [
+        -1.43,
+        1.48
+      ],
+      [
+        -0.48,
+        2.73
+      ],
+      [
+        0.46,
+        3.8
+      ],
+      [
+        0.51,
+        -4.05
+      ],
+      [
+        -0.66,
+        -4.38
+      ],
+      [
+        -0.44,
+        -8.36
+      ],
+      [
+        -0.25,
+        1.08
+      ],
+      [
+        1.85,
+        1.94
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.637,
+      11.189,
+      346.892
+    ]
+  },
+  "simmonsVocational/Grafton upper head left toe of key": {
+    "position": [
+      -695.189,
+      -897.364,
+      7.01
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        -0.35,
+        0.57
+      ],
+      [
+        0.92,
+        3.12
+      ],
+      [
+        -0.05,
+        -6.95
+      ],
+      [
+        -0.15,
+        2.72
+      ],
+      [
+        0.46,
+        2.31
+      ],
+      [
+        -0.13,
+        1.82
+      ],
+      [
+        0.84,
+        2.23
+      ],
+      [
+        0.39,
+        -6.65
+      ],
+      [
+        -0.29,
+        -7.89
+      ],
+      [
+        -0.15,
+        -7.77
+      ],
+      [
+        -0.43,
+        1.88
+      ],
+      [
+        1.93,
+        2.18
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.934,
+      10.861,
+      346.894
+    ]
+  },
+  "simmonsVocational/Grafton upper head right toe of key": {
+    "position": [
+      -695.14,
+      -897.519,
+      7.011
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        0.01,
+        0.49
+      ],
+      [
+        1.92,
+        3.03
+      ],
+      [
+        -0.07,
+        -6.75
+      ],
+      [
+        -1.09,
+        2.98
+      ],
+      [
+        -0.08,
+        2.58
+      ],
+      [
+        -0.22,
+        1.88
+      ],
+      [
+        1.86,
+        2.53
+      ],
+      [
+        -0.73,
+        -7.02
+      ],
+      [
+        -0.96,
+        -7.26
+      ],
+      [
+        -0.75,
+        -7.57
+      ],
+      [
+        -0.49,
+        1.22
+      ],
+      [
+        1.48,
+        2.64
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.097,
+      10.861,
+      346.897
+    ]
+  },
+  "simmonsVocational/Grafton upper head left shoulder of key": {
+    "position": [
+      -695.199,
+      -897.346,
+      7.42
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        -0.34,
+        2.01
+      ],
+      [
+        0.68,
+        3.12
+      ],
+      [
+        0.7,
+        -7.37
+      ],
+      [
+        -0.4,
+        2.23
+      ],
+      [
+        0.02,
+        2.25
+      ],
+      [
+        0.68,
+        2.63
+      ],
+      [
+        -0.15,
+        -7.05
+      ],
+      [
+        -0.0,
+        -7.08
+      ],
+      [
+        0.06,
+        -6.54
+      ],
+      [
+        0.18,
+        1.83
+      ],
+      [
+        0.86,
+        2.57
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.914,
+      11.271,
+      346.898
+    ]
+  },
+  "simmonsVocational/Grafton upper head right shoulder of key": {
+    "position": [
+      -695.137,
+      -897.535,
+      7.424
+    ],
+    "rmsPowerPx": 3.22,
+    "offsetsPx": [
+      [
+        -0.1,
+        1.81
+      ],
+      [
+        0.7,
+        3.12
+      ],
+      [
+        0.73,
+        -6.72
+      ],
+      [
+        -0.11,
+        2.35
+      ],
+      [
+        -0.81,
+        2.4
+      ],
+      [
+        0.75,
+        2.55
+      ],
+      [
+        -0.45,
+        -6.63
+      ],
+      [
+        -0.2,
+        -6.46
+      ],
+      [
+        -0.46,
+        -7.15
+      ],
+      [
+        -0.0,
+        1.57
+      ],
+      [
+        1.39,
+        2.95
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.113,
+      11.274,
+      346.898
+    ]
+  },
+  "simmonsVocational/Grafton upper head left of rail": {
+    "position": [
+      -695.292,
+      -896.933,
+      5.355
+    ],
+    "rmsPowerPx": 4.29,
+    "offsetsPx": [
+      [
+        -1.59,
+        1.79
+      ],
+      [
+        1.65,
+        1.84
+      ],
+      [
+        1.31,
+        -7.71
+      ],
+      [
+        -0.86,
+        8.28
+      ],
+      [
+        0.76,
+        6.81
+      ],
+      [
+        -1.31,
+        0.48
+      ],
+      [
+        4.42,
+        2.02
+      ],
+      [
+        0.56,
+        -0.0
+      ],
+      [
+        0.68,
+        -9.07
+      ],
+      [
+        -0.59,
+        -8.34
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      256.493,
+      9.206,
+      346.858
+    ]
+  },
+  "simmonsVocational/Grafton upper head right of rail": {
+    "position": [
+      -694.961,
+      -897.893,
+      5.355
+    ],
+    "rmsPowerPx": 3.94,
+    "offsetsPx": [
+      [
+        -1.78,
+        0.1
+      ],
+      [
+        2.27,
+        2.17
+      ],
+      [
+        0.42,
+        -6.47
+      ],
+      [
+        -1.88,
+        7.59
+      ],
+      [
+        -0.49,
+        7.76
+      ],
+      [
+        -2.09,
+        0.07
+      ],
+      [
+        2.55,
+        0.55
+      ],
+      [
+        1.61,
+        3.66
+      ],
+      [
+        -0.95,
+        -8.51
+      ],
+      [
+        0.81,
+        -3.36
+      ],
+      [
+        0.75,
+        3.63
+      ],
+      [
+        -1.76,
+        -8.13
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.508,
+      9.206,
+      346.843
+    ]
+  },
+  "simmonsVocational/Grafton upper head first muntin": {
+    "position": [
+      -695.051,
+      -897.253,
+      6.928
+    ],
+    "rmsPowerPx": 3.27,
+    "offsetsPx": [
+      [
+        -0.18,
+        1.82
+      ],
+      [
+        1.1,
+        3.01
+      ],
+      [
+        1.04,
+        -4.8
+      ],
+      [
+        -1.21,
+        1.8
+      ],
+      [
+        0.68,
+        2.84
+      ],
+      [
+        0.5,
+        -7.32
+      ],
+      [
+        0.07,
+        -6.75
+      ],
+      [
+        -0.64,
+        -7.06
+      ],
+      [
+        -0.32,
+        1.62
+      ],
+      [
+        1.53,
+        2.76
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.872,
+      10.778,
+      346.728
+    ]
+  },
+  "simmonsVocational/Grafton upper head second muntin": {
+    "position": [
+      -694.966,
+      -897.523,
+      6.926
+    ],
+    "rmsPowerPx": 2.93,
+    "offsetsPx": [
+      [
+        -0.7,
+        1.79
+      ],
+      [
+        1.92,
+        2.28
+      ],
+      [
+        1.14,
+        -4.11
+      ],
+      [
+        -0.71,
+        1.86
+      ],
+      [
+        0.77,
+        3.0
+      ],
+      [
+        -0.51,
+        -6.18
+      ],
+      [
+        -0.44,
+        -5.85
+      ],
+      [
+        0.1,
+        -6.65
+      ],
+      [
+        -0.52,
+        1.49
+      ],
+      [
+        1.35,
+        2.55
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.155,
+      10.776,
+      346.732
+    ]
+  },
+  "simmonsVocational/Grafton upper head crossing of first and upper bars": {
+    "position": [
+      -695.053,
+      -897.255,
+      6.423
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        0.72,
+        2.23
+      ],
+      [
+        0.74,
+        3.39
+      ],
+      [
+        1.28,
+        -5.75
+      ],
+      [
+        -0.77,
+        1.44
+      ],
+      [
+        0.8,
+        2.88
+      ],
+      [
+        0.35,
+        -7.07
+      ],
+      [
+        0.11,
+        -7.7
+      ],
+      [
+        -0.22,
+        -6.57
+      ],
+      [
+        -1.34,
+        1.61
+      ],
+      [
+        0.87,
+        2.73
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.873,
+      10.274,
+      346.731
+    ]
+  },
+  "simmonsVocational/Grafton upper head crossing of first and lower bars": {
+    "position": [
+      -695.036,
+      -897.243,
+      5.943
+    ],
+    "rmsPowerPx": 3.51,
+    "offsetsPx": [
+      [
+        1.28,
+        2.72
+      ],
+      [
+        1.43,
+        3.6
+      ],
+      [
+        2.18,
+        -6.31
+      ],
+      [
+        -0.63,
+        2.4
+      ],
+      [
+        0.43,
+        2.35
+      ],
+      [
+        0.11,
+        -6.41
+      ],
+      [
+        0.48,
+        -7.11
+      ],
+      [
+        -0.61,
+        -6.12
+      ],
+      [
+        -1.5,
+        3.16
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      256.867,
+      9.794,
+      346.712
+    ]
+  },
+  "simmonsVocational/Grafton upper head crossing of second and upper bars": {
+    "position": [
+      -694.957,
+      -897.517,
+      6.43
+    ],
+    "rmsPowerPx": 3.35,
+    "offsetsPx": [
+      [
+        0.01,
+        2.02
+      ],
+      [
+        1.52,
+        3.1
+      ],
+      [
+        2.26,
+        -5.33
+      ],
+      [
+        -0.82,
+        1.77
+      ],
+      [
+        0.84,
+        2.72
+      ],
+      [
+        -0.95,
+        -6.98
+      ],
+      [
+        -0.28,
+        -6.69
+      ],
+      [
+        -0.12,
+        -7.56
+      ],
+      [
+        -0.91,
+        1.77
+      ],
+      [
+        1.06,
+        2.62
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.152,
+      10.281,
+      346.722
+    ]
+  },
+  "simmonsVocational/Grafton upper head crossing of second and lower bars": {
+    "position": [
+      -694.949,
+      -897.515,
+      5.945
+    ],
+    "rmsPowerPx": 3.64,
+    "offsetsPx": [
+      [
+        1.05,
+        2.46
+      ],
+      [
+        1.68,
+        3.48
+      ],
+      [
+        3.02,
+        -6.18
+      ],
+      [
+        -0.61,
+        2.69
+      ],
+      [
+        1.08,
+        2.8
+      ],
+      [
+        -0.57,
+        -5.82
+      ],
+      [
+        -0.07,
+        -8.27
+      ],
+      [
+        -0.67,
+        -6.2
+      ],
+      [
+        -1.71,
+        2.91
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.153,
+      9.795,
+      346.714
+    ]
+  },
+  "simmonsVocational/Grafton upper head left side of shaft below sill": {
+    "position": [
+      -695.889,
+      -895.592,
+      4.609
+    ],
+    "rmsPowerPx": 1.63,
+    "offsetsPx": [
+      [
+        -0.02,
+        -2.09
+      ],
+      [
+        -0.31,
+        2.47
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.032,
+      8.459,
+      347.006
+    ]
+  },
+  "simmonsVocational/Grafton upper head right side of shaft below sill": {
+    "position": [
+      -695.618,
+      -896.381,
+      4.622
+    ],
+    "rmsPowerPx": 2.11,
+    "offsetsPx": [
+      [
+        -0.03,
+        -2.71
+      ],
+      [
+        -0.38,
+        3.2
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      255.866,
+      8.472,
+      346.995
+    ]
+  },
+  "simmonsVocational/Vocational cellar head of first bar": {
+    "position": [
+      -695.004,
+      -897.829,
+      -1.439
+    ],
+    "rmsPowerPx": 2.7,
+    "offsetsPx": [
+      [
+        0.11,
+        2.77
+      ],
+      [
+        -1.11,
+        -0.61
+      ],
+      [
+        3.1,
+        1.46
+      ],
+      [
+        -3.28,
+        -6.35
+      ],
+      [
+        -0.33,
+        -0.87
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.434,
+      2.411,
+      346.864
+    ]
+  },
+  "simmonsVocational/Vocational cellar head of second bar": {
+    "position": [
+      -694.81,
+      -898.41,
+      -1.446
+    ],
+    "rmsPowerPx": 2.66,
+    "offsetsPx": [
+      [
+        0.21,
+        2.11
+      ],
+      [
+        -1.14,
+        -0.43
+      ],
+      [
+        2.66,
+        2.02
+      ],
+      [
+        -2.98,
+        -6.62
+      ],
+      [
+        -0.2,
+        -0.91
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.046,
+      2.405,
+      346.861
+    ]
+  },
+  "simmonsVocational/Vocational cellar head of third bar": {
+    "position": [
+      -694.435,
+      -899.622,
+      -1.453
+    ],
+    "rmsPowerPx": 3.1,
+    "offsetsPx": [
+      [
+        0.12,
+        1.34
+      ],
+      [
+        0.49,
+        -0.41
+      ],
+      [
+        2.79,
+        0.98
+      ],
+      [
+        -3.61,
+        -7.11
+      ],
+      [
+        0.45,
+        -1.38
+      ],
+      [
+        0.08,
+        3.0
+      ],
+      [
+        -3.24,
+        0.82
+      ],
+      [
+        3.05,
+        1.86
+      ],
+      [
+        -3.75,
+        -7.03
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.314,
+      2.397,
+      346.884
+    ]
+  },
+  "simmonsVocational/Vocational cellar head of fourth bar": {
+    "position": [
+      -694.25,
+      -900.209,
+      -1.452
+    ],
+    "rmsPowerPx": 2.98,
+    "offsetsPx": [
+      [
+        -0.91,
+        1.76
+      ],
+      [
+        0.79,
+        -0.82
+      ],
+      [
+        1.59,
+        1.43
+      ],
+      [
+        -3.65,
+        -7.23
+      ],
+      [
+        2.96,
+        -1.38
+      ],
+      [
+        -1.64,
+        2.25
+      ],
+      [
+        0.53,
+        0.44
+      ],
+      [
+        2.31,
+        2.62
+      ],
+      [
+        -1.48,
+        -7.18
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.93,
+      2.398,
+      346.892
+    ]
+  },
+  "simmonsVocational/Vocational cellar right hand blind corner at first light": {
+    "position": [
+      -695.063,
+      -897.735,
+      -2.681
+    ],
+    "rmsPowerPx": 0.49,
+    "offsetsPx": [
+      [
+        -0.73,
+        0.33
+      ],
+      [
+        0.51,
+        -0.57
+      ],
+      [
+        0.46,
+        0.17
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      257.326,
+      1.169,
+      346.89
+    ]
+  },
+  "simmonsVocational/Vocational cellar top of opening behind fourth light": {
+    "position": [
+      -694.341,
+      -899.689,
+      -1.679
+    ],
+    "rmsPowerPx": 2.79,
+    "offsetsPx": [
+      [
+        1.9,
+        1.62
+      ],
+      [
+        -1.73,
+        -0.19
+      ],
+      [
+        0.81,
+        1.19
+      ],
+      [
+        -3.24,
+        -8.62
+      ],
+      [
+        1.58,
+        -2.82
+      ],
+      [
+        0.05,
+        1.32
+      ],
+      [
+        -0.38,
+        0.87
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.408,
+      2.171,
+      346.815
+    ]
+  },
+  "simmonsVocational/Vocational cellar blind at right hand end": {
+    "position": [
+      -694.111,
+      -900.659,
+      -1.67
+    ],
+    "rmsPowerPx": 3.65,
+    "offsetsPx": [
+      [
+        -1.95,
+        1.35
+      ],
+      [
+        6.17,
+        -0.26
+      ],
+      [
+        0.02,
+        1.12
+      ],
+      [
+        0.58,
+        -8.94
+      ],
+      [
+        6.55,
+        -2.55
+      ],
+      [
+        -0.08,
+        1.5
+      ],
+      [
+        -2.8,
+        1.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.401,
+      2.18,
+      346.9
+    ]
+  },
+  "simmonsVocational/Vocational cellar front lip at right": {
+    "position": [
+      -694.126,
+      -900.717,
+      -3.148
+    ],
+    "rmsPowerPx": 1.8,
+    "offsetsPx": [
+      [
+        -2.56,
+        0.8
+      ],
+      [
+        3.49,
+        1.29
+      ],
+      [
+        0.53,
+        1.2
+      ],
+      [
+        -1.6,
+        -1.65
+      ],
+      [
+        1.53,
+        -1.48
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.451,
+      0.702,
+      346.933
+    ]
+  },
+  "simmonsVocational/Vocational cellar black oval": {
+    "position": [
+      -694.072,
+      -900.466,
+      -3.222
+    ],
+    "rmsPowerPx": 4.04,
+    "offsetsPx": [
+      [
+        -0.44,
+        2.39
+      ],
+      [
+        1.86,
+        0.18
+      ],
+      [
+        2.92,
+        0.79
+      ],
+      [
+        -3.55,
+        -9.54
+      ],
+      [
+        -3.56,
+        1.3
+      ],
+      [
+        -1.02,
+        1.95
+      ],
+      [
+        3.62,
+        1.1
+      ],
+      [
+        -1.65,
+        -10.17
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.23,
+      0.628,
+      346.803
+    ]
+  },
+  "simmonsVocational/Vocational cellar green ring left": {
+    "position": [
+      -694.631,
+      -899.033,
+      -3.027
+    ],
+    "rmsPowerPx": 0.81,
+    "offsetsPx": [
+      [
+        -0.39,
+        0.47
+      ],
+      [
+        1.08,
+        -1.69
+      ],
+      [
+        0.68,
+        -0.16
+      ],
+      [
+        -1.05,
+        0.54
+      ],
+      [
+        0.17,
+        0.52
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.694,
+      0.823,
+      346.886
+    ]
+  },
+  "simmonsVocational/Vocational cellar green ring right": {
+    "position": [
+      -694.605,
+      -899.155,
+      -3.029
+    ],
+    "rmsPowerPx": 1.29,
+    "offsetsPx": [
+      [
+        -2.48,
+        0.73
+      ],
+      [
+        2.03,
+        -1.84
+      ],
+      [
+        1.15,
+        -0.25
+      ],
+      [
+        -0.32,
+        0.88
+      ],
+      [
+        0.34,
+        0.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.818,
+      0.821,
+      346.899
+    ]
+  },
+  "simmonsVocational/Vocational cellar green ring below": {
+    "position": [
+      -694.626,
+      -899.106,
+      -3.124
+    ],
+    "rmsPowerPx": 1.42,
+    "offsetsPx": [
+      [
+        -1.99,
+        0.55
+      ],
+      [
+        2.29,
+        -2.21
+      ],
+      [
+        0.47,
+        0.71
+      ],
+      [
+        -0.99,
+        1.38
+      ],
+      [
+        1.18,
+        -0.92
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.764,
+      0.726,
+      346.904
+    ]
+  },
+  "simmonsVocational/Vocational cellar orange at last light": {
+    "position": [
+      -692.978,
+      -899.665,
+      -2.55
+    ],
+    "rmsPowerPx": 1.23,
+    "offsetsPx": [
+      [
+        0.18,
+        0.99
+      ],
+      [
+        1.21,
+        -0.96
+      ],
+      [
+        -0.13,
+        1.77
+      ],
+      [
+        -1.34,
+        -1.93
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      259.81,
+      1.3,
+      345.514
+    ]
+  },
+  "simmonsVocational/Vocational cellar right end of pale low shelf": {
+    "position": [
+      -694.063,
+      -900.718,
+      -2.62
+    ],
+    "rmsPowerPx": 3.6,
+    "offsetsPx": [
+      [
+        -2.17,
+        4.11
+      ],
+      [
+        2.42,
+        1.08
+      ],
+      [
+        2.12,
+        0.93
+      ],
+      [
+        -2.42,
+        -10.21
+      ],
+      [
+        -2.23,
+        -0.41
+      ],
+      [
+        2.19,
+        -1.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.472,
+      1.23,
+      346.873
+    ]
+  },
+  "simmonsVocational/Vocational cellar lowest edge of sill left": {
+    "position": [
+      -695.366,
+      -897.275,
+      -3.462
+    ],
+    "rmsPowerPx": 0.34,
+    "offsetsPx": [
+      [
+        0.01,
+        0.45
+      ],
+      [
+        -0.03,
+        -0.5
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      256.794,
+      0.389,
+      347.035
+    ]
+  },
+  "simmonsVocational/Vocational cellar lowest edge of sill right": {
+    "position": [
+      -694.17,
+      -900.823,
+      -3.457
+    ],
+    "rmsPowerPx": 3.57,
+    "offsetsPx": [
+      [
+        -4.32,
+        3.1
+      ],
+      [
+        0.14,
+        1.0
+      ],
+      [
+        0.27,
+        1.62
+      ],
+      [
+        -1.64,
+        -8.55
+      ],
+      [
+        1.01,
+        -1.48
+      ],
+      [
+        -2.53,
+        2.37
+      ],
+      [
+        6.1,
+        -0.5
+      ],
+      [
+        5.17,
+        0.59
+      ],
+      [
+        -0.9,
+        -6.45
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.538,
+      0.394,
+      347.007
+    ]
+  },
+  "simmonsVocational/Vocational cellar joint at top over second vertical": {
+    "position": [
+      -695.032,
+      -898.401,
+      -1.032
+    ],
+    "rmsPowerPx": 5.23,
+    "offsetsPx": [
+      [
+        -0.2,
+        10.95
+      ],
+      [
+        0.07,
+        -6.5
+      ],
+      [
+        0.2,
+        -1.36
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      257.968,
+      2.819,
+      347.069
+    ]
+  },
+  "simmonsVocational/Vocational cellar joint at top over third vertical": {
+    "position": [
+      -694.622,
+      -899.713,
+      -1.051
+    ],
+    "rmsPowerPx": 3.44,
+    "offsetsPx": [
+      [
+        0.48,
+        6.72
+      ],
+      [
+        -0.01,
+        -0.5
+      ],
+      [
+        -0.48,
+        -5.02
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.343,
+      2.799,
+      347.09
+    ]
+  },
+  "simmonsVocational/Vocational cellar left of centre light at threshold": {
+    "position": [
+      -694.831,
+      -898.482,
+      -3.311
+    ],
+    "rmsPowerPx": 0.56,
+    "offsetsPx": [
+      [
+        0.33,
+        1.0
+      ],
+      [
+        -0.21,
+        -0.46
+      ],
+      [
+        -0.23,
+        -0.65
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      258.108,
+      0.54,
+      346.904
+    ]
+  },
+  "simmonsVocational/Vocational cellar right of centre light at threshold": {
+    "position": [
+      -694.498,
+      -899.554,
+      -3.322
+    ],
+    "rmsPowerPx": 1.54,
+    "offsetsPx": [
+      [
+        -2.2,
+        1.66
+      ],
+      [
+        2.6,
+        -0.51
+      ],
+      [
+        1.08,
+        -0.61
+      ],
+      [
+        -1.13,
+        1.27
+      ],
+      [
+        0.57,
+        -2.08
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.231,
+      0.529,
+      346.922
+    ]
+  },
+  "simmonsVocational/Vocational cellar top left of fourth clear lower light": {
+    "position": [
+      -694.407,
+      -899.69,
+      -2.802
+    ],
+    "rmsPowerPx": 0.96,
+    "offsetsPx": [
+      [
+        -1.36,
+        0.02
+      ],
+      [
+        1.35,
+        -1.73
+      ],
+      [
+        0.21,
+        -0.35
+      ],
+      [
+        -0.44,
+        0.66
+      ],
+      [
+        0.8,
+        1.08
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.388,
+      1.048,
+      346.879
+    ]
+  },
+  "simmonsVocational/Vocational cellar top left of last clear lower light": {
+    "position": [
+      -694.24,
+      -900.296,
+      -2.793
+    ],
+    "rmsPowerPx": 0.99,
+    "offsetsPx": [
+      [
+        -0.79,
+        0.87
+      ],
+      [
+        1.96,
+        -0.41
+      ],
+      [
+        0.9,
+        -0.71
+      ],
+      [
+        -1.73,
+        -0.03
+      ],
+      [
+        0.4,
+        0.2
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.016,
+      1.057,
+      346.909
+    ]
+  },
+  "simmonsVocational/Vocational middle rail fourth mullion": {
+    "position": [
+      -694.111,
+      -900.35,
+      1.236
+    ],
+    "rmsPowerPx": 3.48,
+    "offsetsPx": [
+      [
+        0.29,
+        1.25
+      ],
+      [
+        -1.13,
+        0.69
+      ],
+      [
+        1.92,
+        1.07
+      ],
+      [
+        -1.14,
+        -9.21
+      ],
+      [
+        -1.15,
+        2.32
+      ],
+      [
+        -0.55,
+        0.25
+      ],
+      [
+        -1.29,
+        -8.25
+      ],
+      [
+        1.89,
+        3.05
+      ],
+      [
+        -1.12,
+        1.41
+      ],
+      [
+        2.66,
+        1.21
+      ],
+      [
+        -0.82,
+        -8.32
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.107,
+      5.087,
+      346.804
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right jamb at rail": {
+    "position": [
+      -694.0,
+      -901.052,
+      1.217
+    ],
+    "rmsPowerPx": 3.6,
+    "offsetsPx": [
+      [
+        -0.59,
+        0.47
+      ],
+      [
+        -1.05,
+        -0.43
+      ],
+      [
+        1.64,
+        2.54
+      ],
+      [
+        -0.95,
+        -9.26
+      ],
+      [
+        -1.02,
+        2.13
+      ],
+      [
+        1.9,
+        2.06
+      ],
+      [
+        -1.55,
+        -9.69
+      ],
+      [
+        0.38,
+        2.31
+      ],
+      [
+        -0.18,
+        1.07
+      ],
+      [
+        2.05,
+        1.19
+      ],
+      [
+        -1.4,
+        -7.96
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.809,
+      5.068,
+      346.917
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right foot of jamb": {
+    "position": [
+      -694.001,
+      -901.054,
+      0.158
+    ],
+    "rmsPowerPx": 3.87,
+    "offsetsPx": [
+      [
+        -0.66,
+        4.61
+      ],
+      [
+        -0.37,
+        2.65
+      ],
+      [
+        2.95,
+        5.78
+      ],
+      [
+        -0.45,
+        -6.07
+      ],
+      [
+        -1.12,
+        -6.13
+      ],
+      [
+        -0.23,
+        -5.76
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.811,
+      4.008,
+      346.919
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right end of sill": {
+    "position": [
+      -694.024,
+      -901.164,
+      0.184
+    ],
+    "rmsPowerPx": 3.79,
+    "offsetsPx": [
+      [
+        -0.87,
+        5.35
+      ],
+      [
+        2.34,
+        7.86
+      ],
+      [
+        -1.15,
+        -3.87
+      ],
+      [
+        -1.41,
+        -3.94
+      ],
+      [
+        0.61,
+        -3.56
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.907,
+      4.034,
+      346.975
+    ]
+  },
+  "simmonsVocational/Vocational middle rail sill below at right": {
+    "position": [
+      -694.014,
+      -901.153,
+      0.014
+    ],
+    "rmsPowerPx": 4.19,
+    "offsetsPx": [
+      [
+        1.0,
+        3.47
+      ],
+      [
+        -1.8,
+        2.19
+      ],
+      [
+        1.88,
+        2.6
+      ],
+      [
+        -0.86,
+        -8.57
+      ],
+      [
+        -1.19,
+        -8.28
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.9,
+      3.864,
+      346.963
+    ]
+  },
+  "simmonsVocational/Vocational middle rail middle joint in sill": {
+    "position": [
+      -694.972,
+      -898.342,
+      0.009
+    ],
+    "rmsPowerPx": 3.55,
+    "offsetsPx": [
+      [
+        -0.59,
+        0.77
+      ],
+      [
+        -0.35,
+        0.93
+      ],
+      [
+        2.83,
+        1.8
+      ],
+      [
+        -2.4,
+        -9.05
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.931,
+      3.86,
+      346.994
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right joint in sill": {
+    "position": [
+      -694.499,
+      -899.694,
+      0.026
+    ],
+    "rmsPowerPx": 4.04,
+    "offsetsPx": [
+      [
+        -0.74,
+        2.85
+      ],
+      [
+        -0.07,
+        1.69
+      ],
+      [
+        2.39,
+        3.12
+      ],
+      [
+        -0.17,
+        -9.03
+      ],
+      [
+        -1.39,
+        -7.24
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.363,
+      3.877,
+      346.967
+    ]
+  },
+  "simmonsVocational/Vocational middle rail stop of blind at left of large pane": {
+    "position": [
+      -694.665,
+      -898.41,
+      0.903
+    ],
+    "rmsPowerPx": 4.24,
+    "offsetsPx": [
+      [
+        3.44,
+        2.45
+      ],
+      [
+        -2.29,
+        1.74
+      ],
+      [
+        4.47,
+        3.15
+      ],
+      [
+        -3.47,
+        -6.95
+      ],
+      [
+        -3.32,
+        -7.71
+      ],
+      [
+        -3.22,
+        1.21
+      ],
+      [
+        3.5,
+        2.3
+      ],
+      [
+        -2.43,
+        -8.09
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.092,
+      4.753,
+      346.724
+    ]
+  },
+  "simmonsVocational/Vocational middle rail stop at right of large pane": {
+    "position": [
+      -694.318,
+      -899.435,
+      0.903
+    ],
+    "rmsPowerPx": 3.43,
+    "offsetsPx": [
+      [
+        -2.01,
+        1.29
+      ],
+      [
+        1.43,
+        0.63
+      ],
+      [
+        0.44,
+        1.92
+      ],
+      [
+        2.24,
+        -8.05
+      ],
+      [
+        -1.32,
+        1.17
+      ],
+      [
+        -2.58,
+        2.04
+      ],
+      [
+        2.25,
+        -7.58
+      ],
+      [
+        3.32,
+        1.28
+      ],
+      [
+        -0.35,
+        2.3
+      ],
+      [
+        1.05,
+        -7.61
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.174,
+      4.753,
+      346.714
+    ]
+  },
+  "simmonsVocational/Vocational middle rail lower left of fourth shade": {
+    "position": [
+      -694.211,
+      -899.805,
+      0.771
+    ],
+    "rmsPowerPx": 4.4,
+    "offsetsPx": [
+      [
+        2.2,
+        1.77
+      ],
+      [
+        -3.05,
+        0.21
+      ],
+      [
+        2.18,
+        2.23
+      ],
+      [
+        -4.42,
+        -8.51
+      ],
+      [
+        0.16,
+        2.31
+      ],
+      [
+        4.52,
+        1.55
+      ],
+      [
+        -4.04,
+        -9.34
+      ],
+      [
+        -4.16,
+        0.42
+      ],
+      [
+        4.2,
+        2.58
+      ],
+      [
+        -4.05,
+        -8.85
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.559,
+      4.621,
+      346.728
+    ]
+  },
+  "simmonsVocational/Vocational middle rail lower left of last shade": {
+    "position": [
+      -694.007,
+      -900.447,
+      0.779
+    ],
+    "rmsPowerPx": 4.18,
+    "offsetsPx": [
+      [
+        0.93,
+        2.26
+      ],
+      [
+        -2.79,
+        0.28
+      ],
+      [
+        3.21,
+        2.01
+      ],
+      [
+        -3.86,
+        -8.29
+      ],
+      [
+        0.4,
+        2.07
+      ],
+      [
+        3.24,
+        2.21
+      ],
+      [
+        -3.85,
+        -8.17
+      ],
+      [
+        -3.8,
+        0.11
+      ],
+      [
+        5.35,
+        2.03
+      ],
+      [
+        -4.58,
+        -8.22
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.232,
+      4.629,
+      346.735
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right end of last shade": {
+    "position": [
+      -693.863,
+      -900.798,
+      0.787
+    ],
+    "rmsPowerPx": 3.3,
+    "offsetsPx": [
+      [
+        -0.66,
+        2.12
+      ],
+      [
+        1.56,
+        0.14
+      ],
+      [
+        0.2,
+        1.78
+      ],
+      [
+        1.77,
+        -7.77
+      ],
+      [
+        -1.77,
+        1.9
+      ],
+      [
+        -1.07,
+        2.35
+      ],
+      [
+        0.98,
+        -8.17
+      ],
+      [
+        1.76,
+        0.37
+      ],
+      [
+        -0.64,
+        2.21
+      ],
+      [
+        1.06,
+        -7.31
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.61,
+      4.637,
+      346.708
+    ]
+  },
+  "simmonsVocational/Vocational middle rail latch above rail": {
+    "position": [
+      -694.489,
+      -898.919,
+      1.311
+    ],
+    "rmsPowerPx": 3.67,
+    "offsetsPx": [
+      [
+        0.09,
+        0.89
+      ],
+      [
+        -1.03,
+        0.87
+      ],
+      [
+        2.14,
+        2.16
+      ],
+      [
+        -2.69,
+        -8.45
+      ],
+      [
+        0.62,
+        1.27
+      ],
+      [
+        2.82,
+        1.86
+      ],
+      [
+        -1.78,
+        -9.67
+      ],
+      [
+        -0.45,
+        0.67
+      ],
+      [
+        -1.51,
+        1.2
+      ],
+      [
+        1.61,
+        1.83
+      ],
+      [
+        -1.63,
+        -9.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.63,
+      5.161,
+      346.715
+    ]
+  },
+  "simmonsVocational/Vocational middle rail left corner of centre lower glazing": {
+    "position": [
+      -694.782,
+      -898.404,
+      0.261
+    ],
+    "rmsPowerPx": 3.36,
+    "offsetsPx": [
+      [
+        0.63,
+        1.56
+      ],
+      [
+        -1.31,
+        0.64
+      ],
+      [
+        2.13,
+        1.16
+      ],
+      [
+        -2.63,
+        -8.52
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.049,
+      4.112,
+      346.833
+    ]
+  },
+  "simmonsVocational/Vocational middle rail right corner of centre lower glazing": {
+    "position": [
+      -694.4,
+      -899.531,
+      0.261
+    ],
+    "rmsPowerPx": 2.94,
+    "offsetsPx": [
+      [
+        -0.73,
+        1.43
+      ],
+      [
+        0.1,
+        0.1
+      ],
+      [
+        1.5,
+        1.87
+      ],
+      [
+        -0.91,
+        -7.74
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.239,
+      4.111,
+      346.822
+    ]
+  },
+  "simmonsVocational/Vocational middle rail left toe of next jamb": {
+    "position": [
+      -693.781,
+      -901.757,
+      0.212
+    ],
+    "rmsPowerPx": 3.54,
+    "offsetsPx": [
+      [
+        0.32,
+        8.01
+      ],
+      [
+        0.1,
+        -2.22
+      ],
+      [
+        0.1,
+        -2.48
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.547,
+      4.063,
+      346.93
+    ]
+  },
+  "simmonsVocational/Vocational middle rail left of next rail": {
+    "position": [
+      -693.781,
+      -901.761,
+      1.253
+    ],
+    "rmsPowerPx": 3.8,
+    "offsetsPx": [
+      [
+        -0.05,
+        2.54
+      ],
+      [
+        -0.03,
+        -7.11
+      ],
+      [
+        0.05,
+        7.05
+      ],
+      [
+        0.79,
+        3.83
+      ],
+      [
+        -0.81,
+        -5.57
+      ],
+      [
+        1.05,
+        -4.27
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      261.551,
+      5.103,
+      346.931
+    ]
+  },
+  "simmonsVocational/Vocational middle rail left of next sill": {
+    "position": [
+      -693.826,
+      -901.683,
+      0.206
+    ],
+    "rmsPowerPx": 3.33,
+    "offsetsPx": [
+      [
+        0.31,
+        7.46
+      ],
+      [
+        0.08,
+        -2.18
+      ],
+      [
+        0.11,
+        -2.42
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      261.463,
+      4.057,
+      346.949
+    ]
+  },
+  "simmonsVocational/Vocational middle rail lower right of fifth glazing": {
+    "position": [
+      -693.93,
+      -900.893,
+      0.315
+    ],
+    "rmsPowerPx": 5.32,
+    "offsetsPx": [
+      [
+        -1.09,
+        6.32
+      ],
+      [
+        0.19,
+        3.55
+      ],
+      [
+        2.78,
+        5.78
+      ],
+      [
+        -0.04,
+        -5.92
+      ],
+      [
+        -1.02,
+        -10.96
+      ],
+      [
+        -0.24,
+        -9.42
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.68,
+      4.165,
+      346.801
+    ]
+  },
+  "simmonsVocational/Vocational middle rail foot of grey insert in fourth": {
+    "position": [
+      -694.249,
+      -899.806,
+      0.377
+    ],
+    "rmsPowerPx": 4.38,
+    "offsetsPx": [
+      [
+        0.01,
+        5.52
+      ],
+      [
+        -1.28,
+        2.93
+      ],
+      [
+        4.56,
+        4.58
+      ],
+      [
+        -1.23,
+        -5.98
+      ],
+      [
+        -1.83,
+        -8.39
+      ],
+      [
+        -0.03,
+        -6.03
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.547,
+      4.227,
+      346.764
+    ]
+  },
+  "simmonsVocational/Vocational middle head top right of frame": {
+    "position": [
+      -693.989,
+      -901.057,
+      2.814
+    ],
+    "rmsPowerPx": 3.31,
+    "offsetsPx": [
+      [
+        -0.31,
+        1.39
+      ],
+      [
+        1.87,
+        1.82
+      ],
+      [
+        -1.15,
+        -7.77
+      ],
+      [
+        -0.37,
+        1.29
+      ],
+      [
+        -1.1,
+        0.04
+      ],
+      [
+        2.03,
+        2.82
+      ],
+      [
+        -1.31,
+        -8.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.817,
+      6.664,
+      346.908
+    ]
+  },
+  "simmonsVocational/Vocational middle head right edge of skewed head": {
+    "position": [
+      -693.975,
+      -901.144,
+      3.166
+    ],
+    "rmsPowerPx": 3.54,
+    "offsetsPx": [
+      [
+        -0.13,
+        3.04
+      ],
+      [
+        1.18,
+        1.56
+      ],
+      [
+        -0.93,
+        -8.35
+      ],
+      [
+        -1.07,
+        1.4
+      ],
+      [
+        1.97,
+        1.68
+      ],
+      [
+        -0.93,
+        -7.47
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.904,
+      7.017,
+      346.923
+    ]
+  },
+  "simmonsVocational/Vocational middle head third mullion head": {
+    "position": [
+      -694.395,
+      -899.684,
+      2.809
+    ],
+    "rmsPowerPx": 3.35,
+    "offsetsPx": [
+      [
+        1.03,
+        4.07
+      ],
+      [
+        1.03,
+        1.59
+      ],
+      [
+        -1.26,
+        -6.4
+      ],
+      [
+        0.0,
+        1.33
+      ],
+      [
+        -2.06,
+        0.08
+      ],
+      [
+        1.75,
+        0.32
+      ],
+      [
+        -1.0,
+        -9.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.386,
+      6.66,
+      346.865
+    ]
+  },
+  "simmonsVocational/Vocational middle head last mullion head": {
+    "position": [
+      -694.102,
+      -900.355,
+      2.834
+    ],
+    "rmsPowerPx": 3.59,
+    "offsetsPx": [
+      [
+        0.88,
+        2.87
+      ],
+      [
+        1.7,
+        0.77
+      ],
+      [
+        -1.48,
+        -7.02
+      ],
+      [
+        -0.48,
+        1.27
+      ],
+      [
+        -1.88,
+        0.41
+      ],
+      [
+        1.95,
+        2.03
+      ],
+      [
+        -1.27,
+        -10.07
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.115,
+      6.685,
+      346.796
+    ]
+  },
+  "simmonsVocational/Vocational middle head right of last rebate": {
+    "position": [
+      -693.937,
+      -900.917,
+      2.7
+    ],
+    "rmsPowerPx": 3.32,
+    "offsetsPx": [
+      [
+        -0.66,
+        0.95
+      ],
+      [
+        1.52,
+        3.02
+      ],
+      [
+        -0.26,
+        -7.26
+      ],
+      [
+        -0.61,
+        0.52
+      ],
+      [
+        -0.16,
+        1.23
+      ],
+      [
+        1.84,
+        1.88
+      ],
+      [
+        -1.47,
+        -8.81
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.7,
+      6.551,
+      346.816
+    ]
+  },
+  "simmonsVocational/Vocational middle head last upper vertical": {
+    "position": [
+      -693.991,
+      -900.668,
+      2.7
+    ],
+    "rmsPowerPx": 3.46,
+    "offsetsPx": [
+      [
+        -0.39,
+        2.78
+      ],
+      [
+        1.17,
+        1.46
+      ],
+      [
+        -0.8,
+        -8.12
+      ],
+      [
+        0.21,
+        0.68
+      ],
+      [
+        -1.26,
+        0.8
+      ],
+      [
+        2.53,
+        1.77
+      ],
+      [
+        -1.65,
+        -8.66
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.447,
+      6.551,
+      346.789
+    ]
+  },
+  "simmonsVocational/Vocational middle head last high crossing": {
+    "position": [
+      -693.986,
+      -900.659,
+      2.219
+    ],
+    "rmsPowerPx": 3.34,
+    "offsetsPx": [
+      [
+        -0.46,
+        2.67
+      ],
+      [
+        1.5,
+        1.31
+      ],
+      [
+        -1.23,
+        -8.17
+      ],
+      [
+        -0.13,
+        1.2
+      ],
+      [
+        -0.9,
+        1.02
+      ],
+      [
+        2.5,
+        1.12
+      ],
+      [
+        -1.37,
+        -7.98
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.44,
+      6.069,
+      346.781
+    ]
+  },
+  "simmonsVocational/Vocational middle head last low crossing": {
+    "position": [
+      -693.985,
+      -900.656,
+      1.738
+    ],
+    "rmsPowerPx": 3.08,
+    "offsetsPx": [
+      [
+        -0.09,
+        1.97
+      ],
+      [
+        1.26,
+        1.38
+      ],
+      [
+        -1.28,
+        -8.26
+      ],
+      [
+        -0.42,
+        1.85
+      ],
+      [
+        -0.86,
+        0.71
+      ],
+      [
+        2.27,
+        1.04
+      ],
+      [
+        -1.1,
+        -6.58
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.437,
+      5.589,
+      346.779
+    ]
+  },
+  "simmonsVocational/Vocational middle head upper left of fourth clear pane": {
+    "position": [
+      -694.283,
+      -899.779,
+      2.694
+    ],
+    "rmsPowerPx": 3.59,
+    "offsetsPx": [
+      [
+        -0.62,
+        2.05
+      ],
+      [
+        2.27,
+        1.49
+      ],
+      [
+        -1.39,
+        -8.12
+      ],
+      [
+        0.09,
+        1.5
+      ],
+      [
+        -1.21,
+        0.44
+      ],
+      [
+        2.38,
+        1.66
+      ],
+      [
+        -1.84,
+        -9.2
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.511,
+      6.545,
+      346.788
+    ]
+  },
+  "simmonsVocational/Vocational middle head foot of fourth narrow bar": {
+    "position": [
+      -694.214,
+      -900.03,
+      1.286
+    ],
+    "rmsPowerPx": 3.36,
+    "offsetsPx": [
+      [
+        0.04,
+        1.74
+      ],
+      [
+        1.27,
+        0.19
+      ],
+      [
+        -2.0,
+        -8.67
+      ],
+      [
+        -0.99,
+        1.65
+      ],
+      [
+        -0.56,
+        0.93
+      ],
+      [
+        2.8,
+        2.67
+      ],
+      [
+        -0.81,
+        -7.34
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.771,
+      5.136,
+      346.802
+    ]
+  },
+  "simmonsVocational/Vocational middle head first of three": {
+    "position": [
+      -694.626,
+      -898.669,
+      2.718
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        -0.57,
+        -5.35
+      ],
+      [
+        1.2,
+        2.97
+      ],
+      [
+        -1.56,
+        1.13
+      ],
+      [
+        1.57,
+        2.78
+      ],
+      [
+        -0.83,
+        -7.78
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.349,
+      6.569,
+      346.768
+    ]
+  },
+  "simmonsVocational/Vocational middle head second of three": {
+    "position": [
+      -694.544,
+      -898.959,
+      2.703
+    ],
+    "rmsPowerPx": 3.48,
+    "offsetsPx": [
+      [
+        2.48,
+        2.03
+      ],
+      [
+        -1.82,
+        -6.64
+      ],
+      [
+        0.71,
+        1.79
+      ],
+      [
+        -1.91,
+        0.86
+      ],
+      [
+        0.71,
+        2.29
+      ],
+      [
+        -0.98,
+        -8.54
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.651,
+      6.554,
+      346.78
+    ]
+  },
+  "simmonsVocational/Vocational middle head third of three": {
+    "position": [
+      -694.45,
+      -899.254,
+      2.697
+    ],
+    "rmsPowerPx": 3.49,
+    "offsetsPx": [
+      [
+        -0.58,
+        3.29
+      ],
+      [
+        3.03,
+        0.9
+      ],
+      [
+        -2.42,
+        -7.33
+      ],
+      [
+        -0.02,
+        1.97
+      ],
+      [
+        -1.25,
+        -0.38
+      ],
+      [
+        2.2,
+        1.3
+      ],
+      [
+        -1.26,
+        -8.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.96,
+      6.547,
+      346.783
+    ]
+  },
+  "simmonsVocational/Vocational middle head left crossing in centre": {
+    "position": [
+      -694.628,
+      -898.671,
+      2.249
+    ],
+    "rmsPowerPx": 3.7,
+    "offsetsPx": [
+      [
+        -0.53,
+        -7.79
+      ],
+      [
+        1.24,
+        3.42
+      ],
+      [
+        -1.44,
+        2.08
+      ],
+      [
+        1.54,
+        1.81
+      ],
+      [
+        -0.88,
+        -7.08
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.351,
+      6.099,
+      346.77
+    ]
+  },
+  "simmonsVocational/Vocational middle head right crossing in centre": {
+    "position": [
+      -694.426,
+      -899.243,
+      2.25
+    ],
+    "rmsPowerPx": 3.77,
+    "offsetsPx": [
+      [
+        -1.58,
+        -7.87
+      ],
+      [
+        -0.17,
+        3.67
+      ],
+      [
+        -0.66,
+        1.4
+      ],
+      [
+        2.89,
+        2.44
+      ],
+      [
+        -0.14,
+        -6.88
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.957,
+      6.1,
+      346.756
+    ]
+  },
+  "simmonsVocational/Vocational middle head head of next bank": {
+    "position": [
+      -693.779,
+      -901.783,
+      2.824
+    ],
+    "rmsPowerPx": 3.97,
+    "offsetsPx": [
+      [
+        -0.6,
+        3.82
+      ],
+      [
+        1.81,
+        2.38
+      ],
+      [
+        -0.29,
+        -7.68
+      ],
+      [
+        0.21,
+        2.33
+      ],
+      [
+        0.07,
+        -8.31
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.573,
+      6.674,
+      346.936
+    ]
+  },
+  "simmonsVocational/Vocational middle head skew above next bank": {
+    "position": [
+      -693.807,
+      -901.711,
+      3.171
+    ],
+    "rmsPowerPx": 3.72,
+    "offsetsPx": [
+      [
+        1.09,
+        3.85
+      ],
+      [
+        1.7,
+        3.05
+      ],
+      [
+        -0.32,
+        -7.14
+      ],
+      [
+        -1.63,
+        1.33
+      ],
+      [
+        -0.6,
+        -7.39
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.496,
+      7.021,
+      346.94
+    ]
+  },
+  "simmonsVocational/Vocational middle head last course joint over head": {
+    "position": [
+      -694.29,
+      -900.33,
+      3.165
+    ],
+    "rmsPowerPx": 0.43,
+    "offsetsPx": [
+      [
+        -0.03,
+        -0.59
+      ],
+      [
+        -0.05,
+        0.62
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      260.033,
+      7.015,
+      346.967
+    ]
+  },
+  "simmonsVocational/Vocational wide upper frame at bottom left": {
+    "position": [
+      -694.862,
+      -898.307,
+      4.283
+    ],
+    "rmsPowerPx": 3.58,
+    "offsetsPx": [
+      [
+        -0.5,
+        1.23
+      ],
+      [
+        0.1,
+        1.03
+      ],
+      [
+        3.32,
+        1.39
+      ],
+      [
+        -1.05,
+        -8.88
+      ],
+      [
+        -1.13,
+        1.73
+      ],
+      [
+        -0.19,
+        0.57
+      ],
+      [
+        2.39,
+        1.14
+      ],
+      [
+        -1.82,
+        -9.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.932,
+      8.134,
+      346.879
+    ]
+  },
+  "simmonsVocational/Vocational wide upper frame at bottom right": {
+    "position": [
+      -694.429,
+      -899.683,
+      4.287
+    ],
+    "rmsPowerPx": 3.54,
+    "offsetsPx": [
+      [
+        -0.03,
+        1.16
+      ],
+      [
+        -1.16,
+        0.21
+      ],
+      [
+        2.03,
+        1.82
+      ],
+      [
+        -1.46,
+        -10.08
+      ],
+      [
+        0.5,
+        1.07
+      ],
+      [
+        -0.8,
+        0.91
+      ],
+      [
+        2.02,
+        2.29
+      ],
+      [
+        -1.52,
+        -8.49
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.374,
+      8.137,
+      346.897
+    ]
+  },
+  "simmonsVocational/Vocational wide upper sill top right": {
+    "position": [
+      -694.437,
+      -899.78,
+      4.277
+    ],
+    "rmsPowerPx": 3.42,
+    "offsetsPx": [
+      [
+        -1.33,
+        0.72
+      ],
+      [
+        0.36,
+        0.69
+      ],
+      [
+        2.04,
+        2.79
+      ],
+      [
+        -1.74,
+        -9.29
+      ],
+      [
+        -0.52,
+        0.68
+      ],
+      [
+        -0.52,
+        0.09
+      ],
+      [
+        2.79,
+        2.68
+      ],
+      [
+        -0.63,
+        -8.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.465,
+      8.127,
+      346.935
+    ]
+  },
+  "simmonsVocational/Vocational wide upper sill below at left": {
+    "position": [
+      -694.919,
+      -898.24,
+      4.178
+    ],
+    "rmsPowerPx": 3.88,
+    "offsetsPx": [
+      [
+        -0.4,
+        1.22
+      ],
+      [
+        3.77,
+        2.42
+      ],
+      [
+        -0.54,
+        -8.82
+      ],
+      [
+        -0.87,
+        1.49
+      ],
+      [
+        0.67,
+        2.38
+      ],
+      [
+        -0.7,
+        -8.44
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.851,
+      8.028,
+      346.912
+    ]
+  },
+  "simmonsVocational/Vocational wide upper sill below at right": {
+    "position": [
+      -694.439,
+      -899.778,
+      4.172
+    ],
+    "rmsPowerPx": 3.82,
+    "offsetsPx": [
+      [
+        2.41,
+        2.62
+      ],
+      [
+        -1.84,
+        -8.58
+      ],
+      [
+        -0.82,
+        1.28
+      ],
+      [
+        -1.05,
+        1.24
+      ],
+      [
+        2.46,
+        2.52
+      ],
+      [
+        -1.24,
+        -8.18
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.462,
+      8.022,
+      346.936
+    ]
+  },
+  "simmonsVocational/Vocational wide upper left rail": {
+    "position": [
+      -694.851,
+      -898.307,
+      5.318
+    ],
+    "rmsPowerPx": 3.51,
+    "offsetsPx": [
+      [
+        -0.46,
+        1.41
+      ],
+      [
+        -0.26,
+        0.15
+      ],
+      [
+        3.27,
+        0.15
+      ],
+      [
+        -0.65,
+        -8.39
+      ],
+      [
+        -1.38,
+        2.91
+      ],
+      [
+        0.65,
+        3.2
+      ],
+      [
+        2.73,
+        0.56
+      ],
+      [
+        -1.73,
+        -10.26
+      ],
+      [
+        -0.01,
+        -0.57
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.935,
+      9.169,
+      346.868
+    ]
+  },
+  "simmonsVocational/Vocational wide upper right rail": {
+    "position": [
+      -694.401,
+      -899.656,
+      5.335
+    ],
+    "rmsPowerPx": 3.68,
+    "offsetsPx": [
+      [
+        -3.08,
+        2.58
+      ],
+      [
+        -0.04,
+        -0.18
+      ],
+      [
+        2.63,
+        5.07
+      ],
+      [
+        -0.18,
+        -7.05
+      ],
+      [
+        -2.79,
+        3.69
+      ],
+      [
+        0.78,
+        0.31
+      ],
+      [
+        3.8,
+        3.06
+      ],
+      [
+        -0.16,
+        -7.81
+      ],
+      [
+        1.45,
+        -1.98
+      ],
+      [
+        -0.04,
+        -7.69
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.358,
+      9.185,
+      346.862
+    ]
+  },
+  "simmonsVocational/Vocational wide upper head left": {
+    "position": [
+      -694.811,
+      -898.264,
+      7.015
+    ],
+    "rmsPowerPx": 3.15,
+    "offsetsPx": [
+      [
+        -3.93,
+        0.28
+      ],
+      [
+        3.2,
+        0.46
+      ],
+      [
+        1.84,
+        1.71
+      ],
+      [
+        1.1,
+        -6.74
+      ],
+      [
+        -2.66,
+        1.25
+      ],
+      [
+        1.42,
+        1.65
+      ],
+      [
+        1.46,
+        1.62
+      ],
+      [
+        0.4,
+        -7.02
+      ],
+      [
+        2.3,
+        1.85
+      ],
+      [
+        0.85,
+        -8.06
+      ],
+      [
+        -3.14,
+        0.27
+      ],
+      [
+        2.4,
+        1.44
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.907,
+      10.865,
+      346.816
+    ]
+  },
+  "simmonsVocational/Vocational wide upper head right": {
+    "position": [
+      -694.401,
+      -899.643,
+      7.003
+    ],
+    "rmsPowerPx": 2.97,
+    "offsetsPx": [
+      [
+        -2.37,
+        0.26
+      ],
+      [
+        2.22,
+        0.67
+      ],
+      [
+        1.28,
+        2.36
+      ],
+      [
+        0.47,
+        -7.46
+      ],
+      [
+        -3.29,
+        0.6
+      ],
+      [
+        1.91,
+        -0.52
+      ],
+      [
+        2.22,
+        3.02
+      ],
+      [
+        0.11,
+        -7.27
+      ],
+      [
+        -1.48,
+        -1.19
+      ],
+      [
+        1.5,
+        -0.07
+      ],
+      [
+        1.55,
+        2.77
+      ],
+      [
+        0.47,
+        -7.37
+      ],
+      [
+        -3.06,
+        0.78
+      ],
+      [
+        1.27,
+        3.01
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.345,
+      10.853,
+      346.858
+    ]
+  },
+  "simmonsVocational/Vocational wide upper first vertical": {
+    "position": [
+      -694.575,
+      -898.595,
+      6.935
+    ],
+    "rmsPowerPx": 3.03,
+    "offsetsPx": [
+      [
+        -0.25,
+        1.07
+      ],
+      [
+        0.25,
+        2.3
+      ],
+      [
+        -0.05,
+        -7.62
+      ],
+      [
+        0.78,
+        1.61
+      ],
+      [
+        0.95,
+        2.35
+      ],
+      [
+        0.41,
+        -7.23
+      ],
+      [
+        -0.78,
+        1.64
+      ],
+      [
+        -0.64,
+        -5.4
+      ],
+      [
+        1.43,
+        1.8
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.296,
+      10.785,
+      346.696
+    ]
+  },
+  "simmonsVocational/Vocational wide upper middle vertical": {
+    "position": [
+      -694.483,
+      -898.904,
+      6.923
+    ],
+    "rmsPowerPx": 3.1,
+    "offsetsPx": [
+      [
+        -0.29,
+        1.12
+      ],
+      [
+        0.71,
+        1.81
+      ],
+      [
+        -0.07,
+        -7.68
+      ],
+      [
+        -0.49,
+        2.19
+      ],
+      [
+        0.76,
+        2.4
+      ],
+      [
+        0.06,
+        -8.38
+      ],
+      [
+        0.23,
+        1.25
+      ],
+      [
+        0.75,
+        0.75
+      ],
+      [
+        -0.92,
+        -6.29
+      ],
+      [
+        1.1,
+        1.63
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.618,
+      10.774,
+      346.705
+    ]
+  },
+  "simmonsVocational/Vocational wide upper third vertical": {
+    "position": [
+      -694.392,
+      -899.21,
+      6.919
+    ],
+    "rmsPowerPx": 3.04,
+    "offsetsPx": [
+      [
+        -0.29,
+        1.4
+      ],
+      [
+        1.24,
+        2.3
+      ],
+      [
+        -0.41,
+        -7.63
+      ],
+      [
+        -0.61,
+        1.88
+      ],
+      [
+        0.99,
+        2.25
+      ],
+      [
+        -0.22,
+        -7.89
+      ],
+      [
+        0.09,
+        1.12
+      ],
+      [
+        0.75,
+        1.34
+      ],
+      [
+        -0.76,
+        -6.32
+      ],
+      [
+        0.8,
+        0.87
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.937,
+      10.769,
+      346.715
+    ]
+  },
+  "simmonsVocational/Vocational wide upper middle vertical high cross": {
+    "position": [
+      -694.417,
+      -898.834,
+      6.475
+    ],
+    "rmsPowerPx": 3.36,
+    "offsetsPx": [
+      [
+        -0.6,
+        3.21
+      ],
+      [
+        1.42,
+        -5.89
+      ],
+      [
+        0.0,
+        3.11
+      ],
+      [
+        1.4,
+        -6.58
+      ],
+      [
+        -1.13,
+        1.81
+      ],
+      [
+        0.49,
+        -6.44
+      ],
+      [
+        0.36,
+        3.13
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.572,
+      10.325,
+      346.62
+    ]
+  },
+  "simmonsVocational/Vocational wide upper middle vertical low cross": {
+    "position": [
+      -694.503,
+      -898.933,
+      5.931
+    ],
+    "rmsPowerPx": 3.32,
+    "offsetsPx": [
+      [
+        -1.52,
+        0.07
+      ],
+      [
+        0.58,
+        3.75
+      ],
+      [
+        -0.49,
+        -6.71
+      ],
+      [
+        -0.83,
+        -0.94
+      ],
+      [
+        1.72,
+        3.23
+      ],
+      [
+        -0.7,
+        -6.57
+      ],
+      [
+        0.21,
+        1.77
+      ],
+      [
+        -1.17,
+        -7.26
+      ],
+      [
+        1.35,
+        4.39
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.638,
+      9.781,
+      346.733
+    ]
+  },
+  "simmonsVocational/Vocational wide upper foot of key": {
+    "position": [
+      -694.632,
+      -898.959,
+      7.008
+    ],
+    "rmsPowerPx": 3.11,
+    "offsetsPx": [
+      [
+        -2.47,
+        0.38
+      ],
+      [
+        2.72,
+        -0.36
+      ],
+      [
+        1.89,
+        2.37
+      ],
+      [
+        0.77,
+        -7.01
+      ],
+      [
+        -3.36,
+        0.82
+      ],
+      [
+        2.37,
+        0.91
+      ],
+      [
+        1.58,
+        1.21
+      ],
+      [
+        0.68,
+        -8.34
+      ],
+      [
+        -3.14,
+        0.95
+      ],
+      [
+        2.82,
+        0.26
+      ],
+      [
+        1.01,
+        3.1
+      ],
+      [
+        0.91,
+        -7.74
+      ],
+      [
+        -3.08,
+        0.05
+      ],
+      [
+        2.07,
+        1.45
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      258.623,
+      10.858,
+      346.863
+    ]
+  },
+  "simmonsVocational/Vocational wide upper left of skew": {
+    "position": [
+      -694.876,
+      -898.201,
+      7.355
+    ],
+    "rmsPowerPx": 3.63,
+    "offsetsPx": [
+      [
+        -1.47,
+        0.94
+      ],
+      [
+        1.78,
+        3.15
+      ],
+      [
+        0.12,
+        -6.91
+      ],
+      [
+        1.55,
+        1.86
+      ],
+      [
+        -1.36,
+        -8.23
+      ],
+      [
+        0.47,
+        -7.3
+      ],
+      [
+        -0.78,
+        2.12
+      ],
+      [
+        1.27,
+        3.29
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.827,
+      11.205,
+      346.859
+    ]
+  },
+  "simmonsVocational/Vocational wide upper right of skew": {
+    "position": [
+      -694.379,
+      -899.733,
+      7.348
+    ],
+    "rmsPowerPx": 2.59,
+    "offsetsPx": [
+      [
+        -3.49,
+        -2.05
+      ],
+      [
+        3.31,
+        2.16
+      ],
+      [
+        1.26,
+        1.55
+      ],
+      [
+        1.57,
+        1.8
+      ],
+      [
+        0.14,
+        -6.34
+      ],
+      [
+        -1.72,
+        1.91
+      ],
+      [
+        1.86,
+        0.35
+      ],
+      [
+        2.16,
+        -0.19
+      ],
+      [
+        1.1,
+        -6.15
+      ],
+      [
+        -3.01,
+        0.39
+      ],
+      [
+        1.13,
+        1.1
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.438,
+      11.199,
+      346.865
+    ]
+  },
+  "simmonsVocational/Vocational wide upper left top of key": {
+    "position": [
+      -694.666,
+      -898.854,
+      7.417
+    ],
+    "rmsPowerPx": 3.61,
+    "offsetsPx": [
+      [
+        2.06,
+        3.15
+      ],
+      [
+        0.41,
+        -7.65
+      ],
+      [
+        1.63,
+        1.97
+      ],
+      [
+        0.75,
+        -6.99
+      ],
+      [
+        -3.48,
+        4.93
+      ],
+      [
+        2.5,
+        -0.58
+      ],
+      [
+        1.63,
+        0.11
+      ],
+      [
+        0.86,
+        -7.9
+      ],
+      [
+        -3.66,
+        0.35
+      ],
+      [
+        1.53,
+        2.64
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.513,
+      11.267,
+      346.863
+    ]
+  },
+  "simmonsVocational/Vocational wide upper right top of key": {
+    "position": [
+      -694.595,
+      -899.047,
+      7.425
+    ],
+    "rmsPowerPx": 3.2,
+    "offsetsPx": [
+      [
+        2.12,
+        2.55
+      ],
+      [
+        2.22,
+        -6.37
+      ],
+      [
+        1.01,
+        2.66
+      ],
+      [
+        0.31,
+        -6.32
+      ],
+      [
+        -3.36,
+        2.3
+      ],
+      [
+        2.87,
+        -0.15
+      ],
+      [
+        0.34,
+        0.13
+      ],
+      [
+        0.84,
+        -7.32
+      ],
+      [
+        -3.28,
+        1.66
+      ],
+      [
+        1.94,
+        1.78
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.718,
+      11.275,
+      346.856
+    ]
+  },
+  "simmonsVocational/Vocational wide upper joint in block": {
+    "position": [
+      -694.819,
+      -898.721,
+      4.141
+    ],
+    "rmsPowerPx": 1.07,
+    "offsetsPx": [
+      [
+        -0.15,
+        -2.05
+      ],
+      [
+        0.58,
+        1.36
+      ],
+      [
+        -1.26,
+        -0.14
+      ],
+      [
+        0.8,
+        0.7
+      ]
+    ],
+    "evaluations": 3,
+    "fitzroy": [
+      258.339,
+      7.991,
+      346.967
+    ]
+  },
+  "simmonsVocational/Vocational upper right frame at bottom left": {
+    "position": [
+      -694.307,
+      -900.058,
+      4.291
+    ],
+    "rmsPowerPx": 3.59,
+    "offsetsPx": [
+      [
+        0.07,
+        -0.52
+      ],
+      [
+        2.44,
+        2.59
+      ],
+      [
+        -1.52,
+        -8.67
+      ],
+      [
+        -1.16,
+        2.05
+      ],
+      [
+        -0.63,
+        1.62
+      ],
+      [
+        1.94,
+        2.02
+      ],
+      [
+        -0.77,
+        -8.56
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.769,
+      8.141,
+      346.898
+    ]
+  },
+  "simmonsVocational/Vocational upper right frame at bottom right": {
+    "position": [
+      -693.971,
+      -901.048,
+      4.315
+    ],
+    "rmsPowerPx": 3.62,
+    "offsetsPx": [
+      [
+        0.03,
+        -7.49
+      ],
+      [
+        -0.37,
+        3.16
+      ],
+      [
+        0.21,
+        2.18
+      ],
+      [
+        1.4,
+        2.66
+      ],
+      [
+        0.34,
+        -7.14
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.814,
+      8.166,
+      346.889
+    ]
+  },
+  "simmonsVocational/Vocational upper right sill top left": {
+    "position": [
+      -694.367,
+      -899.982,
+      4.289
+    ],
+    "rmsPowerPx": 3.39,
+    "offsetsPx": [
+      [
+        0.22,
+        -1.19
+      ],
+      [
+        1.68,
+        3.02
+      ],
+      [
+        -0.82,
+        -8.3
+      ],
+      [
+        -1.35,
+        1.75
+      ],
+      [
+        -0.41,
+        2.19
+      ],
+      [
+        2.02,
+        1.96
+      ],
+      [
+        -0.83,
+        -7.7
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.678,
+      8.14,
+      346.932
+    ]
+  },
+  "simmonsVocational/Vocational upper right sill top right": {
+    "position": [
+      -693.983,
+      -901.163,
+      4.303
+    ],
+    "rmsPowerPx": 3.56,
+    "offsetsPx": [
+      [
+        -0.23,
+        -7.21
+      ],
+      [
+        -0.65,
+        2.0
+      ],
+      [
+        -0.09,
+        2.02
+      ],
+      [
+        2.54,
+        4.07
+      ],
+      [
+        -0.33,
+        -6.54
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.919,
+      8.153,
+      346.936
+    ]
+  },
+  "simmonsVocational/Vocational upper right sill below at left": {
+    "position": [
+      -694.371,
+      -899.984,
+      4.169
+    ],
+    "rmsPowerPx": 3.88,
+    "offsetsPx": [
+      [
+        1.99,
+        1.69
+      ],
+      [
+        -0.82,
+        -8.91
+      ],
+      [
+        -1.2,
+        2.29
+      ],
+      [
+        -0.16,
+        1.9
+      ],
+      [
+        1.96,
+        1.81
+      ],
+      [
+        -0.98,
+        -8.68
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.679,
+      8.02,
+      346.936
+    ]
+  },
+  "simmonsVocational/Vocational upper right sill below at right": {
+    "position": [
+      -693.987,
+      -901.161,
+      4.184
+    ],
+    "rmsPowerPx": 3.72,
+    "offsetsPx": [
+      [
+        -0.3,
+        -7.69
+      ],
+      [
+        -0.64,
+        2.32
+      ],
+      [
+        -0.03,
+        2.05
+      ],
+      [
+        2.41,
+        3.78
+      ],
+      [
+        -0.15,
+        -6.99
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.916,
+      8.034,
+      346.939
+    ]
+  },
+  "simmonsVocational/Vocational upper right left rail": {
+    "position": [
+      -694.297,
+      -900.059,
+      5.315
+    ],
+    "rmsPowerPx": 4.6,
+    "offsetsPx": [
+      [
+        0.2,
+        2.43
+      ],
+      [
+        2.54,
+        1.97
+      ],
+      [
+        -0.65,
+        -9.4
+      ],
+      [
+        -1.04,
+        4.63
+      ],
+      [
+        -0.43,
+        0.38
+      ],
+      [
+        2.8,
+        -0.09
+      ],
+      [
+        -0.62,
+        -10.91
+      ],
+      [
+        -0.99,
+        5.5
+      ],
+      [
+        0.61,
+        0.54
+      ],
+      [
+        1.49,
+        -0.7
+      ],
+      [
+        -0.79,
+        -13.22
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.772,
+      9.165,
+      346.89
+    ]
+  },
+  "simmonsVocational/Vocational upper right right rail": {
+    "position": [
+      -693.948,
+      -901.028,
+      5.339
+    ],
+    "rmsPowerPx": 3.57,
+    "offsetsPx": [
+      [
+        0.76,
+        -5.86
+      ],
+      [
+        -1.65,
+        3.26
+      ],
+      [
+        -0.53,
+        0.57
+      ],
+      [
+        0.0,
+        3.54
+      ],
+      [
+        1.12,
+        -7.29
+      ],
+      [
+        -2.3,
+        4.27
+      ],
+      [
+        4.35,
+        -1.7
+      ],
+      [
+        2.09,
+        2.11
+      ],
+      [
+        0.75,
+        -7.67
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.803,
+      9.189,
+      346.86
+    ]
+  },
+  "simmonsVocational/Vocational upper right head left": {
+    "position": [
+      -694.274,
+      -900.031,
+      7.005
+    ],
+    "rmsPowerPx": 3.16,
+    "offsetsPx": [
+      [
+        1.92,
+        1.24
+      ],
+      [
+        2.4,
+        3.37
+      ],
+      [
+        0.08,
+        -7.43
+      ],
+      [
+        -3.57,
+        0.65
+      ],
+      [
+        2.13,
+        0.86
+      ],
+      [
+        2.08,
+        1.45
+      ],
+      [
+        -0.26,
+        -7.31
+      ],
+      [
+        -2.94,
+        0.89
+      ],
+      [
+        1.65,
+        0.7
+      ],
+      [
+        1.51,
+        0.64
+      ],
+      [
+        0.16,
+        -8.38
+      ],
+      [
+        -3.64,
+        0.63
+      ],
+      [
+        1.8,
+        1.05
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.753,
+      10.855,
+      346.859
+    ]
+  },
+  "simmonsVocational/Vocational upper right head right": {
+    "position": [
+      -693.943,
+      -901.036,
+      7.008
+    ],
+    "rmsPowerPx": 2.73,
+    "offsetsPx": [
+      [
+        -2.71,
+        0.58
+      ],
+      [
+        2.58,
+        0.16
+      ],
+      [
+        1.08,
+        2.25
+      ],
+      [
+        1.02,
+        -6.81
+      ],
+      [
+        -2.41,
+        -0.02
+      ],
+      [
+        1.89,
+        -0.58
+      ],
+      [
+        0.87,
+        1.83
+      ],
+      [
+        0.71,
+        -7.65
+      ],
+      [
+        -1.38,
+        1.46
+      ],
+      [
+        1.14,
+        1.58
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.812,
+      10.858,
+      346.858
+    ]
+  },
+  "simmonsVocational/Vocational upper right first vertical": {
+    "position": [
+      -694.02,
+      -900.34,
+      6.924
+    ],
+    "rmsPowerPx": 3.4,
+    "offsetsPx": [
+      [
+        -0.04,
+        2.24
+      ],
+      [
+        -0.06,
+        -7.66
+      ],
+      [
+        0.09,
+        1.83
+      ],
+      [
+        0.66,
+        1.83
+      ],
+      [
+        0.2,
+        -8.47
+      ],
+      [
+        0.24,
+        1.54
+      ],
+      [
+        0.33,
+        1.62
+      ],
+      [
+        0.96,
+        -7.07
+      ],
+      [
+        0.62,
+        3.02
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.127,
+      10.774,
+      346.714
+    ]
+  },
+  "simmonsVocational/Vocational upper right second vertical": {
+    "position": [
+      -693.92,
+      -900.611,
+      6.926
+    ],
+    "rmsPowerPx": 3.5,
+    "offsetsPx": [
+      [
+        0.35,
+        2.05
+      ],
+      [
+        1.26,
+        -8.02
+      ],
+      [
+        0.25,
+        1.57
+      ],
+      [
+        0.8,
+        2.52
+      ],
+      [
+        0.33,
+        -8.42
+      ],
+      [
+        -0.03,
+        1.9
+      ],
+      [
+        0.08,
+        1.89
+      ],
+      [
+        0.32,
+        -7.55
+      ],
+      [
+        -0.01,
+        2.33
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.415,
+      10.777,
+      346.704
+    ]
+  },
+  "simmonsVocational/Vocational upper right first vertical high cross": {
+    "position": [
+      -694.031,
+      -900.351,
+      6.413
+    ],
+    "rmsPowerPx": 3.38,
+    "offsetsPx": [
+      [
+        -0.0,
+        1.35
+      ],
+      [
+        0.02,
+        -7.52
+      ],
+      [
+        -0.43,
+        1.38
+      ],
+      [
+        1.11,
+        2.1
+      ],
+      [
+        0.09,
+        -8.21
+      ],
+      [
+        -0.22,
+        2.28
+      ],
+      [
+        1.3,
+        1.95
+      ],
+      [
+        -0.96,
+        -7.13
+      ],
+      [
+        0.91,
+        2.88
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.133,
+      10.264,
+      346.728
+    ]
+  },
+  "simmonsVocational/Vocational upper right first vertical low cross": {
+    "position": [
+      -694.042,
+      -900.363,
+      5.919
+    ],
+    "rmsPowerPx": 3.44,
+    "offsetsPx": [
+      [
+        0.16,
+        2.28
+      ],
+      [
+        -0.23,
+        -7.82
+      ],
+      [
+        -0.79,
+        2.4
+      ],
+      [
+        1.31,
+        1.42
+      ],
+      [
+        0.05,
+        -7.62
+      ],
+      [
+        -0.14,
+        1.73
+      ],
+      [
+        2.03,
+        0.86
+      ],
+      [
+        -1.65,
+        -7.32
+      ],
+      [
+        0.93,
+        3.62
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.141,
+      9.769,
+      346.742
+    ]
+  },
+  "simmonsVocational/Vocational upper right foot of key": {
+    "position": [
+      -694.132,
+      -900.559,
+      7.001
+    ],
+    "rmsPowerPx": 3.24,
+    "offsetsPx": [
+      [
+        2.75,
+        0.78
+      ],
+      [
+        -4.03,
+        1.91
+      ],
+      [
+        1.76,
+        -0.15
+      ],
+      [
+        1.28,
+        1.26
+      ],
+      [
+        1.32,
+        -8.81
+      ],
+      [
+        -3.51,
+        0.92
+      ],
+      [
+        3.11,
+        1.29
+      ],
+      [
+        1.53,
+        0.84
+      ],
+      [
+        1.39,
+        -8.98
+      ],
+      [
+        -2.32,
+        0.48
+      ],
+      [
+        1.3,
+        0.34
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.3,
+      10.852,
+      346.889
+    ]
+  },
+  "simmonsVocational/Vocational upper right left of skew": {
+    "position": [
+      -694.326,
+      -899.941,
+      7.338
+    ],
+    "rmsPowerPx": 3.48,
+    "offsetsPx": [
+      [
+        0.84,
+        1.59
+      ],
+      [
+        1.72,
+        2.5
+      ],
+      [
+        2.95,
+        1.22
+      ],
+      [
+        -0.41,
+        -9.25
+      ],
+      [
+        -3.64,
+        1.33
+      ],
+      [
+        1.88,
+        -0.38
+      ],
+      [
+        2.81,
+        1.24
+      ],
+      [
+        -0.18,
+        -9.16
+      ],
+      [
+        -4.48,
+        0.68
+      ],
+      [
+        1.29,
+        -0.23
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      259.652,
+      11.189,
+      346.88
+    ]
+  },
+  "simmonsVocational/Vocational upper right right of skew": {
+    "position": [
+      -693.913,
+      -901.121,
+      7.369
+    ],
+    "rmsPowerPx": 2.56,
+    "offsetsPx": [
+      [
+        1.83,
+        1.42
+      ],
+      [
+        0.93,
+        -3.5
+      ],
+      [
+        -2.55,
+        1.04
+      ],
+      [
+        0.54,
+        0.94
+      ],
+      [
+        0.23,
+        0.93
+      ],
+      [
+        0.79,
+        -7.57
+      ],
+      [
+        0.89,
+        2.27
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.901,
+      11.22,
+      346.856
+    ]
+  },
+  "simmonsVocational/Vocational upper right left top of key": {
+    "position": [
+      -694.165,
+      -900.447,
+      7.418
+    ],
+    "rmsPowerPx": 3.28,
+    "offsetsPx": [
+      [
+        2.23,
+        0.81
+      ],
+      [
+        1.71,
+        1.16
+      ],
+      [
+        1.21,
+        -7.9
+      ],
+      [
+        -4.53,
+        2.26
+      ],
+      [
+        2.2,
+        0.27
+      ],
+      [
+        1.94,
+        0.63
+      ],
+      [
+        1.5,
+        -7.72
+      ],
+      [
+        -4.21,
+        1.44
+      ],
+      [
+        1.54,
+        0.94
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.182,
+      11.269,
+      346.885
+    ]
+  },
+  "simmonsVocational/Vocational upper right right top of key": {
+    "position": [
+      -694.095,
+      -900.641,
+      7.425
+    ],
+    "rmsPowerPx": 2.9,
+    "offsetsPx": [
+      [
+        2.69,
+        0.73
+      ],
+      [
+        1.62,
+        0.74
+      ],
+      [
+        1.92,
+        -7.01
+      ],
+      [
+        -3.82,
+        1.58
+      ],
+      [
+        1.28,
+        0.51
+      ],
+      [
+        1.66,
+        1.08
+      ],
+      [
+        1.06,
+        -6.95
+      ],
+      [
+        -3.34,
+        1.19
+      ],
+      [
+        0.85,
+        1.36
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      260.389,
+      11.275,
+      346.879
+    ]
+  },
+  "simmonsVocational/Vocational upper right joint in block": {
+    "position": [
+      -694.1,
+      -900.507,
+      4.211
+    ],
+    "rmsPowerPx": 5.14,
+    "offsetsPx": [
+      [
+        -1.43,
+        -8.06
+      ],
+      [
+        0.41,
+        2.8
+      ],
+      [
+        -2.05,
+        2.69
+      ],
+      [
+        9.03,
+        2.79
+      ],
+      [
+        -1.97,
+        -9.17
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.26,
+      8.061,
+      346.842
+    ]
+  },
+  "simmonsVocational/Vocational upper right head of opening beyond": {
+    "position": [
+      -693.728,
+      -901.774,
+      6.997
+    ],
+    "rmsPowerPx": 3.01,
+    "offsetsPx": [
+      [
+        -2.84,
+        1.62
+      ],
+      [
+        1.39,
+        0.53
+      ],
+      [
+        2.48,
+        1.03
+      ],
+      [
+        0.36,
+        -7.16
+      ],
+      [
+        -1.43,
+        1.42
+      ],
+      [
+        1.26,
+        1.69
+      ],
+      [
+        2.02,
+        1.37
+      ],
+      [
+        -0.39,
+        -7.66
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.579,
+      10.847,
+      346.885
+    ]
+  },
+  "simmonsVocational/Vocational upper right sill of opening beyond": {
+    "position": [
+      -693.812,
+      -901.71,
+      4.285
+    ],
+    "rmsPowerPx": 3.49,
+    "offsetsPx": [
+      [
+        -2.32,
+        1.64
+      ],
+      [
+        1.4,
+        0.99
+      ],
+      [
+        2.27,
+        1.26
+      ],
+      [
+        -0.24,
+        -8.93
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.493,
+      8.135,
+      346.944
+    ]
+  },
+  "simmonsVocational/Vocational upper right rail of opening beyond": {
+    "position": [
+      -693.748,
+      -901.783,
+      5.322
+    ],
+    "rmsPowerPx": 4.97,
+    "offsetsPx": [
+      [
+        -1.16,
+        4.93
+      ],
+      [
+        0.27,
+        0.89
+      ],
+      [
+        3.4,
+        2.29
+      ],
+      [
+        0.65,
+        -9.92
+      ],
+      [
+        -0.33,
+        1.3
+      ],
+      [
+        0.86,
+        0.3
+      ],
+      [
+        -1.96,
+        -14.06
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      261.582,
+      9.173,
+      346.907
+    ]
+  },
+  "simmonsVocational/Vocational foot grass below first white jamb": {
+    "position": [
+      -695.266,
+      -897.157,
+      -3.678
+    ],
+    "rmsPowerPx": 3.47,
+    "offsetsPx": [
+      [
+        0.88,
+        6.12
+      ],
+      [
+        -2.59,
+        -3.28
+      ],
+      [
+        1.46,
+        -3.81
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      256.713,
+      0.173,
+      346.903
+    ]
+  },
+  "simmonsVocational/Vocational foot grass below first pale repair": {
+    "position": [
+      -695.193,
+      -897.705,
+      -3.713
+    ],
+    "rmsPowerPx": 4.74,
+    "offsetsPx": [
+      [
+        -2.17,
+        2.88
+      ],
+      [
+        7.24,
+        3.12
+      ],
+      [
+        -2.63,
+        -4.81
+      ],
+      [
+        -5.22,
+        -6.91
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      257.257,
+      0.137,
+      347.005
+    ]
+  },
+  "simmonsVocational/Vocational foot grass below second pale repair": {
+    "position": [
+      -694.88,
+      -898.729,
+      -3.731
+    ],
+    "rmsPowerPx": 3.63,
+    "offsetsPx": [
+      [
+        -1.2,
+        1.97
+      ],
+      [
+        3.96,
+        2.0
+      ],
+      [
+        -0.96,
+        -5.54
+      ],
+      [
+        -6.49,
+        -5.41
+      ],
+      [
+        -0.75,
+        1.75
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      258.328,
+      0.119,
+      347.027
+    ]
+  },
+  "simmonsVocational/Vocational foot grass below last repair": {
+    "position": [
+      -694.635,
+      -899.53,
+      -3.719
+    ],
+    "rmsPowerPx": 2.91,
+    "offsetsPx": [
+      [
+        2.84,
+        3.76
+      ],
+      [
+        -3.52,
+        -2.88
+      ],
+      [
+        -0.18,
+        -4.74
+      ],
+      [
+        -1.04,
+        1.13
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      259.165,
+      0.131,
+      347.046
+    ]
+  },
+  "simmonsVocational/Vocational foot grass at right jamb": {
+    "position": [
+      -694.125,
+      -900.841,
+      -3.768
+    ],
+    "rmsPowerPx": 3.14,
+    "offsetsPx": [
+      [
+        -0.2,
+        2.54
+      ],
+      [
+        1.66,
+        1.11
+      ],
+      [
+        -2.8,
+        -6.36
+      ],
+      [
+        0.18,
+        -5.29
+      ],
+      [
+        -0.69,
+        3.39
+      ]
+    ],
+    "evaluations": 5,
+    "fitzroy": [
+      260.57,
+      0.082,
+      346.97
+    ]
+  },
+  "simmonsVocational/Vocational foot foot of brick to right of sash": {
+    "position": [
+      -693.737,
+      -902.0,
+      -3.77
+    ],
+    "rmsPowerPx": 4.09,
+    "offsetsPx": [
+      [
+        1.75,
+        4.59
+      ],
+      [
+        -1.3,
+        -6.1
+      ],
+      [
+        0.72,
+        -6.33
+      ],
+      [
+        -1.88,
+        5.16
+      ]
+    ],
+    "evaluations": 4,
+    "fitzroy": [
+      261.792,
+      0.08,
+      346.964
+    ]
+  },
   "simmonsWell/Grey conduit cap": {
     "position": [
       -639.12,

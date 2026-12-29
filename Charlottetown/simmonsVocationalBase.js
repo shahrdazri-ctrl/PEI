@@ -45,11 +45,11 @@
  // The first section of the return ends under the projecting
  // stone pier. Keep its joint separate from the corner block.
  const right=254.969,dx=right-x-.292
- box(p,right-dx/2,(base-.148)/2,hi-.146,dx,base+.148,.292,faceTone,'faceBrick')
- box(p,right-dx/2,(cap+3.91)/2,hi-.146,dx,3.91-cap,.292,faceTone,'faceBrick')
+ box(p,right-dx/2,(base-.148)/2,hi-.146,dx,base+.148,.292,0x9f614e,'faceBrick')
+ box(p,right-dx/2,(cap+3.91)/2,hi-.146,dx,3.91-cap,.292,0x9f614e,'faceBrick')
  recordParcel(p,right-dx/2,hi-.146,dx,.292)
- box(p,right-dx/2,(cap+base)/2-.023,hi-.122,dx-.006,cap-base-.046,.352,0xbfad94,'cement')
- box(p,right-dx/2,cap-.025,hi-.12,dx-.006,.063,.342,0xc5b398,'cement').rotation.x=.123
+ box(p,right-dx/2,(cap+base)/2-.023,hi-.122,dx-.006,cap-base-.046,.352,vocationalStone(0xbfad94),'cement')
+ box(p,right-dx/2,cap-.025,hi-.12,dx-.006,.063,.342,vocationalStone(0xc5b398),'cement').rotation.x=.123
  box(p,(x-.053+right)/2,base+.003,hi+.052,right-x+.047,.012,.014,0x867461)
  // The lower lip of the sash is clear of the conduit. Its white
  // end turns upward toward a pair of angled fittings at the corner.

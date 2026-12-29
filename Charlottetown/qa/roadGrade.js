@@ -269,8 +269,18 @@ for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simm
  'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
  'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
  'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut','simmonsBoards','simmonsNotices','simmonsSwing','simmonsFabric','simmonsDeck','simmonsApproach','simmonsHoop','simmonsPendant','simmonsTub','simmonsChalk',
- 'simmonsCabin','simmonsOpenings','simmonsLean','simmonsLoop','simmonsVocationalBase'])
+ 'simmonsCabin','simmonsOpenings','simmonsLean','simmonsLoop','simmonsVocationalBase','simmonsVocationalBank','simmonsVocationalWest','simmonsVocationalLights','simmonsVocationalPier'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
+// Keep the white cellar sill clear of the slope. Check continuity
+// towards the stepped grade along the boards as well as the street.
+for(const [x,y] of [[254.94,.145],[257,.108],[259,.072],[261.19,.032]])
+ near(actual(x,346.922)-actual(end)+2.56,y,.006)
+for(let z=346.92;z<356.72;z+=.071){
+ for(let x=253.787;x<261.19;x+=.047){
+  near(actual(x,z),actual(x+.047,z),.021)
+  near(actual(x,z),actual(x,z+.047),.01)
+ }
+}
 // Exposed earth below the boards. Follow the incline from the shed
 // and check the two turns of the fence on the Grafton side.
 for(const [x,z,y] of [[244.34,321.55,-.051],[244.239,325.881,-.143],[244.226,328.536,-.046],

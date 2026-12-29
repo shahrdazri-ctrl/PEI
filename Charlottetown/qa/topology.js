@@ -1992,6 +1992,111 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(!meets(...axis(euston,x,z),.035))throw Error('Missing low obstruction by timber '+[x,z])
  console.log('Grafton timber supports, red rim, cream end and wall markings')
 }
+// The sashes must occupy holes through the wall. Compare the depth
+// of the first triangle at eye level, the upper and lower lights,
+// and the brick or projecting stone immediately alongside them.
+{
+ const bank='simmonsVocationalBank.js',pier='simmonsVocationalPier.js'
+ const west='simmonsVocationalWest.js',lamps='simmonsVocationalLights.js'
+ const local=euston.matrixWorld.clone().invert(),checks=[],found=new Set()
+ const mat=new T.Matrix4(),point=new T.Vector3(),bounds=new T.Box3()
+ const front=(x,y,z,material,file=bank)=>{
+  const ray=new T.Ray(new T.Vector3(x,y,348),new T.Vector3(0,0,-1))
+  checks.push({ray,depth:348-z,file,material,near:Infinity})
+ }
+ const side=(z,y,x,material)=>{
+  const ray=new T.Ray(new T.Vector3(253,y,z),new T.Vector3(1,0,0))
+  checks.push({ray,depth:x-253,file:west,material,near:Infinity})
+ }
+ for(const u of [257.152,257.809,258.534,259.479,260.284]){
+  for(const y of [.936,1.416,1.828,2.2])front(u,y,346.872,'displayGlass')
+ }
+ for(const u of [256.732,257.394,258.217,259.584,260.256]){
+  for(const y of [4.48,5.339,5.826,6.3])front(u,y,346.788,'displayGlass')
+ }
+ for(const u of [256.754,258.494,260.277]){
+  for(const y of [8.371,9.416,10.022,10.488])front(u,y,346.738,'displayGlass')
+ }
+ for(const u of [256.242,260.98]){
+  for(const y of [1.31,3.584,5.841,9.431])front(u,y,346.917,'faceBrick')
+ }
+ for(const u of [257.72,259.568])front(u,9.512,346.917,'faceBrick')
+ front(255.458,11.956,347.0805,'cement',pier)
+ front(255.458,5.545,347.028,'cement',pier)
+ front(255.458,1.235,347.106,'cement',pier)
+ for(const z of [337.31,338.306,339.708,340.642,341.346,342.658,343.109,344.33,345.306]){
+  for(const y of [4.456,5.428,5.812,6.286,8.364,9.426,10.034,10.527])side(z,y,253.95,'displayGlass')
+ }
+ for(const z of [336.174,338.939,343.839,346.34]){
+  for(const y of [4.728,8.736,10.145])side(z,y,253.782,'faceBrick')
+ }
+ let lites=0,discs=0,shades=0
+ root.traverse(o=>{
+  const {modelFile:file,geo,m,c}=o.userData
+  if(!geo||![bank,pier,west,lamps].includes(file))return
+  found.add(file)
+  mat.multiplyMatrices(local,o.matrixWorld)
+  const a=geo.attributes.position,ix=geo.index,points=[]
+  bounds.makeEmpty()
+  for(let i=0;i<a.count;i++){
+   const v=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(mat)
+   v.y-=1.2
+   if(!Number.isFinite(v.x+v.y+v.z))throw Error('Bad coordinate on '+file)
+   points.push(v)
+   bounds.expandByPoint(v)
+  }
+  if(m==='displayGlass')lites++
+  if(file===lamps&&c===0xfff9e6){
+   const v=bounds.getCenter(new T.Vector3())
+   const upper=v.y>4.2
+   if(v.distanceTo(upper?new T.Vector3(253.668,4.345,346.782):new T.Vector3(253.661,3.99,346.802))>.004)
+    throw Error('Vocational Wing light end '+v.toArray())
+   discs++
+  }
+  if(file===bank&&c===0xb7b9af)shades++
+  for(const s of checks){
+   if(!s.ray.intersectsBox(bounds))continue
+   for(let i=0;i<(ix?ix.count:a.count);i+=3){
+    const v=j=>points[ix?ix.getX(i+j):i+j]
+    if(s.ray.intersectTriangle(v(0),v(1),v(2),false,point)){
+     const t=s.ray.origin.distanceTo(point)
+     if(t<s.near){
+      s.near=t
+      s.hit=file
+      s.m=m
+     }
+    }
+   }
+  }
+ })
+ if(found.size!==4||lites!==62||discs!==2||shades<196)
+  throw Error('Check Vocational Wing features '+[...found,lites,discs,shades])
+ for(const s of checks){
+  if(Math.abs(s.depth-s.near)>.002||s.m!==s.material||s.hit!==s.file)
+   throw Error('Vocational Wing at '+s.ray.origin.toArray()+' expected '+[s.file,s.material,s.depth]+' hit '+[s.hit,s.m,s.near])
+ }
+ let steps=0
+ for(let i=0;i<=176;i++){
+  const x=254.177+.039*i
+  if(!meets(...axis(euston,x,346.814),.038))throw Error('Through front wall at '+x)
+  for(const z of [347.483,347.72,348.04,348.45]){
+   const pt=axis(euston,x,z)
+   if(meets(...pt)||!canVisit(...pt))throw Error('Blocked outside Vocational Wing '+[x,z])
+   steps++
+  }
+ }
+ for(const x of [254.22,255.434,256.763,258.581,260.921]){
+  let prev
+  for(let i=0;i<=234;i++){
+   const z=347.473+.051*i,pt=axis(euston,x,z)
+   const y=terrain.at(...pt)+localBank(...pt)
+   if(meets(...pt)||!canVisit(...pt)||Math.abs(y-prev)>.188)throw Error('Approach to Vocational Wing '+[x,z,y,prev])
+   prev=y
+   steps++
+  }
+ }
+ console.log('Vocational Wing',lites,'glass planes',shades,'slats',checks.length,'rays and',steps,'clear foot positions')
+}
 // Cross the threshold at three offsets and turn both ways under
 // the single pitch. Ray tests use the actual boards in the scene.
 {

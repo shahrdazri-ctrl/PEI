@@ -1095,6 +1095,37 @@ with sync_playwright() as pw:
         print('Timber addition walk and four blocked approaches', result,flush=True)
         assert len(result[0])==9 and max(result[0])<.023
         assert len(result[1])==4 and all(251.29<x<251.726 for x in result[1])
+    if 'vocational' in args.test or 'walk' in args.test:
+        # Leave the Grafton sidewalk at the end fence. Cross the
+        # entire opening in both directions and walk back downhill.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const pt=(u,v)=>[-445.95+c*u+s*v,544.9-s*u+c*v]
+          const runs=[],stops=[]
+          for(const v of [347.48,347.826,348.24]){
+            for(const [l,r] of [[254.22,260.921],[260.921,254.22]]){
+              st.lookAt(...pt(l,359.101),245)
+              let worst=0
+              for(const [u,z] of [[l,v],[r,v],[r,359.101],[l,359.101]]){
+                const [X,Z]=pt(u,z),a=st.status()
+                st.checkMove(a.z-Z,X-a.x)
+                const b=st.status()
+                worst=Math.max(worst,Math.hypot(b.x-X,b.z-Z))
+              }
+              runs.push(worst)
+            }
+          }
+          for(const u of [254.368,255.451,257.805,258.679,260.214]){
+            const [x,z]=pt(u,347.792),[X,Z]=pt(u,346.77)
+            st.lookAt(x,z,245)
+            st.checkMove(z-Z,X-x)
+            const a=st.status()
+            stops.push(s*(a.x+445.95)+c*(a.z-544.9))
+          }
+          return [runs,stops]""")
+        print('Grafton sidewalk to the Vocational Wing and back',result,flush=True)
+        assert len(result[0])==6 and max(result[0])<.023
+        assert len(result[1])==5 and all(347.23<z<347.645 for z in result[1])
+        assert result[1][1]>347.423
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],
