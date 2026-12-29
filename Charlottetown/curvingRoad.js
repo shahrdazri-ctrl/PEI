@@ -34,7 +34,7 @@ function curvingRoad(p,cuts,tone=0xb3a49d,h=.031,fray=[true,true],interruptions=
  }
  // Sloped lips for asphalt drives. Points at every panel edge keep the
  // paving flush with the street as its crown and width change.
- const walk=(i,a,b,width,drives=[],gaps=[],max=.116,panel=1.499)=>{
+ const walk=(i,a,b,width,drives=[],gaps=[],max=.116,panel=1.499,joints=null)=>{
   let dir=i===1?1:-1,n=Math.ceil((b-a)/panel),len=(b-a)/n
   function slice(x){
    let inner=interp(x,i+1),outer=inner+dir*(typeof width==='function'?width(x):width)
@@ -42,11 +42,17 @@ function curvingRoad(p,cuts,tone=0xb3a49d,h=.031,fray=[true,true],interruptions=
    for(let [l,u] of drives)y=Math.min(y,.047+(max-.047)*Math.max(l-x,0,x-u)/1.37)
    return [[x,y,inner-dir*.011],[x,.059+y*.597,outer]]
   }
+  // Measured joints can be skewed. Replace only their two adjoining
+  // edges, keeping the panel count and the random sequence unchanged.
+  const ends=(j,x,delta)=>{
+   const pair=joints?.[j]
+   return pair?[slice(pair[0]+delta)[0],slice(pair[1]+delta)[1]]:slice(x)
+  }
   let low=P=>[P[0],.003,P[2]]
   for(let j=0;j<n;j++){
    let x=a+j*len,u=x+len-.012
    if(gaps.some(([s,e])=>(x+u)*.5>s&&(x+u)*.5<e))continue
-   let [v1,v2]=slice(x),[v3,v4]=slice(u)
+   let [v1,v2]=ends(j,x,0),[v3,v4]=ends(j+1,u,-.012)
    let quad=[v1,v2,v4,v3]
    face(p,quad,pick([0xddcebd,0xdfd0bb,0xd9cdbe,0xe5dbce,0xd9cdb7]),'cement')
    for(let k=0;k<4;k++){

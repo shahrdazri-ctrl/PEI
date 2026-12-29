@@ -4,7 +4,14 @@
 
 The 29,958,726-byte standalone SHA-256 is `f9af36ce34ad5c65e90b947d2e7a85c9f18731652264716fcb8c7cd689c1a974`. The network covers 6.456 km on 22 streets, excluding the 90 m roadwork on Edward. The bake includes 3,812 cells, 17,595,535 vertex samples and 637 probes. The register covers 727 location files, 931 named street views and 52,682 records. All 3.22.0 direct links and model views remain in the register.
 
-Start at the [path to the lower entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=315.4&pitch=5.03&fov=51.75) east of West Wing. Use the concrete joints, the corner of the timber fence and the brick sill under the bridge to separate the sidewalk grade from the building datum. The lower path and play yard are still outside the release.
+## Lower entrance on Grafton
+
+The [study build](README.md) adds [the two pours](simmonsLower.js) between the [round grate](graftonWest.js) and the recessed doors. In Places, paste `#sv=FhUciymOJuDeyF9zhVIFGw,323.99,-4.51,15.035` and compare the [lower landing](https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=323.99&pitch=-4.51&fov=25.58). Follow the centre cut up over the rise and down to the wide part of the path.
+
+Use `python3 qa/lower_path.py` to compare the terrain and project both edges and the saw cut back into 12 Street View directions. The [six-station study](measurements/simmonsLower.json) includes 343 observations of 25 fixed points and a further 212 edge samples. Six more observations of the landing shoulder share one station. The model places that corner at Z 327.36 using the visible end of the flare. The grass obscures the joins. The intervals between the distant saw cuts are estimates from the closer ones. The road test now walks five lines over the profile and checks the asphalt in both directions past the play yard.
+
+Next, follow the retaining wall east from the sloped end at 231.77, 323.45. The glazed entrance, stair behind the wall, timber fence, marked maple and play yard are outside the current study. Rebuild the lighting before exporting the next standalone.
+
 
 [Download 3.22.0](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html) · [Yard starts](https://github.com/shahrdazri-ctrl/PEI/commit/34fb0741aa057c4c75edba335216e0a14b926c34) · [Signals](https://github.com/shahrdazri-ctrl/PEI/commit/876d719f805af33e6a844ca8eca47a16d645870f) · [Road](https://github.com/shahrdazri-ctrl/PEI/commit/56332793774f89e40078c938a5abd7865a01c269) · [Arches](https://github.com/shahrdazri-ctrl/PEI/commit/3b9e1ac4a8da6ff28c4d384ba7c033437790f0b9) · [Crossing](https://github.com/shahrdazri-ctrl/PEI/commit/fd699a37dbbdf3fe7290a51a971091857f9f3803) · [Childcare](https://github.com/shahrdazri-ctrl/PEI/commit/cd751aae007b673edb286a699fa90c6823bb41bd) · [Shipping](https://github.com/shahrdazri-ctrl/PEI/commit/8b49487d73f60f7e4d73657de28a70ce8d50b61f) · [Previous viewer](https://github.com/shahrdazri-ctrl/PEI/raw/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc/Charlottetown/Charlottetown.html)
 

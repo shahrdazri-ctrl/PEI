@@ -74,6 +74,27 @@ def campus_drop(u,v):
         if 162<u<213 and 253<v<291:
             flat=ramp((u-162)/18)*(1-ramp((u-193)/20))*ramp((v-253)/12)*(1-ramp((v-279)/12))
             lawn+=flat*(2.56+.0112351*(302.974-max(188.12,u))-4.004-lawn)
+    if 223.6<u<266 and 306<v<361.43:
+        # Path east of West Wing. Preserve the opposite sign of drop.
+        def bend(delta,w):
+            return max(0,delta)+max(0,w-abs(delta))**2/(4*w)
+        side=u-241.56+.254*ramp((v-328)/21)+.149*ramp((v-350)/7)
+        w=1.311-.086*ramp((v-351)/5.7)+.615*(1-ramp((v-326.63)/.73))
+        high=1-ramp((-side-w-.05)/(.72+5.6*ramp((v-320)/13)))
+        edge=ramp((u-223.6)/3.8)*(1-ramp((u-253.5)/12.5))*ramp((v-306)/10)*(1-ramp((v-359)/2.43))
+        grass=2.318-.006*(v-330)-1.678*ramp((v-347.2)/11.93)
+        shoulder=high+(1-high)*ramp((u-231.95)/7.7)
+        bank=(.231+.178*ramp((v-327)/5))*(1-ramp((v-343)/7.9))*ramp((v-321)/5)*ramp((side-w-.04)/1.39)
+        path=-.177-.136*ramp((v-320.6)/6.3)+.04881*bend(v-328.773,1.57)-.09116*bend(v-351.438,1.33)
+        fall=-.012*ramp((v-321)/6)+.0264*ramp((v-333)/16)+.0157*ramp((v-349)/8)
+        lateral=min(1,max(-1,side/w))
+        apron=path-fall*lateral+.0057*(1-abs(lateral))-.101+bank
+        yard=.12-.02*(u-251)+.128*ramp((v-342)/8)-.32*ramp((v-353)/6.3)-.368*(1-ramp((v-327)/11))
+        hollow=grass+(apron-grass)*shoulder
+        hollow+=(yard-hollow)*ramp((u-244.23)/6.84)
+        kerb=2.35-.014*(u-160)-.0138*(u-175)-.007*(v-365)-.18*(1-ramp((u-224)/36))
+        hollow+=(kerb+.089-hollow)*ramp((v-356.2)/2.84)
+        lawn+=edge*(2.56+.0112351*(302.974-u)-hollow-lawn)
     if 153.58<u<178 and 253<v<284:
         shelf=ramp((u-153.58)/6.655)*(1-ramp((u-165)/6.8))*ramp((v-259.8)/5.28)*(1-ramp((v-274)/10))
         bed=3.202-.0147*(v-266)+.018*max(-2.26,u-162.72)+.033*max(0,160.46-u)+(.025+.076*ramp((v-268.39)/1.15))*ramp((u-162.55)/1.181)+.095*ramp((v-268.35)/2.46)*ramp((u-162.08)/.92)

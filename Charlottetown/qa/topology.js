@@ -1519,7 +1519,7 @@ for(let x=195.5;x<=201.07;x+=.086){
 }
 // Walk past the truck sign, the steps and the Route 2 posts. The
 // metal channels and trunks should stop a walk across the bank.
-for(let x=184;x<=227;x+=.093){
+for(let x=184;x<=253.51;x+=.093){
  const j=graftonWestCuts.findIndex(a=>a[0]>x)
  const [a,l]=graftonWestCuts[j-1],[b,r]=graftonWestCuts[j]
  const z=l+(r-l)*(x-a)/(b-a)
@@ -1533,6 +1533,26 @@ for(let x=184;x<=227;x+=.093){
 for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35],[185.46,350.44],
  [193.08,350.49],[199.89,350.69],[206.63,350.68],[217.68,350.85],[168.08,346.15],[168.35,334.98]])
  if(!meets(...axis(euston,x,z)))throw Error('Missing post or tree on campus lawn '+[x,z])
+// Stay inside the concrete, from the narrow slabs above the grate
+// across the crest to both leaves of the recessed door. Test actual
+// foot height at the shoulder where the landing suddenly widens.
+for(const lateral of [-.81,-.446,0,.446,.81]){
+ let last,peak=-Infinity,dip=Infinity
+ for(let z=359.54;z>=320.973;z-=.023){
+  const u=terrain.lowerAxis(z)+lateral
+  const pt=axis(euston,u,z)
+  const y=terrain.at(...pt)+Math.max(.094,localBank(...pt))-terrain.floor('simmonsLower.js')-1.2
+  if(!canVisit(...pt)||meets(...pt)||Math.abs(y-last)>.069)
+   throw Error('West Wing lower approach '+[u,z,y,last])
+  if(z<=358.948&&Math.abs(y-terrain.lowerWalk(u,z))>.001)
+   throw Error('West Wing lower walk height '+[u,z,y])
+  peak=Math.max(peak,y)
+  dip=Math.min(dip,y)
+  last=y
+ }
+ if(peak<.735||dip>-.297||Math.abs(last+.172)>.018)
+  throw Error('West Wing lower profile '+[lateral,peak,dip,last])
+}
 // Grafton steps into West Wing. Climb the two flights (10 + 4) and
 // the three risers at the doorway on both sides of the middle rail.
 for(let dx of [-.858,-.522,.522,.858]){
