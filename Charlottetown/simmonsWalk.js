@@ -173,6 +173,13 @@ const simmonsWalkAxis=x=>306.812+.01445*(x-166)
    const z=mid(x)+s*range(1.748,6.912)
    if(edge(x,z)>.047)litter(x,z,turf(x,z)+.009)
   }
+  // A strip of curled leaves has collected in the shallow hollow
+  // along the path below the gate tree. Stay clear of the pad.
+  for(let j=0;j<1304;j++){
+   const x=range(166.053,175.106)
+   const z=mid(x)-1.891-1.992*r()**1.689
+   if(edge(x,z)>.049)litter(x,z,turf(x,z)+range(.009,.019))
+  }
   // Piles caught against the fence, especially below the tree.
   for(let j=0;j<646;j++){
    const s=j%4===1?1:-1

@@ -126,6 +126,12 @@ export function createRoadGrade(profile){
    lawn-=pads*(.256*(1-ramp((Math.abs(v-326.74)-1.04)/7.96))+.078*(1-ramp((Math.abs(v-286.96)-1.04)/6.94)))
    lawn-=.063*(1-ramp(Math.abs(u-175.98)/6.83))*(1-ramp(Math.abs(v-269.07)/6))
   }
+  // Low rises at the two exposed root flares on the hall lawn.
+  // Leave the gate, light bases and west sidewalk at survey height.
+  if(u>165.4&&u<173&&v>284&&v<302.4){
+   lawn+=.142*(1-ramp(Math.hypot(u-169.435,v-299.05)/3.27))
+   lawn+=.119*(1-ramp(Math.hypot(u-168.641,v-287.953)/3.12))
+  }
   // Kent rises from the ends of the accessible stalls to the
   // sidewalk. Match both yellow separators without moving the lane.
   if(v>250&&v<266&&u>173&&u<244)
@@ -340,6 +346,10 @@ export function createRoadGrade(profile){
     float pads=1.-smoothstep(1.36,8.2,abs(u-171.64));
     lawn-=pads*(.256*(1.-smoothstep(1.04,9.,abs(v-326.74)))+.078*(1.-smoothstep(1.04,7.98,abs(v-286.96))));
     lawn-=.063*(1.-smoothstep(0.,6.83,abs(u-175.98)))*(1.-smoothstep(0.,6.,abs(v-269.07)));
+   }
+   if(u>165.4&&u<173.&&v>284.&&v<302.4){
+    lawn+=.142*(1.-smoothstep(0.,3.27,length(vec2(u-169.435,v-299.05))));
+    lawn+=.119*(1.-smoothstep(0.,3.12,length(vec2(u-168.641,v-287.953))));
    }
    if(v>250.&&v<266.&&u>173.&&u<244.)
     lawn+=(.162+.079*smoothstep(208.,222.,u))*smoothstep(173.,182.,u)*(1.-smoothstep(225.,244.,u))*smoothstep(250.,255.2,v)*(1.-smoothstep(257.,266.,v));

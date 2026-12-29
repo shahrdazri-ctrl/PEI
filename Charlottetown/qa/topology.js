@@ -941,6 +941,70 @@ for(let x=163;x<166.28;x+=.05){
  console.log('Checked seven lawn lights and',tips,'garden sprays')
 }
 
+// Only the trunks obstruct a person on the grass. The long
+// horizontal branches do not close the gate and the gap by the
+// northern lamp stays clear, including on the downhill approach.
+{
+ const at=(x,z)=>axis(euston,x,z)
+ for(const [x,z,r] of [[169.435,299.05,.435],[168.641,287.953,.368]]){
+  if(!meets(...at(x,z),r))throw Error('Missing tree on the lawn')
+  for(let a=0;a<2*Math.PI;a+=.063){
+   if(meets(...at(x+1.15*Math.cos(a),z+1.15*Math.sin(a)),.322))
+    throw Error('Branch blocks walk around tree')
+  }
+  let count=0
+  const [u,w]=at(x,z)
+  for(const [q] of twigs){
+   if(Math.abs(q.x-u)>2||Math.abs(q.z-w)>2)continue
+   if(q.y<2.08)throw Error('Low foliage by the tree trunk')
+   count++
+  }
+  if(count<50)throw Error('Missing foliage at the hall')
+ }
+ for(let z=282;z<305;z+=.037){
+  if(meets(...at(170.34,z),.322))throw Error('Lost walk between lamp and trees')
+  if(meets(...at(162.37,z),.322)&&z<299)throw Error('Lost sidewalk along Weymouth')
+ }
+}
+
+// The white globe shows through the low arm when viewed from the
+// south. Keep even the small twigs and bark clear of the lamp cage.
+{
+ const datum=terrain.floor('simmonsWalk.js')+1.2
+ const [x,z]=axis(euston,171.649,304.215)
+ const centre=new T.Vector3(x,8.451+datum,z)
+ const line=new T.Line3(),point=new T.Vector3()
+ let leaf=Infinity,bark=Infinity
+ for(const [a,d,w] of twigs){
+  if(Math.abs(a.x-x)>3||Math.abs(a.z-z)>3)continue
+  line.start.copy(a)
+  line.end.addVectors(a,d)
+  for(const v of [line.start,line.end])v.y+=terrain.at(v.x,v.z)
+  line.closestPointToPoint(centre,true,point)
+  leaf=Math.min(leaf,point.distanceTo(centre)-w*.5)
+ }
+ const face=new T.Triangle()
+ root.updateMatrixWorld(true)
+ root.traverse(o=>{
+  if(o.userData?.modelFile!=='simmonsTrees.js'||o.userData.m!=='bark')return
+  const g=o.userData.geo
+  const at=(v,i)=>{
+   v.fromBufferAttribute(g.attributes.position,g.index.getX(i)).applyMatrix4(o.matrixWorld)
+   v.y+=terrain.at(v.x,v.z)
+  }
+  for(let i=0;i<g.index.count;i+=3){
+   at(face.a,i)
+   if(Math.abs(face.a.x-x)>4||Math.abs(face.a.z-z)>4)continue
+   at(face.b,i+1)
+   at(face.c,i+2)
+   face.closestPointToPoint(centre,point)
+   bark=Math.min(bark,point.distanceTo(centre))
+  }
+ })
+ if(!(leaf>.282&&leaf<2&&bark>.282&&bark<2))throw Error('Branches around the first globe '+[leaf,bark])
+ console.log('Minimum clearance at the north globe',Math.min(leaf,bark)-.282)
+}
+
 // The first two pairs of windows are clear of the old Kent block.
 // Trace both wall lines and the exposed short returns from the lawn.
 for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){
