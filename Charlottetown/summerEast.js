@@ -49,25 +49,78 @@
  for(let u of [-1.201,1.366])chimneypot(q,u,9.744,u<0?-12.893:-3.097,.497,2.284,0x985a47)
  meterRail(back,-6.239,1.896,2,6.434)
  for(let k of [-1,1])post(q,k*4.418,.205,.399,.053,1.411,white).rotation.z=pi*.454
- // Narrow pointed pickets, new wood beside the white-green siding.
- const f=group(128.664,0,5.094,0,p)
- for(let u of [.353,.779])box(f,6.546,u,0,13.09,.082,.067,0xcc9c65,'wood')
- for(let k=0;k<76;k++){
-  let u=k*.174,h=1.11+.013*Math.sin(k)
-  box(f,u,h*.512,-.047,.108,h-.128,.034,0xedc187,'wood')
-  box(f,u,h-.065,-.048,.078,.078,.032,0xdca971).rotation.z=pi*.25
+ // A short slope separates the cedar pickets from the curb. The last
+ // post stands back from the slab on Upper Prince by more than 2 m.
+ const soil=(x,z)=>{
+  const u=softstep(127.82,130.062,x)*(1-softstep(139.511,141.814,x))
+  const v=softstep(3.086,4.944,z)*(1-softstep(15.53,19.81,z))
+  return .012+u*v*(.207+.118*softstep(4.796,8.319,z)+.012*Math.cos(2.53*x+z))
  }
- for(let j=0;j<=8;j++)box(f,1.627*j,.573,.059,.085,1.156,.092,0xca9f6f,'wood')
+ gardenSurface(p,127.82,141.814,3.086,19.81,(x,z)=>[soil(x,z)],.214)
+ const f=group(128.664,0,5.094,.0157,p)
+ const length=10.619
+ for(let u of [.454,1.016])box(f,length*.5,u,.013,length,.074,.06,0xc69864,'wood')
+ const tan=[0xdab587,0xd8ad79,0xdebb8e,0xdcb482]
+ // The pointed heads are separated from the board by a narrow neck.
+ for(let k=0;k<69;k++){
+  const u=(k+.5)*length/69,h=1.31+.008*Math.sin(k*1.96),co=tan[(k*7+Math.floor(k*.53))%4]
+  box(f,u,(h+.135)*.5,-.031,.091,h-.491,.024,co,'wood')
+  box(f,u,h-.153,-.031,.057,.075,.024,co,'wood')
+  box(f,u,h-.101,-.031,.092,.064,.024,co,'wood')
+  for(let z of [-.043,-.019]){
+   face(f,[[u-.046,h-.073,z],[u-.02,h,z],[u+.02,h,z],[u+.046,h-.073,z]],co,'wood')
+  }
+ }
+ for(let j=0;j<=5;j++){
+  const x=length*j/5
+  box(f,x,.741,.063,.096,1.126,.097,0xc69d70,'wood')
+  box(f,x,1.299,.063,.089,.063,.091,0xd7b282,'wood')
+  box(f,x,1.334,.063,.054,.02,.056,0xe9c290)
+ }
+ recordParcel(f,length*.5,0,length,.134,false)
+ // Orange stakes with a white tie around the newly planted tree.
+ {
+  const state=seed
+  seed=75443
+  const u=135.632,z=9.295,y=soil(u,z)
+  const q=group(u,y,z,.087,p)
+  post(q,0,.713,0,.024,1.496,0x876145,'wood')
+  post(q,0,.003,0,.503,.043,0x825a3f,'mulch')
+  for(let x of [-.164,.164]){
+   box(q,x,.768,0,.037,1.559,.038,x<0?0xdcc895:0xb78457,'wood')
+   beam(q,[x,1.234,0],[0,1.256,.028],.017,white)
+   beam(q,[x,1.234,0],[0,1.268,-.037],.015,white)
+  }
+  for(let i=0;i<9;i++){
+   let a=2.4*i,h=1.096+i*.154,w=range(.206,.549),X=Math.sin(a)*w,Z=Math.cos(a)*w
+   const fork=[X*.65,h+.256,Z*.659],tip=[X,h+range(.536,.762),Z]
+   beam(q,[0,h-.21,0],fork,.012,0x89684f)
+   beam(q,fork,tip,.008,0x977154)
+   const r=q.localToWorld(v(...tip))
+   spray(r.x,r.y,r.z,.19,.198,.197,pick([0x8c7933,0x9f7739,0x798033]))
+  }
+  beam(q,[0,1.165,0],[0,2.618,0],.012,0x906345)
+  for(let [x,w] of [[139.289,8.16],[139.014,13.179],[138.869,16.406]]){
+   const h=soil(x,w)
+   onSite(p,x,w,(a,b)=>bush(a,b,.706,.781,0x566125,h))
+   for(let i=0;i<14;i++){
+    const a=2.4*i,d=range(.164,.637)
+    part(p,new T.IcosahedronGeometry(1,0),x+Math.sin(a)*d,h+range(.49,.773)-d*.207,w+Math.cos(a)*d,.07,.09,.082,pick([0x874a36,0x754832,0x925644]))
+   }
+  }
+  gardenFringe(p,[130.793,3.168],[139.266,3.201],.124,.101,547,[0x8c843d,0x66702d,0xaa9c54],soil)
+  seed=state
+ }
  privacyPanels(p,114.567,4.938,-.011,6.464,1.832,0xc09d74)
  privacyPanels(p,114.57,5.004,-1.58,13.856,1.815,0xc3a06c)
  for(let s of [0,1]){
   let u=114.599+s*5.984
   for(let j=0;j<7;j++)plant(p,u+range(-.329,.353),range(3.918,4.376),.267,range(.227,.547),0x717632)
  }
- for(let j=0;j<10;j++)plant(p,132.21+range(-1.157,1.863),6.151+range(-.559,.497),1.337,range(2.51,3.239),0x2e4b27)
+ for(let j=0;j<10;j++)plant(p,132.21+range(-1.157,1.863),6.882+range(-.387,.397),1.319,range(2.64,3.25),0x344523)
  for(let j=0;j<15;j++)plant(p,130.275+range(-.131,1.176),9.356+j*.435,.594,range(.462,1.364),pick([0x536721,0x394f25,0x586729]))
- borderPath(p,131.178,12.169,143.82,12.328,.907,0xcebbab)
- borderPath(p,133.762,12.214,133.839,21.912,.774,0xc5b39f)
+ pathSlope(p,131.178,12.169,143.82,12.328,.907,soil,'cement',0xcebbab,19)
+ pathSlope(p,133.762,12.214,133.839,21.912,.774,soil,'cement',0xc5b39f,15)
  const shed=frontage(p,118.413,21.93,4.938,5.641,2.861,.785,0xb99c79,true,0x605444,.18)
  door(shed,.292,.07,.11,0x87765d)
  grove(p,[[112.883,26.955,12.423,4.663,0x42522b],[118.056,27.29,8.445,3.371,0x34471f]])

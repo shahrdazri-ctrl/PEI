@@ -183,3 +183,23 @@ function mapleLitter(p,scatter){
  leaves.setIndex(idx);leaves.computeVertexNormals()
  part(p,leaves,0,0,0,1,1,1,white,'tuft')
 }
+// Cupped clumps with seed stems on sloping ground.
+function gardenHosta(p,x,z,w,tone,base){
+ const h=base(x,z),q=group(x,h,z,0,p)
+ for(let i=0;i<26;i++){
+  const a=i*2.4,d=range(.433,1.143)*w
+  const u=Math.cos(a),b=Math.sin(a),H=range(.329,.854)*w
+  const c=new T.Color(tone).multiplyScalar(range(.654,1.25)).getHex()
+  const k=(r,y,s=0)=>[u*d*r-b*s,H*y,b*d*r+u*s]
+  for(let s of [-1,1]){
+   const mid=.115*w*s
+   face(q,[k(0,-.06),k(.67,1.013),k(.588,.839,mid)],c)
+   face(q,[k(.67,1.013),k(1,.26),k(.855,.71,mid*.983),k(.588,.839,mid)],c)
+  }
+ }
+ for(let i=0;i<6;i++){
+  const u=range(-.169,.187),w=range(-.121,.142),h=range(.444,.783)
+  beam(q,[u*.457,-.041,w*.38],[u,h,w],.004,0x97775b)
+  beam(q,[u,h,w],[u+.035,h+.035,w],.008,0x84603c)
+ }
+}

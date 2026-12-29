@@ -70,7 +70,7 @@ function twinPylon(p,x,z,h,w,angle,layers,tone=0x242726,cap=0){
 }
 
 // Individual concrete flags follow the lowered lip at vehicle entrances.
-function drivewayPath(p,a,b,z,width,driveways=[],gaps=[],height=.117){
+function drivewayPath(p,a,b,z,width,driveways=[],gaps=[],height=.117,edges=null){
  let n=Math.ceil((b-a)/1.492),d=(b-a)/n
  const inner=z,outer=z+Math.sign(z)*width
  function lip(x){
@@ -86,7 +86,9 @@ function drivewayPath(p,a,b,z,width,driveways=[],gaps=[],height=.117){
   if(gaps.some(([s,e])=>(l+r)*.5>s&&(l+r)*.5<e))continue
   let yl=lip(l),yr=lip(r),tone=pick([0xd9cbbb,0xdccfbe,0xe2d8c6,0xe1d0ba,0xd9cdb7])
   let outerAt=y=>.063+y*.59
-  const slab=face(p,[[l,yl,inner],[l,outerAt(yl),outer],[r,outerAt(yr),outer],[r,yr,inner]],tone,'cement')
+  const [li,lo]=edges?edges(l,inner,outer):[inner,outer]
+  const [ri,ro]=edges?edges(r,inner,outer):[inner,outer]
+  const slab=face(p,[[l,yl,li],[l,outerAt(yl),lo],[r,outerAt(yr),ro],[r,yr,ri]],tone,'cement')
   // Clip each dropped crossing to the concrete that actually exists.
   // Bridge a 13 mm joint, but leave gaps and full-height sections alone.
   for(const [s,e] of driveways){
@@ -94,12 +96,13 @@ function drivewayPath(p,a,b,z,width,driveways=[],gaps=[],height=.117){
    if(high-low>.003)(slab.userData.driveways??=[]).push([low,high])
   }
   for(let j of [0,1]){
-   let w=j?outer:inner
-   face(p,[[l,.008,w],[l,j?outerAt(yl):yl,w],[r,j?outerAt(yr):yr,w],[r,.008,w]],0xb8ab98,'cement')
+   const w=j?lo:li,v=j?ro:ri
+   face(p,[[l,.008,w],[l,j?outerAt(yl):yl,w],[r,j?outerAt(yr):yr,v],[r,.008,v]],0xb8ab98,'cement')
   }
-  for(let [x,y] of [[l,yl],[r,yr]])face(p,[[x,.012,inner],[x,y,inner],[x,outerAt(y),outer],[x,.012,outer]],0x8b8279,'cement')
+  for(let [x,y,a,b] of [[l,yl,li,lo],[r,yr,ri,ro]])face(p,[[x,.012,a],[x,y,a],[x,outerAt(y),b],[x,.012,b]],0x8b8279,'cement')
+  if(edges)walkStrips.push([axis(p,l,(li+lo)*.5),axis(p,r,(ri+ro)*.5),Math.abs(ro-ri)])
  }
- walkStrips.push([axis(p,a,(inner+outer)*.5),axis(p,b,(inner+outer)*.5),width])
+ if(!edges)walkStrips.push([axis(p,a,(inner+outer)*.5),axis(p,b,(inner+outer)*.5),width])
 }
 function cycloneFence(p,x,z,theta,len,h=1.868){
  let f=group(x,0,z,theta,p)

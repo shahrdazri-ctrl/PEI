@@ -370,6 +370,110 @@ with sync_playwright() as pw:
             for moving,shift,up,dx,back,dz in samples:
                 assert moving and shift<.02 and 4.5<up<5.9 and back<-.32
                 assert max(abs(dx),abs(dz))<.03
+    if {'summerdrive','summerturn','drive','updrive'}.intersection(args.test):
+        # Two actual approaches from the pavers on Upper Prince, one
+        # clear of the stairs by the second green door and one facing it.
+        test=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+            return [-150.667,-149.062].map(x=>{
+              const X=283.12+c*x+s*3.186,Z=401.31-s*x+c*3.186
+              st.lookAt(X,Z,65.573)
+              st.enterCar()
+              const start=st.status()
+              for(let i=0;i<39;i++)st.step(.05,1,0,false)
+              const rise=st.status()
+              for(let i=0;i<45;i++)st.step(.05,1,0,false)
+              const end=st.status()
+              // Catch the pass through the travel lane before continuing
+              // across it. On the shorter line the rear bumper eventually
+              // reaches the real speed sign on the opposite sidewalk.
+              let back
+              for(let i=0;i<99;i++){
+                st.step(.05,-1,0,false)
+                if(!back&&st.status().z<Z-3.17)back=st.status()
+              }
+              const across=st.status()
+              st.exitCar()
+              return [x,start.driving,Math.hypot(start.x-X,start.z-Z),rise.z-Z,
+                end.z-Z,end.speed,back?.z-Z,back?.speed,across.z-Z,across.speed]
+            })""")
+        print('138 Upper Prince, apron to porch and reverse',test,flush=True)
+        for u,active,snap,distance,stop,v,back,speed,across,last in test:
+            assert active and snap<.02 and 7<distance<10
+            assert abs(stop-(16.91 if u<-150 else 12.95))<.29 and v==0
+            assert -3.46<back<-3.17 and speed<-3
+            if u>-150:
+                assert -6.6<across<-6.2 and last==0
+            else:
+                assert -5.2<across<-4.65 and last<-3
+    if {'summerturn','drive','summerdrive'}.intersection(args.test):
+        # Both sides of the sedan. Test the normal C key at the mouth,
+        # the uphill approach, the cedar gate and backing out onto Summer.
+        runs=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+          return [27.685,31.565].map(v=>{
+            const X=283.12-c*130+s*v,Z=401.31+s*130+c*v
+            st.lookAt(X,Z,155.573)
+            st.enterCar()
+            const start=st.status()
+            for(let i=0;i<30;i++)st.step(.05,1,0,false)
+            const halfway=st.status()
+            for(let i=0;i<24;i++)st.step(.05,1,0,false)
+            const gate=st.status()
+            for(let i=0;i<49;i++)st.step(.05,-1,0,false)
+            const end=st.status()
+            st.exitCar()
+            return [v,start.driving,Math.hypot(start.x-X,start.z-Z),X-halfway.x,halfway.speed,
+                    X-gate.x,gate.speed,end.x-gate.x,end.speed]
+          })""")
+        print('Summer drive, parked sedan, gate and reverse',runs,flush=True)
+        for lane,moving,shift,out,up,stop,speed,back,down in runs:
+            assert moving and shift<.02 and 4<out<5.7 and up>4.9
+            assert 6.53<stop<7.12 and speed==0 and back>5.65 and down<-3
+    if {'summerturn','drive'}.intersection(args.test):
+        # Start at the actual wheel position, without snapping to a
+        # route. Turn both ways from all four approaches at 20 fps.
+        turns=[
+            (-131.4,-15,65.573,-1,(-117,-114,-3.1,-.5)),
+            (-131.4,-15,65.573,1,(-149,-146,-3.1,-.5)),
+            (-128.8,13,245.573,-1,(-146,-143,-1.5,1.1)),
+            (-128.8,13,245.573,1,(-115,-111,-1.5,1.1)),
+            (-144,.49,335.573,-1,(-132,-129,-17,-14)),
+            (-144,.49,335.573,1,(-132,-129,15,18)),
+            (-116,-2.589,155.573,-1,(-131,-128,12,15)),
+            (-116,-2.589,155.573,1,(-131,-128,-20,-17)),
+            # Pass through the former extra pole in both directions.
+            (-131.422,-17,65.573,0,(-131.5,-131.3,9,10)),
+            (-131.422,10,245.573,0,(-131.5,-131.3,-17,-16)),
+            # Cross the apron into the Gospel Hall stalls.
+            (-130,-15.5,335.573,0,(-116,-114,-15.6,-15.4)),
+            (-130,-20,335.573,0,(-116,-114,-20.1,-19.9))]
+        runs=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+          return arg.map(([u,v,h,turn],j)=>{
+            const X=283.12+c*u+s*v,Z=401.31-s*u+c*v
+            const ticks=turn?[36,40,44]:[0]
+            // Intentionally cut too close to a parked car and a sign.
+            if(j===3||j===4)ticks.push(28)
+            return ticks.map(t=>{
+              st.lookAt(X,Z,h)
+              st.enterCar(true)
+              let low=Infinity
+              for(let i=0;i<(j<10?139:83);i++){
+                const steer=i>=t&&i<t+50?turn*.77:0
+                st.step(.05,st.status().speed<3.96?1:.027,steer,false)
+                if(i>24)low=Math.min(low,st.status().speed)
+              }
+              const end=st.status()
+              st.exitCar()
+              const dx=end.x-283.12,dz=end.z-401.31
+              return [end.driving,dx*c-dz*s,dx*s+dz*c,low]
+            })
+          })""",turns)
+        for j,((u,v,h,turn,bounds),trials) in enumerate(zip(turns,runs)):
+            if j in (3,4):
+                driving,x,z,low=trials.pop()
+                assert driving and low==0 and (-122<x<-120 and 1.7<z<2.7 if j==3 else -134<x<-132 and -7.2<z<-6.1)
+            for moving,x,z,low in trials:
+                assert moving and low>3 and bounds[0]<x<bounds[1] and bounds[2]<z<bounds[3],(j,x,z,low)
+        print('Summer at Upper Prince, 24 turns, two straight crossings, two parking entries, two contacts',flush=True)
     if 'service' in args.test or 'drive' in args.test:
         # The eastern track used to stop at the angled corner of the
         # first bin. Start in the cut and reverse out after contact.

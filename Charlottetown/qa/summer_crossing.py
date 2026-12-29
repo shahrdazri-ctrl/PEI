@@ -1,0 +1,151 @@
+"""Check the Summer/Upper Prince field points in their original camera views.
+
+The independent tiepoint report keeps the published camera positions. This
+second fit shares one small position and aim correction per panorama. The
+car roof camera changed height across the two runs and the grade here is
+only approximate. Never apply these nuisance parameters to other streets.
+"""
+from argparse import ArgumentParser
+from math import cos, sin
+from pathlib import Path
+import json
+import sys
+
+import numpy as np
+from scipy.optimize import least_squares
+
+root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from tiepoints import solve
+
+
+def refine(points, stations):
+    # Internally use Three (X, Z, Y) so the sign of image depth matches
+    # scene.js. The stored tiepoint convention is (X, -Z, Y).
+    grid = np.array([row[:2] + [2.55, 0., 0.] for row in stations])
+    observations, initial = [], []
+    for i, (name, rows) in enumerate(points.items()):
+        if len({r[0] for r in rows}) < 2:
+            raise ValueError('Only one station at ' + name)
+        if len({(r[0], r[1], r[4], r[5]) for r in rows}) != len(rows):
+            raise ValueError('Two observations in one frame at ' + name)
+        observations.extend([i, *r] for r in rows)
+        x, mz, y = solve(dict(stations=stations), rows)['position']
+        initial.extend([x, -mz, y])
+
+    site, camera, heading, left, top, zoom, pitch = np.array(observations).T
+    site = site.astype(int)
+    camera = camera.astype(int)
+    f = 264.63 * np.exp2(zoom - .4)
+    weight = (640/f)**.65
+    k = len(initial)
+    n = len(stations)
+    prior = 4 / np.array([.52, .52, .151, .67, .33])
+    centre = np.array([35., 35., 48., 13., 20.])
+    # Keep the local coordinate system tied to the published network.
+    # Weight longer lenses less during adjustment. Report unweighted
+    # residuals in the original 820 x 485 pixel notebook afterwards.
+    def projection(q):
+        delta = q[k:].reshape(n, 5)
+        X, Z, Y, H, P = (grid + delta)[camera].T
+        x, z, y = q[:k].reshape(-1, 3)[site].T
+        a, b = np.deg2rad(heading - 245 + H), np.deg2rad(pitch + P)
+        sa, ca = np.sin(a), np.cos(a)
+        sb, cb = np.sin(b), np.cos(b)
+        along = sa*(x-X) - ca*(z-Z)
+        across = ca*(x-X) + sa*(z-Z)
+        depth = cb*along + sb*(y-Y)
+        up = cb*(y-Y) - sb*along
+        return delta, sa, ca, sb, cb, along, across, depth, up
+
+    def residual(q, raw=False):
+        delta, _, _, _, _, _, across, depth, up = projection(q)
+        error = np.column_stack((410 + f*across/depth - left,
+                                 242.5 - f*up/depth - top))
+        if raw:
+            if np.min(depth) <= 0:
+                raise ValueError('Control point behind camera')
+            return error
+        return np.r_[(error*weight[:, None]).ravel(), (delta*prior).ravel(),
+                     delta.mean(axis=0)*centre]
+
+    def jacobian(q):
+        # A pick couples only its landmark and its camera. Differentiate
+        # the perspective divide directly instead of reprojecting every
+        # pick once for each unknown.
+        _, sa, ca, sb, cb, L, U, D, V = projection(q)
+        scale = f*weight/D
+        rows = 2*np.arange(len(site))
+        J = np.zeros((2*len(site)+5*n+5, k+5*n))
+        ax = -scale*cb*U/D
+        ay = scale*(sb+cb*V/D)
+        for j, (h, v) in enumerate(((ax*sa+scale*ca, ay*sa),
+                                     (-ax*ca+scale*sa, -ay*ca),
+                                     (-scale*sb*U/D, scale*(sb*V/D-cb)))):
+            J[rows, 3*site+j] = h
+            J[rows+1, 3*site+j] = v
+            J[rows, k+5*camera+j] = -h
+            J[rows+1, k+5*camera+j] = -v
+        J[rows, k+5*camera+3] = np.deg2rad(ax*U-scale*L)
+        J[rows+1, k+5*camera+3] = np.deg2rad(ay*U)
+        J[rows, k+5*camera+4] = np.deg2rad(-scale*U*V/D)
+        J[rows+1, k+5*camera+4] = np.deg2rad(scale*(D+V*V/D))
+        cols = np.arange(n*5)
+        J[len(rows)*2+cols, k+cols] = prior[cols%5]
+        J[-5+cols%5, k+cols] = centre[cols%5]/n
+        return J
+
+    fit = least_squares(residual, np.r_[initial, np.zeros(n*5)], jac=jacobian,
+                        loss='soft_l1', f_scale=3, max_nfev=65)
+    if not fit.success:
+        raise RuntimeError(fit.message)
+    offsets = residual(fit.x, raw=True)
+    return (fit.x[:k].reshape(-1, 3), fit.x[k:].reshape(n, 5),
+            [offsets[site == i] for i in range(len(points))])
+
+
+def local(positions):
+    x, z, y = positions.T
+    c, s = cos(-.01), sin(-.01)
+    return np.column_stack((c*(x-283.12)-s*(z-401.31), y,
+                            s*(x-283.12)+c*(z-401.31)))
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--list', action='store_true', help='Show each local X, Y, Z and per-axis pixel RMS')
+    args = parser.parse_args()
+    data = json.loads((root/'measurements/summerCrossing.json').read_text())
+    picks, stations = data['points'], data['stations']
+    xyz, offsets, residuals = refine(picks, stations)
+    coords = dict(zip(picks, local(xyz)))
+    rms = np.array([np.sqrt(np.mean(e**2)) for e in residuals])
+    errors = np.concatenate(residuals)
+    if args.list:
+        print('X Y Z (Upper Prince, m), per-axis RMS (px), count, landmark')
+        for (name, pos), e in zip(coords.items(), rms):
+            print('%8.3f %6.3f %7.3f  %4.2f %3d' % (*pos, e, len(picks[name])), name)
+        print('Panorama corrections in world X, Z, height, heading and pitch')
+        for row, delta in zip(stations, offsets):
+            print(row[2], delta.round(3))
+    overall = np.sqrt(np.mean(errors**2))
+    print(f'{len(stations)} stations, {len(picks)} points, {len(errors)} observations')
+    print(f'Per-axis RMS {overall:.2f}px, median landmark {np.median(rms):.2f}px, worst {np.max(rms):.2f}px')
+    # Absolute heights and the tops of trees are less certain than the
+    # separation between objects on the same side of the intersection.
+    assert len(stations) >= 11 and len(picks) >= 143 and len(errors) >= 1453
+    assert overall < 3.2 and np.max(rms) < 5 and np.median(rms) < 2.7
+    assert np.max(np.abs(offsets[:, :2])) < .75
+    for name, x, z in [('Crossing pole at base', -123.84, -5.79),
+                       ('Crossing west stop post foot', -132.826, -9.019),
+                       ('Crossing white fence corner post', -133.403, 4.078),
+                       ('Crossing hydrant head', -119.121, -7.313),
+                       ('Pickets last post at grass', -134.2, -8.61),
+                       ('Drive front hub facing lawn', -134.89, 29.0),
+                       ('Drive rear hub facing lawn', -137.57, 28.98),
+                       ('Gate top of arch above wreath', -139.178, 27.716)]:
+        assert np.linalg.norm(coords[name][[0, 2]] - [x, z]) < .19, name
+
+
+if __name__ == '__main__':
+    main()

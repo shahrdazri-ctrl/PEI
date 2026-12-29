@@ -3,52 +3,61 @@
 // The narrow unmarked continuation between Upper Prince and Walthen.
 // +X follows the photos eastward. The centreline sits about two metres
 // south of the wider block to the west, shifting slightly at the junction.
+function summerDriveLevel(x){return .036-.114*(x+132.791)}
 {
  const p=summer,save=seed
  seed=8823954
- roadRun(p,152.172,216.244,-.531,4.492,0xc1b7ae,[true,true],.0377)
- face(p,[[150.015,.038,-1.451],[150.133,.038,5.614],[157.013,.038,4.466],[157.715,.038,-.62]],0xc3b9ac,'road')
+ // Follow the line of white pickets down to the side drive. Both
+ // asphalt edges shift together so the road keeps its usable width.
+ const offset=t=>-1.047*(1-softstep(157.648,175.006,t))
+ roadRun(p,152.172,216.244,-.531,4.492,0xc1b7ae,[true,true],.0377,(t,l,r)=>[l+offset(t),r+offset(t)])
+ face(p,[[150.015,.038,-2.956],[150.133,.038,4.141],[157.013,.038,3.431],[157.715,.038,-1.584]],0xc3b9ac,'road')
  face(p,[[211.812,.038,4.51],[216.588,.038,5.794],[216.63,.038,-1.691],[211.495,.038,-.551]],0xaaa39e,'road')
  for(let i=0;i<13;i++){
   let c=[[range(154.412,211.867),range(.418,3.723)]]
   for(let i=0;i<21;i++)c.push([c.at(-1)[0]+range(-.182,.381),T.MathUtils.clamp(c.at(-1)[1]+range(-.189,.249),-.455,4.286)])
-  pavedPath(p,c,.022,0x61564a,'plain',.044)
+  pavedPath(p,c.map(([t,z])=>[t,z+offset(t)]),.022,0x61564a,'plain',.044)
  }
- for(let [x,z] of [[152.649,1.989],[155.993,.689],[213.383,2.527],[216.177,4.827]]){
-  let d=x<154?4.761:x>215?2.337:2.476
-  patch(p,x,z,x<154?.116:.394,d,0xece7d9,'plain',.052)
+ for(let [x,z] of [[213.383,2.527],[216.177,4.827]]){
+  let d=x>215?2.337:2.476
+  patch(p,x,z,.394,d,0xece7d9,'plain',.052)
  }
- cornerStop(p,156.011,-2.586,pi*.5)
- signPost(p,156.022,-2.578,0,'UPPER PRINCE','SUMMER')
  cornerStop(p,214.684,5.378,-pi*.5)
  signPost(p,214.697,5.391,-pi*.5,'SUMMER','WALTHEN')
- powerRun(p,[[154.778,-7.619,10.627,null],[180.786,5.34,9.254,true],[213.47,6.793,10.379,null]],[6.123,8.624],.428)
- for(let j of [-1,1])beam(p,[180.761,7.69+j*.252,5.372],[183.24+j*.193,.017,5.417],.016,0x827553)
- beam(p,[182.355,2.497,5.411],[183.138,.106,5.418],.046,0xe1c580)
- serviceLine(p,[180.715,6.706,5.354],[167.263,5.584,8.964],.389,.021)
- // White fence on the edge of the blue house's lawn, split for the side drive.
- gardenPickets(p,154.767,5.447,174.982,5.36,1.141,0xf2eee2,.161)
- gardenPickets(p,160.951,5.379,160.958,8.842,1.096,0xe6e3d8,.138)
- for(let x of [154.791,160.946,167.12,174.958])post(p,x,.662,5.372,.095,1.299,white)
- plant(p,155.583,6.561,5.376,14.224,0x4d6924)
- plant(p,171.347,7.357,3.146,11.654,0x465e2e)
- plant(p,170.121,8.291,1.287,1.823,0x665630)
- for(let i=0;i<16;i++)box(p,160.436+i*.994,.02,6.958,.883,.045,.643,0xb4a697,'cement')
- for(let x of [161.869,163.141,164.141,165.779,168.573,169.862])plant(p,x,8.917,.693,.674,0x4b6936)
- gardenFringe(p,[162.583,8.678],[169.331,8.809],.488,.397,494,[0x68842e,0x606927,0x687833])
- apronLot(p,175.006,180.068,4.286,12.863,0xb5a69b,'lot',.0285)
- park(p,177.444,8.825,pi-.174,0x485461,0)
- privacyPanels(p,171.238,11.109,-.048,9.198,1.942,0xae9573)
- // Coiled hose hangs from the fence by the gate.
- let hook=group(174.042,1.144,10.808,pi,p)
- post(hook,0,-.366,.042,.053,1.401,0x4a5348)
- for(let j=0;j<4;j++){
-  let pos=i=>[(.319+.03*j)*Math.cos(i*tau/28)-j*.02,(.493+.034*j)*Math.sin(i*tau/28)-.299,.096+.029*j]
-  for(let k=0;k<28;k++)beam(hook,pos(k),pos(k+1),.02,0x739064)
+ powerRun(p,[[154.778,-7.619,10.627,null],[181.916,4.738,9.254,true],[213.47,6.793,10.379,null]],[6.123,8.624],.428)
+ for(let j of [-1,1])beam(p,[181.896,7.69+j*.252,4.767],[183.24+j*.193,.017,5.417],.016,0x827553)
+ beam(p,[182.821,2.497,5.173],[183.138,.106,5.418],.046,0xe1c580)
+ serviceLine(p,[181.887,6.706,4.755],[167.263,5.584,8.964],.389,.021)
+ // From Summer looking into the blue house driveway. There is room
+ // to pull in on the gate side of the silver sedan. Carry asphalt to
+ // both fences, continuing the grade under the parked tyres.
+ {
+  const q=upperPrince,x0=-132.791,x1=-139.059
+  const corners=[[x0,26.491],[x0,32.463],[x1,32.534],[x1,26.691]]
+  const top=corners.map(([x,z])=>[x,summerDriveLevel(x),z])
+  face(q,top,0xb5aba2,'lot')
+  for(let i of [1,2,3]){
+   const a=top[i],b=top[(i+1)%4]
+   face(q,[a,b,[b[0],.012,b[2]],[a[0],.012,a[2]]],0x706453,'lot')
+  }
+  // Use the same plane as the wheel contact surface for the wings
+  // of the dropped lip at the two pavement edges.
+  for(let a of [26.218,32.093]){
+   const u=a<30?26.71:32.507
+   face(q,[[-132.47,.0393,u],[-134.166,summerDriveLevel(-134.166)-.002,u],[-134.169,summerDriveLevel(-134.169)-.002,a+.231],[-132.47,.0393,a+.231]],0xafa497,'lot')
+  }
+  const car=park(q,-136.194,29.765,pi*.5-.013,0x627381,0)
+  car.position.y=summerDriveLevel(car.position.x)+.001
+  car.rotation.order='ZXY'
+  car.rotation.z=-Math.atan(.114)
+  walkLot(q,-139.064,-132.56,26.48,32.452)
  }
+ // Keep the pre-survey seed for the neighboring cedar enclosure.
+ seed=2994503179
  // Newly installed cedar fence alongside the garage.
- privacyPanels(p,195.798,5.837,pi,15.683,1.821,0xc1945e)
- privacyPanels(p,180.214,5.847,-pi*.5,5.866,1.878,0xb48e60)
+ privacyPanels(p,195.798,5.837,pi,15.339,1.821,0xc1945e)
+ // summerSide fits the individual boards along the inclined driveway.
+ for(let i=0;i<33;i++)r()
  privacyPanels(p,195.912,5.899,-pi*.5,17.131,1.821,0xb8905f)
  privacyPanels(p,180.223,22.926,0,15.689,1.884,0xc09768)
  let shed=frontage(p,192.131,7.742,6.238,5.407,3.432,1.424,0x555e69,true,0x767069,.106)

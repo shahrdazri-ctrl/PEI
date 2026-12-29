@@ -198,14 +198,6 @@
  for(let i=0;i<6;i++)patch(p,-112.58+2.787*i,-24.449,.088,5.22,0xe0dcba,'plain',.043)
  park(p,-106.923,-7.931,.037,0x24282c,3)
  park(p,-116.666,3.023,-pi*.488,0xc8c8c8,0)
- hydrant(p,-119.548,-6.454)
- for(let [x,z] of [[-120.233,-6.312],[-118.814,-6.36],[-119.542,-7.212]]){
-  bollard(p,x,z,0xa92c23,1.337)
-  post(p,x,1.111,z,.083,.443,0x25664b)
- }
- for(let s of [-1,1]){
-  box(p,-123.613,.937,-5.919+.289*s,1.278,.071,.718,0x414548,'roof').rotation.x=.371*s
-  for(let x of [-124.147,-123.076])post(p,x,.497,-5.934+.349*s,.045,.994,0x777771)
- }
- for(let j=0;j<4;j++)box(p,-123.604,.164+j*.148,-5.904,1.155,.126,.809,0x7b7664,'wood')
+ // The bin by the sidewalk, hydrant and its three guards are
+ // measured with the street furniture in summerCrossing.
 }

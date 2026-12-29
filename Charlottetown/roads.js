@@ -42,12 +42,13 @@ function promenade(p,a,b,z,width=1.43,breaks=[],height=.132,side=Math.sign(z)){
  }
  walkStrips.push([axis(p,a,z+width*.5*side),axis(p,b,z+width*.5*side),width])
 }
-function roadRun(p,a,b,left,right,col=0xc4bfb8,fray=[true,true],y=.028){
+function roadRun(p,a,b,left,right,col=0xc4bfb8,fray=[true,true],y=.028,edges=null){
  // Ragged shoulders, with a gravel fringe under the surface at the grass edge.
  let count=Math.ceil((b-a)*1.9),len=(b-a)/count
  const shoulder=i=>{
   const t=a+len*i,noise=.032*Math.sin(t*4.55)+Math.sin(.61*t)*.065+range(-.085,.085)
-  return [t,left+(fray[0]?noise:0),right+(fray[1]?noise:0)]
+  const [l,r]=edges?edges(t,left,right):[left,right]
+  return [t,l+(fray[0]?noise:0),r+(fray[1]?noise:0)]
  }
  let [x,l,u]=shoulder(0),depths=[.18,.23]
  for(let i=1;i<=count;i++){

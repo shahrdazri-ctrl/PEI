@@ -31,8 +31,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
+const {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -42,7 +42,19 @@ drivewayTest(root,surfaceAt,vehicleClear)
 // every model file which supplies triangles to the static scene.
 const named=new Set(JSON.parse(fs.readFileSync('assets/observations.json')).groups.flatMap(row=>row[2]?row[2].split(', '):[]))
 const actual=new Set()
-root.traverse(o=>{if(o.userData.modelFile)actual.add(o.userData.modelFile)})
+// A non-finite cylinder height can leave a collision post which
+// disappears from the renderer. Check each shared mesh only once.
+const inspected=new WeakSet()
+root.traverse(o=>{
+ const {modelFile,geo}=o.userData
+ if(modelFile)actual.add(modelFile)
+ const shape=geo||o.geometry
+ if(!shape)return
+ if(!o.matrixWorld.elements.every(Number.isFinite))throw Error('Invalid transform in '+modelFile)
+ if(inspected.has(shape))return
+ inspected.add(shape)
+ if(!shape.attributes.position.array.every(Number.isFinite))throw Error('Invalid '+shape.type+' in '+modelFile)
+})
 for(const vehicle of cars){
  if(vehicle.moving)continue
  if(!named.has(vehicle.modelFile)){
@@ -132,6 +144,65 @@ function driverOverlap(car,obstacle){
  }
  return true
 }
+// Keep both arms of Summer usable, including the site of the old
+// pole (-131.422, -5.112). The two streets cross at a slight angle.
+{
+ const angle=Math.PI/2,start=access
+ function probe(u,v,bearing,clear=true,paved=false){
+  checkDrive('Upper Prince at Summer',u,v,bearing,clear,upperPrince)
+  if(paved&&!surfaceAt(...axis(upperPrince,u,v))){
+   console.error('Break in asphalt at Summer',u,v)
+   bad++
+  }
+ }
+ for(let v=-16;v<=15;v+=.1){
+  for(let u of [-131.422,-130.16,-128.803]){
+   for(let a of [0,Math.PI])probe(u,v,a,true,true)
+  }
+ }
+ for(let u=-145;u<=-116;u+=.1){
+  for(let v of [-2.357,-.92,.653])for(let a of [-angle,angle])probe(u,v,a,true,true)
+ }
+ // Enter across the lowered walk along the parking stalls. No curb
+ // collision across the ramp or through the old sidewalk breaks.
+ for(let v of [-11.41,-15.46,-20.21]){
+  for(let u=-130;u<=-119;u+=.1)for(let a of [-angle,angle])probe(u,v,a)
+ }
+ for(let [x,z] of [[-123.84,-5.79],[-123.23,-6.76],[-119.12,-7.31],[-119.07,-8.18],
+  [-119.86,-7.33],[-118.44,-7.3],[-136.36,3.975],[-132.82,-9.019],
+  [-126.47,7.817],[-133.41,4.13],[-134.64,4.9]]){
+  for(let a of [0,angle])probe(x,z,a,false)
+ }
+ // The white pickets and the cedar fence leave different margins.
+ // Approach from the street on both sides of the parked car.
+ for(const lane of [27.685,31.565])for(const a of [-angle,angle]){
+  for(let x=-130;x>=-136.824;x-=.04)for(const dx of [-.069,0,.069])probe(x,lane+dx,a,true,true)
+  probe(-137.11,lane,a,false)
+ }
+ for(let z of [29.236,29.764,30.288])probe(-135.713,z,angle,false)
+ // From Upper Prince, start on the concrete. The wider line follows
+ // the long side of the asphalt, the other ends at the porch steps.
+ for(let a of [0,Math.PI]){
+  for(const x of [-151.354,-150.721,-150.233,-149.062]){
+   const until=x<-150?19.926:15.977
+   for(let z=-1;z<until;z+=.048)probe(x,z,a,true,true)
+   probe(x,until+.53,a,false)
+  }
+  for(let [x,z] of [[-152.993,7.731],[-153.509,11.927],[-147.928,18.838]])probe(x,z,a,false)
+ }
+ for(let u=-177;u<=-145;u+=.1)for(let v of [-3.079,-1.307,.312]){
+  for(let a of [-angle,angle])probe(u,v,a,true,true)
+ }
+ const sedan=cars.find(car=>car.modelFile==='summerLinkEast.js')
+ const [,,radius,base]=designs[sedan.kind]
+ for(let side of [-1,1])for(let end of [-1,1]){
+  const hub=sedan.q.localToWorld(new T.Vector3(.89*side*designs[sedan.kind][1],radius,end*base*.5))
+  const gap=hub.y-radius-pavingHeight(hub.x,hub.z)
+  if(!Number.isFinite(gap)||Math.abs(gap)>.018)throw Error('Summer sedan tyre height '+gap)
+ }
+ console.log(access-start,'Summer asphalt, parking access and obstacle checks')
+}
+
 // At Orlebar, a square bumper clipped the house by 7 mm on one step
 // of the late turn. The bevel clears it. A slightly later turn hits it.
 for(const [x,z,deg,clear] of [[-401.428811,597.88011,7.000189,true],[-401.208603,597.717665,5.595524,false]]){
