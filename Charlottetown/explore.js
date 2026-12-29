@@ -207,7 +207,12 @@ if(typeof __STUDY__!=='undefined'&&__STUDY__){
   advance:(dt)=>{runTime+=dt;updateMotion(runTime);dirty=true},
   goToName:title=>{let index=presets.findIndex(k=>k[0]===title);if(index<0)throw Error(title);jump(index)},
   jump,
-  lookAt:(X,Z,compass,P=0,F=82.62,H=null)=>{unseat();pause();bird=false;select(-1);x=X;z=Z;matchPlaza(near()[3]);heading=compass-245;pitch=P;fov=F;dirty=true;window.__study.h=H},
+  lookAt:(X,Z,compass,P=0,F=82.62,H=null)=>{
+   unseat();pause();bird=false;select(-1)
+   x=X;z=Z;matchPlaza(near()[3]);heading=compass-245;pitch=P;fov=F
+   // Use the same camera reset as Places, even after a walking test.
+   enableBob=false;trip=0;fitHeight=0;window.__study.h=H;dirty=true
+  },
   place:i=>presets[i],count:presets.length,records:refs.length,
   parcelCount:()=>parcels.length,inspectRoads:()=>paths.map(route=>({name:route.name,distance:route.distance})),
   inspectView:(t)=>{tour=t;animateTour();dirty=true},

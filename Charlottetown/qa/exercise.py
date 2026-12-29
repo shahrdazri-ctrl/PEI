@@ -36,6 +36,33 @@ with sync_playwright() as pw:
         if clean:p.evaluate("document.body.classList.remove('clean')")
         print(name,round(time.perf_counter()-start,1),run('return st.status()'),flush=True)
     print("Start",run("return [st.parcelCount(),st.records,st.count,st.inspectRoads()]"))
+    if 'photoheight' in args.test or 'references' in args.test:
+        # A close-up at walking height must not pull the next photograph
+        # down to eye level. Compare with the calibrated Places camera
+        # at the same station rather than baking in a terrain offset.
+        heights=p.evaluate("""async () => {
+          const st=window.__study, pose=[-722.18,873.13,354.57,7.66,26.317]
+          const eye=async()=>{
+            await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))
+            return st.status().eye
+          }
+          st.goToName('Forked maple behind the last stair')
+          const original=await eye()
+          st.checkMove(0,0)
+          const walking=await eye()
+          st.lookAt(...pose)
+          const restored=await eye()
+          st.lookAt(...pose,2.02)
+          const manual=await eye()
+          st.lookAt(...pose)
+          return [original,walking,restored,manual,await eye()]
+        }""")
+        print('Grafton capture, walker, restored, override and second capture', heights,flush=True)
+        original,walking,restored,manual,again=heights
+        assert original-walking>.5
+        assert abs(original-restored)<.001 and abs(again-restored)<.001
+        assert abs(original-manual-(2.595-2.02))<.001
+        run("st.jump(2)")
     if 'walk' in args.test:
         rows=run("""let result=[];
         for(let i of [1,3,10,20]){
