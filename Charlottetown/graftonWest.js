@@ -11,13 +11,17 @@ const graftonWestCuts=[
  [208.68,359.125,373.412],[221.408,359.423,373.002],
  [230.622,359.47,373.497],[241.631,359.577,374.169],
  [252.744,359.68,373.854],[262.836,359.605,374.199],graftonCuts[0]]
+// The slabs under the West Wing bank are only 74–96 cm deep.
+// Keep the posts in the grass and retain the asphalt at the gutter.
+const graftonWalkDepth=x=>1.404-.728*softstep(260,274.8,x)
+ -(.663-.214*softstep(205,219,x))*softstep(165,181,x)*(1-softstep(228,240,x))
 {
  const save=seed,p=euston
  seed=167813
  const g=curvingRoad(p,graftonWestCuts,0xb9b6b5,.032,[false,false],[[],[]],23)
  g.walk(0,127.538,144.276,1.36,[[143.84,144.276]])
  g.walk(1,127.538,142.071,.432,[[141.462,142.071]])
- g.walk(0,163.427,274.8,x=>1.404-.728*softstep(260,274.8,x),[[163.427,164.01]])
+ g.walk(0,163.427,274.8,graftonWalkDepth,[[163.427,164.01]])
  g.walk(1,163.204,274.8,1.236,[[163.204,164.14],[185.302,190.713],[198.031,202.674],
   [206.323,212.129],[227.94,231.85],[261.117,267.717]])
  // Areas of milled pavement and a lighter gutter meet the older

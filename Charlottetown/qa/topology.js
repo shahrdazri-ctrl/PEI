@@ -30,8 +30,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -714,6 +714,22 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// Walk past the truck sign, the steps and the Route 2 posts. The
+// metal channels and trunks should stop a walk across the bank.
+for(let x=184;x<=227;x+=.093){
+ const j=graftonWestCuts.findIndex(a=>a[0]>x)
+ const [a,l]=graftonWestCuts[j-1],[b,r]=graftonWestCuts[j]
+ const z=l+(r-l)*(x-a)/(b-a)
+ if(!surfaceAt(...axis(euston,x,z+.185)))throw Error('Missing gutter on Grafton '+[x,z])
+ for(let sign of [-1,1])checkDrive('Along the college kerb',x,z+1.15,sign*Math.PI/2)
+ for(const offset of [.24,.474]){
+  const pt=axis(euston,x,z-offset)
+  if(!canVisit(...pt)||meets(...pt))throw Error('Blocked college sidewalk '+[x,z,offset])
+ }
+}
+for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35],[185.46,350.44],
+ [193.08,350.49],[199.89,350.69],[206.63,350.68],[217.68,350.85],[168.08,346.15],[168.35,334.98]])
+ if(!meets(...axis(euston,x,z)))throw Error('Missing post or tree on campus lawn '+[x,z])
 // Grafton steps into West Wing. Climb the two flights (10 + 4) and
 // the three risers at the doorway on both sides of the middle rail.
 for(let dx of [-.858,-.522,.522,.858]){

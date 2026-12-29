@@ -92,22 +92,31 @@ function updateGraftonSignals(time){
   box(head,0,0,-.041,1.58,.604,.064,0x4c4e4b)
   for(let i of [-1,1])box(head,i*.561,0,-.125,.061,.437,.124,strap)
   for(let [i,aspect] of ['red','amber','green','red'].entries())lens(head,(i-1.5)*.36,0,axis,aspect)
+  const estate=axis&&yaw<0,campus=!axis&&yaw<1
   for(let j=0;j<2;j++){
-   const p=group(j?-.144:.365,2.834,j?-.329:.086,j?-pi/2:0,m)
-   for(let y of [-.383,.383])beam(m,[0,2.834+y,0],[p.position.x,2.834+y,p.position.z],.026,alloy)
+   // The lens facing up Weymouth is in front of this mast. At the
+   // other corners its back can be seen from the near crosswalk.
+   const u=estate?(j?-.021:.494):(j?(campus?-.031:-.144):.365)
+   const z=estate?(j?.343:.056):(j?(campus?.461:-.329):.086)
+   const h=estate?(j?2.884:2.932):2.834
+   const p=group(u,h,z,j?-pi/2:0,m)
+   for(let y of [-.383,.383])beam(m,[0,h+y,0],[u,h+y,z],.026,alloy)
    box(p,0,0,-.019,.367,.713,.156,iron)
    lens(p,0,.17,j?1-axis:axis,'stop')
    lens(p,0,-.17,j?1-axis:axis,'walk')
   }
-  if(axis&&yaw<0){
+  if(estate){
    box(m,0,1.493,.157,.196,.614,.138,0x8c8d86)
    box(m,0,1.493,.241,.187,.598,.041,0xb9b6ad)
    beam(m,arm(.567,0),arm(.635,0),.064,0xe8b32e)
-   box(m,0,2.882,.204,.275,.478,.186,0x9aa2a5)
-   box(m,0,2.882,.306,.25,.442,.024,0xc0c3cd)
-   beam(m,[0,4.989,0],[.232,5.038,.09],.046,alloy)
-   post(m,.232,4.947,.09,.098,.212,0xafb5b4)
-   post(m,.232,4.804,.09,.081,.087,black)
+   const control=group(-.173,3.012,-.072,-pi/2+.18,m)
+   beam(m,[0,3.046,0],[-.15,3.046,-.067],.037,strap)
+   box(control,0,0,0,.279,.381,.141,0x9aa2a5)
+   box(control,0,0,.091,.273,.364,.024,0xc0c3cd)
+   for(let h of [-.112,.112])box(control,.15,h,.052,.018,.053,.068,iron)
+   beam(m,[0,4.985,0],[-.08,5.031,.209],.037,alloy)
+   post(m,-.079,4.949,.209,.086,.174,0xafb5b4)
+   post(m,-.079,4.837,.209,.078,.102,black)
   }
  }
 }

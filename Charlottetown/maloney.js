@@ -3,6 +3,7 @@
 // Smaller terrain cells keep triangles crossing the eye plane well conditioned.
 // The offset keeps the panorama at the origin clear of a shared grid corner.
 // East Kent and the far end of the park cross world Z 1102.289.
+const campusGround=[]
 for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  const cx=(i+.5)*138+2.657,cz=(j+.5)*138-1.711
  // At the changes in grade on east Fitzroy and Edward small triangles
@@ -11,6 +12,7 @@ for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  // bank below the steps clear of their treads and the Grafton walk.
  const div=i===-6&&(j===5||j===6)?184:(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
  const geo=new T.PlaneGeometry(138,138,div,div)
+ if(i===-6&&(j===5||j===6))campusGround.push([geo,cx,cz])
  const surface=part(root,geo,cx,-.022,cz,1,1,1,0xc4f6ae,'grass')
  surface.rotation.x=-pi*.5
 }

@@ -79,27 +79,48 @@
    g.fillStyle='#ae4031';g.fillRect(.047,.436,.227,.015)
   })
  }
- const blade=group(163.852,0,356.762,.012,p)
+ // The two street blades point north and east. The round end is
+ // always at the post, including for the lettering on the back.
+ const blade=group(163.852,0,356.762,0,p)
  recordParcel(blade,0,0,.069,.069,false,2)
- post(blade,0,1.806,0,.035,3.612,iron)
- box(blade,.493,3.021,0,.981,.242,.029,0x464445)
- for(let side of [0,pi])sign(blade,.493,3.021,side?-.016:.016,.98,.239,'#322d32',(g,t)=>{
-  g.fillStyle='#a64543';g.fillRect(.027,.017,.841,.023)
-  g.strokeStyle='#efebe2';g.lineWidth=.009;g.beginPath();g.arc(.12,.12,.092,0,2*pi);g.stroke()
-  t('C',.12,.122,.13,.113)
-  t('GRAFTON',.565,.138,.112,.573)
- },side)
+ beam(blade,[0,0,0],[-.064,3.692,-.132],.031,iron)
+ for(let h of [3.137,3.349])post(blade,-.056,h,-.116,.041,.028,0x817f79)
+ function namePlate(rot,w,word){
+  const q=group(-.054,3.265,-.121,rot,blade)
+  box(q,.038+w/2,0,0,w,.217,.025,0x362f34)
+  post(q,.198,.04,0,.126,.029,0x423e40).rotation.x=pi/2
+  for(let side of [0,pi]){
+   sign(q,.038+w/2,0,side?-.014:.014,w,.215,'#322d32',(g,t)=>{
+    g.fillStyle='#a64543'
+    g.beginPath();g.moveTo(side?.052:.158,.086)
+    g.lineTo(side?w-.158:w-.052,.018);g.lineTo(side?w-.158:w-.052,.051);g.fill()
+    g.fillStyle='#f9ead6';g.fillRect(.023,.193,w-.046,.004)
+    const x=side?(w-.294)/2:.294+(w-.294)/2
+    t('RUE',x-(w-.294)*.407,.129,.044,.072)
+    t(word,x+.016,.117,.098,w-.489,'#f6f3e9','bold')
+    t('ST',x+(w-.294)*.424,.129,.052,.057)
+   },side)
+   sign(q,.198,.04,side?-.017:.017,.243,.243,'rgba(0,0,0,0)',(g,t)=>{
+    g.strokeStyle='#efebe2';g.lineWidth=.007
+    g.beginPath();g.arc(.121,.121,.098,0,2*pi);g.stroke()
+    t('C',.121,.119,.128,.116)
+    g.fillStyle='#f6f3e9';g.fillRect(.063,.101,.119,.025)
+   },side)
+  }
+ }
+ namePlate(.018,.784,'GRAFTON')
+ namePlate(pi/2-.073,.897,'WEYMOUTH')
  // The double-sided campaign board has different artwork in older
  // captures. Keep the title, colour fields and supports without portraits.
  for(const [x,z,a] of [[164.713,355.329,-.804],[165.913,355.304,.851]]){
   const q=group(x,0,z,a,p)
   for(let u of [-.636,.636]){
-   post(q,u,1.843,0,.028,3.686,0xb7b6ad)
+   post(q,u,1.787,0,.028,3.574,0xb7b6ad)
    for(let y of [.364,.671])post(q,u,y,0,.03,.089,0x9f4139)
   }
   recordParcel(q,0,0,1.505,.066,false,2)
-  box(q,0,2.498,.04,1.507,2.364,.055,0x302929)
-  sign(q,0,2.498,.071,1.505,2.362,'#211e20',(g,t)=>{
+  box(q,0,2.387,.04,1.507,2.364,.055,0x302929)
+  sign(q,0,2.387,.071,1.505,2.362,'#211e20',(g,t)=>{
    const paper=g.createLinearGradient(0,1.2,0,1.91)
    paper.addColorStop(0,'#211e20');paper.addColorStop(1,'#fff7e8')
    g.fillStyle=paper;g.fillRect(0,1.2,1.56,1.22)
@@ -107,15 +128,48 @@
    t('Anne &',.665,.388,.221,1.18,'#ffedd3','italic bold')
    t('Gilbert',.837,.579,.229,1.21,'#ffedd3','italic bold')
    t('THE MUSICAL',.893,.746,.06,.748,'#dfb785')
-   for(const [u,c] of [[.54,'#a95039'],[.998,'#efc296']]){
-    g.fillStyle=c
-    for(let j=0;j<7;j++)g.fillRect(u+.057*(j-3),1.023+.036*Math.abs(j-3),.044,.567)
+   // Original cut-paper theatre costumes. Suggest the silhouettes,
+   // not the performers, and let the waistlines fade into the cast list.
+   const shape=(colour,...xy)=>{
+    g.fillStyle=colour;g.beginPath()
+    for(let i=0;i<xy.length;i+=2)g.lineTo(xy[i],xy[i+1])
+    g.closePath();g.fill()
    }
-   for(let u of [.33,.78,1.23]){
-    g.fillStyle='#664535'
-    for(let j=0;j<5;j++)g.fillRect(u-.16,1.86+j*.052,.32,.013)
+   const arc=(x,y,w,h,c)=>{
+    g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,0,0,tau);g.fill()
    }
-   g.fillStyle='#362c25';g.fillRect(.148,2.222,1.264,.061)
+   arc(.882,.978,.097,.164,'#8a4934')
+   arc(.868,.955,.092,.122,'#e3b184')
+   arc(.897,.903,.099,.098,'#5a3326')
+   shape('#efe4d5',.673,1.603,.728,1.192,.823,1.064,.927,1.092,1.172,1.222,1.208,1.576)
+   shape('#664537',.755,1.174,.814,1.064,.936,1.276,.976,1.107,1.089,1.185,1.033,1.637,.729,1.637)
+   shape('#403331',.802,1.108,.826,1.057,.919,1.201,.944,1.097,.974,1.131,.935,1.336)
+   shape('#c7aa93',1.094,1.207,1.109,1.471,.823,1.559,.856,1.637,1.178,1.527)
+   arc(.46,1.102,.115,.171,'#a64026')
+   arc(.474,1.108,.081,.122,'#eac39d')
+   shape('#af502e',.368,1.061,.419,.961,.536,.975,.582,1.149,.524,1.032)
+   shape('#bdc4ae',.189,1.655,.278,1.344,.414,1.203,.511,1.209,.662,1.263,.758,1.679)
+   shape('#a1ac9c',.232,1.618,.297,1.338,.393,1.254,.455,1.623)
+   shape('#f4d9af',.381,1.228,.468,1.333,.551,1.23,.51,1.197,.41,1.203)
+   for(let s of [-1,1])for(let j=0;j<12;j++)
+    arc(.461+s*(.107+.003*j)+.009*Math.sin(j*2),1.128+j*.027,.029-j*.001,.036,s<0?'#a94026':'#bc5b36')
+   for(let j=0;j<4;j++)arc(.947,1.352+j*.068,.009,.01,'#d0ae7c')
+   g.fillStyle='#e4c591';g.fillRect(.416,.046,.673,.035)
+   for(let u of [.223,1.266])g.fillRect(u-.161,.934,.322,.013)
+   const haze=g.createLinearGradient(0,1.434,0,1.679)
+   haze.addColorStop(0,'rgba(234,208,177,0)');haze.addColorStop(1,'#e6cfb5')
+   g.fillStyle=haze;g.fillRect(.149,1.434,1.161,.249)
+   for(let u of [.317,.752,1.187]){
+    g.fillStyle='#553429'
+    for(let j=0;j<9;j++){
+     const w=.177+.089*Math.cos(j*2.7)+.042
+     g.fillRect(u-w/2,1.72+j*.047,w,j%3?.009:.016)
+    }
+    g.fillStyle=u<.65?'#af3f35':u>.96?'#a67637':'#667ba6'
+    g.fillRect(u-.129,1.846,.258,.035)
+   }
+   g.fillStyle='#362c25';g.fillRect(.142,2.154,1.228,.058)
+   t('Holland College',.754,2.306,.042,.391,'#604331')
   })
  }
 }

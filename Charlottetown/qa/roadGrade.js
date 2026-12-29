@@ -262,9 +262,14 @@ near(actual(337,354)-actual(end)+2.56+.135,-2.02,.009)
 near(actual(337,354)-actual(337,352),-.02,.002)
 // The lawn at West Wing spans three grades. The lowest windows meet the
 // grass at the east end. Keep the stone courses level between the ends.
-for(const file of ['simmonsWing','simmonsBay','simmonsEast','simmonsGrafton'])
+for(const file of ['simmonsWing','simmonsBay','simmonsEast','simmonsGrafton','simmonsDirections'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 for(let [u,v,y] of [[183.27,335.4,4.375],[203,346,4.106],[223.33,344,2.514]])
  near(actual(u,v)-actual(end)+2.56,y,.012)
 for(let u of [183,199,203,209,217,223])
  near(actual(u,358)-actual(end)+2.56,2.35-.014*(u-160)-.0138*(u-175)+.049)
+// The road signs sit just above the concrete, which stays on the
+// street grade. Check the feet and the two returns of the tree row.
+for(const [u,v,y] of [[190.412,357.456,2.238],[222.089,357.44,1.514],[222.134,357.008,1.647],
+ [168.076,346.147,4.141],[185.46,350.438,4.327],[193.083,350.492,4.324]])
+ near(actual(u,v)-actual(end)+2.56,y,.095)

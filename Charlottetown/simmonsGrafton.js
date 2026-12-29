@@ -98,7 +98,7 @@
   }
  }
  // Narrow apron between the bottom step and the back of the sidewalk.
- box(p,0,1.526,11.082,2.956,.063,.566,0xbcae97,'cement')
+ box(p,0,1.526,11.407,2.956,.063,1.235,0xbcae97,'cement')
  for(let s of [-1,0,1]){
   const x=s*1.342
   const profile=[[5.477,5.017],[start,5.017],[lip,4.251],[mid,4.251],[foot,2.715],[11.061,2.531]]
