@@ -85,12 +85,15 @@ def campus_drop(u,v):
         grass=2.318-.006*(v-330)-1.678*ramp((v-347.2)/11.93)
         shoulder=high+(1-high)*ramp((u-231.95)/7.7)
         bank=(.231+.178*ramp((v-327)/5))*(1-ramp((v-343)/7.9))*ramp((v-321)/5)*ramp((side-w-.04)/1.39)
-        path=-.177-.136*ramp((v-320.6)/6.3)+.04881*bend(v-328.773,1.57)-.09116*bend(v-351.438,1.33)
+        path=-.177-.136*ramp((v-320.6)/6.3)+.04881*bend(v-328.773,1.57)-.09116*bend(v-351.438,1.33)-.019*ramp((v-356.6)/2.348)
         fall=-.012*ramp((v-321)/6)+.0264*ramp((v-333)/16)+.0157*ramp((v-349)/8)
         lateral=min(1,max(-1,side/w))
         apron=path-fall*lateral+.0057*(1-abs(lateral))-.101+bank
         yard=.12-.02*(u-251)+.128*ramp((v-342)/8)-.32*ramp((v-353)/6.3)-.368*(1-ramp((v-327)/11))
         hollow=grass+(apron-grass)*shoulder
+        toe=(.395*ramp((u-234.78)/1.94)*(1-ramp((u-237.07)/1.864))
+             -.151*ramp((u-229.3)/2.65)*(1-ramp((u-233.78)/1.08)))
+        hollow+=toe*ramp((v-315)/5.3)*(1-ramp((v-323.5)/10.8))
         hollow+=(yard-hollow)*ramp((u-244.23)/6.84)
         kerb=2.35-.014*(u-160)-.0138*(u-175)-.007*(v-365)-.18*(1-ramp((u-224)/36))
         hollow+=(kerb+.089-hollow)*ramp((v-356.2)/2.84)

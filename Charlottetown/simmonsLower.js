@@ -70,7 +70,7 @@
   const f=shape(x,z),d=dist(x,z),soil=floor(x,z)
   const grit=.013+.011*Math.sin(3.8*x-z)*Math.cos(5.1*z+x*.71)
   const hollow=.081*softstep(242,242.7,x)*softstep(346,350,z)*softstep(355.92,352.2,z)
-  const t=softstep(-.184,-.019,d)*softstep(.718,.024,d)
+  const t=softstep(-.184,-.019,d)*softstep(.489,.028,d)
   const h=soil+grit+(top(x,z)-.028-hollow-soil-grit)*t
   return soil-.049+(h-soil+.049)*f
  }
@@ -87,16 +87,47 @@
  }
  const lawn=stripYard(p,241,340,194,300,(u,t)=>{
   const x=228.68+25.73*u,z=319.854+39.525*t,d=dist(x,z)
-  const wear=.367*softstep(.85,0,d)+.21*softstep(1.11,.17,Math.hypot(x-245.83,z-355.744))
-  const soil=.145+.061*Math.sin(2.75*z+x)**2+.068*Math.cos(.81*x-1.61*z)**2+range(-.087,.086)
+  const wear=.191*softstep(.74,0,d)+.21*softstep(1.11,.17,Math.hypot(x-245.83,z-355.744))
+  const bare=softstep(353.68,358.74,z)*softstep(239.92,239.15,x)
+  const soil=.176+.078*Math.sin(2.75*z+x)**2+.073*Math.cos(.81*x-1.61*z)**2
+   +range(-.106,.114)+bare*(.067+.07*Math.cos(z*5.8+x)**2)
   const fade=shape(x,z)
   return [x,turf(x,z),z,fade*(soil+wear),0,fade*(.35+wear)]
  })
  lawn.userData.paved=false
+ // The last pair of slabs ends short of the sidewalk. Fill only the
+ // narrow strip between the two and expose the aggregate at its edge.
+ const edge=x=>{
+  const j=graftonWestCuts.findIndex(t=>t[0]>x)
+  const [a,h]=graftonWestCuts[j-1],[b,k]=graftonWestCuts[j]
+  return h+(k-h)*(x-a)/(b-a)-graftonWalkDepth(x)
+ }
+ const seam=(x,z)=>{
+  const delta=Math.max(0,Math.abs(x-mid(lip))-half(lip))
+  const high=top(x,lip)-.016-.016*r()-.017*softstep(0,.15,delta)
+  const kerb=floor(x,edge(x))+.112
+  return high+(kerb-high)*softstep(lip,edge(x),z)
+ }
+ const toe=stripYard(p,241,359,42,5,(u,t)=>{
+  const x=239.788+u*2.78,z=lip-.027+(edge(x)-lip+.083)*t
+  return [x,seam(x,z),z,range(.234,.658),0,.39]
+ })
+ toe.userData.paved=false
  const colors=[0x616325,0x62712f,0x515824,0x858248,0x77833c]
  for(let z=321.541;z<358.8;z+=.33)for(const s of [-1,1]){
   const v=Math.min(z+.33,358.931)
   gardenFringe(p,[side(s,z)+s*.058,z],[side(s,v)+s*.058,v],.05,.073,24,colors,turf)
+ }
+ for(let x=239.859;x<242.406;x+=.126){
+  gardenFringe(p,[x,lip+.017],[x+.124,edge(x+.124)-.023],.023,.043,21,colors,seam)
+ }
+ // Individual upright blades break up the edge-on view from the two
+ // nearest panoramas. Cluster the windfall on the west side of the path.
+ for(let i=0;i<543;i++){
+  const z=range(324.3,358.776),s=i%5? -1:1
+  const x=side(s,z)+s*range(.243,5.4)
+  if(x>243.86&&z<352.8)continue
+  gardenFringe(p,[x,z],[x+range(-.16,.16),z+.129],.128,range(.026,.073),13,colors,turf)
  }
  mapleLitter(p,litter=>{
   // A light line across the path, with larger accumulations below
@@ -107,7 +138,16 @@
    if(x>243.946&&z<352.665)continue
    litter(x,z,turf(x,z)+range(.008,.018))
   }
-  for(let i=0;i<425;i++){
+  for(const [u,v,a,b,n] of [[-1.16,355.68,1.03,2.3,716],[-.52,351.65,.46,1.59,301],
+   [-2.47,354.21,.52,1.4,243],[-.36,357.56,.39,.57,208],[1.25,354.408,1.1,1.04,361]]){
+   for(let i=0;i<n;i++){
+    const q=range(0,tau),d=r()**.71
+    const z=v+Math.sin(q)*b*d,x=side(Math.sign(u),z)+u+a*d*Math.cos(q)
+    if(z>358.82||dist(x,z)<.026)continue
+    litter(x,z,turf(x,z)+range(.012,.028))
+   }
+  }
+  for(let i=0;i<347;i++){
    const z=range(321.47,358.85)
    const x=mid(z)+(i%2?1:-1)*(half(z)-.049)*(1-r()**1.67)
    litter(x,z,top(x,z)+.005)

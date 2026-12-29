@@ -1533,6 +1533,31 @@ for(let x=184;x<=253.51;x+=.093){
 for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35],[185.46,350.44],
  [193.08,350.49],[199.89,350.69],[206.63,350.68],[217.68,350.85],[168.08,346.15],[168.35,334.98]])
  if(!meets(...axis(euston,x,z)))throw Error('Missing post or tree on campus lawn '+[x,z])
+// The floor is selected by the source header of each fragment. Check
+// the graded ends of the actual sill and cap to catch an untagged
+// fragment following the lawn instead of keeping its level datum.
+{
+ const details=[['simmonsGlazing.js',3.747,.037,.194,-.14],['simmonsBridge.js',5.477,.121,.489,3.3305]]
+ const found=new Set()
+ root.traverse(o=>{
+  const file=o.userData.modelFile
+  if(file!=='simmonsGlazing.js'&&file!=='simmonsBridge.js')return
+  const [name,width,h,depth,top]=details[file==='simmonsGlazing.js'?0:1]
+  if(!o.userData.geo||Math.abs(o.scale.x-width)>.0001||Math.abs(o.scale.y-h)>.0001||Math.abs(o.scale.z-depth)>.0001)return
+  for(const s of [-.5,.5]){
+   const q=new T.Vector3(s,.5,.5).applyMatrix4(o.matrixWorld)
+   const y=q.y+terrain.offset(q.x,q.y,q.z,terrain.floor(file))-terrain.floor('simmonsLower.js')-1.2
+   if(Math.abs(y-top)>.003)throw Error('West Wing sill or cap moved '+[file,s,y,top])
+  }
+  found.add(name)
+ })
+ if(found.size!==2)throw Error('Missing graded entrance part '+[...found])
+ for(const u of [235.51,239.61,240.44,241.241,241.988,242.97,244.37,250.941]){
+  const door=u>239.8&&u<243.53
+  if(!meets(...axis(euston,u,door?320.728:321.26)))throw Error('Walk through wall by lower door '+u)
+  if(door&&meets(...axis(euston,u,321.016)))throw Error('Blocked lower door recess '+u)
+ }
+}
 // Stay inside the concrete, from the narrow slabs above the grate
 // across the crest to both leaves of the recessed door. Test actual
 // foot height at the shoulder where the landing suddenly widens.
