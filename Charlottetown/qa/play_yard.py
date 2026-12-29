@@ -1,4 +1,4 @@
-"""Sight the tube, angled legs, blue fabric and tree from Grafton."""
+"""Sight the play yard, upper rails and hanging lines from Grafton."""
 import json
 from math import cos, sin
 
@@ -111,8 +111,101 @@ def canopy(data):
     }, 79, 5.33, 15.8)
 
 
+def timber(data):
+    # Share the horizontal position across all marks on an upright.
+    # Fitting the top and bottom separately can give a large lean when
+    # the rise of the lawn hides one end from all but two stations.
+    west = [(245.645, 339.961), (245.565, 341.666), (245.492, 343.236),
+            (245.384, 344.604), (245.408, 346.172)]
+    heads = [3.036, 3.061, 3.063, 3.052, 3.032]
+    cap = [3.159, 3.149, 3.145, 3.152, 3.143]
+    rails = [2.644, 2.64, 2.64, 2.636, 2.62]
+    names = ['left', 'second', 'middle', 'fourth', 'right']
+    posts = {}
+    for i, (x, z) in enumerate(west):
+        nth = ['first', 'second', 'third', 'fourth', 'fifth'][i]
+        label = ['Play yard timber frame upper rail', 'Play yard timber mid post',
+                 'Play yard third timber post', 'Yard deck fourth post at upper rail',
+                 'Yard deck fifth post at upper rail'][i]
+        posts[label] = (x, rails[i], z)
+        posts[f'Yard deck beam at {names[i]} post'] = (x, cap[i], z)
+        foot = f'Yard deck {nth} post at floor' if i else 'Play yard timber frame far bottom'
+        head = f'Yard deck {nth} post head' if i else 'Play yard timber frame corner'
+        posts[foot], posts[head] = (x, 1.686, z), (x, heads[i], z)
+    check(data, 'Five uprights, western row', posts, 509, 3.97, 10.83)
+    posts = {}
+    for x, z, y, label in [(247.072, 340.108, 2.67, 'last'),
+                            (246.943, 341.63, 2.658, 'third'),
+                            (246.875, 344.46, 2.632, 'second')]:
+        posts[f'Yard deck {label} post east upper'] = (x, y, z)
+        posts[f'Yard deck {label} post east foot'] = (x, 1.686, z)
+    posts.update({
+        'Yard deck eastern post above entry': (246.983, 2.611, 346.296),
+        'Yard deck eastern post at ramp': (246.983, 1.686, 346.296),
+        'Deck east eastern post head': (246.983, 2.989, 346.296),
+        'Deck east second last post head': (246.875, 3.029, 344.46),
+    })
+    check(data, 'Four uprights, eastern row', posts, 167, 2.94, 8.69)
+    boards = {
+        'Yard deck pale notch on high beam': (246.36, 3.1, 342.046),
+        'Yard deck beam left end': (246.421, 3.098, 338.703),
+        'Yard deck rope from beam': (246.109, 3.002, 340.551),
+        'Yard deck rope at deck': (246.205, 1.694, 340.442),
+        'Yard deck rope knot high': (246.206, 2.424, 345.735),
+        'Yard deck rope knot low': (246.203, 2.24, 345.741),
+    }
+    for i, name in enumerate(['second', 'third', 'lowest']):
+        y, h = [(2.236, 2.232), (2.013, 2.024), (1.811, 1.819)][i]
+        boards[f'Yard deck {name} rail near shed'] = (245.718, y, 340.066)
+        boards[f'Yard deck {name} rail at end'] = (245.473, h, 344.461)
+        boards[f'Yard deck end {name} rail'] = (246.991, h, 346.217)
+    check(data, 'Deck rails and lines', boards, 251, 4.12, 11.02)
+    check(data, 'Inclines and hardware', {
+        'Deck east ramp high left': (247.005, 1.684, 346.363),
+        'Deck east ramp high right': (247.064, 1.684, 344.46),
+        'Deck east bottom of visible ramp left': (247.154, 1.451, 346.368),
+        'Deck east bottom of visible ramp right': (247.237, 1.414, 344.466),
+        'Deck east metal fixing': (247.158, 1.535, 344.77),
+        'Grafton play dark fastening upper': (247.12, 1.609, 344.728),
+        'Grafton play dark fastening lower': (247.193, 1.474, 344.807),
+        'Grafton play front of beam at right': (247.132, 1.671, 346.398),
+        'Grafton play bottom edge of beam': (247.333, 1.354, 346.407),
+        'Yard deck high corner above sloping plank': (246.997, 1.759, 346.281),
+        'Deck east elbow at outer slider top': (247.096, 2.45, 340.105),
+        'Deck east elbow at outer slider bottom': (247.096, 1.451, 338.906),
+        'Deck east bottom of visible steps': (247.096, 1.229, 338.906),
+        'Yard deck upper edge of sloping rail': (247.096, 2.526, 340.083),
+        'Grafton play stair light patch': (247.096, 2.006, 339.451),
+        'Grafton play stair on fence line': (247.096, 1.772, 339.312),
+    }, 143, 3.22, 12.7)
+
+
+def red_hoop(data):
+    check(data, 'Centre and lines beside the stair', {
+        'Yard deck centre of red hoop': (246.763, 2.82, 338.44),
+        'Yard deck foot of line below hoop': (246.818, 1.932, 338.348),
+        'Yard deck top of short end below hoop': (246.953, 2.555, 338.365),
+        'Yard deck short loose end below hoop': (246.987, 2.285, 338.365),
+    }, 44, 1.81, 5.35)
+    a = np.arange(960)*np.pi/480
+    u, v = np.cos(a), np.sin(a)
+    rim = (246.763+.325*cos(.3)*u, 2.82+.325*v, 338.44-.325*sin(.3)*u)
+    low = (246.79+.2415*u, 1.837-.009*u, 338.466+.2415*v)
+    errors = []
+    for view in data['hoopProfiles']:
+        cam = camera(data, view)
+        x, y = project(cam, *rim)
+        base = project(cam, *low)[0]
+        limits = [min(x), max(x), min(y), max(y), min(base), max(base)]
+        for key, px in zip(['left', 'right', 'top', 'bottom', 'lowLeft', 'lowRight'], limits):
+            if key in view:
+                errors.append(px-view[key][int(key in ('top', 'bottom'))])
+    profile('Hoop outlines', errors, 74, 1.72, 4.01)
+
 if __name__ == '__main__':
     survey = json.loads((ROOT/'measurements/simmonsYard.json').read_text())
     swing(survey)
     fabric(survey)
     canopy(survey)
+    timber(survey)
+    red_hoop(survey)

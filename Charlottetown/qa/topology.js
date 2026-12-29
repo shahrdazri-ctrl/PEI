@@ -1835,6 +1835,69 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  if(!meets(...axis(euston,246.039,347.052),.035))throw Error('Missing trunk at the swing')
  console.log('Grafton play yard tree, six branch sections and hanging line')
 }
+// Take the ground contacts from the actual posts, count the deck
+// seams, then cross the footpath outside the fence in both directions.
+{
+ const local=euston.matrixWorld.clone().invert()
+ const datum=terrain.floor('simmonsDeck.js')+1.2
+ let posts=0,boards=0,ramp=0,stair=0,arcs=0,fastening=0
+ const contacts=[
+  [245.645,339.961],[245.565,341.666],[245.492,343.236],[245.384,344.604],[245.408,346.172],
+  [247.072,340.108],[246.943,341.63],[246.875,344.46],[246.983,346.296]
+ ]
+ root.traverse(o=>{
+  const {modelFile,geo,m}=o.userData
+  if(!geo||!['simmonsDeck.js','simmonsApproach.js','simmonsHoop.js'].includes(modelFile))return
+  const transform=o.matrixWorld
+  const pos=(x=0,y=0,z=0)=>new T.Vector3(x,y,z).applyMatrix4(transform)
+  const inFrame=p=>p.applyMatrix4(local).sub(new T.Vector3(0,1.2,0))
+  const {x:w,y:h,z:d}=o.scale
+  if(modelFile==='simmonsDeck.js'){
+   if(w===.132&&h>2){
+    const base=pos(0,-.5),drop=terrain.at(base.x,base.z)-datum+1.2-base.y
+    if(!meets(base.x,base.z,.031)||Math.abs(drop-.08)>.001)throw Error('Play deck bearing '+[posts,drop])
+    const {x,z}=inFrame(base)
+    if(!contacts.some(([u,v])=>Math.hypot(x-u,z-v)<.003))throw Error('Timber contact '+[x,z])
+    posts++
+   }
+   if(m==='wood'&&h===1&&w===1){
+    const a=geo.attributes.position
+    for(let j=0;j<a.count;j++){
+     const point=inFrame(new T.Vector3().fromBufferAttribute(a,j).applyMatrix4(transform))
+     if(Math.abs(Math.abs(point.y-1.666)-.02)>.0001)throw Error('Unequal deck level')
+    }
+    boards++
+   }
+  }else if(modelFile==='simmonsApproach.js'){
+   if(h===.04&&d===1.904){
+    const high=pos(-.5,.5),low=pos(.5,.5)
+    const slope=(high.y-low.y)/Math.hypot(low.x-high.x,low.z-high.z)
+    if(Math.abs(slope-1.562)>.0001||!meets(low.x,low.z,.04))throw Error('Ramp pitch or footprint')
+    ramp++
+   }
+   if(h===.048&&w>1.3)stair++
+   if(w===.166&&h===.013){
+    const p=inFrame(pos())
+    if(p.distanceTo(new T.Vector3(247.158,1.535,344.77))>.016)throw Error('Ramp fitting '+p.toArray())
+    fastening++
+   }
+  }else if(w===.0115||w===.019){
+   const p=inFrame(pos(0,-.5))
+   const r=w===.0115?p.distanceTo(new T.Vector3(246.763,2.82,338.44)):Math.hypot(p.x-246.79,p.z-338.466)
+   if(Math.abs(r-(w===.0115?.325:.2415))>.0001)throw Error('Hoop radius '+r)
+   arcs++
+  }
+ })
+ if(posts!==9||boards!==45||ramp!==10||stair!==7||fastening!==1||arcs!==96)
+  throw Error('Deck detail '+[posts,boards,ramp,stair,fastening,arcs])
+ for(let i=0;i<=48;i++){
+  const z=337.4+i*.222
+  for(const u of [242.19,243.37]){
+   if(meets(...axis(euston,u,z),.286))throw Error('Outside the deck '+[u,z])
+  }
+ }
+ console.log('Play deck, nine uprights, 45 boards, stairs, ramp and both rings')
+}
 // Check every span of the timber fence in the navigator, including
 // the two doglegs on the college side. Look through the cut geometry
 // at plank height. An uncut backing panel would close all these bores.
