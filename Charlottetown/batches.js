@@ -162,7 +162,12 @@ function compileBlock(b,bake){
      w=pos.y/(m==='side'?2.05:2.2)
     }
     else if((m==='cement'||m==='road'||m==='lot'||m==='washed')&&Math.abs(normal.y)<.478){
-     u=(pos.x*normal.z-pos.z*normal.x)/2.71;w=pos.y/2.71
+     // A tangent projection of a round column grows with distance
+     // from the city origin as its normal turns. For curved stone use
+     // the distance around the drum, with the seam facing the wall.
+     const width=m==='cement'&&g.userData.wrapWidth
+     u=(width?g.attributes.uv.getX(i)*width:pos.x*normal.z-pos.z*normal.x)/2.71
+     w=pos.y/2.71
     }
     else if(m==='tin'&&Math.abs(normal.y)<.3){
      u=(pos.x*normal.z-pos.z*normal.x)/2.817;w=pos.y/3.245

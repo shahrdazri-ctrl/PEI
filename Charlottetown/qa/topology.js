@@ -764,6 +764,46 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// Follow both sides of the short flight into the recess, and the
+// diagonal walk and return which meet the right side of the landing.
+{
+ const cos=Math.cos(.0144),sin=Math.sin(.0144)
+ const point=(u,v)=>axis(euston,194.037-sin*u-cos*v,307.212+cos*u-sin*v)
+ const datum=terrain.floor('simmonsEntry.js')+1.2
+ function walk(u,v){
+  const pt=point(u,v)
+  if(meets(...pt)||!canVisit(...pt)||surfaceAt(...pt))throw Error('Performance Hall walk '+[u,v])
+  return terrain.at(...pt)+Math.max(.094,localBank(...pt))-datum
+ }
+ for(let d of [-1,1])for(let start of [.536,.947,1.134]){
+  let last,steps=0
+  for(let i=0;i<=200;i++){
+   const z=3.458-i*.02,x=d*(.402+(start-.402)*Math.min(1,Math.max(0,(z-.677)/.676)))
+   const h=walk(x,z),delta=h-last
+   if(delta>.189||delta<-.013)throw Error('Entrance grade '+[x,z,delta])
+   if(delta>.12)steps++
+   last=h
+  }
+  if(steps!==2||Math.abs(last-4.487)>.006)throw Error('Entrance landing '+[d,start,steps,last])
+ }
+ for(let side of [-.239,0,.239]){
+  let last
+  for(let [x1,z1,x2,z2] of [[1.631,3.31,6.101,1.614],[6.101,1.614,6.101,.941],[6.101,.941,.474,.941],[.474,.941,.474,-.431]]){
+   for(let j=0;j<=99;j++){
+    const x=x1+(x2-x1)*j/99,z=z1+(z2-z1)*j/99
+    const h=walk(x,z+side*Math.max(0,Math.min(1,(x-2.054)*2)))
+    if(Math.abs(h-last)>.048)throw Error('Sloped hall walk '+[x,z,h,last])
+    last=h
+   }
+  }
+ }
+ for(let [u,z] of [[0,-1.012],[-1.37,.368],[1.37,.368],[0,1.973],[-1.663,1.758],[1.663,1.758],[-1.996,1.89],[1.996,1.89]])
+  if(!meets(...point(u,z)))throw Error('Missing hall obstruction '+[u,z])
+ for(let i=-10;i<10.08;i+=.031){
+  if(Math.abs(i)>1.02&&!meets(...point(i,-.163)))throw Error('Open wall at hall '+i)
+  if(!meets(...point(i,-1.316)))throw Error('Open back at hall '+i)
+ }
+}
 // The first two pairs of windows are clear of the old Kent block.
 // Trace both wall lines and the exposed short returns from the lawn.
 for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){

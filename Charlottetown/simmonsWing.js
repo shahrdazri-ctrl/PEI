@@ -18,24 +18,31 @@ function simmonsPier(p,x,w,low,top){
 }
 // Each width in 'panes' gives a separate sash. Very wide centre lights
 // have more vertical divisions in the top pane than the narrow flanks.
-function simmonsSash(p,x,y,w,h,panes=[1,1],blinds=[],key=false){
+function simmonsSash(p,x,y,w,h,panes=[1,1],blinds=[],key=false,recess=false){
  const frame=simmonsTrim,rail=h*.395
  const a=group(x,y,0,0,p)
- box(a,0,h*.5,-.175,w+.014,h+.018,.039,0x3e2c23)
+ box(a,0,h*.5,-.175,w+.014,h+.018,.039,recess?0x0c0e10:0x3e2c23)
  box(a,0,-.056,-.041,w+.168,.112,.298,simmonsStone,'cement')
  box(a,0,-.112,.079,w+.108,.021,.045,0x897967)
  const total=panes.reduce((n,k)=>n+k,0)
  let left=-w/2
  for(const [i,ratio] of panes.entries()){
   const width=w*ratio/total,u=left+width/2
-  part(a,plane,u,h/2,-.131,width-.036,h-.03,1,h<2?0x1f2832:y>9?0x27384b:0x171f2b,'glass')
-  const drop=blinds[i]||0
+  // In the deeper openings at the centre, the dark backing
+  // shows through the glass. The blinds can cover just a strip
+  // at the foot of the upper light in the north pair.
+  if(recess){
+   const tint=y>9?0x25343d:0x131b22
+   for(const [lo,hi,z] of [[.022,rail,-.138],[rail,h-.015,-.131]])
+    part(a,plane,u,(lo+hi)/2,z,width-.036,hi-lo,1,tint,'displayGlass')
+  }else part(a,plane,u,h/2,-.131,width-.036,h-.03,1,h<2?0x1f2832:y>9?0x27384b:0x171f2b,'glass')
+  const [drop,start]=Array.isArray(blinds[i])?blinds[i]:[blinds[i]||0,0]
   if(drop>0){
-   box(a,u,h-drop*.5,-.12,width-.054,drop,.012,i%2?0x687380:0x707980)
-   for(let j=1;j<drop/.088;j++)box(a,u,h-j*.088,-.11,width-.074,.006,.007,0x505458)
+   box(a,u,h-(drop+start)*.5,-.12,width-.054,drop-start,.012,i%2?0x687380:0x707980)
+   for(let j=1;j<(drop-start)/.088;j++)box(a,u,h-start-j*.088,-.11,width-.074,.006,.007,0x505458)
    box(a,u,h-drop,-.106,width-.062,.018,.022,0x949391)
   }
-  if(i)box(a,left,h*.5,-.065,.079,h,.098,frame)
+  if(i)box(a,left,h*.5,-.065,recess?.096:.079,h,.098,frame)
   const m=width>1.032?3:2
   for(let j=1;j<m;j++)box(a,left+j*width/m,(rail+h)/2,-.082,.019,h-rail,.023,frame)
   for(let j=1;j<4;j++)box(a,u,rail+(h-rail)*j/4,-.084,width-.049,.019,.024,frame)
@@ -61,9 +68,9 @@ function simmonsWall(p,left,right,bottom,top,rows){
  for(let [y,h,openings,key] of rows){
   brick(left,right,base,y)
   let prev=left
-  for(let [x,w,panes,blind] of openings){
+  for(let [x,w,panes,blind,recess] of openings){
    brick(prev,x-w/2,y,y+h)
-   simmonsSash(p,x,y,w,h,panes,blind,key)
+   simmonsSash(p,x,y,w,h,panes,blind,key,recess)
    prev=x+w/2
   }
   brick(prev,right,y,y+h)

@@ -543,6 +543,31 @@ with sync_playwright() as pw:
         print('Charge and pickup bay approach',result,flush=True)
         for active,distance,speed,retreat,reverse in result:
             assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'performance' in args.test or 'walk' in args.test:
+        # Two sets of steps either side of the middle rail, and
+        # the sloping path to the south of the brick cheek.
+        for path in [[[s*.85,3.81],[s*.85,2.377],[s*.85,1.792],
+                      [s*.86,1.201],[s*.407,.81],[s*.407,-.485]]
+                     for s in [-1,1]] + [
+                         [[1.26,3.36],[1.631,3.31],[6.102,1.613],
+                          [6.102,.948],[.432,.948],[.432,-.485]]]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const route=arg.map(([a,b])=>{
+                const u=194.037-Math.sin(.0144)*a-Math.cos(.0144)*b
+                const v=307.212+Math.cos(.0144)*a-Math.sin(.0144)*b
+                return [-445.95+c*u+s*v,544.9-s*u+c*v]
+              })
+              st.lookAt(...route[0],245)
+              let error=0
+              for(let [x,z] of [...route,...route.slice().reverse()]){
+                const from=st.status()
+                st.checkMove(from.z-z,x-from.x)
+                const at=st.status()
+                error=Math.max(error,Math.hypot(x-at.x,z-at.z))
+              }
+              return error""",path)
+            print('Performance Hall path and return',path[0],result,flush=True)
+            assert result<.023
     if 'simmons' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[189.35,266.53],[183.13,266.83],[182.36,268.73],
