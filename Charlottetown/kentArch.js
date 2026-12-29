@@ -5,10 +5,23 @@
 {
  const p=group(204.04,1.2,268.55,pi-.009,euston)
  const clay=0x915e4e,stone=0xdbcbb9,ash=0x938577,frame=0xe1dbcd
- box(p,-2.426,6.273,-6.397,44.851,14.969,12.794,clay,'redBlock')
- box(p,-2.426,13.779,-6.397,44.972,.146,12.887,ash)
- box(p,-2.426,1.031,-6.397,44.922,4.456,12.841,0xada495,'cement')
- for(let j=0;j<41;j++)box(p,-24.317+j*1.096,8.536,.036,1.083,.251,.134,ash,'cement')
+ // Behind the blind end the south wall steps in to clear the low
+ // paired windows on Weymouth. Keep the deeper roof over the lobby.
+ // The western window reveals and the guard are in simmonsWell.
+ for(const [a,b,d,setback] of [[-24.8515,2.32,12.794,0],[2.32,9.286,12.794,.321],
+  [9.286,10.919,10.176,.321],[10.919,19.677,10.176,0]]){
+  const w=b-a,x=(a+b)*.5
+  box(p,x,6.273,-(d+setback)/2,w,14.969,d-setback,clay,'faceBrick')
+  box(p,x,13.779,-d/2,w+.003,.146,d+.093,0xada99f)
+  box(p,x,1.031,-d/2,w+.002,4.456,d+.047,0xada495,'cement')
+  recordParcel(p,x,-d/2,w,d)
+ }
+ // Keep the Kent face behind the cornerstone and out of the side reveals.
+ box(p,19.836,8.791,-.119,.337,9.916,.238,clay,'faceBrick')
+ box(p,19.836,13.779,-.213,.34,.146,.502,0xada99f)
+ box(p,19.856,4.606,.042,.342,.605,.104,0xb9ab95,'cement')
+ box(p,15.465,3.726,.002,9.094,1.182,.056,0x6a5c50,'cement')
+ for(let j=0;j<41;j++)box(p,-24.317+j*1.096,8.536,.036,1.083,.251,.134,j<24?ash:0xc0ae95,'cement')
  function paired(q,x,y,z,w=1.406,h=2.673){
   const a=group(x,y,z,0,q)
   box(a,0,0,.017,w+.165,h+.136,.096,0x3d302f)
@@ -23,7 +36,7 @@
   box(a,0,h/2+.124,.054,w+.209,.243,.081,0xa16a58,'redBlock')
   for(let j=-4;j<=4;j++)box(a,w*j*.115,h/2+.133,.099,.012,.211,.013,0xc6a58f)
  }
- for(let x of [-14.381,-12.475,-10.548,-7.667,-5.712,-3.759,3.782,5.732,7.678,9.64]){
+ for(let x of [-14.381,-12.475,-10.548,-7.667,-5.712,-3.759]){
   paired(p,x,6.574,0)
   paired(p,x,10.655,0)
  }
@@ -43,8 +56,46 @@
    beam(q,at(a,r),at(b,r),.027,ash)
   }
  }
- for(let [x,s] of [[-20.374,-1],[15.601,1]]){
+ for(let [x,s] of [[-20.374,-1],[15.44,1]]){
   const q=group(x,0,0,0,p)
+  if(s>0){
+   // The shadow line in the arched recess continues down both jambs.
+   for(const u of [-2.423,2.46]){
+    for(let j=0;j<10;j++){
+     const lo=4.311+j*.96
+     box(q,u,lo+.474,.079,.816,.957,.193,[0xb4a593,0xc4b5a2,0xbda996][j%3],'cement')
+    }
+    for(let [y,h,d] of [[12.91,.092,.225],[13.024,.146,.26],[13.11,.035,.236],[13.826,.159,.252]])
+     box(q,u,y,d/2,.857,h,d,ash,'cement')
+    for(let [r,z,c] of [[.228,.184,0xaa9b88],[.204,.196,0xbcac98]])
+     post(q,u,13.441,z,r,.032,c,'cement').rotation.x=pi/2
+   }
+   for(let u of [-1.6,1.6])box(q,u,6.42,.037,.047,4.39,.124,0x552b22)
+   voussoirs(q,8.672,1.612,1.808,.104,0x864537)
+   for(let k=0;k<40;k++){
+    const t=(k+.5)*pi/40
+    const a=r=>[Math.cos(t)*r,8.672+Math.sin(t)*r,.107]
+    beam(q,a(1.629),a(1.804),.005,0xc9987f)
+   }
+   for(let j=0;j<3;j++)box(q,0,11.726+j*.05,.18,1.049-j*.035,.049,.221,ash,'cement')
+   box(q,0,11.572,.168,.156,.427,.186,stone,'cement')
+   for(let [rx,ry,z,c] of [[.331,.467,.151,ash],[.288,.42,.189,stone],[.231,.362,.215,0xb8ac9b]]){
+    const disc=post(q,0,12.388,z,rx,.097,c,'cement')
+    disc.scale.z=ry
+    disc.rotation.x=pi/2
+   }
+   for(let i of [-1,1]){
+    beam(q,[i*.509,11.872,.194],[i*.254,12.124,.198],.083,stone)
+    for(let z of [0,.061])for(let t of [0,1]){
+     const R=t?.069:.086
+     post(q,i*(z?.432:.221),z?11.872:12.61,.234+t*.044,R,.076,t?ash:stone,'cement').rotation.x=pi/2
+    }
+   }
+   box(q,.721,11.248,.176,.339,.197,.319,0x382b2a)
+   box(q,.721,11.214,.348,.255,.14,.072,0xffca74,'lamp')
+   luminaire(q,.721,11.101,.41)
+   continue
+  }
   for(let u of [-2.423,2.423]){
    box(q,u,8.747,.067,.906,10.097,.18,0xa79989,'cement')
    for(let j=0;j<10;j++)box(q,u,4.292+j*.939,.154,.899,.926,.075,j%3?0xae9d8e:0xb6a391,'cement')
@@ -58,9 +109,23 @@
   for(let [r,z,c] of [[.322,.195,stone],[.245,.231,ash],[.172,.264,0xb6a490]])post(q,0,12.381,z,r,.144,c).rotation.x=pi/2
   for(let k of [-1,1])beam(q,[k*.542,11.903,.238],[k*.274,12.133,.231],.064,stone)
   box(q,s*.881,11.373,.147,.351,.243,.298,iron)
-  box(q,s*.881,11.321,.308,.248,.13,.089,s>0?0xffcb73:0x65584f,s>0?'lamp':'plain')
-  if(s>0)luminaire(q,.881,11.13,.499)
+  box(q,s*.881,11.321,.308,.248,.13,.089,0x65584f)
  }
+ // Elbow and iron downpipe beside the arch.
+ post(p,12.248,4.29,.23,.103,.709,iron)
+ post(p,12.248,4.564,.23,.129,.058,0x292629)
+ beam(p,[12.248,4.61,.23],[12.167,4.646,.204],.102,iron)
+ beam(p,[12.167,4.646,.204],[12.05,4.646,.033],.099,iron)
+ for(const u of [10.867,13.766,17.041]){
+  const h=u>11?8.613:13.739
+  post(p,u,4.027+(h-4.027)/2,.084,.037,h-4.027,0x633b2e)
+  for(let y=4.27;y<h;y+=1.537)post(p,u,y,.089,.047,.048,0x412f28)
+ }
+ const stake=group(183.22,1.2,264.229,0,euston)
+ post(stake,0,3.957,0,.175,.032,iron)
+ post(stake,0,4.52,0,.042,1.152,0xb43324)
+ for(let y of [4.737,4.955])post(stake,0,y,0,.043,.116,white)
+ recordParcel(stake,0,0,.084,.084,false,2)
  // Projected entry, shallow pitched cap and radial stone surround.
  box(p,0,8.753,.098,4.673,9.958,.26,clay,'redBlock')
  face(p,[[-2.339,13.551,.225],[2.339,13.551,.225],[0,14.438,.225]],clay,'redBlock')
@@ -105,8 +170,4 @@
  box(mail,0,1.34,.038,.611,.101,.531,0xb12f33)
  box(mail,0,1.259,.261,.446,.063,.015,0x372b2c)
  post(mail,0,1.095,.264,.079,.015,white).rotation.x=pi*.5
- box(p,6.481,7.068,.204,.128,6.897,.173,iron)
- beam(p,[6.481,10.464,.212],[6.71,10.579,.272],.047,iron)
- serviceLine(p,[6.71,10.579,.272],[19.985,10.512,.276],.243,.031)
- for(let a of [6.55,12.1,17.9])box(p,a,10.365,.282,.081,.342,.063,iron)
 }

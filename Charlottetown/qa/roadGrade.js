@@ -246,8 +246,8 @@ for(let x of [148.35,153,159.31])for(let v=271;v<391;v+=.1)
  near(actual(x,v),actual(x,v+.1),.0051)
 for(let v of [360.79,366.5,372.18])for(let x=127.55;x<280;x+=.1)
  near(actual(x,v),actual(x+.1,v),.0051)
-near(actual(154,365)-actual(end)+2.56,2.35)
-near(actual(221,365)-actual(end)+2.56,.8612)
+near(actual(154,365)-actual(end)+2.56,1.99)
+near(actual(221,365)-actual(end)+2.56,.6812)
 // Match the Grafton crossfall and the slope across both offset mouths.
 // The lane must not acquire a vertical step where the survey changes.
 for(let [u,v,y] of [[302.45,360,-1.449],[316.658,357.29,-1.741],[310.824,380.603,-1.845]]){
@@ -262,14 +262,26 @@ near(actual(337,354)-actual(end)+2.56+.135,-2.02,.009)
 near(actual(337,354)-actual(337,352),-.02,.002)
 // The lawn at West Wing spans three grades. The lowest windows meet the
 // grass at the east end. Keep the stone courses level between the ends.
-for(const file of ['simmonsWing','simmonsBay','simmonsEast','simmonsGrafton','simmonsDirections'])
+for(const file of ['simmonsWing','simmonsEast','simmonsGrafton','simmonsDirections'])
+ near(terrain.floor(file+'.js'),actual(end)-3.94)
+near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
+for(const file of ['simmonsWest','simmonsKent','simmonsWell'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
-for(let [u,v,y] of [[183.27,335.4,4.375],[203,346,4.106],[223.33,344,2.514]])
+for(let [u,v,y] of [[183.27,335.4,4.076],[203,346,3.926],[223.33,344,2.334]])
  near(actual(u,v)-actual(end)+2.56,y,.012)
 for(let u of [183,199,203,209,217,223])
- near(actual(u,358)-actual(end)+2.56,2.35-.014*(u-160)-.0138*(u-175)+.049)
+ near(actual(u,358)-actual(end)+2.56,2.35-.014*(u-160)-.0138*(u-175)+.049-(u===183?.284:.18),.002)
 // The road signs sit just above the concrete, which stays on the
 // street grade. Check the feet and the two returns of the tree row.
-for(const [u,v,y] of [[190.412,357.456,2.238],[222.089,357.44,1.514],[222.134,357.008,1.647],
- [168.076,346.147,4.141],[185.46,350.438,4.327],[193.083,350.492,4.324]])
+for(const [u,v,y] of [[190.412,357.456,2.014],[222.089,357.44,1.334],[222.134,357.008,1.467],
+ [168.076,346.147,3.781],[185.46,350.438,4.066],[193.083,350.492,4.124]])
  near(actual(u,v)-actual(end)+2.56,y,.095)
+// A crossing slab on Kent, both corners of the canted end and
+// the exposed courses below the first windows beside the hall.
+for(const [u,v,y] of [[184,268.23,4.004],[183.94,278.9,4.004],[194.29,279.415,4.004],
+ [194.08,296.98,3.998],[193.8,317.39,4.12]])
+ near(actual(u,v)-actual(end)+2.56,y,.041)
+for(let x of [148.35,153.2,159.13])for(let v=225;v<272;v+=.1)
+ near(actual(x,v),actual(x,v+.1),.0051)
+for(let v of [244,248.8,252.44])for(let u=124;u<221;u+=.1)
+ near(actual(u,v),actual(u+.1,v),.0051)

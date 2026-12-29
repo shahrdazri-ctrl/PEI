@@ -334,6 +334,12 @@ function navigationRoute(){
  cuSouth.serviceEnd=cuSouth.points[2][3]
  walkLot(euston,127.538,274.8,356.716,375.641)
  walkLot(euston,145.96,162.72,272.34,391.51)
+ // The college lawn wraps round the two angled bays and opens out
+ // to the recessed performance hall. Buildings still stop walkers.
+ walkLot(euston,159.123,207.5,255.37,268.75)
+ walkLot(euston,159.123,184.958,266.98,357.21)
+ walkLot(euston,182.33,194.381,278.585,335.685)
+ walkLot(euston,183.573,225,345.668,357.21)
  walkLot(euston,274.8,341.224,355.68,376.734)
  walkLot(euston,298.226,315.209,346.11,395.506)
  const ed=corridor('Edward Street',edward,centre(edwardCuts),4.936,40)

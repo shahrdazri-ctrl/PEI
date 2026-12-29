@@ -251,6 +251,70 @@ def grafton(heights):
     print(n-2,'Grafton eyes, median height residual',round(float(err),3))
     return heights
 
+def weymouth(heights):
+    # Close the photographic loop between west Kent and Grafton, using
+    # shared sights through the college lawn. Keep the approach cameras
+    # fixed. Each station has one adjustment across all its directions.
+    from tiepoints import campus_drop
+    names=['simmonsWest','graftonWest','graftonSignals','westLawn',
+           'collegeWestWing','kentLoop','weymouth158','kentWellness']
+    grade=read('assets/fitzroy-grade.json')
+    ids,ground,eye,obs=[],[],[],[]
+    for name in names:
+        d=read('measurements/'+name+'.json')
+        d['controls']=list(d['points'])
+        stations,coords,samples=height_samples(d)
+        if name=='simmonsWest':
+            free={s[2] for s in stations if s[2] not in heights}
+        mapping=[]
+        for (_,_,pid),(u,v) in zip(stations,coords):
+            if pid not in ids:
+                ids.append(pid)
+                t=min(grade['end'],max(grade['start'],u))
+                ground.append(2.56+grade['gradient']*(t-grade['end'])-campus_drop(u,v))
+                eye.append(heights.get(pid,2.55))
+            mapping.append(ids.index(pid))
+        start=obs[-1][1]+1 if obs else 0
+        obs.extend((mapping[i],j+start,y) for i,j,y in samples)
+    cameras=[k for k,pid in enumerate(ids) if pid in free]
+    i,j,y=np.array(obs).T
+    i,j=i.astype(int),j.astype(int)
+    keys=np.unique(j[np.isin(i,cameras)])
+    use=np.isin(j,keys)
+    i,y=i[use],y[use]
+    j=np.searchsorted(keys,j[use])
+    initial=np.add(ground,eye)
+    target=y+initial[i]
+    # Alternating weighted linear systems for a smooth L1 loss at 4 cm.
+    # Eliminate one height per feature before solving the camera system.
+    count=len(ids)
+    w=np.ones_like(y)
+    for _ in range(240):
+        total=np.bincount(j,w)
+        avg=np.bincount(j,w*target)/total
+        hits=np.zeros((count,len(keys)))
+        np.add.at(hits,(i,j),w)
+        A=np.diag(hits.sum(axis=1))-(hits/total)@hits.T
+        rhs=np.bincount(i,w*(avg[j]-target),minlength=count)
+        delta=np.zeros(count)
+        delta[cameras]=np.linalg.solve(A[np.ix_(cameras,cameras)],rhs[cameras])
+        moved=target+delta[i]
+        error=moved-(np.bincount(j,w*moved)/total)[j]
+        nxt=.04/np.hypot(error,.04)
+        if max(abs(w-nxt))<1e-6:
+            break
+        w=nxt
+    else:
+        raise ValueError('Weymouth camera heights did not converge')
+    for k in cameras:
+        value=round(float(eye[k]+delta[k]),3)
+        if not 2.1<value<2.9 or sum(i==k)<6 or np.median(abs(error[i==k]))>.085:
+            raise ValueError(f'Check Weymouth comparison at {ids[k]} ({value})')
+        heights[ids[k]]=value
+    print(len(cameras),'Weymouth loop eyes,',len(keys),'features, median height residual',round(float(np.median(abs(error))),3))
+    return heights
+
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check',action='store_true')
@@ -266,7 +330,7 @@ if __name__ == '__main__':
     bands=extend(glass,'adlBands',33,3)
     # Exclude W36 until the cap, row and stripe have been fit from W32–W35.
     west=campus(campus(extend(bands,'adlWestWing',4,1)),west=True)
-    text=json.dumps(grafton(edward(west)),indent=1)+'\n'
+    text=json.dumps(weymouth(grafton(edward(west))),indent=1)+'\n'
     if args.check:
         if path.read_text()!=text:
             raise SystemExit('Rebuild comparison heights using python comparison_heights.py')

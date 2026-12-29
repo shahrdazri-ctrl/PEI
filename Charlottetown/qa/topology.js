@@ -714,6 +714,25 @@ for(let x=163;x<166.28;x+=.05){
  const pos=axis(euston,x,226.354)
  if(!canVisit(...pos)||meets(...pos))throw Error('Blocked walk to 158 at '+x)
 }
+// The first two pairs of windows are clear of the old Kent block.
+// Trace both wall lines and the exposed short returns from the lawn.
+for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){
+ for(let z=z0;z<=z1;z+=.076){
+  if(!meets(...axis(euston,x+.198,z)))throw Error('Missing Weymouth wall at '+[x,z])
+  const pt=axis(euston,x-1.23,z)
+  if(z-z0>.87&&z1-z>.91&&!canVisit(...pt))throw Error('Weymouth lawn at '+[x,z])
+ }
+}
+for(const [x,z] of [[184.18,269.04],[183.61,273.53],[184.01,278.09],[188.46,278.84],[192.86,279.35],
+ [183.23,264.23],[187.06,268.56],[190.89,268.56],[201.37,269.03],[225.855,271.562]])
+ if(!meets(...axis(euston,x,z)))throw Error('Missing Kent corner contact '+[x,z])
+for(let z=268.9;z<278.5;z+=.09){
+ const pos=axis(euston,182.771,z)
+ if(!canVisit(...pos)||meets(...pos))throw Error('Walk outside angled bay '+z)
+}
+for(let x=195.5;x<=201.07;x+=.086){
+ if(!meets(...axis(euston,x,267.43))||meets(...axis(euston,x,266.67)))throw Error('Kent light well '+x)
+}
 // Walk past the truck sign, the steps and the Route 2 posts. The
 // metal channels and trunks should stop a walk across the bank.
 for(let x=184;x<=227;x+=.093){

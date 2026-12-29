@@ -31,9 +31,9 @@ function simmonsSash(p,x,y,w,h,panes=[1,1],blinds=[],key=false){
   part(a,plane,u,h/2,-.131,width-.036,h-.03,1,h<2?0x1f2832:y>9?0x27384b:0x171f2b,'glass')
   const drop=blinds[i]||0
   if(drop>0){
-   box(a,u,h-drop*.5,-.12,width-.054,drop,.012,i%2?0x99998c:0xa5a497)
-   for(let j=1;j<drop/.088;j++)box(a,u,h-j*.088,-.11,width-.074,.009,.008,0x807f71)
-   box(a,u,h-drop,-.106,width-.062,.026,.026,0xbab9ae)
+   box(a,u,h-drop*.5,-.12,width-.054,drop,.012,i%2?0x687380:0x707980)
+   for(let j=1;j<drop/.088;j++)box(a,u,h-j*.088,-.11,width-.074,.006,.007,0x505458)
+   box(a,u,h-drop,-.106,width-.062,.018,.022,0x949391)
   }
   if(i)box(a,left,h*.5,-.065,.079,h,.098,frame)
   const m=width>1.032?3:2

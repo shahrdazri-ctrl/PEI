@@ -63,6 +63,17 @@ def campus_drop(u,v):
         crest=.116*ramp((u-169)/11)*(1-ramp((u-193)/8))*ramp((v-347)/3)*(1-ramp((v-352)/3))
         toe=ramp((u-170)/13)*(1-ramp((u-229)/9))*ramp((abs(u-203.09)-1.415)/2.31)
         lawn-=corner+crest+.702*toe*ramp((v-352.85)/3.23)*(1-ramp((v-357.166-.003*(u-190))/.71))
+    # Kent and Grafton meet the same belt course on Weymouth.
+    if 104<u<260 and 228<v<416:
+        fall=.36+.22*(1-ramp((v-282)/52))
+        start=ramp((v-228)/40)*(1-ramp((u-152)/36)*(1-ramp((v-249)/21)))
+        east=ramp((u-170)/29)
+        low=fall+(.18-fall)*east*ramp((v-319)/24)
+        cap=low*(1-ramp((u-224)/36))*(1-ramp((u-189)/16)*(1-ramp((v-274)/40)))
+        lawn+=start*cap*ramp((u-104)/20)*(1-ramp((v-396)/20))
+        if 162<u<213 and 253<v<291:
+            flat=ramp((u-162)/18)*(1-ramp((u-193)/20))*ramp((v-253)/12)*(1-ramp((v-279)/12))
+            lawn+=flat*(2.56+.0112351*(302.974-max(188.12,u))-4.004-lawn)
     if u>377.42:
         descent=.026*min(u-377.42,54)+.014*min(rise(431.42),29)+.006*min(rise(460.42),31)
         apron=ramp((u-392)/9)*(1-ramp((u-421)/17))*ramp((v-198)/20)*(1-ramp((v-235)/6))
