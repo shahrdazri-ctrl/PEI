@@ -11,7 +11,9 @@ const weSouthCuts=[
 {
  const save=seed,p=weymouth
  seed=154173
- const w=curvingRoad(p,weSouthCuts,0xaaa39c,.028,[false,false],[[],[]],17)
+ // Match the Kent strip along the full joint below the stencil.
+ const height=x=>.028+.0036*softstep(-274.591,-273.072,x)
+ const w=curvingRoad(p,weSouthCuts,0xaaa39c,height,[false,false],[[],[]],17)
  w.walk(0,-356.938,-272.34,1.316,[[-356.938,-355.617]])
  // The three utility pole feet stand in the gutter in front of the
  // concrete. Keep the sidewalk tangent to the Grafton return. The
@@ -20,7 +22,8 @@ const weSouthCuts=[
   const t=Math.max(0,Math.min(1,(Math.abs(x+306.67)-5.02)/5.51))
   return 1.196+.187*t
  }
- w.walk(1,-355.81,-272.34,width,[[-355.81,-354.627]])
+ w.walk(1,-355.81,-274.591,width,[[-355.81,-354.627]])
+ w.walk(1,-274.591,-273.072,width,[],[],.116,1.523)
  w.walk(0,-391.51,-375.277,1.444,[[-377.051,-375.277]])
  w.walk(1,-391.51,-375.521,1.375,[[-376.862,-375.521]])
  grate(euston,150.022,306.769,.27)

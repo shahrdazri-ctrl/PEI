@@ -1005,6 +1005,75 @@ for(let x=163;x<166.28;x+=.05){
  console.log('Minimum clearance at the north globe',Math.min(leaf,bark)-.282)
 }
 
+// Follow the road markings on Weymouth. Walk to the back of the
+// shelter across its open front and sample the actual slab triangles.
+{
+ const at=(x,z)=>axis(euston,x,z)
+ for(let z=264;z<277;z+=.092)for(let x of [159.637,160.487,161.036]){
+  // At the far tip of the yellow stroke, a 20 cm cell may be
+  // centred on the curb. Check the same footprint as the driver.
+  const paved=x<161?surfaceAt(...at(x,z)):onPaving(...at(x,z))
+  if(!paved)throw Error('Missing road paint surface '+[x,z])
+  for(let yaw of [-.163,0,.163,Math.PI-.163,Math.PI,Math.PI+.163])
+   checkDrive('Weymouth shelter paint',x,z,yaw)
+ }
+ const inv=euston.matrixWorld.clone().invert(),turf=[],slab=[]
+ let paint=0
+ root.traverse(o=>{
+  const {m,geo,modelFile}=o.userData
+  if(!geo)return
+  if(m==='mark'&&!geo.attributes.uv)throw Error('Paint without UV in '+modelFile)
+  if(modelFile==='weymouthGutter.js'&&m==='mark')paint++
+  const pad=modelFile==='kentShelter.js'&&m==='cement'
+  const verge=modelFile==='kentShelter.js'&&m==='yard'
+  if(!pad&&!verge){
+   if(m!=='grass'||modelFile!=='maloney.js'||geo.type!=='PlaneGeometry')return
+   const [x,z]=at(163,267)
+   if(Math.abs(x-o.position.x)>89||Math.abs(z-o.position.z)>89)return
+  }
+  const pts=Array.from({length:geo.attributes.position.count},(_,i)=>{
+   const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
+   q.y+=terrain.offset(q.x,q.y,q.z,terrain.floor(modelFile))
+   return q.applyMatrix4(inv)
+  })
+  const ix=geo.index.array
+  for(let i=0;i<ix.length;i+=3){
+   const tri=[pts[ix[i]],pts[ix[i+1]],pts[ix[i+2]]]
+   if(tri.every(q=>q.x<162)||tri.every(q=>q.x>165)||tri.every(q=>q.z<265)||tri.every(q=>q.z>269))continue
+   const tris=pad?slab:turf
+   tris.push(tri)
+  }
+ })
+ if(paint<90)throw Error('Missing road markings at the shelter')
+ const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3()
+ function height(tris){
+  let y=-Infinity
+  for(const [a,b,c] of tris)if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y)
+  return y
+ }
+ let min=1,max=0,count=0
+ for(let z=265.343;z<268.211;z+=.037)for(let x=162.739;x<164.97;x+=.047){
+  const pt=at(x,z)
+  ray.origin.set(x,12,z)
+  const h=height(slab),gap=h-height(turf)
+  const err=terrain.at(...pt)+Math.max(.094,localBank(...pt))-h
+  if(!Number.isFinite(gap)||gap<=0||Math.abs(err)>.018)throw Error('Shelter slab height '+[x,z,gap,err])
+  min=Math.min(min,gap)
+  max=Math.max(max,Math.abs(err))
+  count++
+ }
+ for(let z=266.083;z<267.6;z+=.042)for(let x=161.61;x<=164.406;x+=.031){
+  const pt=at(x,z)
+  if(!canVisit(...pt)||meets(...pt)||surfaceAt(...pt))throw Error('Weymouth shelter front '+[x,z])
+ }
+ for(let [x,z] of [[170.629,258.893],[169.458,260.392],[171.89,259.326],[169.097,260.214],
+  [163.538,265.608],[163.538,267.967],[164.766,266.82],[164.237,265.608],
+  [164.311,267.967],[163.777,269.748],[163.754,270.606],[163.021,273.806]]){
+  if(!meets(...at(x,z)))throw Error('Missing shelter or mail equipment '+[x,z])
+ }
+ console.log(count,'Weymouth shelter points. Minimum clearance',min,'maximum height error',max)
+}
+
 // Follow the entire curb by the hall, carrying a shallow turn along
 // both bumper edges. Compare the pole contacts to the full car polygon.
 {

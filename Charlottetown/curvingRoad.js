@@ -13,12 +13,13 @@ function curvingRoad(p,cuts,tone=0xb3a49d,h=.031,fray=[true,true],interruptions=
  for(let k=1;k<cuts.length;k++){
   let a=x,b=cuts[k][0],n=Math.ceil((b-a)*2.011)
   for(let j=1;j<=n;j++){
-   const u=a+(b-a)*j/n,next=sample(u),y=h
+   const u=a+(b-a)*j/n,next=sample(u)
+   const y=typeof h==='function'?h(u):h,prev=typeof h==='function'?h(x):h
    // The cross grade can change inside a wide lane at a loading cut.
    // Sample it under the paint instead of spanning both curbs in one face.
    const cut=(a,k)=>k===0?a[0]:k===strips?a[1]:a[0]+(a[1]-a[0])*k/strips
    for(let k=0;k<strips;k++)
-    face(p,[[x,y,cut(edge,k)],[x,y,cut(edge,k+1)],[u,y,cut(next,k+1)],[u,y,cut(next,k)]],tone,'road')
+    face(p,[[x,prev,cut(edge,k)],[x,prev,cut(edge,k+1)],[u,y,cut(next,k+1)],[u,y,cut(next,k)]],tone,'road')
    for(let i of [0,1])if(fray[i]&&!test(i,(x+u)*.5)){
     let sign=i?1:-1,t=h-.009,d=range(.072,.249),e=edge[i],f=next[i],g=grit[i]
     face(p,[[x,t,e-sign*.022],[x,t,e+g*sign],[u,t,f+d*sign],[u,t,f-sign*.022]],pick([0xbdae9a,0xb6a698,0xc3b39f,0xc5b69b]),'lot')
@@ -33,8 +34,8 @@ function curvingRoad(p,cuts,tone=0xb3a49d,h=.031,fray=[true,true],interruptions=
  }
  // Sloped lips for asphalt drives. Points at every panel edge keep the
  // paving flush with the street as its crown and width change.
- const walk=(i,a,b,width,drives=[],gaps=[],max=.116)=>{
-  let dir=i===1?1:-1,n=Math.ceil((b-a)/1.499),len=(b-a)/n
+ const walk=(i,a,b,width,drives=[],gaps=[],max=.116,panel=1.499)=>{
+  let dir=i===1?1:-1,n=Math.ceil((b-a)/panel),len=(b-a)/n
   function slice(x){
    let inner=interp(x,i+1),outer=inner+dir*(typeof width==='function'?width(x):width)
    let y=max

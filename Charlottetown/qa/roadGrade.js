@@ -265,7 +265,7 @@ near(actual(337,354)-actual(337,352),-.02,.002)
 for(const file of ['simmonsWing','simmonsEast','simmonsGrafton','simmonsDirections'])
  near(terrain.floor(file+'.js'),actual(end)-3.94)
 near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
-for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines'])
+for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 for(let [u,v,y] of [[183.27,335.4,4.076],[203,346,3.926],[223.33,344,2.334]])
  near(actual(u,v)-actual(end)+2.56,y,.012)
@@ -302,6 +302,17 @@ for(const [x,z,y] of [[171.65,304.22,3.51],[171.55,309.46,3.392],
  [171.337,326.74,3.845],[175.977,269.066,3.912],[180.4,312.34,4.13],
  [180.18,314.85,4.059],[177.217,313.55,3.885]])
  near(actual(x,z)-actual(end)+2.56,y,.046)
+// Weymouth pavement and lawn. The upper points are feet in grass,
+// the lower ones are paint and the inside lip of a concrete panel.
+for(const [u,v,dy,target] of [[160.487,270.682,.0316,3.144],[161.052,273.531,.028,3.081],
+ [159.651,273.565,.028,3.067],[161.39,265.47,.116,3.291],[162.718,265.456,.128,3.363],
+ [170.629,258.893,0,3.775],[169.458,260.392,0,3.779],[171.93,259.315,0,3.79]])
+ near(actual(u,v)-actual(end)+2.56+dy,target,.057)
+for(let u=155;u<161;u+=.1)for(let v=258;v<284;v+=.12){
+ near(actual(u,v),actual(u+.1,v),.009)
+ near(actual(u,v),actual(u,v+.1),.009)
+}
+
 // Two exposed root flares just north of the gate.
 near(actual(169.435,299.05)-actual(end)+2.56,3.928,.012)
 near(actual(168.641,287.953)-actual(end)+2.56,3.867,.012)

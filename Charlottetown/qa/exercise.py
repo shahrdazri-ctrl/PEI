@@ -445,6 +445,50 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'weyshelter' in args.test or 'walk' in args.test:
+        # Take three lines in from the sidewalk, meet the back glass
+        # and both ends, then move back out with the ordinary controls.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          return [[266.157,164.88,266.157],[266.774,164.086,265.64],[267.525,164.088,268.24]].map(([v,end,w])=>{
+            const xy=(u,v)=>[-445.95+c*u+s*v,544.9-s*u+c*v]
+            st.lookAt(...xy(161.94,v),245)
+            const go=(u,v)=>{
+              const [x,z]=xy(u,v),q=st.status()
+              st.checkMove(q.z-z,x-q.x)
+              const r=st.status()
+              return [u+c*(r.x-x)-s*(r.z-z),v+s*(r.x-x)+c*(r.z-z),Math.hypot(r.x-x,r.z-z)]
+            }
+            const first=go(164.12,v)
+            const stop=go(end,w)
+            const leave=go(164.12,v)
+            return [first[2],...stop,leave[2],go(161.94,v)[2]]
+          })""")
+        print('Weymouth shelter clear opening and glazing',result,flush=True)
+        for start,u,v,shortfall,back,finish in result:
+            assert max(start,back,finish)<.015 and shortfall>.25
+        assert 164.23<result[0][1]<164.44 and 266.06<result[1][2]<266.29 and 267.421<result[2][2]<267.65
+    if 'weyshelter' in args.test or 'drive' in args.test:
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          return [-1,1].map(dir=>{
+            const u=160.362,v=dir>0?262.5:278.5
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,dir>0?136.791612:316.791612)
+            st.enterCar()
+            const from=st.status()
+            let slow=8,travel=0
+            for(let i=0;i<120&&travel<15.92;i++){
+              st.step(.05,st.status().speed<4?1:.03,i<19?.159:i<31?-.174:0,false)
+              const a=st.status()
+              travel=dir*(s*(a.x-x)+c*(a.z-z))
+              if(i>24)slow=Math.min(slow,a.speed)
+            }
+            st.exitCar()
+            return [from.driving,Math.hypot(from.x-x,from.z-z),slow,travel]
+          })""")
+        print('Weymouth curb over road stencil',result,flush=True)
+        for active,drift,slow,travel in result:
+            assert active and drift<.02 and slow>3 and travel>15.9
+
     if 'hallpoles' in args.test or 'drive' in args.test:
         # C from the edge of the actual pavement, then a series of gentle
         # turns in both directions. Switch to the driver view for the yaw.
