@@ -1,8 +1,8 @@
 # Charlottetown, from Maloney Drive to Holland College
 
-**A field guide to the Three.js project at version 3.22.0**
+**A field guide to the Three.js project at version 3.23.0**
 
-[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
+[Download this viewer](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html) · [Get the latest source ZIP](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) · [Explore the code](scene.js) · [Open the photo register](street-view/README.md) · [Continue the work](HANDOFF.md)
 
 ![The starting view toward the light-blue house on Maloney Drive in the Three.js scene](guide/home.jpg)
 
@@ -16,7 +16,7 @@ The longer-term aim is to build Charlottetown street by street with the visual d
 
 ## Visit the city
 
-Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
+Save [Charlottetown.html](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html) and open it in a browser with WebGL 2. The file includes Three.js, the scene, its controls, materials, light data and local source search. The model works offline. Opening a Street View comparison or following an external link requires internet access. For the live JavaScript project, follow the [development instructions](README.md#run-the-threejs-project).
 
 * **Walk** with W A S D and drag to look. Start by moving a few steps left and right. Watch the entrance move relative to the trees, then compare the side of the roof.
 * **Travel** with **M**. Search for a place from the table below or choose **Play** for a tour. Use **B** for the overhead view and click a modeled road to return to street level. The overhead view comes from this same Three.js scene.
@@ -35,8 +35,8 @@ The first column links to the full table for that camera street. The last column
 | [Eden Street](street-view/eden-street.csv) | 413 m | 38 | 9 | 143 | [Gaudet’s Auto Body](https://www.google.com/maps/@?api=1&map_action=pano&pano=CBR7XZ2Lxm2X5oxtz1o4Hg&heading=153&pitch=0&fov=96.32) |
 | [University Avenue](street-view/university-avenue.csv) | 387 m | 39 | 24 | 263 | [Dairy Queen](https://www.google.com/maps/@?api=1&map_action=pano&pano=QQ5d7200szsvC-WR26Ytdw&heading=244&pitch=1&fov=78.73) |
 | [Young Street](street-view/young-street.csv) | 147 m | 13 | 3 | 72 | [Young Street apartments](https://www.google.com/maps/@?api=1&map_action=pano&pano=vZqBSnaDggqavGzpxAKIqA&heading=77&pitch=1&fov=100) |
-| [Upper Prince Street](street-view/upper-prince-street.csv) | 347 m | 31 | 6 | 126 | [Upper Prince and Young](https://www.google.com/maps/@?api=1&map_action=pano&pano=cEuZMZ6hU0sek_4ENdZE_Q&heading=65&pitch=-2&fov=87.27) |
-| [Summer Street](street-view/summer-street.csv) | 514 m | 52 | 15 | 188 | [Double dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=YO4Oq0zLqc-LIOgDHeAI2w&heading=174&pitch=0&fov=86.08) |
+| [Upper Prince Street](street-view/upper-prince-street.csv) | 347 m | 31 | 23 | 4,824 | [Upper Prince and Young](https://www.google.com/maps/@?api=1&map_action=pano&pano=cEuZMZ6hU0sek_4ENdZE_Q&heading=65&pitch=-2&fov=87.27) |
+| [Summer Street](street-view/summer-street.csv) | 514 m | 52 | 30 | 3,015 | [Double dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=YO4Oq0zLqc-LIOgDHeAI2w&heading=174&pitch=0&fov=86.08) |
 | [Pond Street](street-view/pond-street.csv) | 499 m | 47 | 17 | 385 | [Community mailboxes on Pond](https://www.google.com/maps/@?api=1&map_action=pano&pano=EO9FPIKRcbS69q-NSmPE-g&heading=158&pitch=-8&fov=63.11) |
 | [Gerald Street](street-view/gerald-street.csv) | 352 m | 30 | 12 | 191 | [Cottage garden](https://www.google.com/maps/@?api=1&map_action=pano&pano=-4LOxkqGucitVv2LV7_-EA&heading=155&pitch=-2&fov=86.08) |
 | [Walthen Drive](street-view/walthen-drive.csv) | 310 m | 25 | 9 | 171 | [84 Walthen](https://www.google.com/maps/@?api=1&map_action=pano&pano=31EKz2QiE5RYKtRF0-bnJw&heading=65&pitch=3&fov=99.54) |
@@ -47,11 +47,11 @@ The first column links to the full table for that camera street. The last column
 | [Hillsborough Street](street-view/hillsborough-street.csv) | 208 m | 19 | 22 | 396 | [Brick lodge](https://www.google.com/maps/@?api=1&map_action=pano&pano=1zcoIyIDqTp8Htu3o3nNQw&heading=71&pitch=11&fov=83.68) |
 | [Fitzroy Street](street-view/fitzroy-street.csv) | 368 m | 36 | 175 | 9,691 | [Nine panes round the dairy](https://www.google.com/maps/@?api=1&map_action=pano&pano=9oR8POMUqjdVvnjG2jcdRg&heading=341&pitch=12.5&fov=80.22) |
 | [Ole King Square](street-view/ole-king-square.csv) | 158 m | 15 | 16 | 664 | [Yellow arch at 29](https://www.google.com/maps/@?api=1&map_action=pano&pano=sGkKqMvuksPUtTUhSES7zA&heading=336&pitch=2&fov=73.58) |
-| [Weymouth Street](street-view/weymouth-street.csv) | 342 m | 27 | 48 | 2,325 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
+| [Weymouth Street](street-view/weymouth-street.csv) | 342 m | 27 | 158 | 10,514 | [Bedford MacDonald House](https://www.google.com/maps/@?api=1&map_action=pano&pano=w_jKuugVT53gxBipEeA8xQ&heading=44&pitch=4&fov=82.26) |
 | [Cumberland Street](street-view/cumberland-street.csv) | 225 m | 28 | 107 | 6,342 | [Sign under the east dormer](https://www.google.com/maps/@?api=1&map_action=pano&pano=u9Aa9FcwwDzDigtRnHisQg&heading=243&pitch=8.5&fov=25.97) |
-| [Kent Street](street-view/kent-street.csv) | 385 m | 35 | 155 | 7,907 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
+| [Kent Street](street-view/kent-street.csv) | 385 m | 35 | 178 | 9,827 | [300 Kent Street entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=qdNb1uxM_4_42Wc-0VpdHg&heading=125&pitch=7&fov=84.67) |
 | [Edward Street](street-view/edward-street.csv) | 73 m | 6 | 40 | 1,986 | [Edward Street at Kent](https://www.google.com/maps/@?api=1&map_action=pano&pano=By7F3nJthWUqyarzn8YB0Q&heading=134&pitch=-7&fov=87.84) |
-| [Grafton Street](street-view/grafton-street.csv) | 214 m | 21 | 25 | 1,334 | [College lane from the Grafton entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=A830HZr2hjzexo30zQgZbw&heading=332&pitch=1&fov=100) |
+| [Grafton Street](street-view/grafton-street.csv) | 214 m | 21 | 39 | 2,463 | [College lane from the Grafton entrance](https://www.google.com/maps/@?api=1&map_action=pano&pano=A830HZr2hjzexo30zQgZbw&heading=332&pitch=1&fov=100) |
 
 [Allen Street](street-view/allen-street.csv), [Elm Lane](street-view/elm-lane.csv) and [Gay Avenue](street-view/gay-avenue.csv) supply 21 more camera positions and four more reference rows. They help check the ends and backs of nearby blocks.
 
@@ -116,6 +116,52 @@ The store uses two different sign faces. Compare the street-facing [shoes and cl
 Across the block, the [Holland College lot](https://www.google.com/maps/@?api=1&map_action=pano&pano=u02XmDigVDjAihl4_MDQAQ&heading=303&pitch=-2.5&fov=25.8) includes the two entrances, directional markings, lighting, notices, planted verges and [the folded gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=u02XmDigVDjAihl4_MDQAQ&heading=258&pitch=-2.5&fov=32.57). The first paint stripes are individually located. Farther rows use the spacing visible before the lines merge in the photograph. An illegible tablet stays blank. The [timber border](https://www.google.com/maps/@?api=1&map_action=pano&pano=ab5YCdIfTj5fdgIRdaAy9Q&heading=346.5&pitch=-16&fov=71.11), [vines](https://www.google.com/maps/@?api=1&map_action=pano&pano=PF4-XKFeupkkzjSz8T0aEQ&heading=4&pitch=0&fov=26.07) and [split pine](https://www.google.com/maps/@?api=1&map_action=pano&pano=9ji-KmVbFna8zmuhnRvtxQ&heading=334&pitch=3&fov=25.9) give future work reference points along the yard boundary.
 
 ## Where work stopped
+
+### The walk from 140 Weymouth
+
+| [Lanterns at 140 Weymouth Street](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=48&pitch=-8.8&fov=52.36) | [Paired benches inside the Performance Hall gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=46.72&pitch=-2.9&fov=25.59) |
+| --- | --- |
+| ![Two lanterns at 140 Weymouth](guide/weymouth-gate.jpg) | ![Benches facing each other beside the path](guide/simmons-benches.jpg) |
+
+Start on Weymouth Street opposite the two lanterns. On foot, cross the brick apron and turn through the gate. From here the pillars frame the Performance Hall entrance. The benches face one another with space for a walk between them. Turn back toward the street to see how the path widens at the sidewalk.
+
+| [High windows of Florence Simmons Performance Hall](https://www.google.com/maps/@?api=1&map_action=pano&pano=QfhxxFUvm0Rl4i1jdS0IFg&heading=35&pitch=5.23&fov=31.54) | [Lattice and doors of Performance Hall](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=47.9&pitch=2.29&fov=25.5) |
+| --- | --- |
+| ![Performance Hall behind the branches on Weymouth](guide/simmons-hall.jpg) | ![Lattice in the entrance arch](guide/simmons-door.jpg) |
+
+Look up as you approach the steps. The lattice above the doors follows a shallow arch. Walk up on either side of the centre rail, then turn around and look back through the trees. The [entrance](simmonsEntry.js), [trees](simmonsTrees.js) and [gates](simmonsGate.js) each carry their own photographs.
+
+| [Prince of Wales Campus marker on the Performance Hall lawn](https://www.google.com/maps/@?api=1&map_action=pano&pano=QfhxxFUvm0Rl4i1jdS0IFg&heading=42&pitch=0&fov=25.51) | [Small plaque and planting bed below the first three windows](https://www.google.com/maps/@?api=1&map_action=pano&pano=W_UUU3WvVu00F5XAVveFBw&heading=43.86&pitch=-1.1&fov=31.64) |
+| --- | --- |
+| ![Prince of Wales Campus marker on the lawn](guide/simmons-marker.jpg) | ![Planting below the brick sill](guide/simmons-plaque.jpg) |
+
+Find the small plaque under the first three windows. Its lettering was partly obscured in the photographs. Nearby, compare the depth of the basement windows against the garden beds and follow the drain to the lawn. The openings in the branches are estimates from the street.
+
+| [Weymouth shelter and mailboxes from Grafton](https://www.google.com/maps/@?api=1&map_action=pano&pano=ZcG9Mq4i52_CFyQqvYmvNw&heading=11.74&pitch=-3.81&fov=60.63) | [Open face of the shelter on Weymouth](https://www.google.com/maps/@?api=1&map_action=pano&pano=cZo-O6muIX-Y04BPSn-ncw&heading=58.56&pitch=-4.53&fov=68.28) |
+| --- | --- |
+| ![Mailbox row and shelter](guide/weymouth-mail.jpg) | ![Open side of the bus shelter](guide/weymouth-stop.jpg) |
+
+Back on Weymouth, look along the pavement past the mailboxes. Step into the shelter through the open side. Follow the curb toward the lights and turn left onto Grafton.
+
+| [Steps up to West Wing from Grafton](https://www.google.com/maps/@?api=1&map_action=pano&pano=-mZX8kIMJeE_uNlG-UCkrg&heading=315&pitch=13&fov=80.73) | [West Wing doors and curved transom bars](https://www.google.com/maps/@?api=1&map_action=pano&pano=-mZX8kIMJeE_uNlG-UCkrg&heading=311.1&pitch=9&fov=33.24) |
+| --- | --- |
+| ![Grafton steps and the tall wall above the lower lawn](guide/west-wing.jpg) | ![West Wing entrance below the divided transom](guide/west-transom.jpg) |
+
+Climb the steps up to West Wing. On the far side of the building the grass falls away, exposing the lower windows. The next work follows that slope to the recessed entrance beside the play yard.
+
+### Turning at Summer
+
+| [Summer Street stop lines at Upper Prince](https://www.google.com/maps/@?api=1&map_action=pano&pano=8K-Nj3i3Ilw7dqy6-dIKWw&heading=255.55&pitch=-6.334&fov=61.84) | [Green shingles and sunroom at 139 Upper Prince](https://www.google.com/maps/@?api=1&map_action=pano&pano=0NNpqRiSqt862gKq9R7G1Q&heading=255.41&pitch=5&fov=55.5) |
+| --- | --- |
+| ![Approach from the east on Summer Street](guide/summer-stop.jpg) | ![The sunroom at 139 Upper Prince](guide/prince-shingles.jpg) |
+
+Travel to the Summer Street stop lines. As you turn onto Upper Prince, compare the widths of the two approaches. At 138 there is room to pass the maple. At 137 the parked sedan leaves a gap beside the house. Farther along, the green shingles and rounded fanlight identify 139. The [street slope](src/roadGrade.js) uses the relative heights of 21 Street View cameras. Some distant features disagree by more than half a metre.
+
+| [Gospel Hall on Upper Prince](https://www.google.com/maps/@?api=1&map_action=pano&pano=iAnxXQ6pjBMxJy6S9sNCYQ&heading=251.89&pitch=1.572&fov=43.29) | [Six rear bays behind Gospel Hall](https://www.google.com/maps/@?api=1&map_action=pano&pano=V3xumdwWweMrIRQGHSJc9Q&heading=19.04&pitch=3.08&fov=56.52) |
+| --- | --- |
+| ![Roof lines and covered entrance of Gospel Hall](guide/summer-hall.jpg) | ![Rear wall and paved spaces](guide/summer-bays.jpg) |
+
+Try the two approaches to Gospel Hall, one from each street. Walk up the ramp, then return to the lot by the steps. Press **C** from a tight spot behind a parked car. If the starting direction is blocked, the car can turn in place to fit the gap. **Shift+C** preserves the heading. Occupied spaces and physical barriers can still prevent a drive through.
 
 ### Driving to the college on Grafton
 
@@ -400,16 +446,16 @@ The [ADL and Longworth notebook](continuation/README.md) preserves 55 camera set
 
 A useful test of the project is whether someone can ask “Why is that there?” and reach the right photograph. [Model-references.md](Model-references.md) starts from a JavaScript file. [Street-View.csv](Street-View.csv) starts from any observed subject. [Camera-positions.csv](Camera-positions.csv) preserves the sequence and local position of each panorama. The specific Street View links have a panorama ID, heading, pitch and horizontal field of view. An adjacent model link preserves the vertical angle used in 3D. Windows, wires, gutters and a vehicle roof may all be measured in a single photograph.
 
-| Record at 3.22.0 | What is counted |
+| Record at 3.23.0 | What is counted |
 | --- | --- |
 | 637 camera positions | Unique panorama IDs on 25 camera streets, including approaches beyond the visible road. |
-| 752 street-level presets | [places.json](places.json) has 753 entries including the overhead option `From above` at index 4. |
-| 33,919 directed reference rows | 28,492 recorded angles, 3,588 review angles, 1,072 additional angles, 752 named views and 15 level measurement frames. |
-| 5,576 distinct Maps URLs | A single URL can support many features. There are 5,692 distinct model view strings since wide Google links are capped at 100° horizontally. |
-| 694 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
+| 931 street-level presets | [places.json](places.json) has 932 entries including the overhead option `From above` at index 4. |
+| 52,682 directed reference rows | 45,909 recorded angles, 4,742 review angles, 1,085 additional angles, 931 named views and 15 level measurement frames. |
+| 6,971 distinct Maps URLs | A single URL can support many features. There are 7,137 distinct model view strings since wide Google links are capped at 100° horizontally. |
+| 727 location files | Listed in [model-sources.json](model-sources.json), alongside 28 shared static fragments. A file can cover many objects and one building can use many files. |
 | 931 fitted façade features | [61 survey files](survey/) with 4,618 observation rows. [Results](fit-report.json) include estimated dimensions and sensitivity to input changes. The [early Queen Street study](HANDOFF.md#why-the-fit-uses-26463-pixels) explains the focal length. |
-| 3,437 fitted individual points | [87 measurement files](measurements/) with 23,889 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
-| 729 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
+| 5,065 fitted individual points | [103 measurement files](measurements/) with 41,306 pixel observations. [Results](tiepoint-report.json) include individual residuals. Fourteen supplemental CSVs preserve other studies. |
+| 730 parked vehicle placements | The [parking list](Parked-vehicles.csv) includes two service-bay placements. Some views are obscured and some distant parking rows repeat a visible pattern. |
 
 The grade and point fits describe consistency between views. Street View imagery can contain stitching errors, changing dates, moving objects and privacy blurs. Camera heights vary. An estimate with three decimal places carries that precision for repeatable joins, with no implication of millimetre accuracy. No measured property lines, floor plans or survey controls support the model. Interiors, inaccessible rear areas and hidden roof faces are outside the reliable coverage. The project cannot substantiate an inch-by-inch match.
 
@@ -417,9 +463,9 @@ The grade and point fits describe consistency between views. Street View imagery
 
 The [JavaScript entry point](src/main.js) creates a Three.js scene, perspective camera and WebGL renderer. The [scene assembly](scene.js) builds the district in shared street coordinates. Small [geometry helpers](geometry.js) create the posts, boards, faces, rails, panes and fittings. The [batching code](batches.js) groups these parts spatially to reduce draw calls and keeps enough ownership data to find the source of a selected surface.
 
-Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [637 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.22.0 light data covers 3,741 geometry cells and 15,530,326 vertex samples.
+Materials mix procedural patterns, drawn lettering and [credited CC0 surface textures](README.md#credits). The photographic source determines what is placed where. The photographs themselves stay in Google’s viewer. [Daylight](src/daylight.js), [weather](climate.js), moving vehicles and people are simulated. [The light bake](bake.py) estimates local occlusion and ground contact, while [637 reflection probes](assets/reflections.json) sample the modeled surroundings. The 3.23.0 light data covers 3,812 geometry cells and 17,595,535 vertex samples.
 
-The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 34 crossings, 84 bends, 4,111 positions along turns, 32,888 lateral offsets, 25,039 driving samples and 59,956 apron, aisle, turn and boundary samples, with 652 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
+The [navigation grid](navGrid.js) describes walkable space and road connections separately from the observed camera track. The [release tests](README.md#checks) checked 36 crossings, 92 bends, 4,499 positions along turns, 35,992 lateral offsets, 26,733 driving samples and 154,701 apron, aisle, turn and boundary samples, with 711 parcel rectangles in the test. The traffic test simulated 1,800 seconds. This is coverage of the authored paths and collision data. It does not guarantee every possible movement around an unfinished structure.
 
 ## Project history
 
@@ -443,6 +489,7 @@ The [navigation grid](navGrid.js) describes walkable space and road connections 
 | [3.18.0 residence](https://github.com/shahrdazri-ctrl/PEI/commit/b5c2e45f4d5463b5e6c53e8725606d7db8f29224) | College residence, the entrance walk, parked rows on Kent and close turns on Orlebar. |
 | [3.19.0 Edward and Ghiz Park](https://github.com/shahrdazri-ctrl/PEI/commit/7ffb9aa484483e0c819cb5ea460e6c86e1e3d926) | Cedar duplex, two paved approaches, park gates and the roadbed beside the residence. |
 | [3.22.0 Grafton drive](https://github.com/shahrdazri-ctrl/PEI/commit/ead80c55f695b8910ec80a4277df8ccb8b2153e1) | Traffic lights, connected campus lane, pickup and loading courts, arched entrance and bus shelter. |
+| [3.23.0 Performance Hall](https://github.com/shahrdazri-ctrl/PEI/commit/821e25340a8b237e8dd901a5f419b0bfcc19197c) | West Wing, the walk from 140 Weymouth, Summer Street grades, Gospel Hall and parking starts. |
 | [3.21.0 Campus walks](https://github.com/shahrdazri-ctrl/PEI/commit/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc) | Residence court, Cumberland crossing, science walk, drivable service lane and more turning room at Gerald. |
 | [3.20.0 North Edward](https://github.com/shahrdazri-ctrl/PEI/commit/d7586f57dd28b1e22c110ce7749727a566cb51d6) | Three houses, two gravel pads on Kent, seven parked cars, a longer north approach and exact starts on clear pavement. |
 

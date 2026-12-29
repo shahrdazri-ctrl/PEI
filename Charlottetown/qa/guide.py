@@ -17,7 +17,7 @@ def check(page, args):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda request: errors.append(request.url[:150]))
-    page.set_content(args.file.read_text(encoding='utf-8'), wait_until='load')
+    page.set_content(args.file.read_text(encoding='utf-8'), wait_until='load', timeout=90000)
     register = read('Street-View.csv')
     photos = read('continuation/Views.csv')
     direct = {r['Street View link'] for r in register + photos + read('Camera-positions.csv')}

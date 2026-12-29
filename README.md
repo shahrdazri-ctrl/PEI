@@ -4,13 +4,21 @@ An explorable Three.js reconstruction of Charlottetown, Prince Edward Island. Al
 
 ## The current model and where to resume
 
-[Download the field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 ADL and Longworth views](Charlottetown/continuation/Photos.md) · [Download version 3.21.0](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html)
+[Download the field guide](https://github.com/shahrdazri-ctrl/PEI/raw/refs/heads/main/Charlottetown/Field-Guide.html) · [Illustrated project description](Charlottetown/PROJECT.md) · [Agent handoff](Charlottetown/HANDOFF.md) · [Next block, with dimensions](Charlottetown/continuation/README.md) · [55 ADL and Longworth views](Charlottetown/continuation/Photos.md) · [Download version 3.23.0](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html)
 
-Open **Field-Guide.html** for the illustrated tour, agent instructions, next-block photographs linked on Google Maps and a searchable index of 33,919 observations. Open **Charlottetown.html** to walk or drive. [Download the whole project](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) for both HTML files, editable source and the original Maloney Drive build.
+Open **Field-Guide.html** for the illustrated tour, agent instructions, next-block photographs linked on Google Maps and a searchable index of 52,682 observations. Open **Charlottetown.html** to walk or drive. [Download the whole project](https://github.com/shahrdazri-ctrl/PEI/archive/refs/heads/main.zip) for both HTML files, editable source and the original Maloney Drive build.
+
+**Version 3.23.0** adds the walk from the gate at 140 Weymouth to Florence Simmons Performance Hall. Press **M** and search for **Lanterns at 140 Weymouth Street**. Walk through the gate and between the benches. Look left and right for the globe lamps, low plaque and campus marker. Follow the sidewalk around the corner to the steps of West Wing on Grafton.
+
+To try the driving changes, search for **Summer Street stop lines at Upper Prince**. Press **C**, turn onto Upper Prince and look for the driveways at 137 and 138. In a tight parking space, **C** can turn the car in place to fit the gap. **Shift+C** keeps your exact position and direction when there is room. Press **F** to get out.
+
+| [Lanterns at 140 Weymouth Street](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=48&pitch=-8.8&fov=52.36) | [Paired benches inside the Performance Hall gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=xmmVfwMzJnUThq_89F8_yw&heading=46.72&pitch=-2.9&fov=25.59) |
+| --- | --- |
+| ![Two lanterns at 140 Weymouth](Charlottetown/guide/weymouth-gate.jpg) | ![Benches facing each other beside the path](Charlottetown/guide/simmons-benches.jpg) |
 
 **Version 3.22.0** connects the Holland College service lane to the rest of the streets. Press **M**, choose **Weymouth parking strip south of Kent**, then press **C**. Drive downhill to the lights, turn left onto Grafton and follow the slope to Cumberland. Turn left into the college lane. Look for the white shipping door, two green charging symbols and the short pickup row beside the fence. The hoops at Kent still keep cars off the pedestrian mall.
 
-On foot, search for **Glass bus shelter below the second arch**. Walk uphill through the steel rails to the landing and look back across the crossing. The western college lawn and the buildings around the lights remain unfinished.
+On foot, search for **Glass bus shelter below the second arch**. Walk uphill through the steel rails to the landing and look back across the crossing. On the far side of West Wing, the path to the lower entrance still needs work.
 
 | [Holland College from across Grafton](https://www.google.com/maps/@?api=1&map_action=pano&pano=umNPPZQqG_ANcKFJ4vglqg&heading=351&pitch=9&fov=73.27) | [Glass bus shelter below the second arch](https://www.google.com/maps/@?api=1&map_action=pano&pano=5hSud1WJ6GUF11CiI8SmsQ&heading=328&pitch=0&fov=42.32) |
 | --- | --- |
@@ -100,7 +108,7 @@ Version 3.12.0 follows Fitzroy past the ADL receiving door, three window banks a
 | --- | --- |
 | ![Opening view in Three.js at the light-blue house on Maloney Drive](Charlottetown/guide/home.jpg) | ![The glass corner at Fitzroy and Weymouth in Three.js](Charlottetown/guide/dairy.jpg) |
 
-The illustrations are renders. The headings open the corresponding Street View photographs. For older and newer sections alike, use the [index of 694 location files](Charlottetown/Model-references.md) or the [25 tables by camera street](Charlottetown/street-view/README.md).
+The illustrations are renders. The headings open the corresponding Street View photographs. For older and newer sections alike, use the [index of 727 location files](Charlottetown/Model-references.md) or the [25 tables by camera street](Charlottetown/street-view/README.md).
 
 ## Run the Three.js project
 
@@ -118,7 +126,7 @@ Open the local address printed by Vite. Run `npm run build` for a web build with
 
 ## Explore Charlottetown
 
-The current source connects 6.456 km across 22 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 752 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
+The current source connects 6.456 km across 22 streets. Start at the light-blue house near the far end of Maloney Drive. Press **M** to jump between 931 street-level views, **C** to drive, or **H** to return. Use **P** to hide the controls. Coverage is partial and some streets end at the model boundary.
 
 [Download the self-contained viewer](https://github.com/shahrdazri-ctrl/PEI/raw/2f8cf3c6c3e833042dadf545b18ac31a65b5e644/Charlottetown/Charlottetown.html) and open the saved HTML file in a browser with WebGL 2. The optional Street View comparison uses Google's online viewer. No Street View photographs are included.
 
@@ -174,6 +182,7 @@ The two self-contained HTML viewers are generated downloads. They bundle JavaScr
 - [Pond Street](Charlottetown/street-view/pond-street.csv), [the two sides of 190](Charlottetown/fitzroy190.js) and [the Fitzroy courtyards](Charlottetown/fitzroyCourt.js) connect the earlier streets to [the 3.9.0 checkpoint](https://github.com/shahrdazri-ctrl/PEI/commit/1ad499f2fea6b846a0fab5073ea3dde542805f28).
 - [3.10.0](https://github.com/shahrdazri-ctrl/PEI/commit/b87529d3f5e19b131dbd7e23f16039a2116ec853) follows the [downhill stretch of Fitzroy](Charlottetown/fitzroyEastRoad.js) to [Hashem’s Variety](Charlottetown/hashem.js), [Cumberland](Charlottetown/street-view/cumberland-street.csv) and the [college staff lot](Charlottetown/hollandLot.js).
 - [3.11.0](https://github.com/shahrdazri-ctrl/PEI/commit/40b0fb459e9585859430a834085dbf7514357105) adds the [ADL corner](Charlottetown/adlGlass.js), [raised lettering](Charlottetown/adlLetters.js), [receiving entrance](Charlottetown/adlReceiving.js) and [sloping lawn](Charlottetown/adlBank.js). The [first unfinished section](Charlottetown/continuation/README.md#1-the-three-window-banks) is the row of windows east of the sign.
+- [3.23.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/821e25340a8b237e8dd901a5f419b0bfcc19197c/Charlottetown/Charlottetown.html) adds the [Performance Hall walk](Charlottetown/simmonsWalk.js), West Wing, Summer Street grades and driving access at Upper Prince.
 - [3.22.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/ead80c55f695b8910ec80a4277df8ccb8b2153e1/Charlottetown/Charlottetown.html) adds the [traffic lights](Charlottetown/graftonLights.js), the Grafton connection, campus service courts and two brick arches.
 - [3.21.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/7b3d4f90dbf24723ac4b7011cc28dacd046eb2fc/Charlottetown/Charlottetown.html) adds the campus walks and more clearance on the turns at Gerald.
 - [3.20.0 viewer](https://github.com/shahrdazri-ctrl/PEI/raw/d7586f57dd28b1e22c110ce7749727a566cb51d6/Charlottetown/Charlottetown.html) adds [the blue corner](Charlottetown/edwardBlue.js), [50](Charlottetown/edward50.js), [52](Charlottetown/edward52.js), [roadside parking](Charlottetown/edwardCars.js) and [exact starts](Charlottetown/wheelman.js).

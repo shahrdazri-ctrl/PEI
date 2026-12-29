@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = (
     '*.js', '*.json', '*.html', '*.css', '*.md', '*.txt', '*.py', '*.jpg', '*.csv',
     'street-view/*.csv', 'street-view/README.md', 'assets/*', 'src/*.js',
-    'qa/*.js', 'qa/*.py', 'measurements/*.json', 'measurements/*.csv', 'survey/*.json',
+    'qa/*.js', 'qa/*.py', 'qa/*.json', 'measurements/*.json', 'measurements/*.csv', 'survey/*.json',
     'continuation/*.json', 'continuation/*.csv', 'continuation/*.md', 'continuation/*.js',
     'continuation/*.py', 'continuation/*.html', 'continuation/*.css',
     'guide/*.jpg', 'guide/*.js', 'guide/*.css', 'guide/*.py',
@@ -25,7 +25,7 @@ REQUIRED = {
     'guide/after-f02.jpg', 'guide/after-f03.jpg', 'guide/after-west.jpg', 'guide/after-y08.jpg',
     'continuation/kent.py', 'continuation/kent-west.json', 'continuation/north.py', 'continuation/north-wall.json', 'Field-Guide.html',
     'guide/before-f02.jpg', 'guide/before-f03.jpg', 'guide/build.py', 'guide/reader.js',
-    'guide/print.css', 'continuation/README.md', 'continuation/index.html', 'continuation/review.py',
+    'guide/print.css', 'qa/parking-starts.json', 'continuation/README.md', 'continuation/index.html', 'continuation/review.py',
     'continuation/Photos.md', 'continuation/Views.csv', 'continuation/Picks.csv',
     'continuation/Fits.csv', 'qa/notebook.py', 'qa/handoff.py', 'qa/guide.py',
     'index.html', 'source.js', 'src/sourceDirectory.js', 'src/main.js', 'src/daylight.js',
