@@ -1,5 +1,7 @@
 // Coarse spatial index for the navigator and collisions. It uses the mesh transforms.
 // Street View points and the reconstructed road centre remain separate.
+// A deck, unlike a wall, carries pedestrians but excludes vehicles.
+const walkDeck=5
 const parcels=[],obstacles=new Map(),footways=[],cellSize=8
 function gridKey(x,z){return Math.floor(x/cellSize)*20000+Math.floor(z/cellSize)}
 function recordParcel(owner,x,z,w,d,building=true,kind=0,openings=null){
@@ -160,7 +162,8 @@ function driverHits(X,Z,fx,fz){
 function meets(X,Z,r=.322){
  let bin=obstacles.get(gridKey(X,Z))
  if(!bin)return false
- for(let {x,z,a,b,ca,sa} of bin){
+ for(let {x,z,a,b,ca,sa,kind} of bin){
+  if(kind===walkDeck)continue
   let dx=X-x,dz=Z-z
   if(Math.abs(dx*ca-dz*sa)<a+r&&Math.abs(dz*ca+dx*sa)<b+r)return true
  }

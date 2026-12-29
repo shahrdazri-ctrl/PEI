@@ -193,6 +193,38 @@ function driverOverlap(car,obstacle){
  for(let u=-177;u<=-145;u+=.1)for(let v of [-3.079,-1.307,.312]){
   for(let a of [-angle,angle])probe(u,v,a,true,true)
  }
+ // Sweep the lowered stretch in front of the hall. On the four
+ // clear lines to the ramp or walls the car should stop at its
+ // bumper length, with the walkable steps still solid to vehicles.
+ const beforeHall=access
+ for(let v of [-12.403,-13.96,-15.449,-20.885,-22.42])
+  for(let j=0;j<=337;j++)for(let a of [-angle,angle])probe(-129.95+.1*j,v,a)
+ for(let a of [0,Math.PI]){
+  for(let [u,limit] of [[-120.7,-38.16],[-117.22,-24.83],[-114.41,-23.062],[-111,-23.562],[-105.4,-24.68],
+   [-102.116,-24.62],[-98.21,-24.55],[-97.44,-24.513],[-96.55,-25.918]]){
+   for(let v=-1;v>=limit;v-=.057)probe(u,v,a,true,u>=-117.22)
+   probe(u,limit-.33,a,false)
+  }
+  for(let [x,z] of [[-94.16,-6.52],[-108,-8.5],[-108,-12.41],[-114.32,-25.68],
+   [-110.72,-26.174],[-115.4,-30],[-117,-34.845]])probe(x,z,a,false)
+ }
+ const hallPoint=(x,z)=>axis(upperPrince,-106.937+x*Math.cos(.017)-z*Math.sin(.017),-26.904+z*Math.cos(.017)+x*Math.sin(.017))
+ let samples=0
+ function visit(x,z,h){
+  const pt=hallPoint(x,z)
+  if(!canVisit(...pt)||meets(...pt)||Math.abs(h-localBank(...pt))>.002)throw Error('Gospel Hall step or ramp '+[x,z,h,localBank(...pt)])
+  samples++
+ }
+ for(let z of [.402,.568,.694]){
+  for(let x=-7.617;x<-1.671;x+=.018)visit(x,z,.508-Math.max(0,x+5.566)*.471/3.901)
+ }
+ for(let x of [-8.49,-7.585,-6.51]){
+  for(let z=.335;z<1.762;z+=.017)visit(x,z,z<1.156?.508:z<1.455?.347:.185)
+ }
+ for(let [x,z] of [[-9.08,.905],[-5.594,1.597],[-4.109,1.15],[-7.71,.122]])
+  if(!meets(...hallPoint(x,z)))throw Error('Gospel Hall missing door or guard')
+ console.log(access-beforeHall,'Gospel Hall driveway, lot and obstacle checks,',samples,'pedestrian samples')
+
  const sedan=cars.find(car=>car.modelFile==='summerLinkEast.js')
  const [,,radius,base]=designs[sedan.kind]
  for(let side of [-1,1])for(let end of [-1,1]){

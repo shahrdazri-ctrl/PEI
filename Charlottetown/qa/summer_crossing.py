@@ -111,22 +111,15 @@ def local(positions):
                             s*(x-283.12)+c*(z-401.31)))
 
 
-def sunroom(rays, stations, offsets, points, verbose):
-    """Intersect one-camera picks with the sunroom end wall.
-
-    The left roof eave and spring point bound the expected plane.
-    These observations do not independently determine wall depth.
-    """
-    x = (points['Sage garden ridge left'][0] + .15)
-    station_ids = {o[0] for v in rays.values() for o in v}
-    assert len(station_ids) == 1
-    j = station_ids.pop()
-    a, b, h, dh, dp = offsets[j] + np.array(stations[j][:2] + [2.55, 0., 0.])
-    eye = local(np.array([[a, b, h]]))[0]
+def project_wall(rays, stations, offsets, normal, distance, label, verbose):
+    """Resolve points visible at just one station on an independently fitted plane."""
     result = {}
     for name, obs in rays.items():
         xyz = []
-        for _, heading, px, py, zoom, pitch in obs:
+        assert len({o[0] for o in obs}) == 1
+        for j, heading, px, py, zoom, pitch in obs:
+            a, b, h, dh, dp = offsets[j] + np.array(stations[j][:2] + [2.55, 0., 0.])
+            eye = local(np.array([[a, b, h]]))[0]
             alpha, beta = np.deg2rad([heading - 245 + dh, pitch + dp])
             f = 264.63 * 2**(zoom-.4)
             right, up = (px-410)/f, (242.5-py)/f
@@ -136,18 +129,60 @@ def sunroom(rays, stations, offsets, points, verbose):
             dz = -cos(alpha)*along + sin(alpha)*right
             ray = np.array([cos(-.01)*dx-sin(-.01)*dz, sin(beta)+up*cos(beta),
                             sin(-.01)*dx+cos(-.01)*dz])
-            t = (x-eye[0])/ray[0]
+            t = (distance-normal @ eye)/(normal @ ray)
             assert t > 0
             xyz.append(eye+t*ray)
         result[name] = np.median(xyz, axis=0)
         if verbose:
-            print('Projected on garden end', result[name].round(3), name)
+            print('Projected on', label, result[name].round(3), name)
+    return result
+
+
+def sunroom(rays, stations, offsets, points, verbose):
+    """Intersect one-camera picks with the sunroom end wall.
+
+    The left roof eave and spring point bound the expected plane.
+    These observations do not independently determine wall depth.
+    """
+    x = (points['Sage garden ridge left'][0] + .15)
+    assert len({o[0] for v in rays.values() for o in v}) == 1
+    result = project_wall(rays, stations, offsets, np.array([1., 0., 0.]), x, 'garden end', verbose)
     left, right = result['first side glazing crown'], result['second side glazing crown']
     assert 2.65 < right[2]-left[2] < 3.27
     assert abs(left[1]-right[1]) < .11
     for side in ['first', 'second']:
         width = result[side+' side right spring'][2]-result[side+' side left spring'][2]
         assert 1.54 < width < 2.17
+def check_hall(data, stations, offsets, points, verbose):
+    # The fourth basement sill and the two last pairs in back are
+    # occluded at the second Summer station. Do not triangulate these
+    # against another zoom from the same panorama.
+    along = np.array([cos(.017), 0., sin(.017)])
+    outward = np.array([-sin(.017), 0., cos(.017)])
+    depth = np.median([outward @ points[f'Rear pair {k} head {side}']
+                       for k in range(1, 5) for side in ['left', 'right']])
+    back = project_wall(data['rearPlane'], stations, offsets, outward, depth, 'rear wall', verbose)
+    end = project_wall(data['endPlane'], stations, offsets, along,
+                       along @ points['Hall foot of far corner'], 'end wall', verbose)
+    print(len(back), 'rear-wall and', len(end), 'end-wall projections from single stations')
+    assert len(back) == 15 and len(end) == 3
+    assert .82 < end['End landing edge'][1] < 1.6
+    rear = points | back
+    columns = []
+    for k in range(1, 7):
+        left, right = (rear[f'Rear pair {k} head {side}'] for side in ['left', 'right'])
+        assert .75 < along @ (left-right) < 1.37, k
+        columns.append(along @ ((left+right)/2))
+    assert np.all((2.38 < np.diff(columns)) & (np.diff(columns) < 3.39))
+    front = []
+    for k in range(1, 6):
+        left, right = (points[f'Hall bay {k} upper light top {side}'] for side in ['left', 'right'])
+        assert .94 < along @ (right-left) < 1.19
+        assert 9.41 < outward @ left-depth < 10.18
+        front.append(along @ ((left+right)/2))
+    assert np.all((2.64 < np.diff(front)) & (np.diff(front) < 3.13))
+
+
 def survey(name, args, min_stations, min_points, min_observations):
     """Check a local survey without changing the shared panorama network."""
     print(name)
@@ -172,6 +207,8 @@ def survey(name, args, min_stations, min_points, min_observations):
     assert set(range(len(stations))) == {r[0] for rows in picks.values() for r in rows}
     assert overall < 3.2 and np.max(rms) < 5 and np.median(rms) < 2.7
     assert np.max(np.abs(offsets[:, :2])) < .75
+    if 'rearPlane' in data:
+        check_hall(data, stations, offsets, coords, args.list)
     if 'wallRays' in data:
         sunroom(data['wallRays'], stations, offsets, coords, args.list)
     return coords
@@ -223,6 +260,28 @@ def main():
                        ('pale planter rim', -153.86, -19.5)]:
         assert np.linalg.norm(sage['Sage '+name][[0, 2]] - [x, z]) < .16, name
     assert abs(sage['Sage gate header left'][0]-sage['Sage gate header right'][0]-1.23) < .08
+
+    hall = survey('gospelHall', args, 16, 252, 2782)
+    for name, x, z in [('Hall canopy left tip', -116.46, -25),
+                       ('Hall rake peak at Summer', -116.7, -32.5),
+                       ('Hall near column foot', -116.03, -25.6),
+                       ('Hall foot of ramp guard', -110.14, -25.77),
+                       ('Hall notice top left', -109.94, -26.9),
+                       ('Hall handles', -114.5, -26.86),
+                       ('Lot stripe bend by Summer', -119.1, -24.54),
+                       ('Lot pole base', -94.16, -6.52),
+                       ('Lot outside edge at grass', -95.94, -26.2),
+                       ('Power transformer lid', -94.57, -6.51)]:
+        assert np.linalg.norm(hall[name][[0, 2]] - [x, z]) < .22, name
+    for first, last in [('SUV front hub at grass', 'SUV rear hub at grass'),
+                        ('Lot front hub facing Summer', 'Lot rear hub facing Summer')]:
+        assert 2.38 < np.linalg.norm(hall[first] - hall[last]) < 2.99
+    plank = hall['Yard swing plank left'] - hall['Yard swing plank right']
+    assert .34 < np.linalg.norm(plank) < .46
+    assert 15.2 < hall['Yard highest visible tip'][1]-hall['Yard broad trunk'][1] < 16.45
+    assert 11.7 < hall['Yard right branch of crown'][0]-hall['Yard left tip of canopy'][0] < 12.8
+    assert 1.68 < hall['Hall canopy left tip'][2]-hall['Hall door head left'][2] < 2.23
+    assert 1.19 < hall['Hall raised gutter right'][1]-hall['Hall canopy right tip'][1] < 1.51
 
 
 if __name__ == '__main__':

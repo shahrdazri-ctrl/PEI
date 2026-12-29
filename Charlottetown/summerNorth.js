@@ -72,12 +72,23 @@
  borderPath(p,94.642,-8.294,89.083,-8.073,.798,0xb09b7c)
  let drive=group(87.512,0,-4.347,.049,p)
  apronLot(drive,-1.65,1.663,-24.718,.093,0xdcccb3,'washed',.026)
- privacyPanels(p,88.062,-25.1,.019,21.595,1.403,0x988670)
+ // The panel run is hidden behind the house. The open lawn
+ // on the right reaches the swing and the hedge uninterrupted.
+ privacyPanels(p,88.062,-25.1,.019,9.816,1.403,0x988670)
+ // Keep the 6 x 11 previous board draws out of the next garden.
+ for(let i=0;i<66;i++)r()
  for(let i=0;i<19;i++)plant(p,86.18+range(-.165,.243),-6.721-.919*i,.988,range(2.688,3.334),pick([0x385030,0x354526,0x4e5c2b]))
  for(let i=0;i<14;i++)plant(p,97.532+range(-.721,.717),-10.254+range(-.712,.892),.546,range(.46,2.061),pick([0x415324,0x61632e,0x68532c]))
  container(p,90.887,-5.321,0x566545)
- for(let k=0;k<18;k++)plant(p,98.318+k*.673,-24.046,.847,range(.934,1.89),0x475526)
- grove(p,[[105.831,-21.378,9.51,3.473,0x604637],[106.872,-27.003,9.62,4.642,0x4f5928],[87.167,-28.632,6.427,2.486,0x665432]])
+ // The thicket at the back of the house meets the return behind
+ // Gospel Hall. The two crossings see just one broad tree here,
+ // with a swing and a thin sapling. See gospelYard.js.
+ for(let k=0;k<18;k++){
+  const h=range(1.87,2.643)
+  const x=98.204+k*.638
+  plant(p,x,-31.06+.225*Math.sin(.49*k),1.196,h,0x475526)
+ }
+ plant(p,87.167,-28.632,2.486,6.427,0x665432)
 }
 // Off-centre glazed porch, dark shutters, dormer and front walk.
 {

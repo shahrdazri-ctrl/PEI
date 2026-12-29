@@ -137,66 +137,9 @@
  for(let [x,z,n,dx,dz] of [[-105.323,6.253,23,.484,0],[-121.064,6.622,18,.405,.013],[-121.203,6.899,33,0,.55]]){
   for(let j=0;j<n;j++)plant(p,x+dx*j+range(-.141,.141),z+dz*j+range(-.081,.081),.696,range(.914,1.224),pick([0x3f5232,0x364724,0x3a4b25]))
  }
- const bw=18.112,bd=9.922,bh=4.741,clay=0xb66455
- const b=unit(p,-106.871,-26.89,bw,bd,bh,0,clay,0xd2c9b9,[],'redBlock')
- const endWall=group(-bw/2,0,-bd/2,-pi/2,b)
- gable(endWall,bd,bw,bh+.044,2.718,clay,0x9b9da1)
- for(let m of endWall.children)if(m.userData.m==='side')m.userData.m='redBlock'
- box(endWall,.664,3.443,.074,1.156,6.602,.169,0xe9e4d6,'side')
- pane(endWall,.672,3.687,.146,.941,1.29,1,0xecece2)
- pane(endWall,.672,.816,.146,.971,1.016,1,0xecece2)
- gooseneck(endWall,.892,5.145,.174)
- post(endWall,-.47,2.178,.121,.043,4.138,0x919292)
- box(endWall,-.461,1.491,.125,.216,.306,.207,0x757872)
- chimneypot(b,-4.662,7.84,-6.843,.526,1.321)
- 
- let back=group(0,0,-bd-.085,pi,b)
- for(let u of [-6.988,-3.976,-.882,2.336,5.806])windowStack(back,u,.967,.839,3.862,1.049,1.398,0xcac8c1,0xe8e3d3)
- for(let t of [-bw/2,bw/2])post(b,t,2.396,.052,.07,4.786,0xd3cfc5)
- for(let x of [-4.27,-1.127,1.859,4.84,7.802])windowStack(b,x,.923,.871,4.05,.979,1.147,0xc7c5bb,0xf1eee7)
- // Projecting canopy and recessed entry at the corner facing Summer.
- let v=group(-7.968,0,1.957,0,b)
- const fill=group(-.156,0,.221,0,v)
- box(fill,0,1.477,-.189,3.015,2.925,.479,0xf0eddf)
- box(fill,.07,1.423,.075,2.705,2.576,.121,0x293538,'glass')
- for(let u of [-1.221,.002,1.383])box(fill,u,1.499,.15,.096,2.8,.118,white)
- for(let y of [.19,1.39,2.696])box(fill,.077,y,.18,2.691,.081,.079,white)
- box(fill,.089,.103,.282,2.979,.139,1.11,0xc4bbb2,'cement')
- for(let u of [-1.436,1.413]){
-  post(fill,u,1.614,.287,.058,3.325,0xe9e8dc)
-  box(fill,u,4.04,-1.506,.101,.144,4.832,white).rotation.x=.392
- }
- box(fill,.432,4.177,-1.521,4.466,.128,5.092,0xa5a4a3,'roof').rotation.x=.412
- box(fill,.432,3.158,.762,4.507,.149,.195,white)
- // The glass entrance stops short of the end wall and sits under open eaves.
- box(fill,-1.487,1.436,-.21,.186,2.813,.451,clay,'redBlock')
- box(fill,0,.108,-.397,3.443,.193,2.331,0xc2b8ae,'cement')
- for(let j of [-1,1]){
-  post(fill,1.771,1.514,j*.656,.045,3.025,iron)
-  beam(fill,[1.781,.996,j*.636],[1.781,.996,j*1.931],.024,iron)
- }
- box(fill,-1.436,3.699,-1.379,.081,.109,4.743,white).rotation.x=.41
- for(let [x,w] of [[-3.764,2.389],[-1.169,2.094],[3.097,3.79]]){
-  for(let k=0;k<w/.479;k++)plant(endWall,x-w*.5+.241+k*.478,.787,.74,1.271+range(-.073,.063),pick([0x434d24,0x424c23,0x526130]))
- }
- // Stalls end just in front of the brick flower border and the shelter.
- apronLot(p,-125.538,-94.411,-26.95,-4.237,0xc0b099,'washed',.025)
- apronLot(p,-125.643,-117.232,-38.332,-17.725,0xb9ac99,'washed',.026)
- apronLot(p,-97.943,-90.679,-38.746,-17.725,0x97867a,'lot',.027)
- borderPath(p,-114.836,-24.14,-114.943,-16.104,1.081,0xcfbdb0)
- for(let i=0;i<9;i++){
-  let x=-119.273+2.691*i
-  patch(p,x,-7.771,.091,5.593,0xdab668,'plain',.036)
-  if(i<8)patch(p,x,-18.698,.081,4.17,0xdab668,'plain',.037)
- }
- ribbon(p,-119.231,-39.361,-119.232,-25.36,.097,0xddb366,'plain',.036)
- for(let j=0;j<5;j++){
-  let z=-37.014+j*2.829
-  patch(p,-122.527,z,6.667,.088,0xd8b36e,'plain',.036)
- }
- patch(p,-122.746,-36.23,3.274,1.717,0xafa190,'washed',.033)
- for(let i=0;i<6;i++)patch(p,-112.58+2.787*i,-24.449,.088,5.22,0xe0dcba,'plain',.043)
- park(p,-106.923,-7.931,.037,0x24282c,3)
+ // INCLUDE gospelHall
+ // INCLUDE gospelYard
+ park(p,-108.006,-8.532,.066,0x171c26,1)
  park(p,-116.666,3.023,-pi*.488,0xc8c8c8,0)
  // The bin by the sidewalk, hydrant and its three guards are
  // measured with the street furniture in summerCrossing.

@@ -410,6 +410,50 @@ with sync_playwright() as pw:
             for moving,shift,up,dx,back,dz in samples:
                 assert moving and shift<.02 and 4.5<up<5.9 and back<-.32
                 assert max(abs(dx),abs(dz))<.03
+    if {'summerturn','drive','gospel'}.intersection(args.test):
+        # From Upper Prince stop at each of three real objects. Drive
+        # across the lot from Summer as well, then reverse the same way.
+        passes=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+            const point=(x,z)=>[283.12+c*x+s*z,401.31-s*x+c*z]
+            const runs=[[-114.41,-5.982],[-111,-5.982],[-105.4,-5.982],[-129.83,-13.92]]
+            return runs.flatMap(([x,z],i)=>[false,true].map(exact=>{
+              const [X,Z]=point(x,z),cross=i===3
+              st.lookAt(X,Z,cross?335.573:245.573)
+              st.enterCar(exact)
+              const a=st.status()
+              const along=p=>cross?(p.x-X)*c-(p.z-Z)*s:(X-p.x)*s+(Z-p.z)*c
+              let j=0
+              while(j++<110&&(!cross||along(st.status())<32))st.step(.05,1,0,false)
+              const end=st.status()
+              for(let k=0;k<25;k++)st.step(.05,0,0,true)
+              j=0
+              while(j++<180&&along(st.status())>(cross?.72:-4.63))st.step(.05,-1,0,false)
+              const back=st.status()
+              st.exitCar()
+              return [i,exact,a.driving,Math.hypot(a.x-X,a.z-Z),along(end),end.speed,along(back),back.speed]
+            }))""")
+        print('Gospel Hall steps, ramp, wall and through lot',passes,flush=True)
+        for i,exact,active,drift,distance,speed,back,reverse in passes:
+            assert active and drift<.02 and reverse<-3
+            if i==3:
+                assert 32<=distance<33 and speed>4 and .31<back<=.72
+            else:
+                assert abs(distance-[17.16,17.64,18.76][i])<.17 and speed==0 and -5<back<=-4.63
+        walk=run("""const c=Math.cos(-.01),s=Math.sin(-.01)
+            const path=[[-7.585,3.12],[-7.585,.57],[-1.264,.57],[-7.585,.57],[-7.585,3.12]]
+            return path.map(([x,z],i)=>{
+              const u=-106.937+x*Math.cos(.017)-z*Math.sin(.017)
+              const v=-26.904+z*Math.cos(.017)+x*Math.sin(.017)
+              const X=283.12+c*u+s*v,Z=401.31-s*u+c*v
+              if(!i)st.lookAt(X,Z,245)
+              const p=st.status()
+              st.checkMove(p.z-Z,X-p.x)
+              const q=st.status()
+              return Math.hypot(q.x-X,q.z-Z)
+            })""")
+        print('Gospel Hall steps and ramp, metres short',walk,flush=True)
+        assert max(walk)<.01
+
     if {'summerturn','drive','honey'}.intersection(args.test):
         # The white sedan sits to the left when looking in. Start on
         # the same dropped curb and either meet its rear bumper or
@@ -431,8 +475,8 @@ with sync_playwright() as pw:
                       stop.speed,back.z-Z,back.speed]
             }))""")
         print('137 Upper Prince, bumper, pass to the slats and reversing to the lane',trials,flush=True)
-        for x,exact,active,snap,distance,speed,back,reverse in trials:
-            assert active and snap<.02
+        for x,exact,active,drift,distance,speed,back,reverse in trials:
+            assert active and drift<.02
             assert abs(distance-(2.32 if x<-151 else 12.34))<.28 and speed==0
             assert 4.64<back<4.99 and reverse<-3
     if {'summerdrive','summerturn','drive','updrive'}.intersection(args.test):
@@ -462,8 +506,8 @@ with sync_playwright() as pw:
                 end.z-Z,end.speed,back?.z-Z,back?.speed,across.z-Z,across.speed]
             })""")
         print('138 Upper Prince, apron to porch and reverse',test,flush=True)
-        for u,active,snap,distance,stop,v,back,speed,across,last in test:
-            assert active and snap<.02 and 7<distance<10
+        for u,active,drift,distance,stop,v,back,speed,across,last in test:
+            assert active and drift<.02 and 7<distance<10
             assert abs(stop-(16.91 if u<-150 else 12.95))<.29 and v==0
             assert -3.46<back<-3.17 and speed<-3
             if u>-150:
