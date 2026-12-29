@@ -12,7 +12,7 @@ for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  // bank below the steps clear of their treads and the Grafton walk.
  const div=i===-6&&(j===5||j===6)?184:(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
  const geo=new T.PlaneGeometry(138,138,div,div)
- if(i===-6&&(j===5||j===6))campusGround.push([geo,cx,cz])
+ if((i===-6||i===-5)&&(j===5||j===6))campusGround.push([geo,cx,cz])
  const surface=part(root,geo,cx,-.022,cz,1,1,1,0xc4f6ae,'grass')
  surface.rotation.x=-pi*.5
 }

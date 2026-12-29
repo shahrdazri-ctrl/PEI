@@ -804,6 +804,91 @@ for(let x=163;x<166.28;x+=.05){
   if(!meets(...point(i,-1.316)))throw Error('Open back at hall '+i)
  }
 }
+// From the public walk to the nosing at Performance Hall.
+// Exercise the two bench pads and all four brick piers as well.
+{
+ const at=(x,z)=>axis(euston,x,z)
+ const mid=x=>306.812+.01445*(x-166)
+ const datum=terrain.floor('simmonsWalk.js')+1.2
+ for(let offset of [-1.224,-.887,-.38,.38,.887,1.224]){
+  let last
+  for(let i=0;i<=765;i++){
+   const x=161.28+i*.04,z=mid(x)+offset,pt=at(x,z)
+   if(!canVisit(...pt)||meets(...pt)||surfaceAt(...pt))throw Error('Blocked gate '+[x,z])
+   const h=terrain.at(...pt)+Math.max(.094,localBank(...pt))-datum
+   if(Math.abs(h-last)>.044||x>166&&Math.abs(h-terrain.hallWalk(x))>.022)
+    throw Error('Gate paving grade '+[x,z,h,last])
+   last=h
+  }
+ }
+ for(let s of [-1,1]){
+  for(let x of [175.29,178.03,180.19]){
+   const pt=at(x,mid(x)+s*2.63)
+   if(Math.abs(terrain.at(...pt)+localBank(...pt)-datum-terrain.hallWalk(x))>.009)
+    throw Error('Gate bench pad '+[s,x])
+  }
+  for(let [x,d] of [[166,2.28],[166,2.887],[165.91,3.325],[165.76,3.736],
+   [165.505,4.219],[165.12,4.597],[164.66,4.901],[164.235,5.184],[163.635,5.33]])
+   if(!meets(...at(x,306.812+s*d)))throw Error('Missing gate wall '+[s,x,d])
+ }
+ // Compare the actual graded turf triangles to the walking surface.
+ // In particular the diagonal ramp crosses the lip of the bank.
+ const cells=new Map(),slabs=new Map(),inv=euston.matrixWorld.clone().invert()
+ const cell=(x,z)=>Math.floor(x)*1000+Math.floor(z)
+ root.traverse(o=>{
+  const {m,geo,modelFile}=o.userData
+  const paving=m==='cement'&&['simmonsWalk.js','simmonsEntry.js'].includes(modelFile)
+  if(!geo||!paving&&!(m==='yard'&&modelFile==='simmonsWalk.js'||m==='grass'&&modelFile==='maloney.js'&&geo.type==='PlaneGeometry'))return
+  if(m==='grass'){
+   const [x,z]=at(178,307)
+   if(Math.abs(x-o.position.x)>89||Math.abs(z-o.position.z)>89)return
+  }
+  const pts=Array.from({length:geo.attributes.position.count},(_,i)=>{
+   const q=o.localToWorld(new T.Vector3().fromBufferAttribute(geo.attributes.position,i))
+   q.y+=terrain.offset(q.x,q.y,q.z,terrain.floor(modelFile))
+   return q.applyMatrix4(inv)
+  })
+  const ix=geo.index.array,target=paving?slabs:cells
+  for(let i=0;i<ix.length;i+=3){
+   const a=pts[ix[i]],b=pts[ix[i+1]],c=pts[ix[i+2]]
+   const minX=Math.floor(Math.min(a.x,b.x,c.x)),minZ=Math.floor(Math.min(a.z,b.z,c.z))
+   if(minX<159||minZ<298||minX>194||minZ>315)continue
+   for(let j=minX;j<=Math.max(a.x,b.x,c.x);j++)for(let k=minZ;k<=Math.max(a.z,b.z,c.z);k++){
+    const id=cell(j,k)
+    if(!target.has(id))target.set(id,[])
+    target.get(id).push([a,b,c])
+   }
+  }
+ })
+ const ray=new T.Ray(new T.Vector3(),new T.Vector3(0,-1,0)),hit=new T.Vector3()
+ let worst=Infinity,n=0,location
+ function check(x,z){
+  const pt=at(x,z)
+  const height=terrain.at(...pt)+localBank(...pt)
+  ray.origin.set(x,12,z)
+  let top=-Infinity,h=-Infinity
+  for(const [a,b,c] of slabs.get(cell(x,z))||[])
+   if(ray.intersectTriangle(a,b,c,false,hit))h=Math.max(h,hit.y)
+  if(!Number.isFinite(h))throw Error('Unpaved gap below walker '+[x,z,height-datum])
+  if(Math.abs(height-h)>.041)throw Error('Paving height '+[x,z,height-datum,h-datum])
+  for(const [a,b,c] of cells.get(cell(x,z))||[])
+   if(ray.intersectTriangle(a,b,c,false,hit))top=Math.max(top,hit.y)
+  if(!Number.isFinite(top))throw Error('Missing turf below walk '+[x,z])
+  if(h-top<worst){worst=h-top;location=[x,z,h-datum,top-datum]}
+  n++
+ }
+ for(let offset of [-1.713,-1.41,0,1.41,1.713])
+  for(let x=161.85;x<191.93;x+=.047)check(x,mid(x)+offset)
+ for(let s of [-1,1])for(let x=175.24;x<180.18;x+=.043)
+  for(let z=1.8;z<2.87;z+=.117)check(x,mid(x)+s*z)
+ const len=Math.hypot(4.474,1.697)
+ for(let j=0;j<201;j++)for(let offset of [-.51,-.216,0,.216,.51]){
+  const a=1.628+(j+.5)*4.474/201+1.697*offset/len,b=3.31-(j+.5)*1.697/201+4.474*offset/len
+  check(194.037-Math.sin(.0144)*a-Math.cos(.0144)*b,307.212+Math.cos(.0144)*a-Math.sin(.0144)*b)
+ }
+ if(worst<=0)throw Error('Turf above hall walk '+[worst,...location])
+ console.log(n,'gate, bench pad and ramp grade checks. Minimum clearance',worst)
+}
 // The first two pairs of windows are clear of the old Kent block.
 // Trace both wall lines and the exposed short returns from the lawn.
 for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){

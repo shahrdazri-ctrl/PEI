@@ -123,7 +123,7 @@
  const start=[1.628,3.31],end=[6.102,1.613]
  const dx=end[0]-start[0],dz=end[1]-start[1],k=Math.hypot(dx,dz)
  const q=group(start[0],0,start[1],-Math.atan2(dz,dx),p)
- const y=x=>4.19+.091*x/k
+ const y=x=>4.145+.136*x/k
  for(let i=0;i<6;i++){
   const l=i*k/6,r=l+k/6
   face(q,[[l,y(l),-.608],[l,y(l),.608],[r,y(r),.608],[r,y(r),-.608]],0xd2c5b7,'cement')

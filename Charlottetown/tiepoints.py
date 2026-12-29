@@ -74,6 +74,15 @@ def campus_drop(u,v):
         if 162<u<213 and 253<v<291:
             flat=ramp((u-162)/18)*(1-ramp((u-193)/20))*ramp((v-253)/12)*(1-ramp((v-279)/12))
             lawn+=flat*(2.56+.0112351*(302.974-max(188.12,u))-4.004-lawn)
+    # The forecourt dips between the two pairs of lamp bases.
+    if 160.54<u<193.7 and 297<v<317:
+        side=v-306.812-.01445*(u-166)
+        edge=1.77+1.245*ramp((u-172.51)/2.54)*(1-ramp((u-180.44)/2.44))
+        lip=(.433-.224*ramp((u-172)/9)-.012*side-.083*ramp((u-185)/5)*ramp(side/2))*ramp((abs(side)-edge)/1.115)*ramp((u-166)/4.6)
+        apron=(.032-.01445*side)*(1-ramp((u-161.69)/4.31))
+        strip=ramp((u-160.54)/1.09)*(1-ramp((u-191.7)/2))*(1-ramp((abs(side)-5.34)/3.56))
+        walk=2.837+.0626*rise(166)-.0133*rise(175.7)+.014*rise(180)-.0303*rise(184)
+        lawn+=strip*(2.56+.0112351*(302.974-max(188.12,u))-walk+.109-apron-lip-lawn)
     if 250<v<266 and 173<u<244:
         lawn-=(.162+.079*ramp((u-208)/14))*ramp((u-173)/9)*(1-ramp((u-225)/19))*ramp((v-250)/5.2)*(1-ramp((v-257)/9))
     if 236<v<247 and 203<u<240:

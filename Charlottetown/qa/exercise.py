@@ -543,6 +543,26 @@ with sync_playwright() as pw:
         print('Charge and pickup bay approach',result,flush=True)
         for active,distance,speed,retreat,reverse in result:
             assert active and 10<distance<12 and speed==0 and retreat<distance-2 and reverse<0
+    if 'forecourt' in args.test or 'walk' in args.test:
+        # Follow the two sides of the path, including the transition
+        # from the sidewalk into the curved brick apron.
+        for side in [-1.13,-.44,.44,1.13]:
+            result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+              const route=[161.29,161.87,165.46,166.63,175.32,179.31,184,190.28,191.83].map(u=>{
+                const v=306.812+.01445*(u-166)+arg
+                return [-445.95+c*u+s*v,544.9-s*u+c*v]
+              })
+              st.lookAt(...route[0],245)
+              let error=0
+              for(let [x,z] of [...route,...route.slice().reverse()]){
+                const from=st.status()
+                st.checkMove(from.z-z,x-from.x)
+                const at=st.status()
+                error=Math.max(error,Math.hypot(x-at.x,z-at.z))
+              }
+              return error""",side)
+            print('Weymouth gate to hall and return',side,result,flush=True)
+            assert result<.023
     if 'performance' in args.test or 'walk' in args.test:
         # Two sets of steps either side of the middle rail, and
         # the sloping path to the south of the brick cheek.

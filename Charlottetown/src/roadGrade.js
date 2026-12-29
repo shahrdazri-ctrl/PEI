@@ -8,6 +8,10 @@ export function createRoadGrade(profile){
  const across=(x,z)=>(x-x0)*s+(z-z0)*c
  const height=u=>gradient*(Math.max(start,Math.min(end,u))-start)
  const ramp=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ // Elevation on the campus datum at the gate, the two bench pads
+ // and the foot of the Performance Hall steps.
+ const hallWalk=u=>2.837+.0626*Math.max(0,u-166)-.0133*Math.max(0,u-175.7)
+  +.014*Math.max(0,u-180)-.0303*Math.max(0,u-184)
  // Blend back to the earlier Euston datum well outside the block.
  // Repeated details on Montgomery Hall constrain the descent to Kent.
  // Hold a lower terrace under the entrance. All distances are local.
@@ -99,6 +103,16 @@ export function createRoadGrade(profile){
     lawn+=flat*(height(end)-2.56+4.004-height(u)-lawn)
    }
   }
+  // The walk cuts into the west lawn. Shoulder height follows the
+  // two plinths and recedes behind the brick pads under the benches.
+  if(u>160.54&&u<193.7&&v>297&&v<317){
+   const side=v-306.812-.01445*(u-166),d=Math.abs(side)
+   const edge=1.77+1.245*ramp((u-172.51)/2.54)*(1-ramp((u-180.44)/2.44))
+   const lip=(.433-.224*ramp((u-172)/9)-.012*side-.083*ramp((u-185)/5)*ramp(side/2))*ramp((d-edge)/1.115)*ramp((u-166)/4.6)
+   const apron=(.032-.01445*side)*(1-ramp((u-161.69)/4.31))
+   const strip=ramp((u-160.54)/1.09)*(1-ramp((u-191.7)/2))*(1-ramp((d-5.34)/3.56))
+   lawn+=strip*(height(end)-2.56+hallWalk(u)-.109+apron+lip-height(u)-lawn)
+  }
   // Kent rises from the ends of the accessible stalls to the
   // sidewalk. Match both yellow separators without moving the lane.
   if(v>250&&v<266&&u>173&&u<244)
@@ -171,7 +185,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js','cumberland154.js','cumberland154Door.js','cumberland154Balconies.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','graftonHall.js','simmonsWest.js','simmonsKent.js','simmonsWell.js','simmonsHall.js','simmonsPediment.js','simmonsPortal.js','simmonsEntry.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentGarageWing.js','kentCharging.js','kentLearningCourt.js','kentEarlyLearning.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','graftonHall.js','simmonsWest.js','simmonsKent.js','simmonsWell.js','simmonsHall.js','simmonsPediment.js','simmonsPortal.js','simmonsEntry.js','simmonsGate.js','simmonsFence.js','simmonsWalk.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentGarageWing.js','kentCharging.js','kentLearningCourt.js','kentEarlyLearning.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  // Keep both halves of the stair and the West Wing doors together.
  for(const file of ['simmonsWing.js','simmonsGrafton.js','simmonsDirections.js','simmonsEast.js'])datum.set(file,height(end)-3.94)
  datum.set('simmonsBay.js',height(end)-4.119)
@@ -295,6 +309,16 @@ export function createRoadGrade(profile){
      lawn+=flatWeight*(${height(end).toFixed(8)}-2.56+4.004-datum-lawn);
     }
    }
+   if(u>160.54&&u<193.7&&v>297.&&v<317.){
+    float side=v-306.812-.01445*(u-166.);
+    float span=abs(side);
+    float edge=1.77+1.245*smoothstep(172.51,175.05,u)*(1.-smoothstep(180.44,182.88,u));
+    float lip=(.433-.224*smoothstep(172.,181.,u)-.012*side-.083*smoothstep(185.,190.,u)*smoothstep(0.,2.,side))*smoothstep(edge,edge+1.115,span)*smoothstep(166.,170.6,u);
+    float apron=(.032-.01445*side)*(1.-smoothstep(161.69,166.,u));
+    float strip=smoothstep(160.54,161.63,u)*(1.-smoothstep(191.7,193.7,u))*(1.-smoothstep(5.34,8.9,span));
+    float walk=2.837+.0626*max(0.,u-166.)-.0133*max(0.,u-175.7)+.014*max(0.,u-180.)-.0303*max(0.,u-184.);
+    lawn+=strip*(${height(end).toFixed(8)}-2.56+walk-.109+apron+lip-datum-lawn);
+   }
    if(v>250.&&v<266.&&u>173.&&u<244.)
     lawn+=(.162+.079*smoothstep(208.,222.,u))*smoothstep(173.,182.,u)*(1.-smoothstep(225.,244.,u))*smoothstep(250.,255.2,v)*(1.-smoothstep(257.,266.,v));
    if(v>236.&&v<247.&&u>203.&&u<240.)
@@ -335,5 +359,5 @@ export function createRoadGrade(profile){
   object.updateMatrix()
   onPlane(object.matrix)
  }
- return {at,offset,floor:file=>datum.get(file),bounds,onPlane,place,glsl}
+ return {at,offset,hallWalk,floor:file=>datum.get(file),bounds,onPlane,place,glsl}
 }
