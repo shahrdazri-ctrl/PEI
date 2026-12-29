@@ -31,8 +31,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
-const {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {fitCrossingSurface,axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
+const {fitCrossingSurface,axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -233,6 +233,67 @@ function driverOverlap(car,obstacle){
   if(!Number.isFinite(gap)||Math.abs(gap)>.018)throw Error('Summer sedan tyre height '+gap)
  }
  console.log(access-start,'Summer asphalt, parking access and obstacle checks')
+}
+
+// Sample the actual triangles after the same subdivision as the bake.
+// Bound the deviation of the graded surface from the analytic height
+// used for the tyres. Include all four grass tiles under the crossing.
+{
+ const counters={grass:0,road:0,lot:0,paint:0},error={...counters}
+ const weights=[[1/3,1/3],[.5,0],[0,.5],[.5,.5]]
+ root.traverse(o=>{
+  const {geo,m,modelFile}=o.userData
+  if(!geo?.index)return
+  let surface
+  if(modelFile==='maloney.js'&&m==='grass'&&terrain.summerArea(o.position.x,o.position.z,69.1))
+   surface='grass'
+  if(['summer.js','summerLinkEast.js','upperPrince.js','summerCrossing.js','upperGerald.js'].includes(modelFile)&&m==='road')
+   surface='road'
+  if(modelFile==='gospelHall.js'&&m==='washed')surface='lot'
+  if(modelFile==='gospelHall.js'&&m==='plain')surface='paint'
+  if(!surface||!['BufferGeometry','PlaneGeometry'].includes(geo.type))return
+  const g=fitCrossingSurface(o),ix=g.index.array
+  const points=Array.from({length:g.attributes.position.count},(_,i)=>{
+   const p=o.localToWorld(new T.Vector3().fromBufferAttribute(g.attributes.position,i))
+   p.y=terrain.at(p.x,p.z)
+   return p
+  })
+  for(let i=0;i<ix.length;i+=3){
+   const a=points[ix[i]],b=points[ix[i+1]],c=points[ix[i+2]]
+   if(!terrain.summerArea(a.x,a.z,4))continue
+   for(const [u,v] of weights){
+    const w=1-u-v
+    const grade=terrain.at(u*a.x+v*b.x+w*c.x,u*a.z+v*b.z+w*c.z)
+    const delta=Math.abs(u*a.y+v*b.y+w*c.y-grade)
+    error[surface]=Math.max(error[surface],delta)
+    counters[surface]++
+   }
+  }
+ })
+ for(let key in counters){
+  const limit=key==='grass'?.018:.002
+  if(counters[key]<100||!(error[key]<limit))throw Error(key+' missing or off grade at Summer '+[counters[key],error[key]])
+ }
+ let wheels=0,largest=0
+ for(const car of cars){
+  if(car.moving)continue
+  const [,width,radius,base]=designs[car.kind]
+  const flat=car.q.matrixWorld,graded=flat.clone()
+  if(!terrain.summerArea(flat.elements[12],flat.elements[14]))continue
+  terrain.onPlane(graded,designs[car.kind])
+  for(const i of [-1,1])for(const j of [-1,1]){
+   const hub=new T.Vector3(.89*i*width,radius,j*base*.5)
+   const before=hub.clone().applyMatrix4(flat)
+   const now=hub.applyMatrix4(graded)
+   const gap=Math.abs(now.y-before.y-terrain.at(now.x,now.z))
+   if(!(gap<(car.modelFile==='honeyPrince.js'?.006:.015)))throw Error(car.modelFile+' parking grade '+gap)
+   largest=Math.max(largest,gap)
+   wheels++
+  }
+ }
+ if(wheels<32)throw Error('Missing parked cars at Summer')
+ console.log('Summer parking',wheels,'tyres, largest grade error',largest)
+ console.log('Summer grade samples',counters,'maximum absolute error (mm)',Object.values(error).map(v=>+(v*1000).toFixed(2)))
 }
 
 // At 137 the sedan is parked nose in. The strip on the right

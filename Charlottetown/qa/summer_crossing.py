@@ -189,6 +189,7 @@ def survey(name, args, min_stations, min_points, min_observations):
     data = json.loads((root/'measurements'/f'{name}.json').read_text())
     picks, stations = data['points'], data['stations']
     xyz, offsets, residuals = refine(picks, stations)
+    args.heights.append((stations, offsets))
     coords = dict(zip(picks, local(xyz)))
     rms = np.array([np.sqrt(np.mean(e**2)) for e in residuals])
     errors = np.concatenate(residuals)
@@ -214,10 +215,47 @@ def survey(name, args, min_stations, min_points, min_observations):
     return coords
 
 
+def crossing_profile(heights, verbose):
+    """Infer two road slopes with a separate vertical origin per survey.
+
+    The panorama corrections include car motion and camera calibration.
+    Long, grazing views are poor height constraints, even when bearing
+    is good. A soft loss limits the effect of those residuals.
+    """
+    rows, values, labels = [], [], []
+    for i, (stations, offsets) in enumerate(heights):
+        for (x, z, pid), delta in zip(stations, offsets):
+            u, _, v = local(np.array([[x, z, 0.]]))[0]
+            rows.append([float(i == j) for j in range(len(heights))]
+                        + [min(41, -u-130), min(38, v), max(0, v)])
+            labels.append((pid, u, v, i))
+            values.append(delta[2])
+    A, b = np.asarray(rows), np.asarray(values)
+    def residual(p):
+        return A @ p - b
+    fit = least_squares(residual, np.linalg.lstsq(A, b, rcond=None)[0],
+                        loss='soft_l1', f_scale=.092)
+    p = fit.x
+    count = len({pid for pid, *_ in labels})
+    print(f'{count} positions in {len(heights)} surveys, {len(A)} camera height estimates')
+    print('Relative origins (m)', np.round(p[:-3], 3))
+    print('Slopes from Upper Prince toward higher addresses, then west and east on Summer')
+    print(np.round([-p[-3], -p[-2], p[-2]+p[-1]], 5))
+    print('Absolute height residuals (m), median and maximum',
+          np.round(np.percentile(np.abs(fit.fun), [50, 100]), 3))
+    if verbose:
+        print('Panorama, Upper Prince X and Z, adjusted height, predicted, residual (m)')
+        for i, (pid, u, v, group) in enumerate(labels):
+            print(pid, np.round([u, v, b[i]-p[group], A[i] @ p-p[group], fit.fun[i]], 3))
+    assert count >= 21 and len(heights) == 4 and fit.success
+    assert .016 < p[-3] < .024 and .009 < p[-2] < .017
+    assert .006 < p[-2]+p[-1] < .013 and np.median(np.abs(fit.fun)) < .08
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--list', action='store_true', help='Show each local X, Y, Z and per-axis pixel RMS')
+    parser.add_argument('--profile', action='store_true', help='List relative camera heights')
     args = parser.parse_args()
+    args.heights = []
     coords = survey('summerCrossing', args, 11, 143, 1453)
     # Absolute heights and the tops of trees are less certain than the
     # separation between objects on the same side of the intersection.
@@ -282,6 +320,7 @@ def main():
     assert 11.7 < hall['Yard right branch of crown'][0]-hall['Yard left tip of canopy'][0] < 12.8
     assert 1.68 < hall['Hall canopy left tip'][2]-hall['Hall door head left'][2] < 2.23
     assert 1.19 < hall['Hall raised gutter right'][1]-hall['Hall canopy right tip'][1] < 1.51
+    crossing_profile(args.heights, args.profile)
 
 
 if __name__ == '__main__':

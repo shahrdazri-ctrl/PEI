@@ -201,7 +201,39 @@ export function createRoadGrade(profile){
   }
   return lawn+(1.786+height(end)-height(u)-lawn)*terrace
  }
+ // Upper Prince and Summer. Heights are relative to their crossing.
+ // Four overlapping surveys give 50 estimates of camera height at
+ // 21 positions. See qa/summer_crossing.py --profile. Suppress the
+ // cross slope behind the lots and ease back to level outside them.
+ const ca=Math.cos(-.01),sa=Math.sin(-.01)
+ const summerArea=(x,z,r=0)=>x+r>68&&x-r<240&&z+r>312&&z-r<474
+ // X and Z of the level portions in Upper Prince coordinates, with
+ // a shoulder on each side. No claim of surveyed absolute height.
+ const pads=[
+  // level, left, right, rear, front, left/right and rear/front blends
+  [.411,-168.3,-153.1,-25.8,-10.86,7,4.7,8,5],
+  [.096,-149.21,-136.61,-32.94,-16.23,4.1,4.004,7.5,10.5],
+  [.326,-149.17,-137.58,9.262,25.67,7.1,4.68,4.03,6.4],
+  [-.36,-117.65,-98.32,10.08,32.04,7,6.5,4.6,8],
+  [-.632,-118.3,-92.76,-59.41,-44.34,7.1,9.1,9.5,6.69],
+  [0,-117.35,-96.692,-37.315,-24.593,8.48,7.3,6.5,14.4]
+ ]
+ function summer(x,z){
+  const u=ca*(x-283.12)-sa*(z-401.31),v=sa*(x-283.12)+ca*(z-401.31)
+  const dx=Math.min(41,Math.max(-38,-u-130)),dz=Math.min(38,Math.max(-58,v))
+  const south=.01877*dx*ramp((u+208)/37)*ramp((-50-u)/42)
+  const east=(.01211*dz-.00293*Math.max(0,dz))*ramp((v+84)/26)*ramp((69-v)/31)
+  let h=south*ramp((24-Math.abs(v))/18)+east*ramp((23-Math.abs(u+130))/17)
+  for(let i=0;i<pads.length;i++){
+   const p=pads[i]
+   if(u<=p[1]-p[5]||u>=p[2]+p[6]||v<=p[3]-p[7]||v>=p[4]+p[8])continue
+   const w=ramp(1+(u-p[1])/p[5])*ramp(1+(p[2]-u)/p[6])
+   h+=(p[0]-h)*w*ramp(1+(v-p[3])/p[7])*ramp(1+(p[4]-v)/p[8])
+  }
+  return h
+ }
  function at(x,z){
+  if(summerArea(x,z))return summer(x,z)
   const u=along(x,z)
   if(u<=99)return 0
   const v=across(x,z)
@@ -210,7 +242,7 @@ export function createRoadGrade(profile){
  // Keep each house rigid from the top of its foundation up. Only the
  // bottom of the foundation follows the surface. Driveways, paving,
  // gardens, overhead lines and wheel contacts follow the local grade.
- const datum=new Map()
+ const datum=new Map([['gospelHall.js',0],['summerEast.js',.096],['honeyPrince.js',.411],['summerBlue.js',.326]])
  function level(station,files){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
@@ -254,10 +286,23 @@ export function createRoadGrade(profile){
  }
  // Project a short local plane under an instance. Include its forward
  // and lateral slopes so all four wheel patches stay together.
- function onPlane(matrix){
+ function onPlane(matrix,design){
   const e=matrix.elements,x=e[12],z=e[14]
+  // A centre tangent can miss both axles on the curved driveways.
+  // Fit the mean rise and the two slopes in vehicle coordinates at
+  // the four tyre patches. Preserve the original pitch on local ramps.
+  if(design&&summerArea(x,z,3)){
+   const a=.89*design[1],b=.5*design[3],r=design[2]
+   const X=x+e[4]*r,Z=z+e[6]*r
+   const contact=(u,v)=>at(X+u*e[0]+v*e[8],Z+u*e[2]+v*e[10])
+   const l=contact(-a,-b),m=contact(-a,b),n=contact(a,-b),p=contact(a,b)
+   e[13]+=(l+m+n+p)*.25
+   e[1]+=(n+p-l-m)/(4*a)
+   e[9]+=(m+p-l-n)/(4*b)
+   return
+  }
   const y=at(x,z)
-  if(y===0&&along(x,z)<140)return
+  if(y===0&&!summerArea(x,z,1)&&along(x,z)<140)return
   const dx=(at(x+1,z)-at(x-1,z))*.5,dz=(at(x,z+1)-at(x,z-1))*.5
   e[13]+=y
   for(let i=0;i<12;i+=4)e[i+1]+=dx*e[i]+dz*e[i+2]
@@ -267,6 +312,7 @@ export function createRoadGrade(profile){
  function bounds(cell){
   const [key,n,x,y,z,r]=cell
   const u=along(x,z),v=across(x,z)
+  if(summerArea(x,z,r)&&v+r<15)return [key,n,x,y,z,r+1.08]
   if(u+r<98.68||v+r<15)return cell
   const h=at(x,z)
   const lo=height(u+r)*ramp((v+r-15)/69)
@@ -276,6 +322,20 @@ export function createRoadGrade(profile){
  }
  const glsl=`
   float roadDatum(vec2 p){
+   if(p.x>68.&&p.x<240.&&p.y>312.&&p.y<474.){
+    vec2 local=p-vec2(283.12,401.31);
+    float x=dot(local,vec2(${ca.toFixed(10)},${(-sa).toFixed(10)}));
+    float z=dot(local,vec2(${sa.toFixed(10)},${ca.toFixed(10)}));
+    float dx=clamp(-x-130.,-38.,41.), dz=clamp(z,-58.,38.);
+    float south=.01877*dx*smoothstep(-208.,-171.,x)*(1.-smoothstep(-92.,-50.,x));
+    float east=(.01211*dz-.00293*max(0.,dz))*smoothstep(-84.,-58.,z)*(1.-smoothstep(38.,69.,z));
+    float h=south*(1.-smoothstep(6.,24.,abs(z)))+east*(1.-smoothstep(6.,23.,abs(x+130.)));
+    ${pads.map(([level,a,b,d,e,l,r,t,k])=>{
+     const ramp=(a,b,s)=>`smoothstep(${a.toFixed(5)},${b.toFixed(5)},${s})`
+     return `h=mix(h,${level.toFixed(5)},${ramp(a-l,a,'x')}*(1.-${ramp(b,b+r,'x')})*${ramp(d-t,d,'z')}*(1.-${ramp(e,e+k,'z')}));`
+    }).join('\n    ')}
+    return h;
+   }
    vec2 d=p-vec2(${x0.toFixed(5)},${z0.toFixed(5)});
    float u=dot(d,vec2(${c.toFixed(10)},${(-s).toFixed(10)}));
    float v=dot(d,vec2(${s.toFixed(10)},${c.toFixed(10)}));
@@ -405,10 +465,10 @@ export function createRoadGrade(profile){
    return mix(lawn+datum,${(height(end)+1.786).toFixed(8)},terrace);
   }
  `
- function place(object){
+ function place(object,design){
   object.matrixAutoUpdate=false
   object.updateMatrix()
-  onPlane(object.matrix)
+  onPlane(object.matrix,design)
  }
- return {at,offset,hallWalk,floor:file=>datum.get(file),bounds,onPlane,place,glsl}
+ return {at,offset,hallWalk,summerArea,floor:file=>datum.get(file),bounds,onPlane,place,glsl}
 }

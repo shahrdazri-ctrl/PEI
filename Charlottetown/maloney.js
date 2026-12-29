@@ -10,7 +10,9 @@ for(let i=-6;i<=5;i++)for(let j=-5;j<=(i<=-4?8:6);j++){
  // prevent the ground under the road from peeking through the asphalt.
  // The west college lawn spans two more tiles. Keep the steeper
  // bank below the steps clear of their treads and the Grafton walk.
- const div=i===-6&&(j===5||j===6)?184:(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
+ // The grade around Upper Prince and Summer crosses four tiles.
+ const crossing=(i===0||i===1)&&(j===2||j===3)
+ const div=crossing?184:i===-6&&(j===5||j===6)?184:(i===-4||i===-5)&&j>=5?184:cz>650&&cx<-250?46:Math.abs(cx)<399&&Math.abs(cz)<423?27:6
  const geo=new T.PlaneGeometry(138,138,div,div)
  if((i===-6||i===-5)&&(j===5||j===6))campusGround.push([geo,cx,cz])
  const surface=part(root,geo,cx,-.022,cz,1,1,1,0xc4f6ae,'grass')

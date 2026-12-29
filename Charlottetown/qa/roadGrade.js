@@ -316,3 +316,56 @@ for(let u=155;u<161;u+=.1)for(let v=258;v<284;v+=.12){
 // Two exposed root flares just north of the gate.
 near(actual(169.435,299.05)-actual(end)+2.56,3.928,.012)
 near(actual(168.641,287.953)-actual(end)+2.56,3.867,.012)
+// The 21 shared camera positions fix a relative local grade. Use
+// positions from both street axes and all four corners of the hall.
+{
+ const ca=Math.cos(-.01),sa=Math.sin(-.01)
+ const prince=(u,v)=>[283.12+ca*u+sa*v,401.31-sa*u+ca*v]
+ const y=(u,v)=>terrain.at(...prince(u,v))
+ for(const [u,v,target] of [[-159.07,.36,.54],[-147.1,.51,.32],[-131.4,.61,.03],
+  [-121.7,.7,-.15],[-110.52,.9,-.382],[-99.86,1.01,-.563],[-89.98,1.11,-.673],
+  [-130.6,14.4,.145],[-130, -20.73,-.252],[-130.14,-30.17,-.378],
+  [-128.32,-38.4,-.522],[-128.47,-48.46,-.628],[-129.25,-58.41,-.745]]){
+  near(y(u,v),target,.075)
+ }
+ for(const [file,h,u0,u1,v0,v1] of [
+  ['gospelHall.js',0,-117.29,-97,-37.2,-24.8],
+  ['summerBlue.js',.326,-148.79,-137.97,9.5,22.4],
+  ['summerEast.js',.096,-148.9,-136.74,-27.4,-17.06],
+  ['honeyPrince.js',.411,-164.59,-154.2,-25.4,-11.32]]){
+  for(let u of [u0,u1])for(let v of [v0,v1]){
+   near(y(u,v),h)
+   const [x,z]=prince(u,v)
+   near(terrain.offset(x,6.544,z,terrain.floor(file)),h)
+  }
+ }
+ const crossover=[4.642,.946,.369,2.744]
+ let n=0,max=0,worst
+ function test(u,v,a){
+  const [x,z]=prince(u,v)
+  hold.position.set(x,.028,z)
+  hold.rotation.set(0,a-.01,0)
+  terrain.place(hold,crossover)
+  for(const side of [-.89*.946,.89*.946])for(const axle of [-1.372,1.372]){
+   const q=new Vector3(side,0,axle).applyMatrix4(hold.matrix)
+   const gap=Math.abs(q.y-.028-terrain.at(q.x,q.z))
+   if(gap>max){max=gap;worst=[u,v,a]}
+   n++
+  }
+ }
+ for(let u=-177;u<=-83;u+=.19)for(let v of [-2.42,0,2.4])test(u,v,Math.PI/2)
+ for(let v=-64;v<=47;v+=.19)for(let u of [-131.38,-130,-128.36])test(u,v,0)
+ for(let u of [-114.41,-111,-105.4])for(let v=-23;v<=0;v+=.16)test(u,v,0)
+ for(let v of [-12.403,-13.96,-15.449,-20.885,-22.42])
+  for(let u=-129.95;u<=-96.25;u+=.15)test(u,v,Math.PI/2)
+ console.log('Summer wheel contacts',n,'largest error',max,'at',worst)
+ assert.ok(max<.009)
+ for(let u=-220;u<=-39;u+=6)for(let v=-96;v<88;v+=7){
+  const [x,z]=prince(u,v)
+  const [,,dx,dy,dz,r]=terrain.bounds(['sample',100,x,1,z,23])
+  for(let a=0;a<6.284;a+=.12){
+   const X=x+23*Math.sin(a),Z=z+23*Math.cos(a)
+   assert.ok(Math.hypot(X-dx,1+terrain.at(X,Z)-dy,Z-dz)<=r+.0001)
+  }
+ }
+}

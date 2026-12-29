@@ -12,7 +12,11 @@ The [hall](gospelHall.js), [back lawn](gospelYard.js), crossover, utility servic
 
 Start on Summer at the gap between the two sets of stalls and point across the lot. `python3 qa/exercise.py --test gospel` drives that line, reverses, approaches the steps, ramp and wall separately and walks both ways. The four lines work with **C** or **Shift+C**. The `walkDeck` obstacle leaves treads and the sloping deck walkable and keeps bumpers off them. Handrails, posts, hedges and walls have their own footprints. `node qa/topology.js --turn-rates --pavement` includes 11,314 car checks here and 1,245 samples on foot.
 
-Next, compare the grade across the lot, then return to the lower path from Grafton on the Prince of Wales Campus.
+Run `python3 qa/summer_crossing.py --profile` to compare the 50 camera height estimates across 21 stations in the four surveys. After fitting a separate origin for each survey, Upper Prince falls about 1.88% toward higher numbers. Summer falls about 1.21% westward and rises 0.92% eastward. These are local estimates. The median absolute residual is 56 mm, with one distant view off by 77 cm. The edges of the graded area and the level patches under buildings are interpolated.
+
+`src/roadGrade.js` keeps the same heights for the browser, shadow shaders and tyres. The Summer patch fits the vehicle plane at all four tyre positions, including the existing local ramp angle of the parked sedan. `fitCrossingSurface` in `batches.js` subdivides the original long, thin pavement faces. `npm run test:grade` samples 19,188 wheel positions. `npm run test:roads` also checks the parked tyres and the actual triangles of the grass, asphalt, parking surface and stripes. These tests measure agreement within the model. They do not establish the height of the real street to the same tolerance.
+
+Next, return to the lower path from Grafton on the Prince of Wales Campus.
 
 ## Starting in a narrow parking space
 

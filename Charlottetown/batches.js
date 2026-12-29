@@ -23,15 +23,71 @@ function classification(o){
  }else if(geo===tireGeo || geo===cyl&&a<.05&&b<2.8)return 2
  return 0
 }
+// Grade is applied per vertex. Split long edges of the existing lot,
+// curbs, paint and road triangles where a straight chord would bridge
+// the slope. Keep the source object, original winding and local UVs.
+// Navigation samples the original faces before this rendering pass.
+function fitCrossingSurface(o){
+ const {geo,m}=o.userData
+ if(!geo.index||geo.attributes.fields||geo.attributes.position.count>140||
+    (geo.type!=='BufferGeometry'&&geo.type!=='PlaneGeometry')||
+    (m!=='road'&&m!=='lot'&&m!=='washed'&&m!=='cement'&&m!=='lane'&&m!=='plain'))return geo
+ const a=geo.attributes.position.array,e=o.matrixWorld.elements
+ if(!terrain.summerArea(e[0]*a[0]+e[4]*a[1]+e[8]*a[2]+e[12],e[2]*a[0]+e[6]*a[1]+e[10]*a[2]+e[14],8))return geo
+ const pt=[],xyz=[],ix=[],mid=new Map()
+ function add(x,y,z){
+  const X=e[0]*x+e[4]*y+e[8]*z+e[12],Z=e[2]*x+e[6]*y+e[10]*z+e[14]
+  xyz.push(x,y,z)
+  pt.push([X,Z,terrain.at(X,Z)])
+  return pt.length-1
+ }
+ for(let i=0;i<a.length;i+=3)add(a[i],a[i+1],a[i+2])
+ function span(i,j){
+  const [x,z,h]=pt[i],[u,t,y]=pt[j]
+  const d=(u-x)**2+(t-z)**2
+  if(d<.164)return 0
+  if(d>16||Math.abs(terrain.at((u+x)*.5,(t+z)*.5)-(y+h)*.5)>.00097)return d
+  return -d
+ }
+ function triangle(i,j,k){
+  let a=span(i,j),b=span(j,k),c=span(k,i)
+  if(Math.max(a,b,c)<=0){
+   ix.push(i,j,k)
+   return
+  }
+  // Always bisect the longest side, even if the curvature was
+  // detected on a shorter one. This bounds the recursion depth.
+  a=Math.abs(a);b=Math.abs(b);c=Math.abs(c)
+  if(b>a&&b>=c)[i,j,k]=[j,k,i]
+  else if(c>a&&c>b)[i,j,k]=[k,i,j]
+  const key=Math.min(i,j)*1e6+Math.max(i,j)
+  let id=mid.get(key)
+  if(id===undefined){
+   const l=3*i,r=3*j
+   id=add((xyz[l]+xyz[r])*.5,(xyz[l+1]+xyz[r+1])*.5,(xyz[l+2]+xyz[r+2])*.5)
+   mid.set(key,id)
+  }
+  triangle(i,id,k)
+  triangle(id,j,k)
+ }
+ const indexes=geo.index.array
+ for(let i=0;i<indexes.length;i+=3)triangle(indexes[i],indexes[i+1],indexes[i+2])
+ if(!mid.size)return geo
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ g.setIndex(ix);g.computeVertexNormals()
+ return g
+}
 function finish(bake=false){
  const batches=new Map()
  root.updateMatrixWorld();lockVehicles()
- if(!bake)for(const car of cars)if(!car.moving)terrain.onPlane(car.matrix)
+ if(!bake)for(const car of cars)if(!car.moving)terrain.onPlane(car.matrix,designs[car.kind])
  let vertexCount=0
  root.traverse(o=>{
   if(o.parent?.userData.mallView)o.userData.mallView=o.parent.userData.mallView
-  const {geo:g,m,mallView}=o.userData
-  if(!g)return
+  const {m,mallView}=o.userData
+  if(!o.userData.geo)return
+  const g=o.userData.geo=fitCrossingSurface(o)
   const e=o.matrixWorld.elements,lod=classification(o)
   if(!bake)rememberFromAbove(o,lod)
   const unit=lod===2?28:44
