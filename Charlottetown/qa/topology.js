@@ -1711,6 +1711,38 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(!meets(...axis(euston,x,z)))throw Error('West Wing wall or cooler '+[x,z])
  console.log('Rear court, turn past cooler, return to upper exit and all window walls')
 }
+// Both sheds stand on the far side of the path. Check the installed
+// roof lines, including the angle to the path of the short ridge.
+{
+ const ridges=[
+  ['simmonsShed.js',.096,.028,246.238,326.334,-.0088,4.615,3.094,16],
+  ['simmonsHut.js',.079,.027,244.386,333.689,-Math.PI/2+.2153,1.536,2.561,1]
+ ]
+ for(const [file,w,t,x,z,yaw,len,level,total] of ridges){
+  const positions=[]
+  root.traverse(o=>{
+   if(o.userData.modelFile!==file||!o.userData.geo||
+     Math.abs(o.scale.x-w)>.0001||Math.abs(o.scale.y-t)>.0001)return
+   const q=new T.Vector3().setFromMatrixPosition(o.matrixWorld)
+   const y=q.y+terrain.offset(q.x,q.y,q.z,terrain.floor(file))-terrain.floor('simmonsLower.js')-1.2
+   if(Math.abs(y-level)>.003)throw Error('Gable level '+[file,y,level])
+   positions.push(q)
+  })
+  if(positions.length!==total)throw Error('Ridge length '+[file,positions.length])
+  for(let i=0;i<total;i++){
+   const d=len*(i+.5)/total,u=x-Math.sin(yaw)*d,v=z-Math.cos(yaw)*d
+   const [a,b]=axis(euston,u,v)
+   if(!positions.some(p=>Math.hypot(p.x-a,p.z-b)<.002))throw Error('Ridge position '+[file,i])
+   if(!meets(a,b,.194))throw Error('Opening below gable '+[file,i])
+  }
+ }
+ for(let z=321.702;z<335.2;z+=.051){
+  const pt=axis(euston,terrain.lowerAxis(z)+1.076,z)
+  if(!canVisit(...pt)||meets(...pt))throw Error('Gable blocks walkway '+z)
+ }
+ console.log('Both gables, 17 ridge points and clear edge of lower walk')
+}
+
 // Stay inside the concrete, from the narrow slabs above the grate
 // across the crest to both leaves of the recessed door. Test actual
 // foot height at the shoulder where the landing suddenly widens.

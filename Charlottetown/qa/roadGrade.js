@@ -268,7 +268,7 @@ near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
 for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail','simmonsBeds',
  'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
  'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
- 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof'])
+ 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 // The cut behind the landing is hidden by the deck. No soil or
 // grass can come through the walking surface at 3.334 m.
