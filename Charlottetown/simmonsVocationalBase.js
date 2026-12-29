@@ -10,18 +10,37 @@
  const x=253.782,lo=335.68,hi=346.917
  const base=2.47,cap=2.925,faceTone=0x945443
  const q=group(x,0,lo,-pi/2,p),wide=hi-lo
- // Subdivide the face where the open shelter cuts across the light.
- part(q,new T.BoxGeometry(1,1,1,34,9,1),wide/2,(base-.148)/2,-.146,wide,base+.148,.292,faceTone,'faceBrick')
- part(q,new T.BoxGeometry(1,1,1,34,4,1),wide/2,(cap+3.91)/2,-.146,wide,3.91-cap,.292,faceTone,'faceBrick')
+ // Behind the roof the wall receives light through the seven
+ // openings. The hemisphere and short-range bake alone leave it
+ // nearly as bright as the exposed brick. Taper the extra shade at
+ // the ends of the shingled roof, keeping the brick bond continuous.
+ function sheltered(z,h){
+  return softstep(336.974,337.438,z)*(1-softstep(344.93,345.408,z))*(1-softstep(3.29,3.691,h))
+ }
+ function wall(rows,y,h){
+  const g=new T.BoxGeometry(1,1,1,68,rows,1),a=g.attributes.position
+  const stain=g.userData.stain=new Float32Array(a.count*3).fill(1)
+  for(let i=0;i<a.count;i++){
+   if(a.getZ(i)<.49)continue
+   const z=lo+wide*(.5+a.getX(i))
+   const value=1-.824*sheltered(z,y+h*a.getY(i))
+   stain.fill(value,3*i,3*i+3)
+  }
+  part(q,g,wide/2,y,-.146,wide,h,.292,faceTone,'faceBrick')
+ }
+ wall(12,(base-.148)/2,base+.148)
+ wall(7,(cap+3.91)/2,3.91-cap)
  recordParcel(q,wide/2,-.146,wide,.292)
  const joints=[lo,337.055,338.398,339.785,341.173,342.563,343.959,345.35,hi+.049]
  for(let j=1;j<joints.length;j++){
   const u=joints[j-1]-lo,b=joints[j]-lo,t=b-u
   const c=pick([0xb8a588,0xb7a88e,0xbdaa8c,0xc0af98])
-  box(q,u+t/2,(base+cap)/2-.023,-.119,t-.008,cap-base-.046,.349,c,'cement')
-  box(q,u+t/2,cap-.025,-.12,t-.008,.064,.343,0xc9b79c,'cement').rotation.x=.127
-  box(q,u+t/2,base+.004,.047,t-.009,.013,.021,0x8f7e69)
-  box(q,u+.002,(base+cap)/2,-.107,.014,cap-base,.309,0x897660,'cement')
+  const shade=1-.717*sheltered(lo+u+t/2,cap)
+  const tone=c=>new T.Color(c).multiplyScalar(shade).getHex()
+  box(q,u+t/2,(base+cap)/2-.023,-.119,t-.008,cap-base-.046,.349,tone(c),'cement')
+  box(q,u+t/2,cap-.025,-.12,t-.008,.064,.343,tone(0xc9b79c),'cement').rotation.x=.127
+  box(q,u+t/2,base+.004,.047,t-.009,.013,.021,tone(0x8f7e69))
+  box(q,u+.002,(base+cap)/2,-.107,.014,cap-base,.309,tone(0x897660),'cement')
  }
  // The first section of the return ends under the projecting
  // stone pier. Keep its joint separate from the corner block.

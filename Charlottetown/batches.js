@@ -248,6 +248,14 @@ function compileBlock(b,bake){
     else{let scale=m==='grass'?6:m==='road'||m==='lane'?7:4;u=pos.x/scale;w=pos.z/scale}
     uv[2*p]=u;uv[2*p+1]=w
    }
+   // A stain affects the first part of this object's vertex stream.
+   // Apply it to the lit tint, keeping both the texture and the AO.
+   // The bake uses the same colours for the reflection probes.
+   const stain=g.userData.stain
+   if(stain){
+    if(stain.length>3*(p-start)||stain.length%3)throw Error('Bad vertex stain in '+file)
+    for(let i=0;i<stain.length;i++)colors[3*start+i]*=stain[i]
+   }
    if(g.index){const indices=g.index.array;for(let t=0;t<indices.length;t++)ix[j++]=indices[t]+start}
    else for(let i=0;i<g.attributes.position.count;i++)ix[j++]=i+start
   }

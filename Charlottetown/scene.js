@@ -417,6 +417,7 @@ const weymouth=group(153.799,0,0,pi*.5,euston)
 // INCLUDE simmonsApproach
 // INCLUDE simmonsHoop
 // INCLUDE simmonsFork
+// INCLUDE simmonsDotted
 // INCLUDE simmonsPendant
 // INCLUDE simmonsTub
 // INCLUDE simmonsChalk

@@ -1837,6 +1837,64 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
 }
 // The tie at the foot of the platform uses both draped and rigid
 // coordinates. Test the final positions on both sides of the join.
+// The orange marks share the curved bark. Check their centres on the
+// actual mesh, with the grade applied as it is in the viewer. Upper
+// branches must leave a clear circle for walkers at the foot of the path.
+{
+ const inv=euston.matrixWorld.clone().invert(),datum=terrain.floor('simmonsRear.js')+1.2
+ const target=[
+  [245.937,1.136,355.934],[245.991,1.929,355.938],[246.006,2.221,355.979],
+  [246.095,1.609,355.75],[245.792,1.69,355.894],[245.735,1.992,355.763],
+  [245.714,1.33,355.703],[246.08,.889,355.699]].map(p=>new T.Vector3(...p))
+ const arms=[
+  [246.268,3.152,354.729,.033],[247.428,3.196,357.488,.044],
+  [248.476,4.076,359.274,.04],[245.056,5.256,359.14,.056],
+  [244.598,11.773,357.416,.006],[245.035,6.736,361.733,.005],
+  [250.616,11.359,357.089,.004],[246.287,11.75,357.994,.006]]
+ const ends=arms.map(()=>0),points=target.map(()=>[])
+ let bark=0,bricks=0
+ root.traverse(o=>{
+  const {modelFile,geo,m}=o.userData
+  if(!geo)return
+  if(modelFile==='simmonsVocationalBase.js'&&geo.userData.stain){
+   const stain=geo.userData.stain
+   if(!stain.every(c=>c>=.17&&c<=1)||!stain.some(c=>c<.2)||!stain.includes(1))
+    throw Error('Exposed and sheltered masonry by the open lights')
+   bricks++
+  }
+  if(modelFile!=='simmonsDotted.js'||m!=='bark')return
+  bark++
+  const a=geo.attributes.position,stain=geo.userData.stain
+  if(!stain.every(c=>c>0&&Number.isFinite(c))||stain.length>3*a.count)throw Error('Invalid bark tint')
+  for(let i=0;i<a.count;i++){
+   const p=new T.Vector3().fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld)
+   p.y+=terrain.at(p.x,p.z)-datum
+   const {x,y,z}=p.applyMatrix4(inv)
+   if(!Number.isFinite(x+y+z)||y<.115||y>12.1)throw Error('Broken branch on painted maple')
+   if(stain[3*i]>1.82){
+    for(let k=0;k<target.length;k++)if(target[k].distanceTo(p)<.171)points[k].push(p)
+   }
+   for(let k=0;k<arms.length;k++){
+    const [xx,yy,zz,r]=arms[k]
+    if((x-xx)**2+(y-yy)**2+(z-zz)**2<r*r)ends[k]++
+   }
+  }
+ })
+ if(bricks!==2||bark!==1||ends.some(n=>n<4))throw Error('Light and bare tips '+[bricks,bark,...ends])
+ for(let j=0;j<points.length;j++){
+  const a=points[j],p=a.reduce((v,w)=>v.add(w),new T.Vector3()).multiplyScalar(1/a.length)
+  if(a.length<92||p.distanceTo(target[j])>.018)throw Error('Mark '+j+' moved or missing '+[a.length,...p.toArray()])
+ }
+ for(let j=0;j<72;j++){
+  const t=j*Math.PI/36,at=d=>axis(euston,245.831+d*Math.cos(t),355.746+d*Math.sin(t))
+  if(!meets(...at(.177),.035)||meets(...at(.382),.012))throw Error('Trunk collision size '+t)
+  for(const r of [.72,1.08,1.54,2]){
+   const [x,z]=at(r)
+   if(meets(x,z)||!canVisit(x,z))throw Error('Walk around painted maple '+[j,r,x,z])
+  }
+ }
+ console.log('Eight bark marks, bare tips, 288 walking positions and shadow inside the timber shelter')
+}
 {
  const inverse=euston.matrixWorld.clone().invert()
  const datum=terrain.floor('simmonsRear.js')+1.2

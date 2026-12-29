@@ -9,7 +9,7 @@
  const p=group(0,1.2,345.346,0,euston)
  const left=251.994,right=253.811,lo=252.666,hi=253.193,head=1.956,sill=1.316
  const pine=[0xb28d66,0xc2a47c,0xb69877,0xc0a27d,0xbd9973,0xb7976e]
- const silver=[0xe1d5bd,0xded3c0,0xcebea4,0xe2d4c0,0xd8c9ae]
+ const silver=[0xe4dbc9,0xe7dfcf,0xd6ccb7,0xebe1ce,0xded4bf]
  const cut=0x977d60,brown=0x856849
  // Project the greyed fibres over the individual boards. Keep the
  // long streaks broken where they meet the shadow line at the lap.
