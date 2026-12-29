@@ -59,7 +59,7 @@ function trunk(x,z){
   geo.setAttribute('uv',new T.Float32BufferAttribute(tex,2))
   geo.setIndex(ix)
   geo.computeVertexNormals()
-  part(root,geo,x,0,z,1,1,1,0xe5f1e9,'bark')
+  return part(root,geo,x,0,z,1,1,1,0xe5f1e9,'bark')
  }
  return {woodPath,place}
 }

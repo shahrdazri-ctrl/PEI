@@ -1533,6 +1533,50 @@ for(let x=184;x<=253.51;x+=.093){
 for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35],[185.46,350.44],
  [193.08,350.49],[199.89,350.69],[206.63,350.68],[217.68,350.85],[168.08,346.15],[168.35,334.98]])
  if(!meets(...axis(euston,x,z)))throw Error('Missing post or tree on campus lawn '+[x,z])
+// Test the grade along the central leader, including the flare where
+// the bark follows the lawn. The leaf tips are placed in world space
+// independently of the static mesh. Both have to meet at the same height.
+{
+ const x=222.197,z=326.547,datum=terrain.floor('simmonsRear.js')+1.2
+ const [u,w]=axis(euston,x,z),inv=euston.matrixWorld.clone().invert()
+ const world=point=>{
+  const q=point.clone().applyMatrix4(inv)
+  q.y+=terrain.at(point.x,point.z)-datum
+  return q
+ }
+ let trunks=0,high=0,low=0
+ root.traverse(o=>{
+  const {modelFile,geo,m}=o.userData
+  if(modelFile!=='simmonsCourtyard.js'||m!=='bark')return
+  trunks++
+  for(const [i,pt] of [[1,[x,2.56,z]],[4,[222.262,5.214,326.539]],
+   [7,[222.401,8.594,326.818]],[14,[224.103,15.943,328.894]]]){
+   const mean=new T.Vector3()
+   for(let j=0;j<14;j++){
+    const q=new T.Vector3().fromBufferAttribute(geo.attributes.position,i*15+j)
+    mean.add(world(q.applyMatrix4(o.matrixWorld)))
+   }
+   if(mean.multiplyScalar(1/14).distanceTo(new T.Vector3(...pt))>.022)
+    throw Error('Displaced Grafton trunk '+[i,...mean.toArray()])
+  }
+ })
+ for(const [base,d] of twigs){
+  if((base.x-u)**2+(base.z-w)**2>7.5**2)continue
+  const end=world(base.clone().add(d))
+  if(end.y>16.42||end.y<4.42||end.z>334.82||end.z<320.08||end.x<212.81||end.x>229.82)
+   throw Error('Branches outside the court '+end.toArray())
+  if(end.z>329&&end.y<5.47)low++
+  if(end.y>15.82&&end.x>223.86)high++
+ }
+ if(trunks!==1||low<6||high<4)throw Error('Missing tree or drooping tips '+[trunks,low,high])
+ for(let i=0;i<48;i++){
+  const a=2*Math.PI*i/48
+  for(const r of [.48,.83,1.41,3.06]){
+   const pt=axis(euston,x+Math.cos(a)*r,z+Math.sin(a)*r)
+   if(!canVisit(...pt)||meets(...pt)!==(r<.5))throw Error('Tree clearance '+[r,a])
+  }
+ }
+}
 // The floor is selected by the source header of each fragment. Check
 // the graded ends of the actual sill and cap to catch an untagged
 // fragment following the lawn instead of keeping its level datum.
