@@ -272,6 +272,46 @@ with sync_playwright() as pw:
         assert .2<limit[0]<3.5 and limit[1]==0 and limit[2]<-2
         snap('GarageTurn',True)
         run('st.exitCar()')
+    if {'pockets', 'drive'}.intersection(args.test):
+        # Eight paved pockets separate from the main network while
+        # parked vehicles are present. An obstructed heading must fail
+        # with Shift+C, then C must line up on the same patch.
+        poses=json.loads((project/'qa'/'parking-starts.json').read_text())
+        trials=run("""return arg.map(([x,z,h])=>{
+          st.lookAt(x,z,h)
+          st.enterCar(true)
+          const good=st.status()
+          st.exitCar()
+          let blocked=null
+          for(let i=0;i<36;i++){
+            const aim=h+90+i*5
+            st.lookAt(x,z,aim)
+            st.enterCar(true)
+            if(!st.status().driving){blocked=aim;break}
+            st.exitCar()
+          }
+          if(blocked===null)return null
+          const moves=[]
+          for(let sign of [1,-1]){
+            st.lookAt(x,z,blocked)
+            st.enterCar()
+            const start=st.status()
+            if(!start.driving)return null
+            for(let j=0;j<10;j++)st.step(.04,sign,0,false)
+            const end=st.status()
+            st.exitCar()
+            const turn=Math.abs((start.h+245-blocked+900)%360-180)
+            moves.push([Math.hypot(start.x-x,start.z-z),turn,Math.hypot(end.x-x,end.z-z)])
+          }
+          return [good.driving,Math.hypot(good.x-x,good.z-z),good.h+245-h,moves]
+        })""",poses)
+        for position,trial in zip(poses,trials):
+            print('Parked vehicle gap', position[:2],trial,flush=True)
+            assert trial is not None
+            active,drift,delta,moves=trial
+            assert active and drift<.001 and abs(delta)<.001
+            assert all(d<.001 and .49<turn<=90.01 for d,turn,_ in moves)
+            assert max(m[2] for m in moves)>.21
     if {'geraldstart','gerald','drive'}.intersection(args.test):
         # Approach the actual pole and guard pipes from all four arms.
         # Seven metres before the stop, C leaves more corner clearance.

@@ -51,6 +51,30 @@ function startOffset(row,X,Z){
  }
  return row===routes.u?4.11:row===routes.q?2.235:row===routes.m?.245:row===routes.y?.813:row===routes.ee?.237:1.06
 }
+// Try a different heading on the same patch of asphalt before
+// looking for a through lane. A single valid angle at a wall can
+// box in both bumpers. Check for room to pull out or back away.
+// The static clearance checks and the live traffic test are the
+// same ones that will run on the first frame of motion.
+function yardHeading(X,Z,yaw,active=true){
+ let best=null,room=0
+ for(let n=1;n<=180;n++){
+  for(const dir of [1,-1]){
+   const a=yaw+dir*n*Math.PI/360
+   if(!vehicleClear(X,Z,a,active))continue
+   const u=.08*Math.sin(a),v=-.08*Math.cos(a)
+   let available=0
+   for(let sign of [1,-1]){
+    for(let j=1;j<=8;j++){
+     if(!vehicleClear(X+sign*j*u,Z+sign*j*v,a,active))break
+     if(++available===8)return a
+    }
+   }
+   if(available>room){room=available;best=a}
+  }
+ }
+ return best
+}
 function driveAt(exact=false){
  if(driving){swapView();return}
  if(bird)jump(1)
@@ -72,6 +96,13 @@ function driveAt(exact=false){
  }
  let found=(exact||inYard||offLane||mouth)&&surfaceAt(x,z)&&vehicleClear(x,z,yaw,true)
  if(exact&&!found){notifyUser('Find clear pavement with room for the car.');return}
+ if(!found&&(offLane||inYard)&&surfaceAt(x,z)){
+  const angle=yardHeading(x,z,yaw)
+  if(angle!==null){
+   heading=angle/rad
+   found=true
+  }
+ }
  if(!found)for(let move of [0,3,-3,5,-5,9,-9,12,-12,16,-16]){
   let s=clamp(loc.s+move,2.61,row.distance-2.61)
   const center=followLane(row,s)

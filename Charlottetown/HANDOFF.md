@@ -4,6 +4,12 @@
 
 The 27,556,972-byte standalone SHA-256 is `0c0d6580af247607fe844c324252f8edc70c4e671423efe1fefb3a5134dbe401`. The network covers 6.456 km on 22 streets, excluding the 90 m roadwork on Edward. The bake includes 3,741 cells, 15,530,326 vertex samples and 637 probes. The register covers 694 location files, 752 named street views and 33,919 records. All 3.21.0 direct links and model views remain in the register.
 
+## Starting in a narrow parking space
+
+When you press **C** off the through lane and the car would overlap an obstacle, `yardHeading` in `wheelman.js` looks to both sides in half-degree steps before falling back to the road. It tests the full vehicle at the same centre point. It prefers at least 64 cm of combined straight travel and never rotates farther than a right angle. A valid original heading takes precedence. **Shift+C** always requires the requested heading and position.
+
+`node qa/topology.js --turn-rates --pavement` tests 72 headings at each of eight [paved locations](qa/parking-starts.json) behind parked cars. In that file each row gives world X, world Z, compass heading in degrees and the checked straight travel in metres in reverse and forward. The scan uses 20 cm cells, so a small distance error is possible at the pavement edge. Each pocket has a position where a car fits and can move. This does not imply that you can get past a parked car occupying the only exit. The roadwork on Edward remains behind the concrete blocks. Run `python3 qa/exercise.py --test pockets geraldstart honey` against the study build for both modes, the stop approach at Gerald and the driveway at 137.
+
 ## Green shingles at 139 Upper Prince
 
 Compare the [front](https://www.google.com/maps/@?api=1&map_action=pano&pano=0NNpqRiSqt862gKq9R7G1Q&heading=255.41&pitch=5&fov=55.5) with the [model](http://localhost:5173/#sv=0NNpqRiSqt862gKq9R7G1Q,255.41,5,34.02). Zoom to the [fanlight and letterbox](https://www.google.com/maps/@?api=1&map_action=pano&pano=0NNpqRiSqt862gKq9R7G1Q&heading=266.883&pitch=-4.822&fov=26.87) and inspect the [rear gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=V3xumdwWweMrIRQGHSJc9Q&heading=101.48&pitch=-0.15&fov=27.64) beside the two garage approaches. The scene still uses `summerEast.js` in the Summer group. The house itself uses the Upper Prince frame. Its dormer has a projecting middle sash and two splayed cheeks. The outer gable, light well, eaves, pickets and low pipe meet the sloping verge.

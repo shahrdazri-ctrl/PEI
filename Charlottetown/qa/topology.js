@@ -31,8 +31,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
-const {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
+const {axis,euston,upperPrince,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,yardHeading,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -283,6 +283,42 @@ function driverOverlap(car,obstacle){
   }
  }
  console.log(count,'samples on the curved walk to the fanlight')
+}
+
+{
+ // Centre points behind real parked vehicles in the 20 cm pavement
+ // survey. Keep the physical obstacles in place and use the full
+ // crossover, including the bevels at both ends. Compass degrees.
+ // Each row gives X, Z, compass heading, reverse and forward
+ // distances in metres. Check the measured clear line first.
+ const pockets=JSON.parse(fs.readFileSync('qa/parking-starts.json'))
+ let ready=0,realigned=0
+ for(let [x,z,degree,b,f] of pockets){
+  const loc=nearestSegment(x,z)
+  if(!surfaceAt(x,z)||loc.distance<=Math.min(3.5,loc.width+.3))throw Error('No longer a parking area '+[x,z])
+  const yaw=(degree-245)*Math.PI/180
+  for(let i=-Math.round(b*10);i<=Math.round(f*10);i++){
+   const d=i*.1
+   if(!vehicleClear(x+d*Math.sin(yaw),z-d*Math.cos(yaw),yaw,false))throw Error('Lost travel '+[x,z,i])
+  }
+  let count=0
+  for(let d=0;d<360;d+=5){
+   const a=(d-245)*Math.PI/180
+   if(vehicleClear(x,z,a,false)){ready++;continue}
+   const rot=yardHeading(x,z,a,false)
+   if(rot===null||!vehicleClear(x,z,rot,false)||Math.abs(rot-a)>Math.PI/2+1e-9)throw Error('No same-position start '+[x,z,d])
+   let back=0,forward=0
+   for(let j=1;j<9;j++){
+    const dx=j*.08*Math.sin(rot),dz=-j*.08*Math.cos(rot)
+    if(back===j-1&&vehicleClear(x-dx,z-dz,rot,false))back++
+    if(forward===j-1&&vehicleClear(x+dx,z+dz,rot,false))forward++
+   }
+   if(back+forward<8)throw Error('Boxed in '+[x,z,d,rot])
+   count++;realigned++
+  }
+  if(!count)throw Error('Expected some blocked headings at '+[x,z])
+ }
+ console.log(ready,'clear parking starts and',realigned,'realigned without translation')
 }
 
 // At Orlebar, a square bumper clipped the house by 7 mm on one step
