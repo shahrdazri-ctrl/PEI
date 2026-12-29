@@ -12,7 +12,13 @@
  function section(a,b,lo,hi,z,tone){
   const w=b-a,x=(a+b)*.5
   box(p,x,(lo+hi)*.5,(z+319.869)*.5,w,hi-lo,z-319.869,tone,'cement')
-  if(hi-lo>2)recordParcel(p,x,(z+319.869)*.5,w,z-319.869)
+  if(hi-lo>2){
+   // Keep the outer face solid, leaving the upper surface free
+   // for the turn and the walk behind the parapet.
+   recordParcel(p,x,z-.061,w,.122)
+   const start=Math.max(a,239.43)
+   if(b>start)recordParcel(p,(start+b)/2,(320.5+z)*.5,b-start,z-320.5)
+  }
  }
  section(234.294,left,-.472,3.232,321.202,stone)
  section(left,right,2.061,3.218,wall,0xb6a38e)

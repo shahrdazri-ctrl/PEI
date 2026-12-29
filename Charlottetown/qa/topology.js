@@ -1558,6 +1558,40 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(door&&meets(...axis(euston,u,321.016)))throw Error('Blocked lower door recess '+u)
  }
 }
+{
+ const west=231.757,turn=233.925
+ // Start on the grass, go up alongside the sloping cheek, across
+ // the turn and back to each leaf of the white double doors.
+ const height=(x,z)=>{
+  const pt=axis(euston,x,z)
+  if(!canVisit(...pt)||meets(...pt))throw Error('High exit on Grafton '+[x,z])
+  return terrain.at(...pt)+Math.max(.094,localBank(...pt))-terrain.floor('simmonsStair.js')-1.2
+ }
+ for(const k of [-.25,0,.25]){
+  const route=[[229.846,321.378+k],[west,321.378+k],[turn,320.332+k],
+   [236.62+k,320.338+k],[236.62+k,318.498+k],[232.617+k,318.498+k],[232.617+k,318.144]]
+  for(const path of [route,route.slice().reverse()]){
+   let last,risers=0
+   for(let j=1;j<path.length;j++){
+    const [x,z]=path[j-1],[u,v]=path[j]
+    const n=Math.ceil(Math.hypot(u-x,v-z)/.019)
+    for(let i=0;i<=n;i++){
+     const a=x+(u-x)*i/n,b=z+(v-z)*i/n,y=height(a,b)
+     if(Math.abs(y-last)>.166)throw Error('Grafton step '+[a,b,last,y])
+     if(Math.abs(y-last)>.024)risers++
+     last=y
+    }
+   }
+   if(risers!==15)throw Error('Grafton upper exit '+risers)
+  }
+  for(let x=236.135;x<253.29;x+=.031)
+   if(Math.abs(height(x,319.58+k)-3.334)>.001)throw Error('Grafton terrace '+x)
+ }
+ for(const [x,z] of [[231.766,323.446],[233.765,321.45],[231.526,318.751],[233.569,319.21],[232.526,317.72]]){
+  if(!meets(...axis(euston,x,z)))throw Error('Missing stair wall at '+[x,z])
+ }
+ console.log('Six terrace approaches, two flights of steps and three deck lines')
+}
 // Stay inside the concrete, from the narrow slabs above the grate
 // across the crest to both leaves of the recessed door. Test actual
 // foot height at the shoulder where the landing suddenly widens.
