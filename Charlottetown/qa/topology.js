@@ -30,8 +30,8 @@ const src=content('scene').split('// Graphics only')[0].split('\n').slice(1).joi
  include(geometrySection(content('scene')))+
  content('wheelman').slice(content('wheelman').indexOf('function startOffset('),content('wheelman').indexOf('function driveAt('))+
  content('wheelman').slice(content('wheelman').indexOf('function vehicleClear'),content('wheelman').indexOf('function updateDriver'))+
- '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts}'
-const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
+ '; return {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}'
+const {axis,euston,eden,university,root,parcels,cars,designs,builtVehicles,meets,obstacles,followLane,routes,nearestSegment,vehicleClear,pavingHeight,startOffset,walkStrips,onPaving,surfaceAt,paving,cellSize,localBank,canVisit,summer,upperHill,pitchCells,graftonWestCuts,luminaires,twigs}=new Function('T','terrain','"use strict";\n'+src)(T,terrain)
 const all=[...new Set([...obstacles.values()].flat())],parking=all.filter(q=>q.kind===3)
 const flat=f=>f.map(v=>Math.round(v*100)/100)
 const desc=({x,z,a,b,ca,sa,kind})=>[kind===3?'parked':kind===2?'pole':'house',...flat([x,z,a*2,b*2,Math.atan2(sa,ca)*180/Math.PI])]
@@ -889,6 +889,58 @@ for(let x=163;x<166.28;x+=.05){
  if(worst<=0)throw Error('Turf above hall walk '+[worst,...location])
  console.log(n,'gate, bench pad and ramp grade checks. Minimum clearance',worst)
 }
+// Cross the two gaps between benches and reach both ends of each
+// pad without widening the collision rectangle into the path.
+{
+ const at=(x,z)=>axis(euston,x,z)
+ const mid=x=>306.812+.01445*(x-166)
+ const check=(x,z,expected,r=.322)=>{
+  const point=at(x,z)
+  if(meets(...point,r)!==expected)throw Error('Bench or light contact '+[x,z,r,expected])
+ }
+ for(let s of [-1,1]){
+  for(let x=170;x<185;x+=.042)check(x,mid(x)+s*1.473,false)
+  for(let x of s===-1?[176.549,178.942]:[176.527,178.808]){
+   for(let u of [-.849,0,.849]){
+    const a=x+u
+    check(a,mid(a)+s*2.164,true,.019)
+    check(a,mid(a)+s*2.846,false)
+   }
+  }
+  // Too narrow to walk through. Test that the geometry leaves the
+  // small interval visible and the two ends each register separately.
+  const x=s===-1?177.74:177.66
+  check(x,mid(x)+s*2.165,false,.2)
+ }
+ for(let [x,z] of [[171.649,304.215],[171.555,309.463],[183.879,304.394],[183.807,309.818],
+  [171.905,286.964],[171.337,326.74],[175.977,269.066],[180.545,313.59],[180.44,314.66]]){
+  check(x,z,true,.024)
+  check(x-.654,z,false,.227)
+ }
+}
+// The garden's leaves and point lights are instances. They must
+// stay with the graded geometry even on a bank below a fixed floor.
+{
+ const datum=terrain.floor('simmonsMarker.js')+1.2
+ for(const [u,h,w] of [[171.649,8.474,304.203],[171.541,8.401,309.398],
+  [183.95,8.636,304.336],[183.809,8.555,309.827],[177.209,4.079,313.552],
+  [171.329,6.542,326.742],[171.905,6.557,286.964]]){
+  const [x,z]=axis(euston,u,w)
+  if(!luminaires.some(([p])=>Math.hypot(p.x-x,p.y-h-datum,p.z-z)<.163))
+   throw Error('Lamp off its measured position '+[u,h,w])
+ }
+ const [x,z]=axis(euston,180.545,313.59)
+ let tips=0
+ for(const [pt,d,,,,kind] of twigs){
+  if(kind!==2||Math.abs(pt.x-x)>2.64||Math.abs(pt.z-z)>2.64)continue
+  const h=pt.y+d.y+terrain.at(pt.x,pt.z)-datum
+  if(h<3.69||h>4.93)throw Error('Floating leaves around the campus marker '+h)
+  tips++
+ }
+ if(tips<25)throw Error('Missing clipped shrubs at the campus marker')
+ console.log('Checked seven lawn lights and',tips,'garden sprays')
+}
+
 // The first two pairs of windows are clear of the old Kent block.
 // Trace both wall lines and the exposed short returns from the lawn.
 for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){

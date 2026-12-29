@@ -79,7 +79,6 @@ function finish(bake=false){
    if(floor===undefined)terrain.place(o)
    else o.position.y+=terrain.offset(o.position.x,o.position.y,o.position.z,floor)
   })
-  for(const [p] of luminaires)p.y+=terrain.at(p.x,p.z)
   if(typeof __STUDY__!=='undefined'&&__STUDY__)console.log('Static batches',batches.size,vertexCount,'baked',matched===vertexCount,'samples',matched)
   // Keep the survey groups for motion coordinates, without letting them
   // retain every static primitive through parked vehicle parent links.
@@ -142,6 +141,12 @@ function compileBlock(b,bake){
     if(omitUV)continue
     let u=0,w=0
     if(textured){u=g.attributes.uv.getX(i);w=g.attributes.uv.getY(i)}
+    else if(m==='cement'&&g.userData.wrapHeight){
+     // Stay on the local UVs over a stone ball. Switching to the
+     // planar projection partway up leaves a ring at each latitude.
+     u=g.attributes.uv.getX(i)*g.userData.wrapWidth/2.71
+     w=g.attributes.uv.getY(i)*g.userData.wrapHeight/2.71
+    }
     else if(m==='chain'){
      const axis=Math.abs(normal.z)>.66?pos.x:pos.z
      u=(axis+pos.y*.835)/.091;w=(axis-pos.y*.835)/.091

@@ -265,7 +265,7 @@ near(actual(337,354)-actual(337,352),-.02,.002)
 for(const file of ['simmonsWing','simmonsEast','simmonsGrafton','simmonsDirections'])
  near(terrain.floor(file+'.js'),actual(end)-3.94)
 near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
-for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk'])
+for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 for(let [u,v,y] of [[183.27,335.4,4.076],[203,346,3.926],[223.33,344,2.334]])
  near(actual(u,v)-actual(end)+2.56,y,.012)
@@ -295,3 +295,10 @@ for(const [x,z,y] of [[183.765,253.729,3.575],[183.558,253.201,3.613],
  near(actual(x,z)-actual(end)+2.56+.036,y,.063)
 for(let u of [177,183,189,193,200,206,215,220,224,228,235,240])for(let v=240.4;v<256.5;v+=.05)
  near(actual(u,v),actual(u,v+.05),.006)
+// Lawn elevations beneath the two tall outer plinths, both inner
+// standards, the low spotlights, silver cap and the marker bed.
+for(const [x,z,y] of [[171.65,304.22,3.51],[171.55,309.46,3.392],
+ [183.879,304.394,4.02],[183.807,309.818,3.961],[171.905,286.964,3.912],
+ [171.337,326.74,3.845],[175.977,269.066,3.912],[180.4,312.34,4.13],
+ [180.18,314.85,4.059],[177.217,313.55,3.885]])
+ near(actual(x,z)-actual(end)+2.56,y,.046)

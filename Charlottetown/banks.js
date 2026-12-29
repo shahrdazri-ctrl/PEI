@@ -93,12 +93,19 @@ function clippedShrub(p,x,y,z,w,h,d,col,roundness=.637){
  core.setIndex(idx);core.computeVertexNormals()
  part(p,core,x,y,z,1,1,1,0xffffff)
  pts.length=tints.length=idx.length=0
+ // Instanced leaves get the ground offset at their origin in
+ // leaves(). Account for a fixed datum on the shrub's core.
+ const floor=terrain.floor(modelFile)
  // Texture cards break up the flat, shaded areas between the tips.
  for(let j=0;j<Math.ceil((w*h+w*d+h*d)*9.4);j++){
   const a=j*2.39996,b=range(-1.28,1.566)
   const [dx,dy,dz]=pointAt(a,b)
   const origin=p.localToWorld(v(x+.928*dx,y+dy-.131,z+.913*dz))
   const tip=p.localToWorld(v(x+1.012*dx,y+dy+.019,z+1.022*dz))
+  if(floor!==undefined){
+   const base=terrain.at(origin.x,origin.z)
+   for(const pt of [origin,tip])pt.y+=terrain.offset(pt.x,pt.y,pt.z,floor)-base
+  }
   pushFrond(origin,tip,range(.193,.442),col,range(.712,1.36),2,range(-1.411,1.424))
  }
  const count=Math.ceil(136*(w*h+w*d+h*d))

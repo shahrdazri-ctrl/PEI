@@ -74,7 +74,10 @@
   box(t,0,4.494,0,.559,.037,.578,0x83776a,'cement')
   box(t,0,4.548,0,.583,.087,.59,0xb5a99a,'cement')
   post(t,0,4.618,0,.091,.072,0x6f665e)
-  part(t,new T.SphereGeometry(.151,22,15),0,4.757,0,1,1,1,s<0?0xa69a87:0xc5bdaf,'cement')
+  const orb=new T.SphereGeometry(.151,22,15)
+  orb.userData.wrapWidth=.302*pi
+  orb.userData.wrapHeight=.151*pi
+  part(t,orb,0,4.757,0,1,1,1,s<0?0xa69a87:0xc5bdaf,'cement')
   recordParcel(t,0,0,.405,.479,false,2)
  }
 }

@@ -1,5 +1,11 @@
 const luminaires=[]
-function luminaire(p,x,y,z,warm=true){luminaires.push([p.localToWorld(v(x,y,z)),warm])}
+function luminaire(p,x,y,z,warm=true){
+ // Sample the same height as the light housing while its location
+ // file is still known. Some fixtures share a building datum.
+ const q=p.localToWorld(v(x,y,z))
+ q.y+=terrain.offset(q.x,q.y,q.z,terrain.floor(modelFile))
+ luminaires.push([q,warm])
+}
 // Station distances and lateral displacement in metres from the Queen Street panorama.
 const track=[[0,0,5.5],[9.5,-.22,4.9],[19.1,0,4.4],[28.6,.43,4],[38.4,1.26,4.2],[48.2,3.04,4.7],[58.4,4.61,4.7],[68.7,5.06,4.8],[79,4.96,5],[89.2,5.12,5],[99.6,4.04,5.2],[110,4.08,5.8],[120.9,4.18,5.9],[127,4.12,5.78],[130,3.77,5.75],[135,3.45,5.9],[139.7,3.05,5.85],[146,2.21,5.5],[150.1,1.54,5.3],[159.7,.04,5.37],[169,-1.27,5.41],[180,-3.44,4.418]]
 function path(s,k=1){let i=1;while(i<track.length-1&&s>track[i][0])i++;let a=track[i-1],b=track[i];return a[k]+(b[k]-a[k])*(s-a[0])/(b[0]-a[0])}

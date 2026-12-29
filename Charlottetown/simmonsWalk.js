@@ -155,7 +155,9 @@ const simmonsWalkAxis=x=>306.812+.01445*(x-166)
   const x=161.32+33.16*u,z=mid(x)+(t-.5)*17.04,d=edge(x,z)
   const wear=.322*softstep(.21,0,Math.abs(d))+.159*softstep(170,164,x)
   const tint=range(-.077,.12)+.099*Math.sin(x*4.2+z*.884)**2
-  return [x,turf(x,z),z,wear+tint,0,.394+.879*wear]
+  const seam=Math.min(7.13-Math.abs(z-mid(x)),x-161.82,193.85-x)
+  const border=softstep(2.81,.61,seam)*softstep(.25,1.44,d)
+  return [x,turf(x,z),z,wear+tint,-1.62*border,.394+.879*wear]
  })
  lawn.userData.paved=false
  const grass=[0x616925,0x7d8841,0x504d22,0x6b762a,0x857f37]

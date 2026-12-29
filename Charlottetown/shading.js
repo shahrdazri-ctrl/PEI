@@ -10,6 +10,19 @@ const insertVarying=shader=>{
  shader.vertexShader=terrain.glsl+'varying vec3 worldP; varying float localY;\n'+shader.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n worldP=(modelMatrix*vec4(transformed,1.)).xyz; localY=worldP.y-roadDatum(worldP.xz);')
  shader.fragmentShader='varying vec3 worldP; varying float localY;\n'+shader.fragmentShader
 }
+// Share the grass finish where a graded yard feathers into the
+// ground mesh. UVs on that mesh repeat every six world metres.
+function grassFinish(){
+ return `
+    float wear=sin(4.12*p.x+sin(5.27*p.y))*cos(6.14*p.y+sin(p.x*6.14));
+    vec3 detail=texture2D(map,mat2(.31,-.22,.22,.31)*p).rgb;
+    tintRGB*=mix(vec3(.92,.91,.79),vec3(1.17,1.21,1.05),.5+.5*wear);
+    tintRGB*=.821+2.15*min(detail,vec3(.23));
+    float tint=texture2D(map,p*.365+vec2(.321,.77)).g;
+    tintRGB*=mix(vec3(1.184,.912,.837),vec3(.845,1.164,.981),smoothstep(.031,.235,tint));
+    tintRGB+=vec3(.009,.016,.006);
+  `
+}
 function surfaceMaterial(m){
  const sh=m==='shade'
  if(sh)return new T.MeshBasicMaterial({map:maps.shade,transparent:true,depthWrite:false,opacity:light.samples ? .34 : 1})
@@ -51,13 +64,9 @@ function surfaceMaterial(m){
   if(m==='cement')effects+='diffuseColor.rgb=pow(diffuseColor.rgb,vec3(.63,.59,.55))*vec3(1.94,1.97,2.04);'
   if(grass)effects+=`
     vec2 p=vMapUv;
-    float wear=sin(4.12*p.x+sin(5.27*p.y))*cos(6.14*p.y+sin(p.x*6.14));
-    vec3 detail=texture2D(map,mat2(.31,-.22,.22,.31)*p).rgb;
-    diffuseColor.rgb*=mix(vec3(.92,.91,.79),vec3(1.17,1.21,1.05),.5+.5*wear);
-    diffuseColor.rgb*=.821+2.15*min(detail,vec3(.23));
-    float tint=texture2D(map,p*.365+vec2(.321,.77)).g;
-    diffuseColor.rgb*=mix(vec3(1.184,.912,.837),vec3(.845,1.164,.981),smoothstep(.031,.235,tint));
-    diffuseColor.rgb+=vec3(.009,.016,.006);
+    vec3 tintRGB=diffuseColor.rgb;
+    ${grassFinish()}
+    diffuseColor.rgb=tintRGB;
   `
   if(m==='yard')effects+=yardMaterial(shader)
   if(m==='tuft')shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=outgoingLight*.81+diffuseColor.rgb*.132;\n#include <opaque_fragment>')

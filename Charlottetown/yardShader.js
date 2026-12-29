@@ -131,5 +131,12 @@ function yardMaterial(shader){
     lawn=mix(adjacent,lawn,max(seam,smoothstep(.12,.93,vColor.z)));
     diffuseColor.rgb=mix(lawn,sand,smoothstep(.301,.671,gravel));
     diffuseColor.rgb=mix(diffuseColor.rgb,mix(sand*vec3(1.,.91,.73),slate,smoothstep(.477,.665,tarmac)),smoothstep(.246,.58,tarmac));
+    // Negative asphalt weights reserve the edge for plain turf.
+    if(vColor.y<-.5){
+     vec2 p=P/6.;
+     vec3 tintRGB=texture2D(map,p).rgb*vec3(.552,.922,.423);
+     ${grassFinish()}
+     diffuseColor.rgb=mix(diffuseColor.rgb,tintRGB,smoothstep(.5,1.5,-vColor.y));
+    }
  `
 }
