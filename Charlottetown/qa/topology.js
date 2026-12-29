@@ -1005,6 +1005,109 @@ for(let x=163;x<166.28;x+=.05){
  console.log('Minimum clearance at the north globe',Math.min(leaf,bark)-.282)
 }
 
+// Follow the entire curb by the hall, carrying a shallow turn along
+// both bumper edges. Compare the pole contacts to the full car polygon.
+{
+ let clear=0,blocked=0
+ for(let z=255;z<355;z+=.19){
+  for(const angle of [-.209,0,.209,Math.PI-.209,Math.PI,Math.PI+.209]){
+   checkDrive('Hall kerb on a slight turn',158.892,z,angle)
+  }
+ }
+ for(const [u,w,r] of [[161.066,258.828,.1545],[160.61,292.43,.16],[160.385,325.217,.184],[160.481,349.519,.202]]){
+  const [X,Z]=axis(euston,u,w)
+  const nearby=all.filter(q=>Math.hypot(q.x-X,q.z-Z)<5)
+  if(!meets(X,Z))throw Error('Missing walk contact on Weymouth pole '+w)
+  if(w>270){
+   for(const a of [0,Math.PI]){
+    checkDrive('Brush timber',u-r-.785,w,a,false)
+    checkDrive('Pass timber',u-r-.789,w,a)
+   }
+  }
+  for(let j=-12;j<=12;j++)for(let k=-6;k<=6;k++)for(const way of [0,Math.PI]){
+   const bearing=way+j*Math.PI/90,yaw=bearing-euston.rotation.y
+   const [x,z]=axis(euston,u-1.164+j*.008+k*.067,w+k*.146)
+   const car={x,z,ca:Math.cos(yaw),sa:-Math.sin(yaw)}
+   const open=!nearby.some(q=>driverOverlap(car,q))
+   if(open)clear++
+   else blocked++
+   checkDrive('Weave beside pole',u-1.164+j*.008+k*.067,w+k*.146,bearing,open)
+  }
+ }
+ if(!(blocked&&clear))throw Error('Incomplete sweep at hall poles')
+ // Streets and lanes use a 20 cm pavement raster. Probe the outermost
+ // clear strip along the measured sidewalk. The posts stand between
+ // that curb and the lane. Naturally a car cannot use their footprints.
+ const kerb=[[258.92,161.401],[266,161.274],[275,161.101],[285,160.925],
+  [292.42,160.825],[306.445,160.543],[315.85,160.751],[325.225,160.817],
+  [337.9,160.947],[349.57,161.022],[354.5,160.966]]
+ let strip=0
+ for(let i=1;i<kerb.length;i++){
+  const [from,a]=kerb[i-1],[to,b]=kerb[i]
+  for(let z=from;z<to;z+=.091){
+   const x=a+(b-a)*(z-from)/(to-from)
+   if(!surfaceAt(...axis(euston,x-.177,z)))throw Error('Weymouth gutter missing from asphalt '+z)
+   const foot=axis(euston,x+.636,z)
+   if(!canVisit(...foot)||meets(...foot))throw Error('Sidewalk blocked beside hall '+z)
+   if([258.9,259.89,292.423,325.225,349.57].some(p=>Math.abs(z-p)<2.5))continue
+   for(const angle of [0,Math.PI])checkDrive('Outer parking strip at hall',x-.844,z,angle)
+   strip++
+  }
+ }
+ console.log('Clear strip along hall',strip,'pairs of bumper passes')
+
+ console.log('Hall poles',clear,'clear and',blocked,'contact')
+}
+
+// Project the actual wire segments onto the photographed profiles.
+// The picks are heights at fixed columns, not fixed points along a wire.
+// In particular the tangent points slide as the camera moves.
+{
+ const survey=JSON.parse(fs.readFileSync('measurements/simmonsLines.json'))
+ const heights=JSON.parse(fs.readFileSync('assets/comparison-heights.json'))
+ const spans=new Map(),rad=Math.PI/180
+ let clearance=Infinity
+ root.updateMatrixWorld(true)
+ root.traverse(o=>{
+  const {run,modelFile}=o.userData
+  const key=run||(modelFile==='graftonPoles.js'&&o.parent?.name?.startsWith('cross ')?o.parent.name:null)
+  if(!key)return
+  const line=[-.5,.5].map(t=>{
+   const v=new T.Vector3(0,t,0).applyMatrix4(o.matrixWorld)
+   const ground=terrain.at(v.x,v.z)
+   v.y+=terrain.offset(v.x,v.y,v.z,terrain.floor(modelFile))
+   clearance=Math.min(clearance,v.y-ground)
+   return v
+  })
+  if(!spans.has(key))spans.set(key,[])
+  spans.get(key).push(line)
+ })
+ const checks=[]
+ for(const [run,index,h,p,zoom,samples] of survey.sections){
+  const [X,Z,id]=survey.stations[index]
+  const eye=terrain.at(X,Z)+(heights[id]??2.55)
+  const a=(h-245)*rad,c=Math.cos(a),s=Math.sin(a),cp=Math.cos(p*rad),sp=Math.sin(p*rad)
+  const project=v=>{
+   const dx=v.x-X,dz=v.z-Z,dy=v.y-eye,depth=dx*s-dz*c
+   const f=264.63*2**(zoom-.4)/(depth*cp+dy*sp)
+   return [410+(dx*c+dz*s)*f,242.5-(dy*cp-depth*sp)*f]
+  }
+  for(const row of samples)for(let j=1;j<row.length;j++){
+   if(row[j]===null)continue
+   const tag=run+' '+survey.sectionColumns[j],x=row[0]
+   const segment=(spans.get(tag)||[]).map(ends=>ends.map(project)).find(([[u],[v]])=>(x-u)*(x-v)<=0)
+   if(!segment)throw Error('Missing wire '+[tag,h,x])
+   const [[u,y],[v,k]]=segment
+   const delta=y+(x-u)*(k-y)/(v-u)-row[j]
+   checks.push(Math.abs(delta))
+  }
+ }
+ checks.sort((a,b)=>a-b)
+ const median=checks[checks.length>>1],max=checks.at(-1)
+ if(checks.length!==128||median>2.5||max>10||clearance<4.4)throw Error('Weymouth wire section '+[checks.length,median,max,clearance])
+ console.log(checks.length,'wire profiles in pixels. Median',median.toFixed(2),'largest',max.toFixed(2),'clearance',clearance.toFixed(3),'m')
+}
+
 // The first two pairs of windows are clear of the old Kent block.
 // Trace both wall lines and the exposed short returns from the lawn.
 for(const [z0,z1,x] of [[279.56,296.91,194.23],[317.61,335.14,193.85]]){

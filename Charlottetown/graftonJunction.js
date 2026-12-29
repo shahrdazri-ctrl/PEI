@@ -11,7 +11,7 @@
  // Quarter ellipses between individual kerb tangencies. The triangular
  // fills belong to the street so they also register as tyre surfaces.
  for(let [x,z,r,s,w,t] of [[144.276,356.938,3.642,3.88,1.324,1.36],
-   [163.427,355.81,-3.14,2.89,1.38,1.404],[142.071,375.277,5.764,-3.55,1.444,.432],
+   [163.427,355.81,-2.483,2.89,1.38,1.404],[142.071,375.277,5.764,-3.55,1.444,.432],
    [163.204,375.521,-3.02,-2.687,1.375,1.236]]){
   const at=(a,f,h)=>[x+(r-w*f*Math.sign(r))*Math.cos(a),h,z+(s-t*f*Math.sign(s))*Math.sin(a)]
   // Carry the two tangent panels under the expansion joints.

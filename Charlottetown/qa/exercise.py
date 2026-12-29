@@ -445,6 +445,53 @@ with sync_playwright() as pw:
               })""",[[u,v],[x,z]])
             print('Edward stair',u,v,result,flush=True)
             assert max(result)<.023
+    if 'hallpoles' in args.test or 'drive' in args.test:
+        # C from the edge of the actual pavement, then a series of gentle
+        # turns in both directions. Switch to the driver view for the yaw.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253),rows=[]
+          // In the two outer runs the leading bumper intersects the
+          // timber at 349.52. Check the reverse escape as well.
+          for(const [u,phase,contact] of [[158.978,0,false],[158.978,Math.PI,false],[159.196,0,true]])for(const dir of [1,-1]){
+            const h=dir===1?136.791612:316.791612
+            const v=dir===1?259.46:353.43
+            const x=-445.95+c*u+s*v,z=544.9-s*u+c*v
+            st.lookAt(x,z,h)
+            st.enterCar()
+            const start=st.status()
+            if(!start.driving)throw Error('Cannot enter at curb')
+            st.enterCar()
+            let low=8,high=-8,speed=9,travel=0
+            for(let i=0;i<620&&travel<93.74;i++){
+              const b=st.status(),side=c*(b.x-x)-s*(b.z-z)
+              travel=dir*(s*(b.x-x)+c*(b.z-z))
+              low=Math.min(low,side)
+              high=Math.max(high,side)
+              const angle=(b.h+245-h)*Math.PI/180
+              const offset=.223*Math.sin(.373*travel+phase)-side
+              const want=-dir*(.08318*Math.cos(.373*travel+phase)+.39*offset)
+              st.step(.05,b.speed<4.07?1:.027,Math.max(-.73,Math.min(.73,3.24*Math.sin(want-angle))),false)
+              if(i>24)speed=Math.min(speed,st.status().speed)
+              if(speed<1)break
+            }
+            let escape=0
+            if(contact){
+              const stop=st.status()
+              for(let j=0;j<28;j++)st.step(.05,-1,0,false)
+              const end=st.status()
+              escape=-dir*(s*(end.x-stop.x)+c*(end.z-stop.z))
+            }
+            st.exitCar()
+            rows.push([Math.hypot(x-start.x,z-start.z),travel,low,high,speed,contact,v+dir*travel,escape])
+          }
+          return rows""")
+        print('Weymouth curb beside four poles',result,flush=True)
+        for drift,travel,low,high,speed,contact,z,escape in result:
+            assert drift<.02
+            if contact:
+                assert speed==0 and 347<z<349 and escape>2.5
+            else:
+                assert travel>93.7 and -.49<low<-.2 and .2<high<.49 and speed>3.5
+
     if 'weygrafton' in args.test or 'drive' in args.test:
         # Cover the entire new link under power. The test starts a
         # little south of Kent, turns at the lights and crosses the seam

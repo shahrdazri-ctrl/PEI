@@ -14,9 +14,23 @@
   for(let y of [5.91,6.367,7.06])beam(p,at(y-.036),at(y+.036),.146,0x555556)
   return at
  }
- const campus=shaft(160.576,349.793,159.848,348.998,9.187,0xb6a994)
- const lawn=shaft(160.434,325.251,159.876,324.898,10.555,0xa2927d)
- const south=shaft(159.586,398.076,159.559,398.076,7.258,0x79675a)
+ // The intermediate leaning pole and its three splices are now in
+ // simmonsLines. Bring the wires across Grafton to the same straps.
+ const campus=(y,u=0,v=0)=>[160.54-.765*y/9.26+u,y,349.57-.67*y/9.26+v]
+ for(const [l,h,c] of [[.007,.691,0x846c55],[.691,2.976,0x9c8873],[2.976,5.138,0xada08c],[5.138,7.68,0xb7ad9c],[7.68,9.26,0xc7bdad]]){
+  const a=v(...campus(l)),b=v(...campus(h)),d=b.clone().sub(a)
+  const log=part(p,new T.CylinderGeometry(.148-.006*h,.148-.006*l,d.length()+.009,16,3),...a.lerp(b,.5).toArray(),1,1,1,c,'barkpole')
+  log.quaternion.setFromUnitVectors(v(0,1,0),d.normalize())
+ }
+ recordParcel(p,160.481,349.519,.404,.321,false,2)
+ recordParcel(p,160.481,349.519,.301,.386,false,2)
+ for(const h of [7.062,7.359,7.645]){
+  beam(p,campus(h-.017),campus(h+.017),.121,0x49413b)
+  beam(p,campus(h,-.164),campus(h,.157),.012,0x65564a)
+  post(p,...campus(h,-.128),.023,.045,0x735f53).rotation.z=pi/2
+ }
+ const south=shaft(159.586,398.076,159.537,397.817,7.195,0x79675a)
+
  const west=shaft(141.625,372.785,142.756,372.069,12.995,0xa59782)
  const shop=shaft(146.284,383.129,146.621,382.816,11.35,0x998771)
  const east=shaft(183.67,372.91,184.055,373.101,13.5,0x968777)
@@ -43,11 +57,13 @@
    serviceLine(p,[146.23,y-.273,372.01],west(y),.087,.01)
   }
  }
- for(let [y,r] of [[6.52,.012],[6.78,.014],[7.11,.02]]){
-  serviceLine(p,lawn(y+.192),campus(y),.392,r)
-  serviceLine(p,campus(y),south(y-.148),.814,r)
-  beam(p,lawn(y+.13,0,-1.3),lawn(y+.192),.012,iron)
-  beam(p,lawn(y+.13,0,-1.3),lawn(y+.163,0,-.69),.069,0x666865)
+ // The heaviest wire leaves the traffic light below the three thin
+ // ones. Keep the crossing profiles separate for the Street View fit.
+ for(const [name,h,k,r,sag] of [['high',7.648,7.037,.007,.541],['upper',7.453,6.737,.007,.591],
+  ['middle',7.357,6.652,.006,.614],['lower',7.062,6.342,.022,.554]]){
+  const line=group(0,0,0,0,p)
+  line.name='cross '+name
+  serviceLine(line,campus(h),south(k),sag,r)
  }
  for(let side of [-1,1]){
   beam(p,shop(10.75),shop(10.75,side*.857),.038,iron)
@@ -69,14 +85,24 @@
  box(p,...shop(8.591,2.238),.397,.043,.215,0xebe7d9)
  luminaire(p,...shop(8.568,2.238))
  for(let [at,rot] of [[campus,-.86],[east,-2.65]]){
-  const q=group(...at(2.96),rot,p)
+  const q=group(...at(at===campus?2.746:2.96),rot,p)
+  if(at===campus)q.scale.set(.846,.797,1)
   box(q,0,0,.16,.32,.553,.021,0x969591)
   sign(q,0,0,.172,.312,.544,'#eeeae2',(g,t)=>{
    t('P',.156,.148,.171,.14,'#2a2423')
    g.strokeStyle='#a52f29';g.lineWidth=.019
    g.beginPath();g.arc(.156,.151,.111,0,2*pi);g.stroke()
    g.beginPath();g.moveTo(.076,.075);g.lineTo(.236,.223);g.stroke()
-   g.fillStyle='#ae4031';g.fillRect(.047,.436,.227,.015)
+   if(at===campus){
+    // The arrow points toward the crossing. The small print over
+    // it does not resolve in either of the Grafton panoramas.
+    g.fillStyle='#555352'
+    for(const [x,w] of [[.047,.042],[.102,.063],[.178,.082]])g.fillRect(x,.328,w,.016)
+    g.fillStyle='#222225';g.fillRect(.078,.455,.154,.013)
+    g.beginPath();g.moveTo(.208,.428);g.lineTo(.263,.461);g.lineTo(.208,.492);g.fill()
+   }else{
+    g.fillStyle='#ae4031';g.fillRect(.047,.436,.227,.015)
+   }
   })
  }
  // The two street blades point north and east. The round end is
