@@ -268,8 +268,21 @@ near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
 for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail','simmonsBeds',
  'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
  'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
- 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut'])
+ 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut','simmonsBoards','simmonsNotices'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
+// Exposed earth below the boards. Follow the incline from the shed
+// and check the two turns of the fence on the Grafton side.
+for(const [x,z,y] of [[244.34,321.55,-.051],[244.239,325.881,-.143],[244.226,328.536,-.046],
+ [244.193,331.33,.277],[244.021,334.249,.418],[244.021,336.699,.467],[244.173,341.649,.539],
+ [244.155,343.79,.52],[244.09,346.313,.484],[244.01,350.526,.484],[243.958,352.65,.485],
+ [247.7,352.742,.347],[249.558,352.742,.321],[251.567,352.742,.296],[253.551,352.693,.249],
+ [253.738,350.726,.286],[253.762,346.952,.247]])
+ near(actual(x,z)-actual(end)+2.56,y,.021)
+for(let z=321.622;z<352.6;z+=.055){
+ const edge=terrain.lowerAxis(z)+terrain.lowerWidth(z)
+ for(let x=edge;x<243.995;x+=.019)
+  near(actual(x,z),actual(x+.019,z),.0175)
+}
 // The cut behind the landing is hidden by the deck. No soil or
 // grass can come through the walking surface at 3.334 m.
 for(let x=235.49;x<254.72;x+=.179){

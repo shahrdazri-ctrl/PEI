@@ -1743,6 +1743,65 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  console.log('Both gables, 17 ridge points and clear edge of lower walk')
 }
 
+// Check every span of the timber fence in the navigator, including
+// the two doglegs on the college side. Look through the cut geometry
+// at plank height. An uncut backing panel would close all these bores.
+{
+ const runs=[
+  [[244.369,321.379],[244.355,324.03],[244.306,326.825],[244.22,328.571],
+   [244.277,330.93],[244.043,334.234],[244.025,336.695],[244.226,338.69],
+   [244.243,341.38],[244.21,343.76],[244.153,346.356],[244.099,348.871],
+   [244.058,350.476],[244.027,352.582]],
+  [[244.027,352.582],[247.62,352.661],[249.443,352.702],[251.562,352.736],[253.509,352.694]],
+  [[253.509,352.694],[253.685,350.726],[253.765,348.804],[253.716,346.951]]
+ ]
+ let count=0
+ for(const samples of runs)for(let j=1;j<samples.length;j++){
+  const [x,z]=samples[j-1],[u,v]=samples[j]
+  const steps=Math.ceil(Math.hypot(x-u,z-v)/.049)
+  for(let i=0;i<=steps;i++){
+   const a=x+(u-x)*i/steps,b=z+(v-z)*i/steps
+   if(!meets(...axis(euston,a,b),.015))throw Error('Gap in timber barrier '+[a,b])
+   count++
+  }
+ }
+ // The wall corner is at (243.524,321.329). Straddle the contact
+ // circle on a diagonal line, then check the flat face as well.
+ for(const [x,z,blocked] of [[243.354,321.61,false],[243.364,321.602,true],
+  [243.73,321.654,false],[243.73,321.648,true]])
+  if(meets(...axis(euston,x,z))!==blocked)throw Error('Entrance corner '+[x,z])
+ for(let z=321.61;z<358.86;z+=.061){
+  const spot=axis(euston,terrain.lowerAxis(z)+terrain.lowerWidth(z)-.132,z)
+  if(!canVisit(...spot)||meets(...spot))throw Error('Boards block the path '+z)
+ }
+ for(let x=242.68;x<253.562;x+=.047){
+  const spot=axis(euston,x,353.36)
+  if(!canVisit(...spot)||meets(...spot))throw Error('Blocked verge outside yard '+x)
+ }
+ const pick=[],cuts=[],mat=new T.MeshBasicMaterial({side:T.DoubleSide})
+ let cards=0
+ root.traverse(o=>{
+  if(o.userData.modelFile==='simmonsNotices.js'&&o.isMesh)cards++
+  if(o.userData.modelFile!=='simmonsBoards.js'||!o.userData.geo)return
+  const geo=o.userData.geo,mesh=new T.Mesh(geo,mat)
+  mesh.matrixWorld.copy(o.matrixWorld)
+  pick.push(mesh)
+  if(geo.type==='ExtrudeGeometry')cuts.push(mesh)
+ })
+ if(cuts.length!==27||cards!==11)throw Error('Fence detail count '+[cuts.length,cards])
+ for(const mesh of cuts){
+  const a=mesh.geometry.parameters.shapes.holes[0].curves[0]
+  const centre=new T.Vector3(a.aX,a.aY,.5).applyMatrix4(mesh.matrixWorld)
+  const back=new T.Vector3(0,0,-1).transformDirection(mesh.matrixWorld)
+  const ray=new T.Raycaster(centre.clone().addScaledVector(back,-.205),back,0,.41)
+  if(ray.intersectObjects(pick,false).length)throw Error('Covered hole at '+centre.toArray())
+  ray.ray.origin.y+=.037
+  if(!ray.intersectObject(mesh,false).length)throw Error('Missing plank at '+centre.toArray())
+ }
+ mat.dispose()
+ console.log('Play yard, 11 cards, 27 open bores, clear outer paths and',count,'contacts')
+}
+
 // Stay inside the concrete, from the narrow slabs above the grate
 // across the crest to both leaves of the recessed door. Test actual
 // foot height at the shoulder where the landing suddenly widens.

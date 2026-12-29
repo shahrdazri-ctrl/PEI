@@ -102,6 +102,19 @@ def campus_drop(u,v):
              -.151*ramp((u-229.3)/2.65)*(1-ramp((u-233.78)/1.08)))
         hollow+=toe*ramp((v-315)/5.3)*(1-ramp((v-323.5)/10.8))
         hollow+=(yard-hollow)*ramp((u-244.23)/6.84)
+        if 242.31<u<256.5 and 320.31<v<355.44:
+            original=hollow
+            left=ramp((side-w-.062)/(.626+.571*ramp((v-326.63)/.73)))
+            strip=left*(1-ramp((u-244.44)/(1.277+1.051*ramp((v-327)/7))))*ramp((v-320.31)/1.25)
+            ground=(-.051-.092*ramp((v-321.54)/4.32)+.097*ramp((v-326)/2.47)
+                    +.453*ramp((v-328.36)/4.459)+.132*ramp((v-332.88)/8)-.055*ramp((v-341.75)/4.87))
+            hollow+=(ground-hollow)*strip
+            far=ramp((u-251.88)/1.712)*(1-ramp((u-253.87)/2.63))*ramp((v-345.07)/1.85)
+            hollow+=(.247+.041*ramp((v-347)/2.4)-hollow)*far
+            lip=left*(1-ramp((u-253.78)/2.72))*ramp((v-350.75)/1.73)
+            edge_y=.485-.139*ramp((u-244)/3.83)-.04*ramp((u-247.5)/2.7)-.059*ramp((u-250.9)/2.66)
+            hollow+=(edge_y-hollow)*lip
+            hollow+=(original-hollow)*ramp((v-352.92)/2.52)
         kerb=2.35-.014*(u-160)-.0138*(u-175)-.007*(v-365)-.18*(1-ramp((u-224)/36))
         hollow+=(kerb+.089-hollow)*ramp((v-356.2)/2.84)
         lawn+=edge*(2.56+.0112351*(302.974-u)-hollow-lawn)

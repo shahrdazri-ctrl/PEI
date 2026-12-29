@@ -165,7 +165,11 @@ function meets(X,Z,r=.322){
  for(let {x,z,a,b,ca,sa,kind} of bin){
   if(kind===walkDeck)continue
   let dx=X-x,dz=Z-z
-  if(Math.abs(dx*ca-dz*sa)<a+r&&Math.abs(dz*ca+dx*sa)<b+r)return true
+  // A round walk or chase-camera probe can just clear the corner
+  // of a wall while both of its axis projections still overlap.
+  const u=Math.abs(dx*ca-dz*sa)-a,v=Math.abs(dz*ca+dx*sa)-b
+  if(u>=r||v>=r)continue
+  if(u<=0||v<=0||u*u+v*v<r*r)return true
  }
  return false
 }
