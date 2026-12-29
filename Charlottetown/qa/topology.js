@@ -211,14 +211,24 @@ function driverOverlap(car,obstacle){
  for(let a of [0,Math.PI]){
   for(let x of [-153.697,-153.256,-152.659,-151.78,-151.245,-150.731,-150.623]){
    const right=x>-150.8
-   for(let z=-1;z>=(right?-21.41:-8.19);z-=.04){
+   for(let z=-1;z>=(right?-18.32:-8.19);z-=.04){
     checkDrive('137 approach',x,z,a,true,upperPrince)
     const pt=axis(upperPrince,x,z)
     if(!surfaceAt(...pt)||!canVisit(...pt))throw Error('137 missing ground '+[x,z])
    }
-   checkDrive('137 parked car or drive end',x,right?-22.24:-8.65,a,false,upperPrince)
+   checkDrive('137 parked car or leaning slats',x,right?-18.36:-8.65,a,false,upperPrince)
   }
-  for(let [x,z] of [[-149.461,-5.496],[-152.26,-20.64],[-153.03,-20.75],[-153.87,-19.57],[-154.2,-18.53]]){
+  // After clearing the 40 sign, ease right towards the grass.
+  // Leave room for the photographed stack behind the bins. Both
+  // wheelsets must still be within reach of the driveway.
+  for(let i=0;i<=363;i++){
+   const z=-6.61-i*.04,t=Math.max(0,Math.min(1,(-z-9.32)/7.48))
+   const x=-150.706+.738*t*t*(3-2*t)
+   const heading=a+Math.atan2(.738*6*t*(1-t),7.48)
+   checkDrive('137 round the pale slats',x,z,heading,true,upperPrince)
+   if(!canVisit(...axis(upperPrince,x,z)))throw Error('137 verge '+[x,z])
+  }
+  for(let [x,z] of [[-151.225,-20.89],[-149.461,-5.496],[-152.26,-20.64],[-153.03,-20.75],[-153.87,-19.57],[-154.2,-18.53]]){
    if(!meets(...axis(upperPrince,x,z)))throw Error('137 missing obstacle '+[x,z])
    checkDrive('137 physical contact',x,z,a,false,upperPrince)
   }
@@ -234,6 +244,45 @@ function driverOverlap(car,obstacle){
   if(Math.hypot(hub.x-measured[0],hub.z-measured[1])>.055)throw Error('137 hub position')
  }
  console.log(access-begin,'checks at the white sedan opposite the pickets')
+}
+
+// Follow the curved path up to 139 without walking through the porch.
+// The Summer-side return of the rear fence must run back towards
+// the downspout. Running it outwards would cut both garage strips.
+{
+ let count=0
+ const route=[[141.131,15.655],[139.982,15.428],[138.13,14.213],[135.372,11.658],[134.273,10.88],
+  [133.121,10.347],[132.204,10.235],[130.817,10.523],[130.199,10.55]]
+ for(let side of [-.19,0,.19]){
+  let previous=.114
+  for(let i=1;i<route.length;i++){
+   const [x,z]=route[i-1],[u,v]=route[i]
+   for(let j=0;j<41;j++){
+    const point=axis(summer,x+(u-x)*j/40,z+(v-z)*j/40+side)
+    const h=Math.max(.094,localBank(...point))
+    if(meets(...point)||!canVisit(...point)||Math.abs(h-previous)>.181)throw Error('139 footpath '+[i,j,side,h,previous])
+    previous=h
+    count++
+   }
+  }
+  if(Math.abs(previous-.77)>.005)throw Error('139 missed landing '+previous)
+ }
+ for(let [x,z] of [[-140,-18.31],[-147.08,-19.981],[-134.59,-32.5],[-140.2,-33.091],[-152.8,-27.548]]){
+  if(!meets(...axis(upperPrince,x,z)))throw Error('139 missed physical obstacle '+[x,z])
+ }
+ for(let x=114.921;x<=120.481;x+=.038){
+  const pt=axis(summer,x,4.908)
+  if(!meets(...pt))throw Error('139 side fence '+x)
+ }
+ for(let [x,z] of [[114.137,11.62],[113.916,12.357]]){
+  if(!meets(...axis(summer,x,z),.08))throw Error('48 Summer bin without collision')
+ }
+ for(let x of [107.281,108.754,110.419,111.887]){
+  for(let z=1.5;z<11.78;z+=.06){
+   for(let a of [0,Math.PI])checkDrive('Both garage approaches at 48 Summer',x,z,a,true,summer)
+  }
+ }
+ console.log(count,'samples on the curved walk to the fanlight')
 }
 
 // At Orlebar, a square bumper clipped the house by 7 mm on one step

@@ -5,7 +5,7 @@
 {
  const c=0xbbd0dd,tile=0x585159,w=9.47,d=10.361
  function form(x,z){
-  let near=softstep(65.387,68.231,x),end=softstep(115.837,113.79,x)
+  let near=softstep(65.387,68.231,x),end=softstep(115.837,113.79+.795*softstep(8.918,11.15,z),x)
   let level=1.091+.245*softstep(83.1,95.14,x)-.165*softstep(103.956,109.663,x)
   let drive=softstep(104.817,107.491,x)
   let start=softstep(3.04,4.228,z)*(.669+.09*Math.sin(.9*x))
@@ -85,7 +85,40 @@
  entryGlass(bay,3.57,1.323,.091,white)
  box(bay,3.57,1.236,.381,1.286,.184,.788,0xaf9888,'wood')
  lightFixture(bay,2.949,3.291,.049)
- for(let z of [12.14,13.036])container(group(114.25,high(114.25,z),z,0,p),0,0)
+ // Leave the grass seam clear. The wheels of both bins sit on
+ // the slope between the angled gate and the east garage jamb.
+ for(let [x,z,c,a] of [[114.137,11.62,0x405537,.071],[113.916,12.357,0x32394e,-.076]]){
+  // Keep the previous pair of draws per bin in the street sequence.
+  const cap=pick([0x5c6157,0x454842]),tilt=range(-.018,.018)
+  const y=high(x,z),t=group(x,y,z,-pi/2+a+tilt,p)
+  t.rotation.order='YXZ'
+  t.rotation.z=Math.atan2(high(x,z+.263)-high(x,z-.263),.526)
+  t.rotation.x=Math.atan2(high(x+.28,z)-high(x-.28,z),.56)
+  const ring=(sx,sz,h)=>[[-sx,h,sz],[sx,h,sz],[sx,h,-sz],[-sx,h,-sz]]
+  const base=ring(.226,.227,.047),rim=ring(.279,.293,.942)
+  for(let i=0;i<4;i++){
+   const j=(i+1)%4
+   face(t,[base[i],base[j],rim[j],rim[i]],c)
+  }
+  box(t,0,.061,0,.458,.069,.452,c)
+  for(let sign of [-1,1]){
+   const u=.249*sign
+   post(t,u,.115,-.203,.118,.083,0x222124).rotation.z=pi/2
+   post(t,u+sign*.043,.115,-.203,.043,.011,cap).rotation.z=pi/2
+   box(t,u,.517,-.215,.037,.672,.047,c)
+   box(t,u,.976,-.331,.069,.053,.122,c)
+   box(t,.147*sign,1.044,-.063,.034,.022,.435,c)
+   box(t,.209*sign,.044,.189,.043,.086,.051,c)
+  }
+  box(t,0,.937,0,.601,.083,.645,c)
+  box(t,0,.991,0,.632,.048,.68,c)
+  box(t,0,1.021,-.026,.445,.032,.511,c)
+  beam(t,[-.327,.971,-.388],[.327,.971,-.388],.025,iron)
+  beam(t,[-.243,.987,.363],[.243,.987,.363],.023,c)
+  for(let u of [-.197,.197])box(t,u,.979,.329,.041,.043,.078,c)
+  shade(t,0,0,.971,.928)
+  recordParcel(t,0,-.012,.584,.663,false)
+ }
  for(let j=0;j<32;j++){
   let x=range(89.362,98.072),z=range(4.175,10.334)
   plant(p,x,z,range(.454,.898),high(x,z)+range(.516,1.526),pick([0x57622d,0x765d2f,0x384e25,0x857642,0x535a25]))

@@ -111,6 +111,43 @@ def local(positions):
                             s*(x-283.12)+c*(z-401.31)))
 
 
+def sunroom(rays, stations, offsets, points, verbose):
+    """Intersect one-camera picks with the sunroom end wall.
+
+    The left roof eave and spring point bound the expected plane.
+    These observations do not independently determine wall depth.
+    """
+    x = (points['Sage garden ridge left'][0] + .15)
+    station_ids = {o[0] for v in rays.values() for o in v}
+    assert len(station_ids) == 1
+    j = station_ids.pop()
+    a, b, h, dh, dp = offsets[j] + np.array(stations[j][:2] + [2.55, 0., 0.])
+    eye = local(np.array([[a, b, h]]))[0]
+    result = {}
+    for name, obs in rays.items():
+        xyz = []
+        for _, heading, px, py, zoom, pitch in obs:
+            alpha, beta = np.deg2rad([heading - 245 + dh, pitch + dp])
+            f = 264.63 * 2**(zoom-.4)
+            right, up = (px-410)/f, (242.5-py)/f
+            along = cos(beta)-up*sin(beta)
+            # Rotate the world ray to Upper Prince in the horizontal plane.
+            dx = sin(alpha)*along + cos(alpha)*right
+            dz = -cos(alpha)*along + sin(alpha)*right
+            ray = np.array([cos(-.01)*dx-sin(-.01)*dz, sin(beta)+up*cos(beta),
+                            sin(-.01)*dx+cos(-.01)*dz])
+            t = (x-eye[0])/ray[0]
+            assert t > 0
+            xyz.append(eye+t*ray)
+        result[name] = np.median(xyz, axis=0)
+        if verbose:
+            print('Projected on garden end', result[name].round(3), name)
+    left, right = result['first side glazing crown'], result['second side glazing crown']
+    assert 2.65 < right[2]-left[2] < 3.27
+    assert abs(left[1]-right[1]) < .11
+    for side in ['first', 'second']:
+        width = result[side+' side right spring'][2]-result[side+' side left spring'][2]
+        assert 1.54 < width < 2.17
 def survey(name, args, min_stations, min_points, min_observations):
     """Check a local survey without changing the shared panorama network."""
     print(name)
@@ -135,6 +172,8 @@ def survey(name, args, min_stations, min_points, min_observations):
     assert set(range(len(stations))) == {r[0] for rows in picks.values() for r in rows}
     assert overall < 3.2 and np.max(rms) < 5 and np.median(rms) < 2.7
     assert np.max(np.abs(offsets[:, :2])) < .75
+    if 'wallRays' in data:
+        sunroom(data['wallRays'], stations, offsets, coords, args.list)
     return coords
 
 
@@ -168,6 +207,22 @@ def main():
     # Avoid fixing the height of the whole block from this short span.
     for side in ['left rear', 'right front']:
         assert abs(house['Honey '+side+' hub'][1] - house['Honey lid'][1] - .55) < .09
+
+    sage = survey('princeSage', args, 13, 125, 1459)
+    for name, x, z in [('bay roof tip', -140.02, -21.17),
+                       ('threshold', -140.02, -18.15),
+                       ('garden ridge left', -148.79, -22.52),
+                       ('garden arch at crown', -147.1, -19.56),
+                       ('end wall arched light head', -134.36, -23.38),
+                       ('shed ridge at front', -152.81, -27.06),
+                       ('bottom at garden corner', -134.66, -32.97),
+                       ('gate header right', -140.83, -33.18),
+                       ('stake tree base', -138.65, -12.27),
+                       ('rail on ground', -151.8, -20.55),
+                       ('blue bin base beyond sedan', -152.15, -20.48),
+                       ('pale planter rim', -153.86, -19.5)]:
+        assert np.linalg.norm(sage['Sage '+name][[0, 2]] - [x, z]) < .16, name
+    assert abs(sage['Sage gate header left'][0]-sage['Sage gate header right'][0]-1.23) < .08
 
 
 if __name__ == '__main__':

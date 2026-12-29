@@ -24,12 +24,12 @@ A camera can look towards another street. For all angles of a building, includin
 | [Orlebar Street](orlebar-street.csv) | 507 | 24 |
 | [Pond Street](pond-street.csv) | 385 | 47 |
 | [Queen Street](queen-street.csv) | 232 | 48 |
-| [Summer Street](summer-street.csv) | 1,275 | 52 |
+| [Summer Street](summer-street.csv) | 1,822 | 52 |
 | [University Avenue](university-avenue.csv) | 263 | 39 |
 | [Upper Hillsborough Street](upper-hillsborough-street.csv) | 207 | 37 |
-| [Upper Prince Street](upper-prince-street.csv) | 2,153 | 31 |
+| [Upper Prince Street](upper-prince-street.csv) | 3,153 | 31 |
 | [Walthen Drive](walthen-drive.csv) | 171 | 25 |
 | [Weymouth Street](weymouth-street.csv) | 10,514 | 27 |
 | [Young Street](young-street.csv) | 72 | 13 |
 
-[All 48,271 views in one CSV](../Street-View.csv) · [All 637 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 49,818 views in one CSV](../Street-View.csv) · [All 637 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)

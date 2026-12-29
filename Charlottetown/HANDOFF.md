@@ -4,13 +4,19 @@
 
 The 27,556,972-byte standalone SHA-256 is `0c0d6580af247607fe844c324252f8edc70c4e671423efe1fefb3a5134dbe401`. The network covers 6.456 km on 22 streets, excluding the 90 m roadwork on Edward. The bake includes 3,741 cells, 15,530,326 vertex samples and 637 probes. The register covers 694 location files, 752 named street views and 33,919 records. All 3.21.0 direct links and model views remain in the register.
 
+## Green shingles at 139 Upper Prince
+
+Compare the [front](https://www.google.com/maps/@?api=1&map_action=pano&pano=0NNpqRiSqt862gKq9R7G1Q&heading=255.41&pitch=5&fov=55.5) with the [model](http://localhost:5173/#sv=0NNpqRiSqt862gKq9R7G1Q,255.41,5,34.02). Zoom to the [fanlight and letterbox](https://www.google.com/maps/@?api=1&map_action=pano&pano=0NNpqRiSqt862gKq9R7G1Q&heading=266.883&pitch=-4.822&fov=26.87) and inspect the [rear gate](https://www.google.com/maps/@?api=1&map_action=pano&pano=V3xumdwWweMrIRQGHSJc9Q&heading=101.48&pitch=-0.15&fov=27.64) beside the two garage approaches. The scene still uses `summerEast.js` in the Summer group. The house itself uses the Upper Prince frame. Its dormer has a projecting middle sash and two splayed cheeks. The outer gable, light well, eaves, pickets and low pipe meet the sloping verge.
+
+Run `python3 qa/summer_crossing.py --list` to reproduce the [survey](measurements/princeSage.json). There are 1,459 observations of 125 points across 13 stations, with 2.46 px per-axis RMS. The side arches and upper infill of the sunroom use eight additional targets from a single position intersected with its fitted end plane. Those depths, the gap behind the shed, the hidden portion of the rails under the shrubs, the underside of the small roof and the grade inside the fence remain estimates. The two adjacent surveys have different vertical origins. Use the visible bin bases and edge of the drive when matching heights. The contact checks cover 984 samples from the sidewalk to the landing and 1,376 passes on the garage approaches.
+
+Next, check the Gospel Hall steps, ramp and stall lines across Summer, then resume the lower path from Grafton on the Prince of Wales Campus.
+
 ## Passing the parked sedan at 137 Upper Prince
 
 Compare the [shingled front](https://www.google.com/maps/@?api=1&map_action=pano&pano=y5ZZwgq9r75beLElvDTcPg&heading=252&pitch=6&fov=89.03) with the [study camera](http://localhost:5173/#sv=y5ZZwgq9r75beLElvDTcPg,252,6,59.511). Check the [white sedan](https://www.google.com/maps/@?api=1&map_action=pano&pano=y5ZZwgq9r75beLElvDTcPg&heading=272&pitch=-4&fov=40.61) against its measured wheel hubs. The [house survey](measurements/princeHoney.json) contains 1,055 observations on 82 points across seven stations. Run `python3 qa/summer_crossing.py --list` to reproduce the 2.19 px per-axis RMS. The local height datum follows the drain cover. The branch forks constrain the trunk and low boughs. The top leaves give a roughly 11 m crown. The depth of the annex, the joint between the two hips, the hidden rear face and the ground under the parked car are estimates.
 
-Drive west off the lowered walk, staying close to the right side of the drive as you face the house. The car body overhangs the verge slightly. With the nose pointed at the sedan the bumper meets it after about 2.32 m. The narrow line continues 15.68 m. `python3 qa/exercise.py --test honey` checks both C and Shift+C, plus reverse travel into the lane. `node qa/topology.js` includes 3,868 more probes around this drive.
-
-The next frontage on this side is the green house at 139. Its arched sunroom is visible beyond the sedan. Continue across Summer to the Gospel Hall apron, then return to the lower Grafton path on campus.
+Drive west off the lowered walk, staying close to the right side of the drive as you face the house. The car body overhangs the verge slightly. With the nose pointed at the sedan the bumper meets it after about 2.32 m. A straight pass on the other side continues for 12.35 m to the stack of pale slats beside the blue bin. Ease right after the speed sign to put the outside wheels on the grass and pass the stack. `python3 qa/exercise.py --test honey` checks both C and Shift+C, plus reverse travel into the lane. `node qa/topology.js` includes 4,290 probes here, including 728 on that curved line in both directions.
 
 ## Driving through Summer and Upper Prince
 
