@@ -1539,8 +1539,15 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
 {
  const details=[['simmonsGlazing.js',3.747,.037,.194,-.14],['simmonsBridge.js',5.477,.121,.489,3.3305]]
  const found=new Set()
+ let sills=0
  root.traverse(o=>{
   const file=o.userData.modelFile
+  if(file==='simmonsEast.js'&&o.userData.geo&&Math.abs(o.scale.y-.094)<.0001&&Math.abs(o.scale.z-.241)<.0001){
+   const q=new T.Vector3(.5,0,.5).applyMatrix4(o.matrixWorld)
+   const y=q.y+terrain.offset(q.x,q.y,q.z,terrain.floor(file))-terrain.floor('simmonsLower.js')-1.2
+   if(Math.abs(y-2.497)>.003)throw Error('Wrong lower sill level '+[sills,y])
+   sills++
+  }
   if(file!=='simmonsGlazing.js'&&file!=='simmonsBridge.js')return
   const [name,width,h,depth,top]=details[file==='simmonsGlazing.js'?0:1]
   if(!o.userData.geo||Math.abs(o.scale.x-width)>.0001||Math.abs(o.scale.y-h)>.0001||Math.abs(o.scale.z-depth)>.0001)return
@@ -1551,6 +1558,7 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   }
   found.add(name)
  })
+ if(sills!==5)throw Error('Missing sill on West Wing return '+sills)
  if(found.size!==2)throw Error('Missing graded entrance part '+[...found])
  for(const u of [235.51,239.61,240.44,241.241,241.988,242.97,244.37,250.941]){
   const door=u>239.8&&u<243.53
@@ -1591,6 +1599,35 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(!meets(...axis(euston,x,z)))throw Error('Missing stair wall at '+[x,z])
  }
  console.log('Six terrace approaches, two flights of steps and three deck lines')
+}
+{
+ // Follow the grass behind the return, around the unit projecting
+ // from the west face, and between the rear windows and the tree.
+ const street=[[227.547,358.31],[227.84,343.413],[225.41,338.923],
+  [224.547,333.414],[214.671,332.175],[213.742,329.456],[213.746,319.021],
+  [213.586,317.185],[217.995,317.634],[223.438,318.037],[229.176,318.53],
+  [229.846,321.378]]
+ for(const path of [street,street.slice().reverse()]){
+  let last
+  for(let j=1;j<path.length;j++){
+   const [x,z]=path[j-1],[u,v]=path[j]
+   const n=Math.ceil(Math.hypot(u-x,v-z)/.023)
+   for(let i=0;i<=n;i++){
+    const a=x+(u-x)*i/n,b=z+(v-z)*i/n,pt=axis(euston,a,b)
+    if(!canVisit(...pt)||meets(...pt))throw Error('Courtyard walk '+[a,b])
+    const y=terrain.at(...pt)+Math.max(.094,localBank(...pt))
+    if(Math.abs(y-last)>.086)throw Error('Courtyard grade '+[a,b,y,last])
+    last=y
+   }
+  }
+ }
+ for(let x=212.726;x<229.821;x+=.067){
+  const z=317.713+(x-229.821)*.098
+  if(!meets(...axis(euston,x,z)))throw Error('Missing window wall '+[x,z])
+ }
+ for(const [x,z] of [[213.238,319.88],[212.701,323.63],[216.43,335.136],[223.283,343],[212.717,318.053]])
+  if(!meets(...axis(euston,x,z)))throw Error('West Wing wall or cooler '+[x,z])
+ console.log('Rear court, turn past cooler, return to upper exit and all window walls')
 }
 // Stay inside the concrete, from the narrow slabs above the grate
 // across the crest to both leaves of the recessed door. Test actual

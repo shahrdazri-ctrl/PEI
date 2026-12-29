@@ -1,5 +1,19 @@
 // Street View source: Bright doorway above the lower lawn (see Street-View.csv)
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=FhUciymOJuDeyF9zhVIFGw&heading=313.03&pitch=3.43&fov=25.5
+// Mitre the two roof planes at the change in wall direction. The
+// seam runs from the pipe to the ridge on the half-angle, so both
+// roof edges meet for the entire length of the slope.
+function simmonsRoof(p,left,right,west){
+ const geo=new T.BoxGeometry(1,1,1,Math.ceil(right-left),1,9)
+ const a=geo.attributes.position,half=Math.tan(Math.atan(.098)*.5)
+ for(let i=0;i<a.count;i++){
+  const t=a.getX(i)+.5,z=-7.536+7.639*(a.getZ(i)+.5)
+  const x=left+(right-left)*t+z*half*(west?t:t-1)
+  a.setXYZ(i,x,12.633+(.078-z)*2.074/7.614+.174*(a.getY(i)-.5),z)
+ }
+ geo.computeVertexNormals()
+ part(p,geo,0,0,0,1,1,1,west?0x767169:0x77736b,'roof')
+}
 // Upper doors in the return wall of the performance hall. Measurements
 // refer to the brick. The two ends of the landing are well in front of
 // that plane. The sunlit faces wash out in several of the Grafton views.
@@ -70,7 +84,7 @@
   const z=(u+v)*.5
   box(p,(l+r)*.5,roofY(z)+height,z,r-l,depth,(v-u)/Math.cos(slope),tint,mat).rotation.x=slope
  }
- roofPanel(a,b,-7.536,.103,.168,-.082,0x77736b,'roof')
+ simmonsRoof(p,a,b,false)
  for(const [u,z] of [[231.285,-7.013],[232.629,-6.847]]){
   roofPanel(u-.218,u+.218,z-.158,z+.167,.026,.008,0x635d53,'roof')
  }

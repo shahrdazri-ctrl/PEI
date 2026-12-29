@@ -1000,6 +1000,38 @@ with sync_playwright() as pw:
               return max""",offset)
             print('West Wing entrance and back',offset,result,flush=True)
             assert result<.023
+    if 'graftonexit' in args.test or 'walk' in args.test:
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const walks=[]
+          for(const offset of [-.25,0,.25]){
+            const route=[[229.846,321.378+offset],[231.757,321.378+offset],[233.925,320.332+offset],
+              [236.62+offset,320.338+offset],[236.62+offset,318.498+offset],
+              [232.617+offset,318.498+offset],[232.617+offset,318.144]]
+            walks.push(route)
+          }
+          walks.push([[227.547,358.31],[227.84,343.413],[225.41,338.923],
+            [224.547,333.414],[214.671,332.175],[213.742,329.456],[213.746,319.021],
+            [213.586,317.185],[217.995,317.634],[223.438,318.037],[229.176,318.53],
+            [229.846,321.378]])
+          for(const offset of [-.81,-.446,0,.446,.81]){
+            walks.push([[241.157,359.54],[241.157,357],[241.306,349],
+              [241.426,338.5],[241.56,328],[241.56,320.973]]
+              .map(([u,v])=>[u+offset,v]))
+          }
+          return walks.map(route=>{
+            const path=route.map(([u,v])=>[-445.95+c*u+s*v,544.9-s*u+c*v])
+            st.lookAt(...path[0],245)
+            let drift=0
+            for(const [x,z] of [...path,...path.slice().reverse()]){
+              const before=st.status()
+              st.checkMove(before.z-z,x-before.x)
+              const end=st.status()
+              drift=Math.max(drift,Math.hypot(x-end.x,z-end.z))
+            }
+            return drift
+          })""")
+        print('Grafton exit, rear court and lower doors, round trips', result,flush=True)
+        assert len(result)==9 and max(result)<.023
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],
