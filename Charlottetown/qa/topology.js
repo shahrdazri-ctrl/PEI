@@ -1934,6 +1934,78 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
   if(!meets(...axis(euston,x,z),.035))throw Error('Missing low obstruction by timber '+[x,z])
  console.log('Grafton timber supports, red rim, cream end and wall markings')
 }
+// Cross the threshold at three offsets and turn both ways under
+// the single pitch. Ray tests use the actual boards in the scene.
+{
+ const local=euston.matrixWorld.clone().invert()
+ const labels=['simmonsCabin.js','simmonsOpenings.js','simmonsLean.js','simmonsLoop.js','simmonsVocationalBase.js']
+ const shots=[]
+ const look=(x,y,z,dx,dz,distance,clear)=>{
+  shots.push({ray:new T.Ray(new T.Vector3(x,y,z),new T.Vector3(dx,0,dz)),distance,clear,hit:false})
+ }
+ for(const x of [252.703,252.936,253.151]){
+  for(const y of [1.355,1.617,1.904])look(x,y,345.91,0,-1,.758,true)
+  for(const y of [1.282,1.99,2.36])look(x,y,345.91,0,-1,.758,false)
+ }
+ for(const x of [252.54,253.28])look(x,1.633,345.91,0,-1,.758,false)
+ for(const z of [337.68,338.66,339.73,342.667,343.869,344.87]){
+  // A short board projects just beneath the last head.
+  for(const y of [1.426,1.815,1.98])look(251.46,y,z,1,0,.652,!(z===344.87&&y===1.98))
+  for(const y of [1.247,2.091,2.473])look(251.46,y,z,1,0,.652,false)
+ }
+ for(const z of [338.18,339.19,343.448,344.332])look(251.46,1.66,z,1,0,.694,false)
+ for(const z of [340.666,341.34,341.961])for(const y of [.37,1.032,1.932,2.31])
+  look(251.35,y,z,1,0,1.52,true)
+ const mat=new T.Matrix4(),point=new T.Vector3(),bounds=new T.Box3(),p=new T.Vector3()
+ const seen=new Set()
+ let tabs=0
+ root.traverse(o=>{
+  const {modelFile,geo,m}=o.userData
+  if(!geo||!labels.includes(modelFile))return
+  seen.add(modelFile)
+  mat.multiplyMatrices(local,o.matrixWorld)
+  const a=geo.attributes.position,ix=geo.index,points=[]
+  bounds.makeEmpty()
+  for(let j=0;j<a.count;j++){
+   const v=new T.Vector3().fromBufferAttribute(a,j).applyMatrix4(mat)
+   v.y-=1.2
+   if(!Number.isFinite(v.x+v.y+v.z))throw Error('Invalid point at play yard '+modelFile)
+   bounds.expandByPoint(v)
+   points.push(v)
+  }
+  if(modelFile==='simmonsLean.js'&&m==='roof'&&a.count===4&&bounds.max.x-bounds.min.x>.091&&bounds.max.x-bounds.min.x<.16&&bounds.max.z-bounds.min.z>.05){
+   for(const {x,y,z} of points){
+    const w=345.374-z,t=2.943+w*.0007+(x-251.446-w*.029)*.325
+    if(y-t>.002||t-y>.013)throw Error('Shingle lifted at '+[x,y,z])
+   }
+   tabs++
+  }
+  if(bounds.min.y>2.48) return
+  for(const s of shots){
+   if(s.hit||!s.ray.intersectsBox(bounds))continue
+   for(let i=0;i<(ix?ix.count:a.count);i+=3){
+    const v=j=>points[ix?ix.getX(i+j):i+j]
+    if(s.ray.intersectTriangle(v(0),v(1),v(2),false,point)&&s.ray.origin.distanceTo(point)<s.distance){
+     s.hit=true
+     break
+    }
+   }
+  }
+ })
+ if(seen.size!==labels.length||tabs!==18*27)throw Error('Cabin and shingle groups '+[...seen,tabs])
+ for(const {ray,hit,clear}of shots)if(hit===clear)throw Error('Cabin ray '+ray.origin.toArray()+' hit '+hit)
+ let checks=0
+ function step(x,z){
+  const pos=axis(euston,x,z)
+  if(!canVisit(...pos)||meets(...pos))throw Error('Cabin walk blocked '+[x,z])
+  checks++
+ }
+ for(const z of [340.666,341.34,341.961])for(let i=0;i<=62;i++)step(250.071+i*.05,z)
+ for(const x of [252.568,252.911,253.076])for(let i=0;i<=148;i++)step(x,337.513+i*(344.875-337.513)/148)
+ for(const [x,z]of [[252.094,338.174],[251.886,344.894],[252.933,345.329],[252.634,337.1],[253.46,337.537],[253.879,341.326]])
+  if(!meets(...axis(euston,x,z),.04))throw Error('Missing cabin wall '+[x,z])
+ console.log('Timber addition',tabs,'shingles',shots.length,'rays through boards and openings',checks,'walking positions')
+}
 // Take the ground contacts from the actual posts, count the deck
 // seams, then cross the footpath outside the fence in both directions.
 {

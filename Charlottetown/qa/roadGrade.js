@@ -268,7 +268,8 @@ near(terrain.floor('simmonsBay.js'),actual(end)-4.119)
 for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simmonsPediment','simmonsPortal','simmonsEntry','simmonsGate','simmonsFence','simmonsWalk','simmonsLamps','simmonsSeats','simmonsMarker','simmonsSpots','simmonsLines','kentShelter','weymouthMail','simmonsBeds',
  'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
  'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
- 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut','simmonsBoards','simmonsNotices','simmonsSwing','simmonsFabric','simmonsDeck','simmonsApproach','simmonsHoop','simmonsPendant','simmonsTub','simmonsChalk'])
+ 'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut','simmonsBoards','simmonsNotices','simmonsSwing','simmonsFabric','simmonsDeck','simmonsApproach','simmonsHoop','simmonsPendant','simmonsTub','simmonsChalk',
+ 'simmonsCabin','simmonsOpenings','simmonsLean','simmonsLoop','simmonsVocationalBase'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 // Exposed earth below the boards. Follow the incline from the shed
 // and check the two turns of the fence on the Grafton side.

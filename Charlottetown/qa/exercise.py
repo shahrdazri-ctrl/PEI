@@ -1063,6 +1063,38 @@ with sync_playwright() as pw:
           })""")
         print('Grafton exit, two courts and lower doors, round trips', result,flush=True)
         assert len(result)==10 and max(result)<.023
+    if 'cabin' in args.test or 'walk' in args.test:
+        # In the fenced yard, walk around the end of the low rail and
+        # into the doorway. Turn both ways and retrace the same line.
+        result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
+          const point=(u,v)=>[-445.95+c*u+s*v,544.9-s*u+c*v]
+          const test=(x,z)=>{
+            const path=[[250.19,z],[x,z],[x,337.513],[x,344.875],[x,z],[250.19,z]]
+            st.lookAt(...point(...path[0]),245)
+            let error=0
+            for(const [u,v] of path.slice(1)){
+              const before=st.status(),[X,Z]=point(u,v)
+              st.checkMove(before.z-Z,X-before.x)
+              const after=st.status()
+              error=Math.max(error,Math.hypot(X-after.x,Z-after.z))
+            }
+            return error
+          }
+          const runs=[]
+          for(const x of [252.568,252.911,253.076])
+            for(const z of [340.666,341.34,341.961])runs.push(test(x,z))
+          const stops=[]
+          for(const z of [337.7,339.7,342.93,344.81]){
+            const [x0,z0]=point(251.085,z),[x1,z1]=point(252.715,z)
+            st.lookAt(x0,z0,245)
+            st.checkMove(z0-z1,x1-x0)
+            const p=st.status()
+            stops.push(c*(p.x+445.95)-s*(p.z-544.9))
+          }
+          return [runs,stops]""")
+        print('Timber addition walk and four blocked approaches', result,flush=True)
+        assert len(result[0])==9 and max(result[0])<.023
+        assert len(result[1])==4 and all(251.29<x<251.726 for x in result[1])
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)
           const path=[[336.89,353.42],[336.887,355.973],[330.768,356.657],
