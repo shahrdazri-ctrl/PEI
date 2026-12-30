@@ -15,7 +15,7 @@ A camera can look towards another street. For all angles of a building, includin
 | [Fitzroy Street](fitzroy-street.csv) | 9,691 | 36 |
 | [Gay Avenue](gay-avenue.csv) | 1 | 9 |
 | [Gerald Street](gerald-street.csv) | 191 | 30 |
-| [Grafton Street](grafton-street.csv) | 15,808 | 21 |
+| [Grafton Street](grafton-street.csv) | 17,534 | 21 |
 | [Hillcrest Avenue](hillcrest-avenue.csv) | 57 | 10 |
 | [Hillsborough Street](hillsborough-street.csv) | 396 | 19 |
 | [Kent Street](kent-street.csv) | 9,827 | 35 |
@@ -32,4 +32,4 @@ A camera can look towards another street. For all angles of a building, includin
 | [Weymouth Street](weymouth-street.csv) | 10,514 | 27 |
 | [Young Street](young-street.csv) | 72 | 13 |
 
-[All 66,027 views in one CSV](../Street-View.csv) · [All 637 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)
+[All 67,753 views in one CSV](../Street-View.csv) · [All 637 camera positions](../Camera-positions.csv) · [How to add references](../README.md#street-view-references)

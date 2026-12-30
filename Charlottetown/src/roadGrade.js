@@ -174,9 +174,15 @@ export function createRoadGrade(profile){
   // On the Vocational Wing the visible strip below the white
   // windows widens downhill. Pull the old bank below the recess
   // and taper it back into the existing yard and street shoulder.
-  if(u>253.78&&u<267&&v>338&&v<355.5){
-   const weight=ramp((u-253.78)/1.16)*(1-ramp((u-261.4)/5.6))*ramp((v-338)/6)*(1-ramp((v-348)/7.5))
-   const foot=.125-.018*(u-256)-.012*(v-347)
+  if(u>253.78&&u<276.8&&v>338&&v<356.2){
+   // The plinth is exposed at both ends of the next two windows.
+   // Keep the slight rise between their two pale vertical repairs.
+   const east=ramp((u-261.19)/.65)
+   const spread=ramp((u-260.48)/2.96)
+   const weight=ramp((u-253.78)/1.16)*(1-ramp((u-271.8)/5))*ramp((v-338)/6)*(1-ramp((v-348-4.59*spread)/(7.5-3.89*spread)))
+   const ridge=.053+.02*ramp((u-261.83)/1.28)-.006*ramp((u-263.11)/1.05)+.012*ramp((u-264.16)/1.51)-.024*ramp((u-265.68)/1.29)-.024*ramp((u-267.32)/3.41)
+   const grass=ridge-.012*(v-347)-.223*spread*ramp((v-348)/7.41)
+   const foot=(1-east)*(.125-.018*(u-256)-.012*(v-347))+east*grass
    lawn+=weight*(height(end)-2.56+foot-height(u)-lawn)
   }
   // Weymouth south of Kent. The no-parking circle, the faded
@@ -323,7 +329,7 @@ export function createRoadGrade(profile){
   for(const file of files.split(' '))datum.set(file+'.js',height(station))
  }
  for(const file of ['montgomeryHall.js','montgomeryDoors.js','montgomeryStair.js','cumberland154.js','cumberland154Door.js','cumberland154Balconies.js'])datum.set(file,height(end)-2.56)
- for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','graftonHall.js','simmonsWest.js','simmonsKent.js','simmonsWell.js','simmonsHall.js','simmonsPediment.js','simmonsPortal.js','simmonsEntry.js','simmonsGate.js','simmonsFence.js','simmonsWalk.js','simmonsLamps.js','simmonsSeats.js','simmonsMarker.js','simmonsSpots.js','simmonsLines.js','kentShelter.js','weymouthMail.js','simmonsBeds.js','simmonsLower.js','simmonsGlazing.js','simmonsBridge.js','simmonsReturn.js','simmonsStair.js','simmonsExit.js','simmonsRear.js','simmonsRecess.js','simmonsPatch.js','simmonsTerrace.js','simmonsPale.js','simmonsCourtEnd.js','simmonsCourtWing.js','simmonsCourtCorner.js','simmonsCourtRoof.js','simmonsShed.js','simmonsHut.js','simmonsBoards.js','simmonsNotices.js','simmonsSwing.js','simmonsFabric.js','simmonsDeck.js','simmonsApproach.js','simmonsHoop.js','simmonsPendant.js','simmonsTub.js','simmonsChalk.js','simmonsCabin.js','simmonsOpenings.js','simmonsLean.js','simmonsLoop.js','simmonsVocationalBase.js','simmonsVocationalBank.js','simmonsVocationalWest.js','simmonsVocationalLights.js','simmonsVocationalPier.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentGarageWing.js','kentCharging.js','kentLearningCourt.js','kentEarlyLearning.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
+ for(const file of ['kent317.js','kent317Door.js','kent317Dock.js','kentOverhead.js','kentAdult.js','kentAdultEnd.js','kentAdultEntry.js','kentAdultDeck.js','kentAdultPost.js','kentScience.js','kentEntrance.js','kentCourt.js','graftonHall.js','simmonsWest.js','simmonsKent.js','simmonsWell.js','simmonsHall.js','simmonsPediment.js','simmonsPortal.js','simmonsEntry.js','simmonsGate.js','simmonsFence.js','simmonsWalk.js','simmonsLamps.js','simmonsSeats.js','simmonsMarker.js','simmonsSpots.js','simmonsLines.js','kentShelter.js','weymouthMail.js','simmonsBeds.js','simmonsLower.js','simmonsGlazing.js','simmonsBridge.js','simmonsReturn.js','simmonsStair.js','simmonsExit.js','simmonsRear.js','simmonsRecess.js','simmonsPatch.js','simmonsTerrace.js','simmonsPale.js','simmonsCourtEnd.js','simmonsCourtWing.js','simmonsCourtCorner.js','simmonsCourtRoof.js','simmonsShed.js','simmonsHut.js','simmonsBoards.js','simmonsNotices.js','simmonsSwing.js','simmonsFabric.js','simmonsDeck.js','simmonsApproach.js','simmonsHoop.js','simmonsPendant.js','simmonsTub.js','simmonsChalk.js','simmonsCabin.js','simmonsOpenings.js','simmonsLean.js','simmonsLoop.js','simmonsVocationalBase.js','simmonsVocationalSecond.js','simmonsVocationalThird.js','simmonsVocationalCooler.js','simmonsVocationalLamp.js','simmonsVocationalBank.js','simmonsVocationalWest.js','simmonsVocationalLights.js','simmonsVocationalPier.js','kentBrick.js','kentAtrium.js','kentArch.js','kentWalkDoor.js','kentReturn.js','kentScreens.js','kentGarageWing.js','kentCharging.js','kentLearningCourt.js','kentEarlyLearning.js','kentLife.js','kentGarage.js','kentPresident.js','kentVice.js','kent277.js','kentWellness.js','kentRamp.js','kentWhite.js','kentSideDoor.js','weymouth158.js','weymouth158Porch.js','weymouth158Stair.js','weymouth164.js','weymouth164Entry.js','weymouth166.js','cumberland151.js','cumberland151Steps.js','cumberland161.js','cumberlandShed.js'])datum.set(file,height(end)-3.76)
  // Keep both halves of the stair and the West Wing doors together.
  for(const file of ['simmonsWing.js','simmonsGrafton.js','simmonsDirections.js','simmonsEast.js'])datum.set(file,height(end)-3.94)
  datum.set('simmonsBay.js',height(end)-4.119)
@@ -519,9 +525,13 @@ export function createRoadGrade(profile){
     hollow=mix(hollow,kerb+.089,smoothstep(356.2,359.04,v));
     lawn+=edge*(${height(end).toFixed(8)}-2.56+hollow-datum-lawn);
    }
-   if(u>253.78&&u<267.&&v>338.&&v<355.5){
-    float weight=smoothstep(253.78,254.94,u)*(1.-smoothstep(261.4,267.,u))*smoothstep(338.,344.,v)*(1.-smoothstep(348.,355.5,v));
-    float foot=.125-.018*(u-256.)-.012*(v-347.);
+   if(u>253.78&&u<276.8&&v>338.&&v<356.2){
+    float east=smoothstep(261.19,261.84,u);
+    float spread=smoothstep(260.48,263.44,u);
+    float weight=smoothstep(253.78,254.94,u)*(1.-smoothstep(271.8,276.8,u))*smoothstep(338.,344.,v)*(1.-smoothstep(348.+4.59*spread,355.5+.7*spread,v));
+    float ridge=.053+.02*smoothstep(261.83,263.11,u)-.006*smoothstep(263.11,264.16,u)+.012*smoothstep(264.16,265.67,u)-.024*smoothstep(265.68,266.97,u)-.024*smoothstep(267.32,270.73,u);
+    float grass=ridge-.012*(v-347.)-.223*spread*smoothstep(348.,355.41,v);
+    float foot=mix(.125-.018*(u-256.)-.012*(v-347.),grass,east);
     lawn+=weight*(${height(end).toFixed(8)}-2.56+foot-datum-lawn);
    }
    if(u>153.58&&u<178.&&v>253.&&v<284.){

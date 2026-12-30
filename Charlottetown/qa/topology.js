@@ -2030,10 +2030,39 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
  for(const z of [336.174,338.939,343.839,346.34]){
   for(const y of [4.728,8.736,10.145])side(z,y,253.782,'faceBrick')
  }
- let lites=0,discs=0,shades=0
+ // East of the stone pier, a sight line perpendicular to Grafton
+ // is no longer quite square to the windows. Solve for the depth at
+ // the actual ray, including the 26 mm recess behind the lining.
+ const second='simmonsVocationalSecond.js',third='simmonsVocationalThird.js'
+ const cooler='simmonsVocationalCooler.js',flood='simmonsVocationalLamp.js'
+ const depth=(x,z=0)=>346.917+.0146*(x-261.19)+z*Math.hypot(1,.0146)
+ for(const [file,low,middle,high] of [
+  [second,[261.982,262.742,263.586,264.579,265.375],[261.809,262.541,263.566,264.766,265.549],[261.856,263.529,265.118]],
+  [third,[267.1,267.715,268.609,269.735,270.231],[266.883,267.59,268.53,269.807,270.432],[266.848,268.594,270.272]]
+ ]){
+  for(const x of low){
+   for(const y of [.893,1.307,1.786,2.219])front(x,y,depth(x,-.045),'displayGlass',file)
+  }
+  for(const x of middle){
+   for(const y of [4.297,5.318,5.856,6.312])front(x,y,depth(x,-.134),'displayGlass',file)
+  }
+  for(const x of high){
+   for(const y of [8.751,9.417,9.953,10.373])front(x,y,depth(x,-.179),'displayGlass',file)
+  }
+  for(const x of file===second?[261.362,266.064]:[266.458,271.23]){
+   for(const y of [1.706,3.454,5.546,9.132])front(x,y,depth(x),'faceBrick',file)
+  }
+ }
+ // This line crosses the vertical divider on the last light.
+ for(const y of [5.318,5.856,6.312])
+  front(270.562,y,depth(270.562,-.1145),'plain',third)
+ // A ray through the steel channel and one through the tilted lens.
+ front(270.464,8.568,depth(270.464,-.116),'plain',cooler)
+ front(266.212,10.651,depth(266.212,.087+.0725/Math.cos(.397)),'lamp',flood)
+ let lites=0,discs=0,shades=0,crossWires=0,slats=0
  root.traverse(o=>{
   const {modelFile:file,geo,m,c}=o.userData
-  if(!geo||![bank,pier,west,lamps].includes(file))return
+  if(!geo||![bank,pier,west,lamps,second,third,cooler,flood].includes(file))return
   found.add(file)
   mat.multiplyMatrices(local,o.matrixWorld)
   const a=geo.attributes.position,ix=geo.index,points=[]
@@ -2054,6 +2083,8 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
    discs++
   }
   if(file===bank&&c===0xb7b9af)shades++
+  if(file===cooler&&c===0xc0c1b9)crossWires++
+  if((file===second||file===third)&&c===0xb7b9af)slats++
   for(const s of checks){
    if(!s.ray.intersectsBox(bounds))continue
    for(let i=0;i<(ix?ix.count:a.count);i+=3){
@@ -2069,33 +2100,33 @@ for(const [x,z] of [[190.4,357.53],[222.09,357.53],[222.09,357.1],[177.19,350.35
    }
   }
  })
- if(found.size!==4||lites!==62||discs!==2||shades<196)
-  throw Error('Check Vocational Wing features '+[...found,lites,discs,shades])
+ if(found.size!==8||lites!==114||discs!==2||shades<196||slats<295||crossWires!==13)
+  throw Error('Check Vocational Wing features '+[...found,lites,discs,shades,slats,crossWires])
  for(const s of checks){
   if(Math.abs(s.depth-s.near)>.002||s.m!==s.material||s.hit!==s.file)
    throw Error('Vocational Wing at '+s.ray.origin.toArray()+' expected '+[s.file,s.material,s.depth]+' hit '+[s.hit,s.m,s.near])
  }
  let steps=0
- for(let i=0;i<=176;i++){
+ for(let i=0;i<=443;i++){
   const x=254.177+.039*i
   if(!meets(...axis(euston,x,346.814),.038))throw Error('Through front wall at '+x)
   for(const z of [347.483,347.72,348.04,348.45]){
-   const pt=axis(euston,x,z)
+   const pt=axis(euston,x,z+Math.max(0,x-261.19)*.0146)
    if(meets(...pt)||!canVisit(...pt))throw Error('Blocked outside Vocational Wing '+[x,z])
    steps++
   }
  }
- for(const x of [254.22,255.434,256.763,258.581,260.921]){
+ for(const x of [254.22,255.434,256.763,258.581,260.921,261.75,262.73,263.581,265.876,266.219,267.377,268.395,269.635,270.632,271.211]){
   let prev
   for(let i=0;i<=234;i++){
-   const z=347.473+.051*i,pt=axis(euston,x,z)
+   const z=347.473+.051*i+Math.max(0,x-261.19)*.0146,pt=axis(euston,x,z)
    const y=terrain.at(...pt)+localBank(...pt)
    if(meets(...pt)||!canVisit(...pt)||Math.abs(y-prev)>.188)throw Error('Approach to Vocational Wing '+[x,z,y,prev])
    prev=y
    steps++
   }
  }
- console.log('Vocational Wing',lites,'glass planes',shades,'slats',checks.length,'rays and',steps,'clear foot positions')
+ console.log('Vocational Wing',lites,'glass planes',shades+slats,'slats',crossWires,'grille wires',checks.length,'rays and',steps,'clear foot positions')
 }
 // Cross the threshold at three offsets and turn both ways under
 // the single pitch. Ray tests use the actual boards in the scene.

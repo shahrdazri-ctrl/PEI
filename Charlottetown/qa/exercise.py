@@ -1102,11 +1102,12 @@ with sync_playwright() as pw:
           const pt=(u,v)=>[-445.95+c*u+s*v,544.9-s*u+c*v]
           const runs=[],stops=[]
           for(const v of [347.48,347.826,348.24]){
-            for(const [l,r] of [[254.22,260.921],[260.921,254.22]]){
+            for(const [l,r] of [[254.22,260.921],[260.921,254.22],
+                                 [254.22,271.198],[271.198,254.22]]){
               st.lookAt(...pt(l,359.101),245)
               let worst=0
               for(const [u,z] of [[l,v],[r,v],[r,359.101],[l,359.101]]){
-                const [X,Z]=pt(u,z),a=st.status()
+                const [X,Z]=pt(u,z+(z===v?Math.max(0,u-261.19)*.0146:0)),a=st.status()
                 st.checkMove(a.z-Z,X-a.x)
                 const b=st.status()
                 worst=Math.max(worst,Math.hypot(b.x-X,b.z-Z))
@@ -1114,7 +1115,8 @@ with sync_playwright() as pw:
               runs.push(worst)
             }
           }
-          for(const u of [254.368,255.451,257.805,258.679,260.214]){
+          for(const u of [254.368,255.451,257.805,258.679,260.214,
+                          261.846,263.199,265.801,266.248,267.888,269.52,271.187]){
             const [x,z]=pt(u,347.792),[X,Z]=pt(u,346.77)
             st.lookAt(x,z,245)
             st.checkMove(z-Z,X-x)
@@ -1123,8 +1125,8 @@ with sync_playwright() as pw:
           }
           return [runs,stops]""")
         print('Grafton sidewalk to the Vocational Wing and back',result,flush=True)
-        assert len(result[0])==6 and max(result[0])<.023
-        assert len(result[1])==5 and all(347.23<z<347.645 for z in result[1])
+        assert len(result[0])==12 and max(result[0])<.023
+        assert len(result[1])==12 and all(347.23<z<347.645 for z in result[1])
         assert result[1][1]>347.423
     if 'graftonsteps' in args.test or 'walk' in args.test:
         result=run("""const c=Math.cos(-1.253),s=Math.sin(-1.253)

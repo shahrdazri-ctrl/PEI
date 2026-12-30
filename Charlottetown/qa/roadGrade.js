@@ -269,14 +269,14 @@ for(const file of ['simmonsWest','simmonsKent','simmonsWell','simmonsHall','simm
  'simmonsLower','simmonsGlazing','simmonsBridge','simmonsStair','simmonsReturn','simmonsExit',
  'simmonsRear','simmonsRecess','simmonsPatch','simmonsTerrace','simmonsPale','simmonsCourtEnd',
  'simmonsCourtWing','simmonsCourtCorner','simmonsCourtRoof','simmonsShed','simmonsHut','simmonsBoards','simmonsNotices','simmonsSwing','simmonsFabric','simmonsDeck','simmonsApproach','simmonsHoop','simmonsPendant','simmonsTub','simmonsChalk',
- 'simmonsCabin','simmonsOpenings','simmonsLean','simmonsLoop','simmonsVocationalBase','simmonsVocationalBank','simmonsVocationalWest','simmonsVocationalLights','simmonsVocationalPier'])
+ 'simmonsCabin','simmonsOpenings','simmonsLean','simmonsLoop','simmonsVocationalBase','simmonsVocationalSecond','simmonsVocationalThird','simmonsVocationalCooler','simmonsVocationalLamp','simmonsVocationalBank','simmonsVocationalWest','simmonsVocationalLights','simmonsVocationalPier'])
  near(terrain.floor(file+'.js'),actual(end)-3.76)
 // Keep the white cellar sill clear of the slope. Check continuity
 // towards the stepped grade along the boards as well as the street.
-for(const [x,y] of [[254.94,.145],[257,.108],[259,.072],[261.19,.032]])
+for(const [x,y] of [[254.94,.145],[257,.108],[259,.072],[261.19,.032],[261.829,.053],[263.114,.075],[264.163,.067],[265.673,.079],[266.873,.056],[270.687,.032]])
  near(actual(x,346.922)-actual(end)+2.56,y,.006)
 for(let z=346.92;z<356.72;z+=.071){
- for(let x=253.787;x<261.19;x+=.047){
+ for(let x=253.787;x<271.535;x+=.047){
   near(actual(x,z),actual(x+.047,z),.021)
   near(actual(x,z),actual(x,z+.047),.01)
  }

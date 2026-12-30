@@ -3,8 +3,9 @@
 // First group on Grafton. The glazed opening near the ground is
 // shorter at BOTH ends. Three stone sills at the top support two
 // narrow openings and one wide four-column sash.
-function vocationalFront(first,last,lower,middle,upper,walkFrom=first){
- const p=group(0,1.2,346.917,0,euston)
+function vocationalFront(first,last,lower,middle,upper,walkFrom=first,setting={}){
+ const {p=group(0,1.2,346.917,0,euston),foot=.444,head=2.47,midFoot=3.977,midHead=6.67,
+  highFoot=8.139,highHead=10.839}=setting
  function wall(a,b,y,h,tone=0x9f614e){
   if(a<b)box(p,(a+b)/2,(y+h)/2,-.146,b-a,h-y,.292,tone,'faceBrick')
  }
@@ -19,15 +20,15 @@ function vocationalFront(first,last,lower,middle,upper,walkFrom=first){
   wall(x,last,y,h)
  }
  const span=last-first,x=(first+last)/2
- between([[lower[0],lower.at(-1)]],.444,2.47)
- between([[middle[0],middle.at(-1)]],3.977,6.67)
- between(upper,8.139,10.839)
+ between([[lower[0],lower.at(-1)]],foot,head)
+ between([[middle[0],middle.at(-1)]],midFoot,midHead)
+ between(upper,highFoot,highHead)
  const plinth=-.366
- box(p,x,(plinth+.444)/2,-.13,span,.444-plinth,.325,vocationalStone(0xa89984),'cement')
- box(p,x,.431,.025,span,.026,.031,vocationalStone(0xb4a38d),'cement')
- wall(first,last,2.47,3.977)
- wall(first,last,6.67,8.139)
- wall(first,last,10.839,11.165)
+ box(p,x,(plinth+foot)/2,-.13,span,foot-plinth,.325,vocationalStone(0xa89984),'cement')
+ box(p,x,foot-.013,.025,span,.026,.031,vocationalStone(0xb4a38d),'cement')
+ wall(first,last,head,midFoot)
+ wall(first,last,midHead,highFoot)
+ wall(first,last,highHead,11.165)
  // Whitish brick immediately above the keys varies almost course
  // by course. Keep the bond of the red brick through the weathering.
  const w=Math.ceil(span/.073),height=12.41-11.165
@@ -46,15 +47,18 @@ function vocationalFront(first,last,lower,middle,upper,walkFrom=first){
  recordParcel(p,x,-.146,span,.292)
  // Walk in from the Grafton pavement, including the gap between
  // the fence return and the first pier, clear of the play yard.
- walkLot(p,walkFrom,last,0,10.493)
+ walkLot(p,walkFrom,last,0,setting.reach??10.493)
  return p
 }
-function vocationalCourse(p,joints){
+function vocationalCourse(p,joints,high=joints){
  for(let i=1;i<joints.length;i++){
   const a=joints[i-1],w=joints[i]-a,x=a+w/2
   box(p,x,2.673,.052,w-.008,.402,.149,vocationalStone(i%2?0xbba88d:0xbca991),'cement')
   box(p,x,2.896,.051,w-.008,.061,.154,vocationalStone(0xc6b49a),'cement').rotation.x=.119
   box(p,x,2.468,.097,w-.004,.014,.064,0x7e6f5b)
+ }
+ for(let i=1;i<high.length;i++){
+  const a=high[i-1],w=high[i]-a,x=a+w/2
   box(p,x,7.151,.012,w-.008,.269,.082,vocationalStone(i%2?0xbca992:0xc3af98),'cement')
   box(p,x,7.016,.041,w-.004,.014,.028,0x887560)
  }
